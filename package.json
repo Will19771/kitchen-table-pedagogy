@@ -1,0 +1,17 @@
+{
+  "name": "kitchen-table-pedagogy",
+  "version": "0.1.0",
+  "description": "Teach anything with test, teach, test, and find out what worked.",
+  "private": true,
+  "type": "module",
+  "license": "Apache-2.0",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "test": "node --test \"test/*.test.mjs\"",
+    "demo": "node examples/demo.mjs",
+    "knowledge:index": "node tools/knowledge-index.mjs",
+    "dev": "npx wrangler dev"
+  }
+}

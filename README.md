@@ -7,8 +7,68 @@ test, teach, test: test first, teach to what the test showed, then test again on
 material and compare. Every course doubles as a small experiment, so that what works can
 be found, shared and built on.
 
-This repository is at its start. For now it holds only the licences and the ground rules.
-The code and the first content will be added later.
+## Where it has got to
+
+This is an early build. It runs on a developer's computer and passes its tests. **It is not
+running in public, and nothing here has been deployed.**
+
+What is here:
+
+- **The trial protocol:** one way to find out whether teaching worked, for any subject. A
+  plan is registered before anyone is tested, two tests on different questions are compared
+  code by code, and the result is published whatever it found.
+  [docs/PROTOCOL.md](docs/PROTOCOL.md)
+- **The plug:** how any app, on a phone or on the web, runs a trial, with the test shown
+  inside the app on a page served here. [docs/PLUG.md](docs/PLUG.md)
+- **The first pages:** a registry of trials, a page for each result, the test page, a
+  private report for the educator with up to three suggestions for what to try next, and
+  the evidence cards.
+- **140 evidence cards** about teaching and learning, each with its sources.
+  [knowledge/evidence](knowledge/evidence/README.md)
+- **The approval checklist** a trial must pass before it is listed in public.
+  [docs/APPROVAL.md](docs/APPROVAL.md)
+- **What is kept about a learner,** which is a code number and counts.
+  [docs/PRIVACY.md](docs/PRIVACY.md)
+- **Proposed prices.** [docs/PRICING.md](docs/PRICING.md)
+
+What is not here yet: accounts, a course builder, the AI check that reads the approval
+checklist, payments, pages where people add to a topic together, and pooled results across
+trials. Each document says what is built and what is only planned.
+
+### Read the evidence cards as a first draft
+
+The cards were drafted by an AI research assistant and then checked by a second pass that
+opened each source again. **A person has not yet read every card.** Treat a card as a
+pointer to its sources. [knowledge/evidence/README.md](knowledge/evidence/README.md) says
+how they were made and how to correct one.
+
+## Try it
+
+You need [Node.js](https://nodejs.org) 24 or later. There is nothing to install: the
+project has no dependencies.
+
+```
+npm test        # every test
+npm run demo    # a whole made-up trial, from registration to the educator's report
+```
+
+The demonstration runs the real service and the real database tables in memory, with
+invented learners. Nothing leaves your computer.
+
+To open the pages in a browser, run the service on your own computer. The last section of
+[docs/PLUG.md](docs/PLUG.md) gives the three steps.
+
+## What is where
+
+| Folder | What it holds |
+|---|---|
+| [`src/protocol`](src/protocol) | The protocol itself: checking a plan, reading records, working out a result, the educator's report, the approval checklist and prices. No network and no database. |
+| [`src/worker`](src/worker) | The service: the pages, the plug and the database. Written for Cloudflare Workers with a D1 database. |
+| [`migrations`](migrations) | The database tables. |
+| [`knowledge`](knowledge) | What the project knows about teaching and learning. For now, the evidence cards. |
+| [`examples`](examples) | A made-up plan and the demonstration. |
+| [`docs`](docs) | The protocol, the plug, approval, what is kept, and prices. |
+| [`test`](test), [`tools`](tools) | The tests, and the small tools they and the demonstration use. |
 
 ## Licences
 

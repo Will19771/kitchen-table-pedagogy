@@ -11,8 +11,9 @@ One issue, one branch, one pull request.
 1. Every change starts with an issue. Keep an issue to one feature, fix or change.
 2. Work on a branch named `<issue-number>-<short-slug>`, made from the latest `main`.
    Nothing is committed straight to `main`.
-3. Before you push, run the tests on your own computer. There are no tests yet. Until
-   there are, check your change by hand, for example that every link opens.
+3. Before you push, run the tests on your own computer: `npm test`. It needs Node.js 24 or
+   later and nothing else. If you changed an evidence card, run `npm run knowledge:index`
+   first, so that the index matches.
 4. Open one pull request per issue, with `Closes #<issue-number>` in its description, and
    say in it what you ran or checked. Follow-up fixes go on the same branch while the pull
    request is open.
@@ -70,6 +71,19 @@ added" can be skipped.
 Every lesson, recipe, taxonomy, evidence card and result in `knowledge/` shows its author,
 its licence and a statement that it is the author's own work. If part of an item comes
 from someone else's openly licensed work, the item says which part, credits the source and
-names its licence. An item will be published only after automatic checks and then a
-person's approval. The checks are not built yet. Until they are, a person approves each
-item in its pull request. See [knowledge/README.md](knowledge/README.md).
+names its licence. An item is published only after automatic checks and then a person's
+approval. The automatic checks look at an item's format, never at whether it is true, so a
+person approves each item in its pull request. See [knowledge/README.md](knowledge/README.md).
+
+## Code
+
+- The code has no dependencies. Adding one needs a reason in the pull request, and its
+  licence must fit with the Apache License 2.0.
+- Everything in [`src/protocol`](src/protocol) works without a network or a database, so
+  that it can be tested on its own and used somewhere else.
+- A number that decides a result, such as the smallest group that is published, lives in one
+  place in the code. The documents quote it, and a test checks that they agree.
+- Text from a plan is always shown as text. Pages are built with the `html` tag in
+  [`src/worker/html.mjs`](src/worker/html.mjs), which escapes everything put into it.
+- Nothing may be added that stores a learner's name, answers or work. See
+  [docs/PRIVACY.md](docs/PRIVACY.md).

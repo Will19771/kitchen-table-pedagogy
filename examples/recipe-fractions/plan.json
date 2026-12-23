@@ -1,0 +1,181 @@
+{
+  "protocol": "ktp-trial/0.1",
+  "title": "Halving and doubling a recipe",
+  "author": "A made-up example",
+  "lesson": {
+    "id": "halving-and-doubling-a-recipe",
+    "version": "2",
+    "parent": "1",
+    "twist": "I changed the pictures of pizza slices to real measuring cups because I expect learners to see that half of a quarter cup is a smaller cup.",
+    "licence": "CC-BY-4.0"
+  },
+  "taxonomy": {
+    "id": "recipe-fractions",
+    "version": "1",
+    "codes": [
+      { "id": "doubles-a-fraction", "label": "Doubles a fraction correctly", "kind": "success" },
+      { "id": "halves-a-fraction", "label": "Halves a fraction correctly", "kind": "success" },
+      {
+        "id": "treats-bottom-like-top",
+        "label": "Treats the bottom number like the top number",
+        "kind": "error",
+        "description": "Doubles the bottom number when doubling, or halves it when halving, so the amount goes the wrong way."
+      },
+      {
+        "id": "changes-both-parts",
+        "label": "Changes the top and the bottom together",
+        "kind": "error",
+        "description": "Doubles or halves both numbers, so the amount stays the same."
+      }
+    ]
+  },
+  "claim": {
+    "statement": "After the lesson more learners double and halve a fraction correctly, and fewer treat the bottom number like the top number.",
+    "primary_codes": ["doubles-a-fraction", "halves-a-fraction", "treats-bottom-like-top"]
+  },
+  "table": { "age_band": "under-13", "setting": "home", "language_of_teaching": "en", "planned_size": 12, "device": "phone" },
+  "design": { "forms": "crossed", "retest_after_days": 7, "comparison": "none" },
+  "marking": { "method": "self" },
+  "teaching": [
+    { "codes": ["doubles-a-fraction", "halves-a-fraction"], "move": "worked-example", "minutes": 15 },
+    { "codes": ["treats-bottom-like-top"], "move": "explanation", "minutes": 5 }
+  ],
+  "tests": {
+    "A": {
+      "items": [
+        {
+          "id": "a1",
+          "prompt": "A recipe needs 1/3 cup of oil. You are making double. How much oil do you need?",
+          "options": ["2/6 cup", "2/3 cup", "1/6 cup", "1/3 cup"],
+          "key": 1,
+          "codes": ["doubles-a-fraction", "treats-bottom-like-top", "changes-both-parts"],
+          "wrong_codes": ["changes-both-parts", null, "treats-bottom-like-top", null]
+        },
+        {
+          "id": "a2",
+          "prompt": "A recipe needs 1/2 cup of sugar. You are making half. How much sugar do you need?",
+          "options": ["1/4 cup", "1 cup", "2/4 cup", "1/2 cup"],
+          "key": 0,
+          "codes": ["halves-a-fraction", "treats-bottom-like-top", "changes-both-parts"],
+          "wrong_codes": [null, "treats-bottom-like-top", "changes-both-parts", null]
+        },
+        {
+          "id": "a3",
+          "prompt": "A recipe needs 1/4 teaspoon of salt. You are making double. How much salt do you need?",
+          "options": ["1/8 teaspoon", "2/8 teaspoon", "1/4 teaspoon", "1/2 teaspoon"],
+          "key": 3,
+          "codes": ["doubles-a-fraction", "treats-bottom-like-top", "changes-both-parts"],
+          "wrong_codes": ["treats-bottom-like-top", "changes-both-parts", null, null]
+        },
+        {
+          "id": "a4",
+          "prompt": "A recipe needs 3/4 cup of flour. You are making half. How much flour do you need?",
+          "options": ["3/2 cups", "6/8 cup", "3/8 cup", "1/4 cup"],
+          "key": 2,
+          "codes": ["halves-a-fraction", "treats-bottom-like-top", "changes-both-parts"],
+          "wrong_codes": ["treats-bottom-like-top", "changes-both-parts", null, null]
+        },
+        {
+          "id": "a5",
+          "prompt": "A recipe needs 3/8 cup of milk. You are making double. How much milk do you need?",
+          "options": ["3/4 cup", "6/16 cup", "3/16 cup", "5/8 cup"],
+          "key": 0,
+          "codes": ["doubles-a-fraction", "treats-bottom-like-top", "changes-both-parts"],
+          "wrong_codes": [null, "changes-both-parts", "treats-bottom-like-top", null]
+        },
+        {
+          "id": "a6",
+          "prompt": "A recipe needs 5/6 cup of water. You are making half. How much water do you need?",
+          "options": ["5/3 cups", "5/12 cup", "10/12 cup", "4/5 cup"],
+          "key": 1,
+          "codes": ["halves-a-fraction", "treats-bottom-like-top", "changes-both-parts"],
+          "wrong_codes": ["treats-bottom-like-top", null, "changes-both-parts", null]
+        },
+        {
+          "id": "a7",
+          "prompt": "A recipe needs 2/5 of a block of butter. You are making double. How much butter do you need?",
+          "options": ["2/10 of a block", "4/10 of a block", "4/5 of a block", "3/5 of a block"],
+          "key": 2,
+          "codes": ["doubles-a-fraction", "treats-bottom-like-top", "changes-both-parts"],
+          "wrong_codes": ["treats-bottom-like-top", "changes-both-parts", null, null]
+        },
+        {
+          "id": "a8",
+          "prompt": "A recipe needs 1/8 teaspoon of pepper. You are making half. How much pepper do you need?",
+          "options": ["1/4 teaspoon", "2/16 teaspoon", "1/6 teaspoon", "1/16 teaspoon"],
+          "key": 3,
+          "codes": ["halves-a-fraction", "treats-bottom-like-top", "changes-both-parts"],
+          "wrong_codes": ["treats-bottom-like-top", "changes-both-parts", null, null]
+        }
+      ]
+    },
+    "B": {
+      "items": [
+        {
+          "id": "b1",
+          "prompt": "A recipe needs 1/5 cup of honey. You are making double. How much honey do you need?",
+          "options": ["2/10 cup", "1/10 cup", "2/5 cup", "1/5 cup"],
+          "key": 2,
+          "codes": ["doubles-a-fraction", "treats-bottom-like-top", "changes-both-parts"],
+          "wrong_codes": ["changes-both-parts", "treats-bottom-like-top", null, null]
+        },
+        {
+          "id": "b2",
+          "prompt": "A recipe needs 1/4 cup of rice. You are making half. How much rice do you need?",
+          "options": ["1/2 cup", "1/8 cup", "2/8 cup", "1/4 cup"],
+          "key": 1,
+          "codes": ["halves-a-fraction", "treats-bottom-like-top", "changes-both-parts"],
+          "wrong_codes": ["treats-bottom-like-top", null, "changes-both-parts", null]
+        },
+        {
+          "id": "b3",
+          "prompt": "A recipe needs 1/6 cup of lemon juice. You are making double. How much lemon juice do you need?",
+          "options": ["1/3 cup", "1/12 cup", "2/12 cup", "1/6 cup"],
+          "key": 0,
+          "codes": ["doubles-a-fraction", "treats-bottom-like-top", "changes-both-parts"],
+          "wrong_codes": [null, "treats-bottom-like-top", "changes-both-parts", null]
+        },
+        {
+          "id": "b4",
+          "prompt": "A recipe needs 3/10 of a bag of oats. You are making half. How much do you need?",
+          "options": ["3/5 of a bag", "6/20 of a bag", "2/10 of a bag", "3/20 of a bag"],
+          "key": 3,
+          "codes": ["halves-a-fraction", "treats-bottom-like-top", "changes-both-parts"],
+          "wrong_codes": ["treats-bottom-like-top", "changes-both-parts", null, null]
+        },
+        {
+          "id": "b5",
+          "prompt": "A recipe needs 3/10 cup of yoghurt. You are making double. How much yoghurt do you need?",
+          "options": ["6/20 cup", "3/20 cup", "4/10 cup", "3/5 cup"],
+          "key": 3,
+          "codes": ["doubles-a-fraction", "treats-bottom-like-top", "changes-both-parts"],
+          "wrong_codes": ["changes-both-parts", "treats-bottom-like-top", null, null]
+        },
+        {
+          "id": "b6",
+          "prompt": "A recipe needs 5/8 cup of stock. You are making half. How much stock do you need?",
+          "options": ["5/16 cup", "5/4 cups", "10/16 cup", "4/7 cup"],
+          "key": 0,
+          "codes": ["halves-a-fraction", "treats-bottom-like-top", "changes-both-parts"],
+          "wrong_codes": [null, "treats-bottom-like-top", "changes-both-parts", null]
+        },
+        {
+          "id": "b7",
+          "prompt": "A recipe needs 2/7 of a jar of jam. You are making double. How much jam do you need?",
+          "options": ["2/14 of a jar", "4/7 of a jar", "4/14 of a jar", "3/7 of a jar"],
+          "key": 1,
+          "codes": ["doubles-a-fraction", "treats-bottom-like-top", "changes-both-parts"],
+          "wrong_codes": ["treats-bottom-like-top", null, "changes-both-parts", null]
+        },
+        {
+          "id": "b8",
+          "prompt": "A recipe needs 1/6 teaspoon of cinnamon. You are making half. How much cinnamon do you need?",
+          "options": ["1/3 teaspoon", "2/12 teaspoon", "1/12 teaspoon", "1/4 teaspoon"],
+          "key": 2,
+          "codes": ["halves-a-fraction", "treats-bottom-like-top", "changes-both-parts"],
+          "wrong_codes": ["treats-bottom-like-top", "changes-both-parts", null, null]
+        }
+      ]
+    }
+  }
+}

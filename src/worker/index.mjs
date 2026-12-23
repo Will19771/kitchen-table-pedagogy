@@ -1,0 +1,165 @@
+// The Worker: every address the site and the plug answer.
+
+import * as api from './api.mjs';
+import { approvalPage, plugPage, pricesPage, privacyPage, protocolPage } from './guides.mjs';
+import { html } from './html.mjs';
+import { json, Problem, readText, text } from './http.mjs';
+import { CARD_COUNT, CARDS, CREDIT, STRENGTHS, catalogue } from './knowledge.mjs';
+import { llmsTxt, openapi } from './machine.mjs';
+import * as pages from './pages.mjs';
+import * as store from './store.mjs';
+import { STYLE, TEST_SCRIPT } from './style.mjs';
+
+const MAX_KEY_FORM_BYTES = 2000;
+
+const page = (markup, status = 200, cache = 'no-store') => new Response(markup, { status, headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': cache } });
+const staticPage = (markup) => page(markup, 200, 'public, max-age=300');
+
+async function trialPage(ctx) {
+  const found = await pageTrial(ctx);
+  return found ? page(pages.trialPage(found, api.shownResult(found))) : page(pages.notFound(), 404);
+}
+
+async function pageTrial(ctx) {
+  const id = ctx.params.id.toUpperCase().replace(/[\s-]/g, '');
+  return /^[0-9A-Z]{10}$/.test(id) ? store.trialOf(ctx.db, id) : null;
+}
+
+async function reportForm(ctx) {
+  const found = await pageTrial(ctx);
+  return found ? page(pages.reportForm(found)) : page(pages.notFound(), 404);
+}
+
+async function reportPage(ctx) {
+  const found = await pageTrial(ctx);
+  if (!found) return page(pages.notFound(), 404);
+  const key = new URLSearchParams(await readText(ctx.request, MAX_KEY_FORM_BYTES)).get('key')?.trim() ?? '';
+  if (!(await api.holdsKey(found, key))) return page(pages.reportForm(found, 'That is not the key for this trial.'), 401);
+  try {
+    return page(pages.reportPage(found, await api.buildReport(ctx.db, found)));
+  } catch (error) {
+    if (error instanceof Problem) return page(pages.reportForm(found, error.message), error.status);
+    throw error;
+  }
+}
+
+const testState = (at) => page(at.state === 'ready' ? pages.testPage(at) : pages.testState(at), at.state === 'unknown' ? 404 : 200);
+
+function evidenceList(ctx) {
+  const q = (ctx.url.searchParams.get('q') ?? '').slice(0, 100);
+  return json({ count: CARD_COUNT, licence: 'CC-BY-4.0', credit: CREDIT, strengths: STRENGTHS, strands: catalogue(q) }, 200, { 'cache-control': 'public, max-age=300' });
+}
+
+function evidenceOne(ctx) {
+  const card = CARDS.get(ctx.params.id);
+  if (!card) throw new Problem(404, 'There is no evidence card with that id.');
+  return json({ licence: 'CC-BY-4.0', credit: CREDIT, card }, 200, { 'cache-control': 'public, max-age=300' });
+}
+
+// Every address, in the order it is tried. `:name` matches one part of the path.
+const ROUTES = [
+  ['GET', '/', () => staticPage(pages.home())],
+  ['GET', '/trials', async (ctx) => page(pages.registry(await api.registryRows(ctx.db)))],
+  ['GET', '/trials/:id', trialPage],
+  ['GET', '/trials/:id/report', reportForm],
+  ['POST', '/trials/:id/report', reportPage],
+  ['GET', '/t/:trial/:learner/:test', async (ctx) => testState(await api.openTest(ctx))],
+  ['POST', '/t/:trial/:learner/:test', async (ctx) => testState(await api.submitTest(ctx))],
+  ['GET', '/evidence', (ctx) => staticPage(pages.evidenceIndex((ctx.url.searchParams.get('q') ?? '').slice(0, 100)))],
+  ['GET', '/evidence/:id', (ctx) => (CARDS.has(ctx.params.id) ? staticPage(pages.evidenceCard(CARDS.get(ctx.params.id))) : page(pages.notFound(), 404))],
+  ['GET', '/protocol', () => staticPage(protocolPage())],
+  ['GET', '/plug', (ctx) => staticPage(plugPage(ctx.origin))],
+  ['GET', '/prices', () => staticPage(pricesPage())],
+  ['GET', '/privacy', () => staticPage(privacyPage())],
+  ['GET', '/approval', () => staticPage(approvalPage())],
+  ['GET', '/assets/site.css', () => text(STYLE, 'text/css', 'public, max-age=3600')],
+  ['GET', '/assets/test.js', () => text(TEST_SCRIPT, 'text/javascript', 'public, max-age=3600')],
+  ['GET', '/llms.txt', (ctx) => text(llmsTxt(ctx.origin))],
+  ['GET', '/robots.txt', () => text('User-agent: *\nDisallow: /t/\nDisallow: /v1/admin/\n')],
+  ['GET', '/v1/openapi.json', (ctx) => json(openapi(ctx.origin), 200, { 'cache-control': 'public, max-age=300' })],
+  ['GET', '/v1/registry', api.registry],
+  ['GET', '/v1/prices', api.prices],
+  ['GET', '/v1/evidence', evidenceList],
+  ['GET', '/v1/evidence/:id', evidenceOne],
+  ['POST', '/v1/trials', api.register],
+  ['GET', '/v1/trials/:id', api.trial],
+  ['POST', '/v1/trials/:id/learners', api.enrol],
+  ['POST', '/v1/trials/:id/statements', api.statements],
+  ['POST', '/v1/trials/:id/close', api.close],
+  ['GET', '/v1/trials/:id/result', api.result],
+  ['GET', '/v1/trials/:id/report', api.report],
+  ['GET', '/v1/admin/held', api.adminHeld],
+  ['POST', '/v1/admin/trials/:id/listing', api.adminDecide],
+].map(([method, pattern, handler]) => ({ method, pattern, parts: pattern.split('/'), handler }));
+
+export const ROUTE_PATTERNS = ROUTES.map((route) => `${route.method} ${route.pattern}`);
+
+function match(route, parts) {
+  if (route.parts.length !== parts.length) return null;
+  const params = {};
+  for (let at = 0; at < parts.length; at += 1) {
+    const want = route.parts[at];
+    if (want.startsWith(':')) {
+      if (parts[at] === '') return null;
+      try {
+        params[want.slice(1)] = decodeURIComponent(parts[at]);
+      } catch {
+        return null;
+      }
+    } else if (want !== parts[at]) return null;
+  }
+  return params;
+}
+
+// Headers on every answer. Pages load nothing from anywhere else. Only the test page may be
+// shown inside another site or app, because that is its job: it carries no rule about who may
+// frame it, so that it also works inside phone apps whose pages are not served over HTTPS. No
+// address is ever passed on as a referrer, since a test address contains a learner's code.
+function secure(response, path) {
+  const headers = new Headers(response.headers);
+  const framed = path.startsWith('/t/');
+  const extra = framed ? "; script-src 'self'" : "; frame-ancestors 'none'";
+  headers.set('content-security-policy', `default-src 'none'; style-src 'self'; form-action 'self'; base-uri 'none'${extra}`);
+  headers.set('x-content-type-options', 'nosniff');
+  headers.set('referrer-policy', 'no-referrer');
+  headers.set('permissions-policy', 'camera=(), microphone=(), geolocation=()');
+  if (framed) headers.set('x-robots-tag', 'noindex');
+  return new Response(response.body, { status: response.status, headers });
+}
+
+async function answer(request, env) {
+  const url = new URL(request.url);
+  const path = url.pathname.length > 1 ? url.pathname.replace(/\/+$/, '') : url.pathname;
+  const parts = path.split('/');
+  const method = request.method === 'HEAD' ? 'GET' : request.method;
+  const isApi = path.startsWith('/v1/');
+  let known = false;
+  try {
+    for (const route of ROUTES) {
+      const params = match(route, parts);
+      if (!params) continue;
+      known = true;
+      if (route.method !== method) continue;
+      const ctx = { request, env, url, params, db: env.DB, origin: url.origin, now: env.now ?? Date.now, judge: env.judge ?? null };
+      return await route.handler(ctx);
+    }
+    if (known) throw new Problem(405, 'That address does not take this kind of request.');
+    throw new Problem(404, 'There is nothing at this address.');
+  } catch (error) {
+    if (error instanceof Problem) {
+      if (isApi) return json({ error: error.message, ...error.extra }, error.status, error.headers);
+      return page(error.status === 404 ? pages.notFound() : pages.layout({ title: 'That did not work', body: html`<h1>That did not work</h1><p>${error.message}</p>` }), error.status);
+    }
+    console.error('Unexpected error:', error?.message ?? error);
+    if (isApi) return json({ error: 'Something went wrong on our side. Nothing was stored.' }, 500);
+    return page(pages.layout({ title: 'Something went wrong', body: html`<h1>Something went wrong on our side</h1><p>Nothing was stored. Try again in a moment.</p>` }), 500);
+  }
+}
+
+export default {
+  async fetch(request, env) {
+    const path = new URL(request.url).pathname;
+    const response = secure(await answer(request, env), path);
+    return request.method === 'HEAD' ? new Response(null, { status: response.status, headers: response.headers }) : response;
+  },
+};
