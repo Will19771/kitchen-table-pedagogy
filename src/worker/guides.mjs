@@ -3,7 +3,7 @@
 
 import { JUDGEMENT, RULES, SPOT_CHECK_ONE_IN } from '../protocol/approval.mjs';
 import { MAX_PRIMARY, PROTOCOL } from '../protocol/plan.mjs';
-import { MARKUP_PERCENT, PRICES_CHECKED_ON, priceList } from '../protocol/price.mjs';
+import { MARKUP_PERCENT, PLANS, PRICES_CHECKED_ON, planPrice, priceList } from '../protocol/price.mjs';
 import { MIN_GROUP } from '../protocol/result.mjs';
 import { VERB_COMPLETED, VERB_EXPERIENCED, X_CLOCK, X_OBSERVATIONS } from '../protocol/statements.mjs';
 import { html } from './html.mjs';
@@ -132,7 +132,7 @@ export const pricesPage = () =>
     body: html`
 <h1>Prices</h1>
 <div class="card"><p><strong>These prices are a proposal.</strong> Nothing is charged yet, and they may change before anything is sold.</p></div>
-<p class="lead">Teaching, learning and publishing in the open are free. You pay only when we spend money on your behalf.</p>
+<p class="lead">Teaching, learning and publishing in the open are free. You pay when we spend money on your behalf, or when you want to keep your work private.</p>
 
 <h2>Free</h2>
 <ul>
@@ -158,8 +158,13 @@ export const pricesPage = () =>
 <li>Nothing is taken from what a teacher earns by teaching.</li>
 </ul>
 
-<h2>Not open yet</h2>
-<p>Paid plans for work kept private are not open, and their prices are not set. A trial run in private will never earn a public result page: a result counts here only if it was registered in the open first.</p>
+<h2>Paid plans, for work kept private</h2>
+<p>Two plans go on sale when the service opens. Neither is on sale yet.</p>
+<div class="scroll"><table>
+<thead><tr><th>Plan</th><th>Price</th><th>What it is for</th></tr></thead>
+<tbody>${PLANS.map((plan) => html`<tr><td>${plan.name}</td><td>${planPrice(plan)}</td><td>${plan.purpose}</td></tr>`)}</tbody>
+</table></div>
+<p>A trial run in private is a rehearsal. It will never earn a public result page: a result counts here only if it was registered in the open first. What else each plan includes is not decided.</p>
 `,
   });
 

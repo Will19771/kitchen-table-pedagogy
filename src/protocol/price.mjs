@@ -17,6 +17,16 @@ export const MODELS = [
   { id: 'astra', name: 'Astra', maker: 'OpenAI', list_in: 8, list_out: 40, source: 'https://developers.openai.com/api/docs/pricing' },
 ];
 
+// The two paid plans. They are for work kept private, and both go on sale when the service
+// opens. Whole US dollars a month.
+export const PLANS = [
+  { id: 'personal', name: 'Personal', usd_a_month: 9, each: 'person', purpose: 'For one person who wants to keep courses and rehearsal trials private.' },
+  { id: 'organisation', name: 'Organisation or app maker', usd_a_month: 20, each: 'seat', purpose: 'For a team that wants a private space to share.' },
+];
+
+// A plan's price as it is written everywhere: "$9 a month", "$20 a month for each seat".
+export const planPrice = (plan) => `$${plan.usd_a_month} a month${plan.each === 'seat' ? ' for each seat' : ''}`;
+
 export const modelOf = (id) => MODELS.find((model) => model.id === id) ?? null;
 
 // What the maker charges us for one piece of work, in millionths of a dollar. A price of one

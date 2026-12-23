@@ -5,8 +5,8 @@ they may change before anything is sold.
 
 ## The principle
 
-Free to teach, free to learn, and free to publish in the open. You pay only when we spend
-money on your behalf.
+Free to teach, free to learn, and free to publish in the open. You pay when we spend money
+on your behalf, or when you want to keep your work private.
 
 ## Decided
 
@@ -17,6 +17,7 @@ money on your behalf.
 | Reading every result, every lesson published in the open and every evidence card | Free |
 | Connecting your own AI assistant through [the plug](PLUG.md) | Free. You pay its maker as you already do. |
 | AI help bought through us | What the model's maker charges, plus 90 per cent |
+| Keeping work private | One of the two paid plans below |
 
 Three things are never charged for:
 
@@ -71,17 +72,31 @@ Money is counted in whole millionths of a dollar and rounded up, never down.
 Anyone can connect an AI assistant they already pay for, through the plug, and build with
 that. We charge nothing for it and we never hold anyone's API keys.
 
+## Paid plans, for work kept private
+
+Two plans go on sale when the service opens. Neither is on sale yet.
+
+| Plan | Price | What it is for |
+|---|---|---|
+| Personal | $9 a month | For one person who wants to keep courses and rehearsal trials private. |
+| Organisation or app maker | $20 a month for each seat | For a team that wants a private space to share. |
+
+A trial run in private is a rehearsal. It will never earn a public result page: a result
+counts here only if it was registered in the open first.
+
+The figures in [`src/protocol/price.mjs`](../src/protocol/price.mjs) are what the software
+uses, and a test checks this table against them.
+
 ## Not decided
 
-- **Paid plans for work kept private.** Not open, and their prices are not set. One thing is
-  settled about them already: a trial run in private will never earn a public result page. A
-  result counts here only if it was registered in the open first.
+- **What else each paid plan includes,** beyond keeping work private.
 - **Whether there is a small free allowance of AI help** for someone trying the builder for
   the first time.
-- **How credit is bought,** and in which currencies.
+- **How credit and plans are paid for,** and in which currencies.
 
 ## Before anything is sold
 
+- Accounts and a way to pay have to be built. Neither exists yet.
 - The model makers' terms decide what may be sold and how it must be described. A lawyer
   checks them first. What is planned is help with building a course, priced by what it costs
   us to provide, and not access to anyone's model.

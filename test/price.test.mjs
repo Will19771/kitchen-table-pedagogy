@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { canStart, dollars, listCost, MARKUP_PERCENT, MICROS, modelOf, MODELS, priceList, priceOf, settle } from '../src/protocol/price.mjs';
+import { canStart, dollars, listCost, MARKUP_PERCENT, MICROS, modelOf, MODELS, planPrice, PLANS, priceList, priceOf, settle } from '../src/protocol/price.mjs';
 
 test('the price is what the maker charges, plus 90 per cent', () => {
   assert.equal(MARKUP_PERCENT, 90);
@@ -40,6 +40,12 @@ test('work that the balance cannot cover does not start, and the balance never g
   const after = settle(1_000_000, opus, 30_000, 1_000);
   assert.deepEqual(after, { list: 140_000, price: 266_000, balance: 734_000 });
   assert.throws(() => settle(100, opus, 30_000, 1_000), RangeError);
+});
+
+test('there are two paid plans, in whole dollars a month', () => {
+  assert.deepEqual(PLANS.map((plan) => [plan.id, plan.usd_a_month, plan.each]), [['personal', 9, 'person'], ['organisation', 20, 'seat']]);
+  assert.deepEqual(PLANS.map(planPrice), ['$9 a month', '$20 a month for each seat']);
+  for (const plan of PLANS) assert.ok(Number.isInteger(plan.usd_a_month) && plan.purpose.length > 20);
 });
 
 test('money is written plainly', () => {

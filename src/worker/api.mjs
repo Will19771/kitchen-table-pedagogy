@@ -4,7 +4,7 @@ import { review } from '../protocol/approval.mjs';
 import { formFor, placeOf } from '../protocol/assign.mjs';
 import { hashOf, isCode, randomCode, readCode, sha256Hex, showCode } from '../protocol/canonical.mjs';
 import { checkPlan, freeze, kindsOf, mark } from '../protocol/plan.mjs';
-import { MARKUP_PERCENT, PRICES_CHECKED_ON, priceList } from '../protocol/price.mjs';
+import { MARKUP_PERCENT, PLANS, PRICES_CHECKED_ON, planPrice, priceList } from '../protocol/price.mjs';
 import { reportOf } from '../protocol/report.mjs';
 import { analyse, publicResult, publicRetest, retestOf } from '../protocol/result.mjs';
 import { LEARNER_CODE_LENGTH, readStatement, Refused } from '../protocol/statements.mjs';
@@ -332,11 +332,12 @@ export async function report(ctx) {
 export async function prices() {
   return json({
     status: 'proposed',
-    note: 'Nothing is charged yet. Teaching, learning and publishing in the open are free. AI help bought through us costs what the model\'s maker charges, plus the markup. Your own AI assistant, connected through the plug, costs nothing from us.',
+    note: 'Nothing is charged yet. Teaching, learning and publishing in the open are free. AI help bought through us costs what the model\'s maker charges, plus the markup. Your own AI assistant, connected through the plug, costs nothing from us. Two paid plans, for work kept private, go on sale when the service opens.',
     markup_percent: MARKUP_PERCENT,
     unit: 'US dollars per million tokens',
     list_prices_checked_on: PRICES_CHECKED_ON,
     models: priceList(),
+    plans: PLANS.map((plan) => ({ id: plan.id, name: plan.name, usd_a_month: plan.usd_a_month, each: plan.each, price: planPrice(plan), purpose: plan.purpose, on_sale: false })),
   });
 }
 

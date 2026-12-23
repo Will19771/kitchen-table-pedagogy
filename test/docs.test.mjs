@@ -6,7 +6,7 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { CHECKLIST, JUDGEMENT, RULES, SPOT_CHECK_ONE_IN } from '../src/protocol/approval.mjs';
 import { MAX_PRIMARY, PROTOCOL } from '../src/protocol/plan.mjs';
-import { MARKUP_PERCENT, priceList } from '../src/protocol/price.mjs';
+import { MARKUP_PERCENT, PLANS, planPrice, priceList } from '../src/protocol/price.mjs';
 import { FEWEST_WHO_CAN_TELL } from '../src/protocol/report.mjs';
 import { MIN_GROUP, QUICK_SECONDS_PER_ITEM } from '../src/protocol/result.mjs';
 import { LEARNER_CODE_LENGTH, VERB_COMPLETED, VERB_EXPERIENCED, X_CLOCK, X_FORM, X_OBSERVATIONS } from '../src/protocol/statements.mjs';
@@ -89,7 +89,12 @@ test('the prices document shows the prices the code charges', () => {
     assert.ok(text.includes(row), `the table should have the row: ${row}`);
     assert.ok(text.includes(model.source), `the document should link to ${model.source}`);
   }
-  assert.doesNotMatch(text, /a month|per seat/i, 'no plan price is written down before it is decided');
+  for (const plan of PLANS) {
+    const row = `| ${plan.name} | ${planPrice(plan)} | ${plan.purpose} |`;
+    assert.ok(text.includes(row), `the plans table should have the row: ${row}`);
+  }
+  assert.match(text, /Neither is on sale yet/, 'the document does not suggest that a plan can be bought today');
+  assert.match(text, /Nothing is charged yet/);
 });
 
 test('the plug document names the real addresses, verbs and limits', () => {
