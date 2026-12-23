@@ -89,17 +89,22 @@ test('a quotation is short and names the page it was read on', () => {
 });
 
 test('our own words follow the house style and hold no contact details', () => {
+  // Words about how a card was made that a reader cannot follow, and the checker speaking as
+  // "I" in a note. (A card's own text may quote a learner saying "I", so it is not checked.)
+  const workshop = /\bthis run\b|\bfetch tool\b|\bcurl\b|\bWebFetch\b/i;
+  const speaksAsI = /\bI (found|read|could|was|did|checked|have|opened)\b/;
   for (const { card } of cards) {
     for (const part of OUR_WORDS) {
       assert.doesNotMatch(card[part], /\u2014|\u2013/, `${card.id}: ${part} uses a long dash`);
       assert.doesNotMatch(card[part], /[^\s@<>]+@[^\s@<>]+\.[a-z]{2,}/i, `${card.id}: ${part} holds an email address`);
-      assert.doesNotMatch(card[part], /\bthis run\b/i, `${card.id}: ${part} talks about how it was made in words a reader cannot follow`);
+      assert.doesNotMatch(card[part], workshop, `${card.id}: ${part} talks about how it was made in words a reader cannot follow`);
     }
     // A source's title and quotation are other people's words and stay as they were written.
     // The note on how it was checked is ours.
     for (const source of card.sources) {
       assert.doesNotMatch(source.how_checked, /\u2014|\u2013/, `${card.id}: a how_checked note uses a long dash`);
-      assert.doesNotMatch(source.how_checked, /\bthis run\b/i, `${card.id}: a how_checked note says "this run"`);
+      assert.doesNotMatch(source.how_checked, workshop, `${card.id}: a how_checked note uses words a reader cannot follow`);
+      assert.doesNotMatch(source.how_checked, speaksAsI, `${card.id}: a how_checked note speaks as "I"`);
     }
   }
 });

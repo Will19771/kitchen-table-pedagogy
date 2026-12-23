@@ -207,6 +207,11 @@ test('the evidence cards can be read as pages and as data, and searched', async 
   assert.match(page.text, /What its critics say|Criticisms|critic/i);
   assert.match(page.text, /<blockquote/);
   assert.match(page.text, /rel="noopener nofollow"/, 'links to sources do not pass on standing');
+  // A card that names another card by its id links to it and shows its title.
+  for (const other of ['classroom-quizzing-raises-achievement', 'testing-effect-with-complex-materials']) {
+    assert.ok(page.text.includes(`<a href="/evidence/${other}">`), `the card links to ${other}`);
+    assert.ok(!page.text.includes(`the card ${other}`), 'the bare id is not shown');
+  }
 });
 
 test('the prices page shows the rule, both prices, and nothing that has not been decided', async () => {

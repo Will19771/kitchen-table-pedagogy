@@ -194,6 +194,7 @@ test('a whole trial: register, test, teach, test, close, then the later test', a
   const publicPage = await world.call(`/trials/${id}`);
   assert.match(publicPage.text, /The claim held: every claimed code improved\./);
   assert.match(publicPage.text, /9 of 10 learners did better at Test 2 than at Test 1/);
+  assert.match(publicPage.text, /taught in English, on a phone/, 'the language is named, not shown as a tag');
   assert.match(publicPage.text, /2 learners took Test 1 and not Test 2\. If every one of them had got worse on this, the verdict would be: cannot tell\./);
   for (const learner of learners) assert.ok(!publicPage.text.includes(learner.code) && !publicPage.text.includes(learner.shown_as));
   assert.match(publicPage.headers.get('content-security-policy'), /frame-ancestors 'none'/);

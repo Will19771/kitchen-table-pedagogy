@@ -23,6 +23,10 @@ Where a card says "in this check", it means that second pass, on the date in the
 `checked_on` line. Where only an abstract or a summary was read, the card says so. A
 quotation is given only where the words were read on the page named in `quote_url`.
 
+A few pages could not be opened directly and were read through a page-reading tool, which
+returns a page's text or a summary of it. The note beside the source says when that
+happened, and a quotation that rests on such a tool alone says so too.
+
 ## What the strength labels mean
 
 | Label | Meaning |

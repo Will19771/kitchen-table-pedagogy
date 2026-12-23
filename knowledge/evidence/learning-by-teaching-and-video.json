@@ -42,7 +42,7 @@
           "url": "https://doi.org/10.1007/s10956-009-9180-4",
           "doi": "10.1007/s10956-009-9180-4",
           "kind": "quasi-experiment",
-          "how_checked": "Independent check: publisher page fetched with curl; title, authors, volume, pages and full abstract read. Matched in OpenAlex (volume 18, issue 4, pages 334-352). The abstract does not say how pupils were allocated to conditions, so the kind label is a cautious reading.",
+          "how_checked": "Independent check: publisher page fetched; title, authors, volume, pages and full abstract read. Matched in OpenAlex (volume 18, issue 4, pages 334-352). The abstract does not say how pupils were allocated to conditions, so the kind label is a cautious reading.",
           "quote": "Two studies demonstrate the protégé effect: students make greater effort to learn for their TAs than they do for themselves.",
           "quote_url": "https://link.springer.com/article/10.1007/s10956-009-9180-4"
         },
@@ -76,7 +76,7 @@
           "url": "https://doi.org/10.1007/s40593-019-00190-2",
           "doi": "10.1007/s40593-019-00190-2",
           "kind": "quasi-experiment",
-          "how_checked": "Added by the checker as independent counter-evidence. Open-access publisher page fetched with curl; title, authors, volume, pages, abstract and introduction read. How pupils were allocated was not read, so the kind label is cautious.",
+          "how_checked": "Added by the checker as independent counter-evidence. Open-access publisher page fetched; title, authors, volume, pages, abstract and introduction read. How pupils were allocated was not read, so the kind label is cautious.",
           "quote": "students’ proficiency in solving equations increased after using our interventions for 4 days, but there was no difference in the effectiveness across three interventions",
           "quote_url": "https://link.springer.com/article/10.1007/s40593-019-00190-2"
         }
@@ -161,7 +161,7 @@
           "url": "https://doi.org/10.1007/s10648-021-09643-4",
           "doi": "10.1007/s10648-021-09643-4",
           "kind": "review",
-          "how_checked": "Added to this card by the checker because the card takes numbers from its Table 1. Open-access article page, table page and PDF fetched with curl and read (Table 1 and the section weighing the retrieval, generative and social presence views). Narrative review, published online November 2021.",
+          "how_checked": "Added to this card by the checker because the card takes numbers from its Table 1. Open-access article page, table page and PDF fetched and read (Table 1 and the section weighing the retrieval, generative and social presence views). Narrative review, published online November 2021.",
           "quote": "the available empirical evidence suggests that non-interactive teaching is more than just a specific case of retrieval practice",
           "quote_url": "https://link.springer.com/article/10.1007/s10648-021-09643-4"
         },
@@ -173,7 +173,7 @@
           "url": "https://doi.org/10.3389/fpsyg.2022.842668",
           "doi": "10.3389/fpsyg.2022.842668",
           "kind": "review",
-          "how_checked": "Added by the checker. OpenAlex record and abstract read; open-access article page fetched with curl and the conclusion read. A short review, not a new experiment.",
+          "how_checked": "Added by the checker. OpenAlex record and abstract read; open-access article page fetched and the conclusion read. A short review, not a new experiment.",
           "quote": "The currently available evidence is inadequate to assess the hypothesis.",
           "quote_url": "https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2022.842668/full"
         }
@@ -213,7 +213,7 @@
           "url": "https://doi.org/10.1007/s10648-021-09643-4",
           "doi": "10.1007/s10648-021-09643-4",
           "kind": "review",
-          "how_checked": "Independent check: open-access article page, table page and PDF fetched with curl and read (abstract, Table 1, sections on mechanisms, social presence, prior knowledge, limitations and conclusions). It is a narrative review, not a meta-analysis; published online November 2021, in print 2022.",
+          "how_checked": "Independent check: open-access article page, table page and PDF fetched and read (abstract, Table 1, sections on mechanisms, social presence, prior knowledge, limitations and conclusions). It is a narrative review, not a meta-analysis; published online November 2021, in print 2022.",
           "quote": "the available empirical evidence suggests that non-interactive teaching is more than just a specific case of retrieval practice",
           "quote_url": "https://link.springer.com/content/pdf/10.1007/s10648-021-09643-4.pdf"
         },
@@ -296,7 +296,7 @@
           "url": "https://doi.org/10.1007/s10648-018-9434-x",
           "doi": "10.1007/s10648-018-9434-x",
           "kind": "meta-analysis",
-          "how_checked": "Independent check: publisher page fetched with curl; title, authors, volume, pages and abstract read. Matched in OpenAlex. Full text is behind a paywall and was not read.",
+          "how_checked": "Independent check: publisher page fetched; title, authors, volume, pages and abstract read. Matched in OpenAlex. Full text is behind a paywall and was not read.",
           "quote": "The overall weighted mean effect size using a random effects model was g = .55.",
           "quote_url": "https://link.springer.com/article/10.1007/s10648-018-9434-x"
         },
@@ -332,7 +332,7 @@
           "url": "https://doi.org/10.3758/s13423-016-1079-5",
           "doi": "10.3758/s13423-016-1079-5",
           "kind": "review",
-          "how_checked": "Independent check: open-access publisher page fetched with curl; metadata, abstract and full text read, including the passages on time on task, second-language grammar and explaining incorrect information (online July 2016, print 2017).",
+          "how_checked": "Independent check: open-access publisher page fetched; metadata, abstract and full text read, including the passages on time on task, second-language grammar and explaining incorrect information (online July 2016, print 2017).",
           "quote": "Explanation prompts must be carefully designed to align with target learning outcomes.",
           "quote_url": "https://link.springer.com/article/10.3758/s13423-016-1079-5"
         }
@@ -396,7 +396,7 @@
           "url": "https://doi.org/10.1186/s41235-020-00218-5",
           "doi": "10.1186/s41235-020-00218-5",
           "kind": "observational",
-          "how_checked": "Independent check: open-access article page fetched with curl and read (abstract, introduction, method, results on switching, discussion). The accuracy figures and the 59% and 13% figures were read there.",
+          "how_checked": "Independent check: open-access article page fetched and read (abstract, introduction, method, results on switching, discussion). The accuracy figures and the 59% and 13% figures were read there.",
           "quote": "While accuracy improved through discussion, final accuracy was worse than if students had optimally switched their answers during discussion.",
           "quote_url": "https://link.springer.com/article/10.1186/s41235-020-00218-5"
         },
@@ -459,7 +459,7 @@
           "venue": "Education Endowment Foundation Teaching and Learning Toolkit",
           "url": "https://educationendowmentfoundation.org.uk/education-evidence/teaching-learning-toolkit/peer-tutoring",
           "kind": "systematic-review",
-          "how_checked": "Independent check: official page fetched with curl and read (headline impact, key findings, 'Behind the average', 'How secure is the evidence?', 145 studies, 'Review last updated May 2025').",
+          "how_checked": "Independent check: official page fetched and read (headline impact, key findings, 'Behind the average', 'How secure is the evidence?', 145 studies, 'Review last updated May 2025').",
           "quote": "Peer tutoring seems most effective when used to review or consolidate learning, rather than introducing new material.",
           "quote_url": "https://educationendowmentfoundation.org.uk/education-evidence/teaching-learning-toolkit/peer-tutoring"
         },
@@ -470,7 +470,7 @@
           "venue": "Education Endowment Foundation",
           "url": "https://educationendowmentfoundation.org.uk/projects-and-evaluation/projects/shared-maths",
           "kind": "randomised-trial",
-          "how_checked": "Independent check: official project page fetched with curl and read (design, sample, dose, effect sizes, key conclusions). The evaluation report PDF linked from that page was downloaded and its title page read: authors and the date July 2015. The project page lists the project as completed January 2014.",
+          "how_checked": "Independent check: official project page fetched and read (design, sample, dose, effect sizes, key conclusions). The evaluation report PDF linked from that page was downloaded and its title page read: authors and the date July 2015. The project page lists the project as completed January 2014.",
           "quote": "This evaluation does not provide any evidence that the Durham Shared Maths programme had an impact on attainment in maths, when used with Year 5 and 3 pupils.",
           "quote_url": "https://educationendowmentfoundation.org.uk/projects-and-evaluation/projects/shared-maths"
         },
@@ -481,7 +481,7 @@
           "venue": "Education Endowment Foundation",
           "url": "https://educationendowmentfoundation.org.uk/projects-and-evaluation/projects/paired-reading",
           "kind": "randomised-trial",
-          "how_checked": "Added by the checker as a second null trial. Official project page fetched with curl and read (design, sample, dose, effect sizes, key conclusions). The evaluation report PDF linked from that page was downloaded and its title page read: authors and the date July 2015.",
+          "how_checked": "Added by the checker as a second null trial. Official project page fetched and read (design, sample, dose, effect sizes, key conclusions). The evaluation report PDF linked from that page was downloaded and its title page read: authors and the date July 2015.",
           "quote": "This evaluation does not provide any evidence that the Paired Reading programme had an impact on overall reading ability, sentence completion and passage comprehension of participating pupils.",
           "quote_url": "https://educationendowmentfoundation.org.uk/projects-and-evaluation/projects/paired-reading"
         },
@@ -566,7 +566,7 @@
           "url": "https://doi.org/10.1007/s10882-016-9484-2",
           "doi": "10.1007/s10882-016-9484-2",
           "kind": "meta-analysis",
-          "how_checked": "Independent check: publisher page fetched with curl; metadata and abstract read. Matched in OpenAlex. Full text is behind a paywall and was not read.",
+          "how_checked": "Independent check: publisher page fetched; metadata and abstract read. Matched in OpenAlex. Full text is behind a paywall and was not read.",
           "quote": "significantly larger effect sizes were obtained when positive self-review was implemented as compared to feed forward",
           "quote_url": "https://link.springer.com/article/10.1007/s10882-016-9484-2"
         },
@@ -625,7 +625,7 @@
           "url": "https://doi.org/10.1007/s10648-010-9144-5",
           "doi": "10.1007/s10648-010-9144-5",
           "kind": "meta-analysis",
-          "how_checked": "Independent check: open-access publisher page fetched with curl; metadata, abstract and introduction read (online October 2010, print March 2011). Matched in OpenAlex.",
+          "how_checked": "Independent check: open-access publisher page fetched; metadata, abstract and introduction read (online October 2010, print March 2011). Matched in OpenAlex.",
           "quote": "The effects of training were greater for programs working with a standard observation form of target skills that were central to the program.",
           "quote_url": "https://link.springer.com/article/10.1007/s10648-010-9144-5"
         }
@@ -689,7 +689,7 @@
           "url": "https://doi.org/10.1007/s11423-020-09749-6",
           "doi": "10.1007/s11423-020-09749-6",
           "kind": "review",
-          "how_checked": "Independent check: publisher page fetched with curl; metadata and abstract read. Matched in OpenAlex. Full text is behind a paywall and was not read.",
+          "how_checked": "Independent check: publisher page fetched; metadata and abstract read. Matched in OpenAlex. Full text is behind a paywall and was not read.",
           "quote": "People do not learn better from a multimedia lesson when interesting but extraneous video is added (seductive details principle).",
           "quote_url": "https://link.springer.com/article/10.1007/s11423-020-09749-6"
         },
@@ -739,7 +739,7 @@
           "url": "https://doi.org/10.1016/j.learninstruc.2016.02.004",
           "doi": "10.1016/j.learninstruc.2016.02.004",
           "kind": "randomised-trial",
-          "how_checked": "Independent check: abstract and metadata read on the Erasmus University repository page fetched with curl; record matched in OpenAlex. Allocation method is not stated in the abstract, so the kind label is not confirmed.",
+          "how_checked": "Independent check: abstract and metadata read on the Erasmus University repository page fetched; record matched in OpenAlex. Allocation method is not stated in the abstract, so the kind label is not confirmed.",
           "quote": "In contrast to the MOS hypothesis, adult models were more effective and efficient to learn from than peer models.",
           "quote_url": "https://repub.eur.nl/pub/83207"
         },
@@ -813,7 +813,7 @@
           "venue": "Education Endowment Foundation (independent evaluation led from the London School of Economics; programme by Edge Hill University)",
           "url": "https://educationendowmentfoundation.org.uk/projects-and-evaluation/projects/lesson-study",
           "kind": "randomised-trial",
-          "how_checked": "Independent check: official project page fetched with curl and read (design, sample, months of progress, evaluation conclusions; completed November 2017). The evaluation report PDF linked from that page was downloaded and its title page read: authors and the date November 2017.",
+          "how_checked": "Independent check: official project page fetched and read (design, sample, months of progress, evaluation conclusions; completed November 2017). The evaluation report PDF linked from that page was downloaded and its title page read: authors and the date November 2017.",
           "quote": "The project found no evidence that this version of Lesson Study improves maths and reading attainment at KS2.",
           "quote_url": "https://educationendowmentfoundation.org.uk/projects-and-evaluation/projects/lesson-study"
         },

@@ -7,6 +7,24 @@ import { html } from './html.mjs';
 import { CARD_COUNT, CARDS, CREDIT, SOURCE_COUNT, STRENGTHS, catalogue } from './knowledge.mjs';
 
 export const REPO = 'https://github.com/Will19771/kitchen-table-pedagogy';
+
+// A language's name in English, from its tag: "en" is English. A tag with no known name is
+// shown as it was written.
+function languageName(tag) {
+  try {
+    return new Intl.DisplayNames(['en-GB'], { type: 'language' }).of(tag) ?? tag;
+  } catch {
+    return tag;
+  }
+}
+
+// A card sometimes names another card by its id. Each id that exists becomes a link that
+// shows the other card's title.
+function withCardLinks(text) {
+  return String(text)
+    .split(/\b([a-z0-9]+(?:-[a-z0-9]+){2,})\b/)
+    .map((piece, at) => (at % 2 === 1 && CARDS.has(piece) ? html`<a href="/evidence/${piece}">${CARDS.get(piece).title}</a>` : piece));
+}
 const DESCRIPTION = 'Teach anything with test, teach, test, and find out what worked. Every trial is registered before it runs and every result is published.';
 
 export function layout({ title, body, framed = false, data = {}, description = DESCRIPTION }) {
@@ -92,7 +110,7 @@ ${rows.length === 0
       (row) => html`<tr>
 <td><a href="/trials/${row.trial_id}">${row.title}</a></td>
 <td>${row.lesson.id} <span class="small">version ${row.lesson.version}</span></td>
-<td>${row.registered_on}</td>
+<td class="d">${row.registered_on}</td>
 <td>${STATUS_WORDS[row.status]}</td>
 <td class="n">${row.finished ?? ''}</td>
 <td>${row.claim ? CLAIM_WORDS[row.claim] : row.status === 'open' ? 'Not known yet' : 'Too few to show'}</td>
@@ -194,7 +212,7 @@ export function trialPage(found, shown) {
 <dt>Lesson</dt><dd>${plan.lesson.url ? html`<a href="${plan.lesson.url}" rel="noopener nofollow">${plan.lesson.id}</a>` : plan.lesson.id}, version ${plan.lesson.version}</dd>
 ${plan.lesson.parent ? html`<dt>Made from</dt><dd>version ${plan.lesson.parent}</dd>` : ''}
 ${plan.lesson.twist ? html`<dt>The one change</dt><dd>${plan.lesson.twist}</dd>` : ''}
-<dt>The table</dt><dd>${plan.table.age_band}, ${plan.table.setting}, taught in ${plan.table.language_of_teaching}, on a ${plan.table.device === 'mixed' ? 'mix of devices' : plan.table.device}</dd>
+<dt>The table</dt><dd>${plan.table.age_band}, ${plan.table.setting}, taught in ${languageName(plan.table.language_of_teaching)}, on a ${plan.table.device === 'mixed' ? 'mix of devices' : plan.table.device}</dd>
 <dt>Tests</dt><dd>${plan.marking.method === 'self' ? 'Marked on a page we serve' : 'Marked by the maker or a marker'}; ${plan.design.forms === 'crossed' ? 'half the table took each form first' : 'everyone took the same form first'}${plan.design.retest_after_days ? `; tested again after ${plan.design.retest_after_days} days` : ''}</dd>
 ${plan.tests_summary ? html`<dt>Questions</dt><dd>${Object.entries(plan.tests_summary).map(([name, form]) => `form ${name}: ${form.items}`).join(', ')}. The questions stay sealed so that they can be used again.</dd>` : ''}
 </dl>
@@ -354,7 +372,7 @@ ${strands.map(
 }
 
 export function evidenceCard(card) {
-  const part = (title, text) => (text ? html`<h2>${title}</h2><p>${text}</p>` : '');
+  const part = (title, text) => (text ? html`<h2>${title}</h2><p>${withCardLinks(text)}</p>` : '');
   return layout({
     title: card.title,
     description: card.claim,

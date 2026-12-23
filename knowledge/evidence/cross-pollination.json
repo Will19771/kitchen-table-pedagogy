@@ -51,7 +51,7 @@
           "url": "https://doi.org/10.1016/0010-0285(83)90002-6",
           "doi": "10.1016/0010-0285(83)90002-6",
           "kind": "quasi-experiment",
-          "how_checked": "Second, independent check in this check: OpenAlex record fetched by DOI (details match; no abstract stored); the 38-page PDF was downloaded and converted to text, and the abstract, the introduction and the Experiment 4 results and table were read. The percentages in the card were read there. In the PDF the quoted sentence is split across a line break ('de-scribing'). I found no statement of how participants were allocated to conditions, hence the cautious 'kind'.",
+          "how_checked": "Second, independent check in this check: OpenAlex record fetched by DOI (details match; no abstract stored); the 38-page PDF was downloaded and converted to text, and the abstract, the introduction and the Experiment 4 results and table were read. The percentages in the card were read there. In the PDF the quoted sentence is split across a line break ('de-scribing'). This check found no statement of how participants were allocated to conditions, hence the cautious 'kind'.",
           "quote": "if two prior analogs were given, subjects often derived a problem schema as an incidental product of describing the similarities of the analogs",
           "quote_url": "https://gwern.net/doc/psychology/1983-gick.pdf"
         },
@@ -122,7 +122,7 @@
       "effect_note": "No effect size exists: this check found no controlled trial of 'aggregating marginal gains' as a method. The supporting evidence is the medal record (16 cycling golds across the 2008 and 2012 Olympics, as stated by Lewis 2019). Lewis also reports that Team Sky's 2017 budget was £34.5m, with most other Tour de France teams on half that. A 2014 editorial in the journal Anaesthesia (Durrand and colleagues, read in this check) says that a definitive trial of the approach had still to be done, and that very large trials would be needed to measure the effect of any single small component.",
       "evidence_strength": "theoretical",
       "boundary_conditions": "The idea was applied to elite athletes, who already train, are coached and are equipped at a very high level. For a beginner, one large change is likely to matter far more than many tiny ones. Small gains are usually smaller than the noise in a home test, so they cannot be detected with a handful of learners. Gains also do not simply add: improving one thing can cost another. These last three points are reasoning, not findings from the sources. One point does come from a source: Durrand and colleagues suggest that a bundle of small changes is better tested as a whole package, which is a different thing from showing that each 1% counts.",
-      "criticisms": "Bradley Wiggins, the method's best known beneficiary, said he always thought it was 'a load of rubbish' (quoted by Lewis 2019). Lewis argues the team's success is hard to separate from spending on the best riders. In March 2018 the House of Commons Digital, Culture, Media and Sport Committee concluded that Team Sky had used a permitted corticosteroid to enhance performance and not just to treat medical need, crossing an ethical line (reported by Wynn 2018); Team Sky said it strongly refuted this. The parliament.uk copy of the report returned 'forbidden' from this container in both checks, so it is cited through press coverage. All four sources are journalism or opinion: there is no research evidence for or against the method, which is why the rating is 'theoretical'.",
+      "criticisms": "Bradley Wiggins, the method's best known beneficiary, is quoted as having always thought it was 'a load of rubbish' (Lewis 2019). Lewis argues the team's success is hard to separate from spending on the best riders. In March 2018 the House of Commons Digital, Culture, Media and Sport Committee concluded that Team Sky had used a permitted corticosteroid to enhance performance and not just to treat medical need, crossing an ethical line (reported by Wynn 2018); Team Sky said it strongly refuted this. The parliament.uk copy of the report returned 'forbidden' from this container in both checks, so it is cited through press coverage. All four sources are journalism or opinion: there is no research evidence for or against the method, which is why the rating is 'theoretical'.",
       "use_in_test_teach_test": "In an experiment design: allow a 'marginal gain' only as one declared twist on top of a recipe that already works, with a baseline and a comparison, and require the author to state in advance how big a change the test could actually detect. In the taxonomy: do not let a pile of small process tweaks stand in for a milestone. In Test 1: use the diagnosis to find the biggest stumble first; small refinements come after.",
       "kitchen_table_experiment": "Choose one small tweak you believe in (for example, laying out materials the night before). Measure the same short task on ten ordinary days and ten tweak days, in an order set by coin flip. Before: record five baseline days so you know how much scores wobble by themselves. After: compare the averages, and say plainly if the difference is smaller than the normal day-to-day wobble.",
       "cross_pollination": "Hypothesis: in exam writing, removing the one most frequent coded mistake will raise the score more than five 'marginal' tweaks (pen, seating, timing, snack, warm-up) put together. This tests the heuristic against a diagnosis-first approach.",
@@ -134,7 +134,7 @@
           "venue": "The Guardian, 20 October 2019",
           "url": "https://www.theguardian.com/sport/blog/2019/oct/20/marginal-gains-tarnished-bradley-wiggins-dave-brailsford",
           "kind": "report",
-          "how_checked": "Second, independent check in this check: page downloaded with curl and converted to text; headline, byline (Tim Lewis) and date (20 October 2019) confirmed on the page; the 16 gold medals, the £34.5m budget and the Wiggins remark were read there; quotation matched word for word by script. Newspaper commentary, not research.",
+          "how_checked": "Second, independent check in this check: page downloaded and converted to text; headline, byline (Tim Lewis) and date (20 October 2019) confirmed on the page; the 16 gold medals, the £34.5m budget and the Wiggins remark were read there; quotation matched word for word by script. Newspaper commentary, not research.",
           "quote": "It became hard not to feel that Team Sky succeeded because they threw money at everything",
           "quote_url": "https://www.theguardian.com/sport/blog/2019/oct/20/marginal-gains-tarnished-bradley-wiggins-dave-brailsford"
         },
@@ -145,7 +145,7 @@
           "venue": "BBC Sport, 8 August 2012",
           "url": "https://www.bbc.co.uk/sport/olympics/19174302",
           "kind": "historical",
-          "how_checked": "Second, independent check in this check: page downloaded with curl and converted to text; headline, byline (Matt Slater), date (8 August 2012) and the Brailsford quotation read on the page; quotation matched word for word by script. This is the original public statement of the idea.",
+          "how_checked": "Second, independent check in this check: page downloaded and converted to text; headline, byline (Matt Slater), date (8 August 2012) and the Brailsford quotation read on the page; quotation matched word for word by script. This is the original public statement of the idea.",
           "quote": "if you broke down everything you could think of that goes into riding a bike, and then improved it by 1%, you will get a significant increase when you put them all together",
           "quote_url": "https://www.bbc.co.uk/sport/olympics/19174302"
         },
@@ -156,7 +156,7 @@
           "venue": "Cycling Weekly, 5 March 2018",
           "url": "https://www.cyclingweekly.com/news/latest-news/combatting-doping-sport-report-highlights-failure-sports-bodies-tackle-doping-371503",
           "kind": "report",
-          "how_checked": "Second, independent check in this check: page downloaded with curl and converted to text; headline, byline (Nigel Wynn) and date (5 March 2018) confirmed. It quotes the House of Commons committee report; the report itself again returned 'forbidden' from this container, so the quotation is the committee's words as reproduced by Cycling Weekly, matched word for word by script.",
+          "how_checked": "Second, independent check in this check: page downloaded and converted to text; headline, byline (Nigel Wynn) and date (5 March 2018) confirmed. It quotes the House of Commons committee report; the report itself again returned 'forbidden' from this container, so the quotation is the committee's words as reproduced by Cycling Weekly, matched word for word by script.",
           "quote": "This does not constitute a violation of the WADA code, but it does cross the ethical line that David Brailsford says he himself drew for Team Sky.",
           "quote_url": "https://www.cyclingweekly.com/news/latest-news/combatting-doping-sport-report-highlights-failure-sports-bodies-tackle-doping-371503"
         },
@@ -812,7 +812,7 @@
           "url": "https://doi.org/10.1038/s41598-025-97652-6",
           "doi": "10.1038/s41598-025-97652-6",
           "kind": "randomised-trial",
-          "how_checked": "Second, independent check in this check: OpenAlex record fetched by DOI (details match); the open-access article page at nature.com was downloaded with curl and the results, discussion and methods were read. The 194 students, the 0.63 and 0.73 to 1.3 estimates, the 49 minutes and the at-home setting were all read there; quotation matched word for word by script.",
+          "how_checked": "Second, independent check in this check: OpenAlex record fetched by DOI (details match); the open-access article page at nature.com was downloaded and the results, discussion and methods were read. The 194 students, the 0.63 and 0.73 to 1.3 estimates, the 49 minutes and the at-home setting were all read there; quotation matched word for word by script.",
           "quote": "we do not presume that structured AI tutoring will always outperform in-class active learning in all contexts",
           "quote_url": "https://www.nature.com/articles/s41598-025-97652-6"
         },
@@ -848,7 +848,7 @@
           "url": "https://www.unesco.org/en/articles/ai-competency-framework-students",
           "doi": "10.54675/JKJB9835",
           "kind": "standard",
-          "how_checked": "Second, independent check in this check: OpenAlex record fetched by DOI (title, year and publisher match; no authors listed there); the UNESCO publication page could not be fetched with curl, so it was read through a page-summarising fetch tool, which gave the three authors, the 12 competencies, the four dimensions and the three levels. The full document was not opened and the summarising tool does not return exact page text, so no quotation is given."
+          "how_checked": "Second, independent check in this check: OpenAlex record fetched by DOI (title, year and publisher match; no authors listed there); the UNESCO publication page could not be fetched, so it was read through a page-summarising tool, which gave the three authors, the 12 competencies, the four dimensions and the three levels. The full document was not opened and the summarising tool does not return exact page text, so no quotation is given."
         }
       ]
     },

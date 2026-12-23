@@ -45,6 +45,7 @@ table { border-collapse: collapse; width: 100%; font-size: 0.95rem; }
 th, td { text-align: left; padding: 0.45rem 0.6rem 0.45rem 0; border-bottom: 1px solid var(--line); vertical-align: top; }
 th { font-weight: 600; }
 td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; }
+td.d { white-space: nowrap; font-variant-numeric: tabular-nums; }
 .scroll { overflow-x: auto; }
 code, .mono { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 0.88em; overflow-wrap: anywhere; }
 pre { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 0.85rem 1rem; overflow-x: auto; font-size: 0.85rem; line-height: 1.5; }
@@ -53,7 +54,8 @@ dl.facts { display: grid; grid-template-columns: minmax(8rem, max-content) 1fr; 
 dl.facts dt { color: var(--soft); }
 dl.facts dd { margin: 0; }
 form.test fieldset { border: 1px solid var(--line); border-radius: 10px; background: var(--card); margin: 0 0 1rem; padding: 0.9rem 1rem; }
-form.test legend { font-weight: 600; padding: 0 0.3rem; }
+form.test legend { float: left; width: 100%; font-weight: 600; padding: 0; margin: 0 0 0.3rem; }
+form.test legend + label { clear: both; }
 form.test label { display: flex; gap: 0.7rem; align-items: center; padding: 0.65rem 0.5rem; border-radius: 8px; cursor: pointer; min-height: 2.75rem; }
 form.test label:hover { background: var(--paper); }
 form.test input[type="radio"] { width: 1.25rem; height: 1.25rem; flex: none; accent-color: var(--accent); }
