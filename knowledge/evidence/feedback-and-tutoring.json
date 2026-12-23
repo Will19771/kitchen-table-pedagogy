@@ -1,0 +1,931 @@
+{
+  "strand": "feedback-and-tutoring",
+  "title": "Feedback, tutoring and motivation",
+  "author": "Kitchen Table Pedagogy",
+  "licence": "CC-BY-4.0",
+  "own_work": "The cards are the project's own writing. The quotations are the words of the sources named beside them and stay the property of their authors or publishers.",
+  "how_made": "Drafted by an AI research assistant from the sources listed, then checked by a second pass that opened each source again. Not yet read in full by a person. See README.md in this folder.",
+  "checked_on": "2026-12-23",
+  "cards": [
+    {
+      "id": "feedback-helps-on-average-but-often-backfires",
+      "title": "Feedback helps on average but often backfires",
+      "claim": "Across 607 comparisons, giving people feedback on their performance improved it on average, but more than a third of the effects were negative, and feedback worked less well the more it pulled attention towards the self and away from the task.",
+      "plain_english": "Telling someone how they did is not automatically helpful. In a large review, feedback made performance worse in over a third of cases. It tends to go wrong when it makes the learner think about themselves (am I clever, am I failing) instead of about the work.",
+      "mechanisms": [
+        "feedback",
+        "attention-focus"
+      ],
+      "origin_discipline": "organisational and experimental psychology",
+      "applies_to": [
+        "workplace performance",
+        "classroom learning",
+        "motor skills",
+        "laboratory memory and reasoning tasks"
+      ],
+      "effect_note": "Average effect d = 0.41 (a standardised difference between groups) from 607 effect sizes in 131 papers, covering 12,652 participants and 23,663 observations; over 38% of the effects were negative. Read in the abstract and full text of Kluger and DeNisi. The spread of results was roughly ten times wider than chance alone would give (variance 0.97 against a sampling-error variance of 0.09, full text), so the average says little about any single feedback design. In the 2020 education meta-analysis, 21% of the effects on motivation were negative, and most of those came from rewards or punishments (full text of Wisniewski and colleagues).",
+      "evidence_strength": "strong",
+      "boundary_conditions": "The studies date from before the mid 1990s. The authors say the task features that decide whether feedback helps are 'still poorly understood'. Feedback had weaker effects on physical tasks than on other tasks, which the authors did not expect. Each effect rested on 39 participants on average, so some individual negative results will be chance, although the authors show that chance cannot explain most of the spread. The review cannot tell you in advance whether one particular feedback message will help or harm.",
+      "criticisms": "The explanatory theory is labelled 'preliminary' by its own authors, and several of the moderators it predicted got only weak support. The authors estimate that the studies they could use were only about 10 to 15% of the empirical feedback literature, and that roughly two thirds of that literature could not answer the question at all, mainly because there was no control group or feedback was mixed with other treatments. A later education-only meta-analysis (Wisniewski and colleagues 2020) found signs that low or negative feedback results are less likely to be published in journals, which suggests backfiring may be under-counted, not over-counted.",
+      "use_in_test_teach_test": "Treat every feedback format as a hypothesis, not a given. In Teach, record what kind of feedback was given (right or wrong, correct answer, explanation, praise, grade). In experiment designs, allow a no-feedback or minimal-feedback arm so that Test 2 and the delayed retest show whether the feedback added anything. In app trials, do not assume an app's feedback helps: measure it. In the taxonomy, word stumbles as things done in the work, never as labels for the learner.",
+      "kitchen_table_experiment": "Pick 20 facts to learn (spellings, times tables, vocabulary). Test all 20 first. Toss a coin for each item to put it in list A or list B. Practise both lists for the same time: on list A you get your usual feedback after each attempt, on list B you get none. Retest all 20 a week later. Compare the gain on each list. If list A is no better, your feedback is not earning its keep.",
+      "cross_pollination": "Hypothesis for sports coaching: comments about the outcome of the movement ('the ball landed short') will improve the next attempts more than comments about the athlete ('you are a natural' or 'you always choke'), which may lower performance. Expect a modest difference: the review found feedback effects on physical tasks were weaker than on other tasks.",
+      "sources": [
+        {
+          "authors": "Kluger, A. N. and DeNisi, A.",
+          "year": 1996,
+          "title": "The effects of feedback interventions on performance: A historical review, a meta-analysis, and a preliminary feedback intervention theory",
+          "venue": "Psychological Bulletin, 119(2), 254-284",
+          "url": "https://doi.org/10.1037/0033-2909.119.2.254",
+          "doi": "10.1037/0033-2909.119.2.254",
+          "kind": "meta-analysis",
+          "how_checked": "Metadata and abstract re-confirmed through OpenAlex. Full text read in a PDF copy of the journal article hosted on a teacher's resource site; title, volume and pages match the article's own header, and the quote and all figures were found there word for word.",
+          "quote": "The weighted mean (weighted by sample size) of this distribution is 0.41, suggesting that, on average, FI has a moderate positive effect on performance. However, over 38% of the effects were negative",
+          "quote_url": "https://mrbartonmaths.com/resourcesnew/8.%20Research/Marking%20and%20Feedback/The%20effects%20of%20feedback%20interventions.pdf"
+        },
+        {
+          "authors": "Wisniewski, B., Zierer, K. and Hattie, J.",
+          "year": 2020,
+          "title": "The Power of Feedback Revisited: A Meta-Analysis of Educational Feedback Research",
+          "venue": "Frontiers in Psychology, 10, 3087",
+          "url": "https://doi.org/10.3389/fpsyg.2019.03087",
+          "doi": "10.3389/fpsyg.2019.03087",
+          "kind": "meta-analysis",
+          "how_checked": "Metadata and abstract re-confirmed through OpenAlex and Europe PMC (PMID 32038429). Open-access full text downloaded from the publisher; the quote, the funnel-plot test and the 21% figure were found there.",
+          "quote": "Feedback effects seem to be less likely to be published when they are low or even negative.",
+          "quote_url": "https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2019.03087/full"
+        }
+      ]
+    },
+    {
+      "id": "feedback-about-the-task-not-the-person",
+      "title": "Aim feedback at the task, not the person",
+      "claim": "Feedback that tells the learner about the task and how to do it better is linked to much larger learning gains than praise, rewards or punishment, which carry little information about the work.",
+      "plain_english": "'Well done, clever girl' tells a learner nothing about what to do next. 'Your second paragraph has no example, add one' does. Reviews of hundreds of studies find that the more useful information feedback contains, the more it helps, and that praise aimed at the person does very little for learning.",
+      "mechanisms": [
+        "feedback",
+        "attention-focus",
+        "error-correction"
+      ],
+      "origin_discipline": "educational psychology",
+      "applies_to": [
+        "school and university learning",
+        "cognitive skills",
+        "motor skills"
+      ],
+      "effect_note": "In the 2020 meta-analysis (435 studies, 994 effects, over 61,000 learners) the overall effect was d = 0.48. By type: high-information feedback 0.99 (42 effects), corrective feedback 0.46 (238 effects), reinforcement or punishment 0.24 (39 effects). Read in the abstract and Table 3 of the full text. In that paper 'high-information' means corrective feedback that also carries guidance on self-regulation (watching your own attention, emotions or motivation while learning), so it is more than a comment on the task. The older synthesis by Hattie and Timperley lists praise at 0.14, punishment at 0.20 and rewards at 0.31, against 1.10 for cues (their Table 2). These are comparisons between different studies, not head-to-head trials, so treat the gaps as a guide and not as a guarantee.",
+      "evidence_strength": "moderate",
+      "boundary_conditions": "The 'high-information' group rests on few effects. Feedback helped thinking and physical skills more than motivation or behaviour. Hattie and Timperley note that learners do like to be praised, and that praise for effort, strategy or the way a task was done is a different thing from praise for the person; the reviews do not say praise is harmful to wellbeing. Kluger and DeNisi found that praise weakened the effect of feedback on performance, which is not the same as showing that praise alone does harm.",
+      "criticisms": "The headline number has shrunk: the earlier synthesis reported 0.79, the 2020 re-analysis 0.48 once studies were not double-counted and were weighted, and the authors cite published criticism of the earlier method. The 2020 paper also found signs of publication bias in journal articles (journal articles averaged 0.49, dissertations 0.36). Variation between studies is very large, so 'feedback' is not one treatment. The gaps between feedback types come from comparing different studies, which may differ in many other ways.",
+      "use_in_test_teach_test": "After Test 1, the feedback the learner sees should name the specific stumble from the author's taxonomy and one concrete next step, with no comment on ability. In Teach, authors get a prompt: does this comment say what to change? In the taxonomy, every stumble should come with a 'what to do instead' line so that feedback can be informative by default. In experiments, 'praise only' against 'named stumble plus next step' is a ready-made twist.",
+      "kitchen_table_experiment": "Over four pieces of writing (or four sets of sums), alternate two kinds of comment. Type A: praise only. Type B: name one specific mistake pattern and say how to fix it. Before starting, count how often that pattern appears. After each comment, count how often the pattern appears in the next piece. Compare the drop after type A and after type B.",
+      "cross_pollination": "Hypothesis for sleep coaching: a sleep diary review that names one specific behaviour and its fix ('screen in bed after 11, move the phone charger to the hall') will change behaviour more than a general score or an encouraging message.",
+      "sources": [
+        {
+          "authors": "Wisniewski, B., Zierer, K. and Hattie, J.",
+          "year": 2020,
+          "title": "The Power of Feedback Revisited: A Meta-Analysis of Educational Feedback Research",
+          "venue": "Frontiers in Psychology, 10, 3087",
+          "url": "https://doi.org/10.3389/fpsyg.2019.03087",
+          "doi": "10.3389/fpsyg.2019.03087",
+          "kind": "meta-analysis",
+          "how_checked": "Metadata and abstract re-confirmed through OpenAlex. Open-access full text downloaded from the publisher; Table 3, the definition of high-information feedback and the discussion were read, and the quote was found word for word.",
+          "quote": "Feedback is more effective the more information it contains. Simple forms of reinforcement and punishment have low effects, while high-information feedback is most effective.",
+          "quote_url": "https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2019.03087/full"
+        },
+        {
+          "authors": "Hattie, J. and Timperley, H.",
+          "year": 2007,
+          "title": "The Power of Feedback",
+          "venue": "Review of Educational Research, 77(1), 81-112",
+          "url": "https://doi.org/10.3102/003465430298487",
+          "doi": "10.3102/003465430298487",
+          "kind": "review",
+          "how_checked": "Metadata and abstract re-confirmed through OpenAlex. Full text read in a PDF copy of the journal article hosted on a university course page; the quote, Table 2 and the passages on praise were found there.",
+          "quote": "Praise addressed to students is unlikely to be effective, because it carries little information that provides answers to any of the three questions and too often deflects attention from the task.",
+          "quote_url": "https://www.uky.edu/~gmswan3/575/Hattie_Timperly_2007.pdf"
+        },
+        {
+          "authors": "Kluger, A. N. and DeNisi, A.",
+          "year": 1996,
+          "title": "The effects of feedback interventions on performance: A historical review, a meta-analysis, and a preliminary feedback intervention theory",
+          "venue": "Psychological Bulletin, 119(2), 254-284",
+          "url": "https://doi.org/10.1037/0033-2909.119.2.254",
+          "doi": "10.1037/0033-2909.119.2.254",
+          "kind": "meta-analysis",
+          "how_checked": "Metadata and abstract re-confirmed through OpenAlex; the finding on praise was read in a PDF copy of the full article.",
+          "quote": "The results suggest that FI effectiveness decreases as attention moves up the hierarchy closer to the self and away from the task.",
+          "quote_url": "https://api.openalex.org/works/doi:10.1037/0033-2909.119.2.254"
+        }
+      ]
+    },
+    {
+      "id": "explained-feedback-beats-right-or-wrong",
+      "title": "Explained feedback beats a bare tick or cross",
+      "claim": "In computer-based learning, feedback that explains produced clearly larger learning gains than showing the correct answer, and feedback that only says right or wrong produced almost none.",
+      "plain_english": "A tick or a cross on its own teaches very little. Showing the right answer helps more. Adding a short reason why helps most, especially for tasks that need understanding and not just memory. If the later test simply repeats the same questions, the explanation may add nothing beyond the right answer.",
+      "mechanisms": [
+        "feedback",
+        "error-correction",
+        "self-explanation"
+      ],
+      "origin_discipline": "educational measurement and educational technology",
+      "applies_to": [
+        "computer-based quizzes and exercises",
+        "mathematics",
+        "science",
+        "social sciences",
+        "languages"
+      ],
+      "effect_note": "From 70 effect sizes in 40 studies: explained (elaborated) feedback 0.49, correct-answer feedback 0.32, right-or-wrong only 0.05. Individual effects ranged from -0.78 to 2.29, so even explained feedback sometimes did harm in single studies. Read in the abstract of Van der Kleij and colleagues. A later network meta-analysis (163 effect sizes from 77 experiments) reached the same ranking: explained feedback most likely the best, right-or-wrong feedback the weakest. Its abstract gives no single figures.",
+      "evidence_strength": "moderate",
+      "boundary_conditions": "Tested on feedback given item by item on screen. Effects were larger in mathematics than in social sciences, science and languages, and smaller in primary and secondary school. The advantage of explanation was clearest for higher-order outcomes (using knowledge on something new). In two laboratory experiments, explanation and correct-answer feedback did equally well when the final test repeated the same questions; explanation only won on new questions that needed inference. Whether learners actually read long explanations could not be checked from the abstracts.",
+      "criticisms": "Two meta-analyses agree on the ranking, but the spread of results is very wide. 'Elaborated feedback' covers many different things (hints, explanations, worked examples), so the label alone does not tell an author what to write. Butler and colleagues note that earlier experiments which added detail beyond the correct answer often found no extra benefit, because they retested with the same questions. No failed replication of the overall ranking was found in this check.",
+      "use_in_test_teach_test": "In Test 1 and in practice inside Teach, the platform's default item feedback should be the correct answer plus a one-sentence reason, never a bare tick or cross. Test 2 and the delayed retest should give no feedback until the attempt is complete, so that they measure and do not teach, and they should use new or reworded questions, since that is where explanation shows its value. In app trials, record which of the three feedback levels the app uses, since this predicts how much it is likely to teach. Shute's guidelines (specific, supportive, non-judgemental, timely) are a checklist for authors.",
+      "kitchen_table_experiment": "Write 20 quiz questions on one topic. Toss a coin to split them into two sets. On set A the learner sees only right or wrong. On set B the learner sees the answer and one sentence of explanation. A week later, ask reworded versions of all 20 with no feedback. Compare the scores on the two sets.",
+      "cross_pollination": "Hypothesis for AI familiarisation: when a learner writes a poor prompt, showing a better prompt with one sentence on why it works will improve their next prompts more than a quality score on its own.",
+      "sources": [
+        {
+          "authors": "Van der Kleij, F. M., Feskens, R. C. W. and Eggen, T. J. H. M.",
+          "year": 2015,
+          "title": "Effects of Feedback in a Computer-Based Learning Environment on Students' Learning Outcomes: A Meta-Analysis",
+          "venue": "Review of Educational Research, 85(4), 475-511",
+          "url": "https://doi.org/10.3102/0034654314564881",
+          "doi": "10.3102/0034654314564881",
+          "kind": "meta-analysis",
+          "how_checked": "Metadata and abstract re-confirmed through OpenAlex; the quote and all figures match the abstract. Full text not read.",
+          "quote": "The results show that elaborated feedback (EF; e.g., providing an explanation) produced larger effect sizes (0.49) than feedback regarding the correctness of the answer (KR; 0.05) or providing the correct answer (KCR; 0.32).",
+          "quote_url": "https://api.openalex.org/works/doi:10.3102/0034654314564881"
+        },
+        {
+          "authors": "Mertens, U., Finn, B. and Lindner, M. A.",
+          "year": 2022,
+          "title": "Effects of computer-based feedback on lower- and higher-order learning outcomes: A network meta-analysis",
+          "venue": "Journal of Educational Psychology, 114(8), 1743-1772",
+          "url": "https://doi.org/10.1037/edu0000764",
+          "doi": "10.1037/edu0000764",
+          "kind": "meta-analysis",
+          "how_checked": "Added by the checker. Metadata and abstract confirmed through OpenAlex (open-access article). Full text not read.",
+          "quote": "KR was found to be less effective than the other feedback types on improving lower-order and higher-order learning outcomes.",
+          "quote_url": "https://api.openalex.org/works/doi:10.1037/edu0000764"
+        },
+        {
+          "authors": "Butler, A. C., Godbole, N. and Marsh, E. J.",
+          "year": 2013,
+          "title": "Explanation feedback is better than correct answer feedback for promoting transfer of learning",
+          "venue": "Journal of Educational Psychology, 105(2), 290-298",
+          "url": "https://doi.org/10.1037/a0031026",
+          "doi": "10.1037/a0031026",
+          "kind": "randomised-trial",
+          "how_checked": "Added by the checker. Metadata and abstract confirmed through OpenAlex. Two laboratory experiments; full text not read.",
+          "quote": "correct answer feedback and explanation feedback led to equivalent performance on the repeated questions, but explanation feedback produced superior performance on the new inference questions.",
+          "quote_url": "https://api.openalex.org/works/doi:10.1037/a0031026"
+        },
+        {
+          "authors": "Shute, V. J.",
+          "year": 2008,
+          "title": "Focus on Formative Feedback",
+          "venue": "Review of Educational Research, 78(1), 153-189",
+          "url": "https://doi.org/10.3102/0034654307313795",
+          "doi": "10.3102/0034654307313795",
+          "kind": "review",
+          "how_checked": "Metadata and abstract re-confirmed through OpenAlex; the quote matches the abstract. Full text not read.",
+          "quote": "According to researchers, formative feedback should be nonevaluative, supportive, timely, and specific.",
+          "quote_url": "https://api.openalex.org/works/doi:10.3102/0034654307313795"
+        }
+      ]
+    },
+    {
+      "id": "feedback-timing-has-no-universal-rule",
+      "title": "Immediate or delayed feedback: no universal rule",
+      "claim": "Studies disagree on whether feedback should come at once or later: older classroom studies favoured immediate feedback, laboratory studies of test content often favoured delayed feedback, and a 38-class randomised study found no general difference.",
+      "plain_english": "Many people assume feedback must be instant. The evidence does not support a blanket rule. Sometimes waiting a day or a week works better, probably because the feedback then acts as a second, spaced look at the material, and sometimes timing makes no difference at all.",
+      "mechanisms": [
+        "feedback",
+        "spacing"
+      ],
+      "origin_discipline": "cognitive psychology",
+      "applies_to": [
+        "quizzes on reading passages",
+        "university coursework",
+        "engineering homework",
+        "verbal learning"
+      ],
+      "effect_note": "Kulik and Kulik pooled 53 studies and found the answer depended on the kind of study. Butler and colleagues found delayed feedback gave better final recall in two laboratory experiments. Mullet and colleagues found that feedback given a week after a homework deadline, compared with straight after the deadline, led to better scores on later exam problems in a university engineering course. ManyClasses 1 found an overall effect of 0.002 (95% interval -0.05 to 0.05) across 38 university classes, meaning no detectable general advantage either way, and none of 40 pre-registered moderators made a credible difference. All read in the abstracts.",
+      "evidence_strength": "contested",
+      "boundary_conditions": "Delayed feedback can only help if the learner actually looks at it, which these abstracts do not report. Skills where an error is repeated many times before correction (handwriting, pronunciation, a golf swing) were not what these studies tested. The computer-based meta-analysis by Van der Kleij and colleagues found delayed timing lowered effects overall. ManyClasses delays were a few days, in university classes; its authors report hints of a modest advantage for delayed feedback in kinds of class that were under-sampled.",
+      "criticisms": "The conflict is real and unresolved. Butler and colleagues themselves suggest the delayed-feedback advantage comes from seeing the information twice with a gap, in which case it is a spacing effect and not about feedback as such. Students in one classroom study learned more with delayed feedback yet believed immediate feedback helped them most, so learner preference is a poor guide.",
+      "use_in_test_teach_test": "Do not hard-code 'instant feedback' as a rule. Make feedback timing a setting on each recipe (during the attempt, at the end of the attempt, next day) and a standard twist for kitchen-table experiments. Test 2 and the delayed retest should hold feedback until the end. Where feedback is delayed, the platform should require the learner to open it, and log that they did.",
+      "kitchen_table_experiment": "Take a 20-question quiz. For a random half of the questions, check the answers straight away. For the other half, check them the next day. One week after the quiz, retest all 20 with reworded questions. Compare the two halves. Note honestly that the delayed half was seen one day closer to the retest.",
+      "cross_pollination": "Hypothesis for music practice: reviewing a recording of your playing the next morning will improve the following performance at least as much as a teacher's comments given immediately after each phrase.",
+      "sources": [
+        {
+          "authors": "Fyfe, E. R., de Leeuw, J. R., Carvalho, P. F., Goldstone, R. L., Sherman, J. and colleagues",
+          "year": 2021,
+          "title": "ManyClasses 1: Assessing the Generalizable Effect of Immediate Feedback Versus Delayed Feedback Across Many College Classes",
+          "venue": "Advances in Methods and Practices in Psychological Science, 4(3)",
+          "url": "https://doi.org/10.1177/25152459211027575",
+          "doi": "10.1177/25152459211027575",
+          "kind": "randomised-trial",
+          "how_checked": "Metadata and abstract re-confirmed through OpenAlex (open-access article); the quote and figures match the abstract.",
+          "quote": "Across 38 classes, the overall estimate for the effect of feedback timing was 0.002 (95% highest density interval = [−0.05, 0.05])",
+          "quote_url": "https://api.openalex.org/works/doi:10.1177/25152459211027575"
+        },
+        {
+          "authors": "Kulik, J. A. and Kulik, C.-L. C.",
+          "year": 1988,
+          "title": "Timing of Feedback and Verbal Learning",
+          "venue": "Review of Educational Research, 58(1), 79-97",
+          "url": "https://doi.org/10.3102/00346543058001079",
+          "doi": "10.3102/00346543058001079",
+          "kind": "meta-analysis",
+          "how_checked": "Metadata and abstract re-confirmed through OpenAlex; the quote matches the abstract. Full text not read.",
+          "quote": "Applied studies using actual classroom quizzes and real learning materials have usually found immediate feedback to be more effective than delayed. Experimental studies of acquisition of test content have usually produced the opposite result.",
+          "quote_url": "https://api.openalex.org/works/doi:10.3102/00346543058001079"
+        },
+        {
+          "authors": "Butler, A. C., Karpicke, J. D. and Roediger, H. L.",
+          "year": 2007,
+          "title": "The effect of type and timing of feedback on learning from multiple-choice tests",
+          "venue": "Journal of Experimental Psychology: Applied, 13(4), 273-281",
+          "url": "https://doi.org/10.1037/1076-898X.13.4.273",
+          "doi": "10.1037/1076-898X.13.4.273",
+          "kind": "randomised-trial",
+          "how_checked": "Metadata and abstract re-confirmed through OpenAlex; the quote matches the abstract. Full text not read.",
+          "quote": "The results indicated that delayed feedback led to superior final test performance relative to immediate feedback.",
+          "quote_url": "https://api.openalex.org/works/doi:10.1037/1076-898X.13.4.273"
+        },
+        {
+          "authors": "Mullet, H. G., Butler, A. C., Verdin, B., von Borries, R. and Marsh, E. J.",
+          "year": 2014,
+          "title": "Delaying feedback promotes transfer of knowledge despite student preferences to receive feedback immediately",
+          "venue": "Journal of Applied Research in Memory and Cognition, 3(3), 222-229",
+          "url": "https://doi.org/10.1016/j.jarmac.2014.05.001",
+          "doi": "10.1016/j.jarmac.2014.05.001",
+          "kind": "quasi-experiment",
+          "how_checked": "Metadata and abstract re-confirmed through OpenAlex; the quote matches the abstract. Two classroom experiments; how students were assigned was not read.",
+          "quote": "Although delayed feedback produced superior transfer of knowledge, students reported that they benefited most from immediate feedback, revealing a metacognitive disconnect between actual and perceived effectiveness.",
+          "quote_url": "https://api.openalex.org/works/doi:10.1016/j.jarmac.2014.05.001"
+        },
+        {
+          "authors": "Van der Kleij, F. M., Feskens, R. C. W. and Eggen, T. J. H. M.",
+          "year": 2015,
+          "title": "Effects of Feedback in a Computer-Based Learning Environment on Students' Learning Outcomes: A Meta-Analysis",
+          "venue": "Review of Educational Research, 85(4), 475-511",
+          "url": "https://doi.org/10.3102/0034654314564881",
+          "doi": "10.3102/0034654314564881",
+          "kind": "meta-analysis",
+          "how_checked": "Added by the checker because the card relied on it without listing it. Metadata and abstract confirmed through OpenAlex.",
+          "quote": "Effect sizes were negatively affected by delayed feedback timing and by primary and high school.",
+          "quote_url": "https://api.openalex.org/works/doi:10.3102/0034654314564881"
+        }
+      ]
+    },
+    {
+      "id": "tutoring-works-but-not-by-two-sigma",
+      "title": "Tutoring works, but not by two sigma",
+      "claim": "Randomised trials show that tutoring raises achievement by roughly a fifth to two fifths of a standard deviation, far below Bloom's famous two, and the effect shrinks as programmes get larger and as the test gets broader.",
+      "plain_english": "One-to-one and small-group tutoring is one of the most reliable ways to help a learner, but the often-quoted claim that it lifts an average pupil above 98 in 100 classmates comes from two small three-week studies. In those studies tutored pupils also got extra quizzes, correction of what they missed and a second quiz, and their tutors had extra training. Typical real-world gains are solid but much smaller.",
+      "mechanisms": [
+        "feedback",
+        "mastery-gating",
+        "error-correction",
+        "independent-evaluation"
+      ],
+      "origin_discipline": "education research and economics of education",
+      "applies_to": [
+        "reading and mathematics from pre-school to secondary school",
+        "one-to-one and small-group tutoring by teachers, assistants, volunteers and parents"
+      ],
+      "effect_note": "Bloom reported about two standard deviations. The published meta-analysis of randomised tutoring trials gives a pooled 0.288 standard deviations (its 2020 working-paper version gave 0.37). An expanded meta-analysis of 263 randomised trials gives 0.40 overall but 0.16 to 0.22 for studies that resemble large programmes judged on independent standardised tests. All read in abstracts. Von Hippel reports an older meta-analysis in which tutoring effects averaged 0.84 on narrow tests written by the study authors against 0.27 on broader standardised tests, and notes that classes in the original experiments which got the quizzes and correction but no tutor scored about 1.1 standard deviations above ordinary classes (read in his article).",
+      "evidence_strength": "strong",
+      "boundary_conditions": "Effects are largest with teachers or trained assistants as tutors, in earlier school years, at least three sessions a week, and during the school day. Bloom's figure came from unfamiliar topics (probability, map-making) taught for three weeks and tested on exactly that content, with tutoring replacing class teaching. The meta-analyses cover pre-school to the end of secondary school only, so they say nothing direct about adult learners.",
+      "criticisms": "The two-sigma result has not been reproduced at that size: von Hippel notes that none of the 96 studies in the 2020 meta-analysis reached it. Effects fall steeply with scale. Even the moderate estimates may be flattered by tests aligned to what was tutored.",
+      "use_in_test_teach_test": "Never promise two sigma. The original two-sigma tutoring arm was in effect a test-teach-test loop with a pass mark of 80 or 90 percent: quiz, correction of what was missed, then a second quiz with new questions. That is an argument for the platform's loop, and a warning that the tutor was not the only ingredient. In Test 2, pair a narrow test of what was taught with a broader or independent measure and report both. In experiment designs, record session length, sessions per week and who tutored. In app trials, 'AI tutor' claims should be compared with the realistic human benchmark of about a fifth to a third of a standard deviation.",
+      "kitchen_table_experiment": "Choose two topics of similar difficulty. Test both. For two weeks, give topic A three 20-minute one-to-one sessions a week, and give topic B the same minutes of solo work on the same kind of worksheet. Retest both with new questions, and again two weeks later. Include a few broader questions that were not directly taught. Compare gains on the narrow and broad questions separately.",
+      "cross_pollination": "Hypothesis for sports coaching: adding a short 'test, correct, retest with a new drill' cycle to group sessions will recover much of the benefit of private coaching, because the checking and correction do part of the work that is usually credited to the coach's individual attention.",
+      "sources": [
+        {
+          "authors": "Nickow, A., Oreopoulos, P. and Quan, V.",
+          "year": 2024,
+          "title": "The Promise of Tutoring for PreK-12 Learning: A Systematic Review and Meta-Analysis of the Experimental Evidence",
+          "venue": "American Educational Research Journal, 61(1), 74-107",
+          "url": "https://doi.org/10.3102/00028312231208687",
+          "doi": "10.3102/00028312231208687",
+          "kind": "meta-analysis",
+          "how_checked": "Metadata and abstract re-confirmed through OpenAlex; the quote matches the abstract. The DOI record gives online publication on 27 November 2023 and the print issue as February 2024, so the year is corrected from 2023 to 2024. The 2020 working-paper version (NBER 27476, doi 10.3386/w27476) was also confirmed, with a pooled estimate of 0.37.",
+          "quote": "We find that tutoring programs yield consistently substantial positive impacts on learning, with an overall pooled ES of 0.288 SD (SE = 0.029, p < .001).",
+          "quote_url": "https://api.openalex.org/works/doi:10.3102/00028312231208687"
+        },
+        {
+          "authors": "Kraft, M. A., Schueler, B. E. and Falken, G. T.",
+          "year": 2026,
+          "title": "What Impacts Should We Expect From Tutoring at Scale? Exploring Meta-Analytic Generalizability",
+          "venue": "Review of Educational Research (published online 5 June 2026; no volume or pages in the record checked)",
+          "url": "https://doi.org/10.3102/00346543261446660",
+          "doi": "10.3102/00346543261446660",
+          "kind": "meta-analysis",
+          "how_checked": "Metadata and abstract re-confirmed through OpenAlex; the DOI resolves to the publisher's page. The quote matches the abstract. Full text not read.",
+          "quote": "Pooled effect sizes from studies with stronger target-equivalence are .16 to .22 standard deviations, relative to .40 standard deviations in our full sample.",
+          "quote_url": "https://api.openalex.org/works/doi:10.3102/00346543261446660"
+        },
+        {
+          "authors": "Bloom, B. S.",
+          "year": 1984,
+          "title": "The 2 Sigma Problem: The Search for Methods of Group Instruction as Effective as One-to-One Tutoring",
+          "venue": "Educational Researcher, 13(6), 4-16",
+          "url": "https://doi.org/10.3102/0013189X013006004",
+          "doi": "10.3102/0013189X013006004",
+          "kind": "review",
+          "how_checked": "Metadata re-confirmed through OpenAlex; full text read in a scanned PDF copy, where the quote and the description of the three teaching conditions were found.",
+          "quote": "the average student under tutoring was about two standard deviations above the average of the control class (the average tutored student was above 98% of the students in the control class).",
+          "quote_url": "https://gwern.net/doc/psychology/1984-bloom.pdf"
+        },
+        {
+          "authors": "von Hippel, P. T.",
+          "year": 2024,
+          "title": "Two-Sigma Tutoring: Separating Science Fiction from Science Fact",
+          "venue": "Education Next, 24(2), 22-31",
+          "url": "https://www.educationnext.org/two-sigma-tutoring-separating-science-fiction-from-science-fact/",
+          "kind": "review",
+          "how_checked": "Article page downloaded and read; the quote, the 0.84 and 0.27 figures, the 96-study remark, the pass marks and the citation details were all found on the page.",
+          "quote": "The idea that tutoring consistently raises achievement by two standard deviations is exaggerated and oversimplified.",
+          "quote_url": "https://www.educationnext.org/two-sigma-tutoring-separating-science-fiction-from-science-fact/"
+        }
+      ]
+    },
+    {
+      "id": "tutoring-software-looks-better-on-its-own-tests",
+      "title": "Tutoring software looks better on its own tests",
+      "claim": "Reviews find that how much intelligent tutoring systems appear to help depends heavily on the test, with larger gains on locally developed tests matched to what the software taught than on standardised tests, and a large randomised school trial found no effect in the first year of use.",
+      "plain_english": "Software that coaches a learner step by step can work well, in some reviews nearly as well as a human tutor. But the size of the benefit depends heavily on who wrote the test. Measured with tests built around what the software taught, the gains look large; measured with independent tests, or in ordinary schools over a full year, they are often small.",
+      "mechanisms": [
+        "independent-evaluation",
+        "feedback",
+        "mastery-gating",
+        "scaffolding-fading"
+      ],
+      "origin_discipline": "educational technology and learning sciences",
+      "applies_to": [
+        "mathematics",
+        "science and engineering problem solving",
+        "school and university courses"
+      ],
+      "effect_note": "Kulik and Fletcher: median gain of 0.66 standard deviations across 50 controlled evaluations (from the 50th to the 75th percentile), strongly dependent on test type. VanLehn: human tutoring 0.79 and intelligent tutoring systems 0.76 against no tutoring. Ma and colleagues (107 effect sizes, 14,321 learners): 0.42 against teacher-led class teaching and no significant difference from one-to-one human tutoring. Steenbergen-Hu and Cooper: average effects of 0.01 to 0.09 for school mathematics across 34 samples, and 0.32 to 0.37 for university students, where the software did less well than human tutors. Pane and colleagues: no effect in year one of an algebra tutor across schools in seven US states, and about eight percentile points in year two, statistically significant in high schools but not in middle schools. A 2025 preprint meta-analysis of US school studies (18 studies, 77 effect sizes) gives 0.27. All read in abstracts.",
+      "evidence_strength": "contested",
+      "boundary_conditions": "Effects were smaller in studies with unusual control groups or poor implementation, in interventions lasting a school year or more, and for low achievers in school mathematics. Most evidence is from well-structured subjects such as maths and physics. These reviews predate chatbots built on large language models, which were not tested.",
+      "criticisms": "The reviews disagree by a wide margin (0.66 against under 0.10), largely because of which tests and which studies they accept. Gains on aligned tests may reflect teaching to the test. One review warns that software may widen the gap between stronger and weaker pupils. In university studies, earlier evaluations showed larger effects than more recent ones. The separate figures for local and standardised tests in Kulik and Fletcher were not read in this check; a later survey of the field describes the standardised-test effect as weak.",
+      "use_in_test_teach_test": "This is the core rule for app trials. An app that plugs in must be judged on a Test 2 it did not write and cannot see, alongside its own aligned measure, and both results are published. The comparison arm should be an active alternative (the same minutes on a worksheet or with a teacher), not 'nothing'. Trials should run long enough to outlast novelty and include a delayed retest. Report results separately for learners who started low and high on Test 1.",
+      "kitchen_table_experiment": "Pick an app and one topic it covers. Before starting, take two tests: the app's own placement quiz and an independent test (a past paper or textbook test the app has never shown you). Use the app for two weeks, logging minutes. Retake parallel versions of both tests. Compare the gain on the app's test with the gain on the independent one. If you can, study a second topic of similar difficulty for the same minutes without the app as a comparison.",
+      "cross_pollination": "Hypothesis for sleep apps: a sleep-coaching app will show larger improvement on its own in-app sleep score than on an independent measure such as a paper sleep diary or a partner's record of wake-up times.",
+      "sources": [
+        {
+          "authors": "Kulik, J. A. and Fletcher, J. D.",
+          "year": 2016,
+          "title": "Effectiveness of Intelligent Tutoring Systems: A Meta-Analytic Review",
+          "venue": "Review of Educational Research, 86(1), 42-78",
+          "url": "https://doi.org/10.3102/0034654315581420",
+          "doi": "10.3102/0034654315581420",
+          "kind": "meta-analysis",
+          "how_checked": "Metadata and abstract re-confirmed through OpenAlex; the quote matches the abstract. Full text could not be retrieved (two public copies refused the request), so the separate effect sizes for local and standardised tests are not given. The direction (weak on standardised tests) was read only in a secondary survey on arXiv (1812.09628).",
+          "quote": "the amount of improvement found in an evaluation depended to a great extent on whether improvement was measured on locally developed or standardized tests",
+          "quote_url": "https://api.openalex.org/works/doi:10.3102/0034654315581420"
+        },
+        {
+          "authors": "VanLehn, K.",
+          "year": 2011,
+          "title": "The Relative Effectiveness of Human Tutoring, Intelligent Tutoring Systems, and Other Tutoring Systems",
+          "venue": "Educational Psychologist, 46(4), 197-221",
+          "url": "https://doi.org/10.1080/00461520.2011.611369",
+          "doi": "10.1080/00461520.2011.611369",
+          "kind": "review",
+          "how_checked": "Metadata and abstract re-confirmed through OpenAlex; the quote matches the abstract. Full text not read.",
+          "quote": "Instead, it found that the effect size of human tutoring was much lower: d = 0.79. Moreover, the effect size of intelligent tutoring systems was 0.76, so they are nearly as effective as human tutoring.",
+          "quote_url": "https://api.openalex.org/works/doi:10.1080/00461520.2011.611369"
+        },
+        {
+          "authors": "Steenbergen-Hu, S. and Cooper, H.",
+          "year": 2013,
+          "title": "A meta-analysis of the effectiveness of intelligent tutoring systems on K-12 students' mathematical learning",
+          "venue": "Journal of Educational Psychology, 105(4), 970-987",
+          "url": "https://doi.org/10.1037/a0032447",
+          "doi": "10.1037/a0032447",
+          "kind": "meta-analysis",
+          "how_checked": "Metadata and abstract re-confirmed through OpenAlex; the quote matches the abstract. Full text not read.",
+          "quote": "the effects of ITS appeared to be greater when the interventions lasted for less than a school year than when they lasted for 1 school year or longer",
+          "quote_url": "https://api.openalex.org/works/doi:10.1037/a0032447"
+        },
+        {
+          "authors": "Steenbergen-Hu, S. and Cooper, H.",
+          "year": 2014,
+          "title": "A meta-analysis of the effectiveness of intelligent tutoring systems on college students' academic learning",
+          "venue": "Journal of Educational Psychology, 106(2), 331-347",
+          "url": "https://doi.org/10.1037/a0034752",
+          "doi": "10.1037/a0034752",
+          "kind": "meta-analysis",
+          "how_checked": "Added by the checker. Metadata and abstract confirmed through OpenAlex. Full text not read.",
+          "quote": "effectiveness in earlier studies appeared to be significantly greater than that in more recent studies",
+          "quote_url": "https://api.openalex.org/works/doi:10.1037/a0034752"
+        },
+        {
+          "authors": "Ma, W., Adesope, O. O., Nesbit, J. C. and Liu, Q.",
+          "year": 2014,
+          "title": "Intelligent tutoring systems and learning outcomes: A meta-analysis",
+          "venue": "Journal of Educational Psychology, 106(4), 901-918",
+          "url": "https://doi.org/10.1037/a0037123",
+          "doi": "10.1037/a0037123",
+          "kind": "meta-analysis",
+          "how_checked": "Added by the checker. Metadata and abstract confirmed through OpenAlex. Full text not read.",
+          "quote": "There was no significant difference between learning from ITS and learning from individualized human tutoring",
+          "quote_url": "https://api.openalex.org/works/doi:10.1037/a0037123"
+        },
+        {
+          "authors": "Pane, J. F., Griffin, B. A., McCaffrey, D. F. and Karam, R.",
+          "year": 2014,
+          "title": "Effectiveness of Cognitive Tutor Algebra I at Scale",
+          "venue": "Educational Evaluation and Policy Analysis, 36(2), 127-144",
+          "url": "https://doi.org/10.3102/0162373713507480",
+          "doi": "10.3102/0162373713507480",
+          "kind": "randomised-trial",
+          "how_checked": "Metadata and abstract re-confirmed through OpenAlex; the quote matches the abstract. Full text not read.",
+          "quote": "Analysis of posttest outcomes on an algebra proficiency exam finds no effects in the first year of implementation, but finds evidence in support of positive effects in the second year.",
+          "quote_url": "https://api.openalex.org/works/doi:10.3102/0162373713507480"
+        },
+        {
+          "authors": "Leite, W. L., Zhang, H., Rana, S., Hao, Y., Hatch, A. D., Kong, L. and Kuang, H.",
+          "year": 2025,
+          "title": "Do intelligent tutoring systems benefit K-12 students? A meta-analysis and evaluation of heterogeneity of treatment effects in the U.S",
+          "venue": "arXiv preprint 2511.04997",
+          "url": "https://arxiv.org/abs/2511.04997",
+          "kind": "meta-analysis",
+          "how_checked": "Added by the checker. Title, authors, date and abstract read through the arXiv API. A preprint: no journal publication was found in this check."
+        }
+      ]
+    },
+    {
+      "id": "feeling-of-knowing-is-not-knowing",
+      "title": "Feeling you know it is not knowing it",
+      "claim": "Learners judge how well they know something while the answer is in front of them, which can produce a sense of competence that is not borne out when they are tested without it.",
+      "plain_english": "When you reread your notes, everything looks familiar, so you feel you have learned it. But in a test the notes are gone. People regularly mistake 'this looks easy while I can see it' for 'I can produce this from memory'. The most reliable cure is to test yourself and look at the result.",
+      "mechanisms": [
+        "calibration",
+        "retrieval",
+        "baseline-measurement"
+      ],
+      "origin_discipline": "cognitive psychology (metacognition, the study of how people judge their own thinking)",
+      "applies_to": [
+        "memorising word pairs and vocabulary",
+        "studying from texts",
+        "self-directed study generally"
+      ],
+      "effect_note": "A consistent direction in the laboratory experiments of Koriat and Bjork and in the wider research summarised by Bjork, Dunlosky and Kornell: predictions made with the answer visible run ahead of later test performance. The illusion is expected to be largest where the two halves of a pair look clearly related when seen together, yet the prompt alone rarely brings the answer to mind. The review reports that predictions made after a delay, with only the prompt in view, tracked later recall far better (a rank correlation above 0.9, against below 0.6 in the other conditions). No pooled effect size was read in this check.",
+      "evidence_strength": "moderate",
+      "boundary_conditions": "The core experiments used pairs of words learned in a laboratory. How large the illusion is for complex skills such as essay writing or speaking was not read in this check. The bias does not always run towards overconfidence: when people studied and were tested on the same list several times, their predictions swung to marked underconfidence from the second round on. The review also reports that learners underestimate how much further study will help.",
+      "criticisms": "The reviewers themselves note an unsettled point: self-testing may make learners' judgements look more accurate partly because the test itself strengthens memory. The underconfidence-with-practice finding shows that 'learners are overconfident' is too simple a summary. Nothing was found in this check that disputes the basic illusion.",
+      "use_in_test_teach_test": "Before Test 2 and before the delayed retest, ask the learner to predict their score with the materials closed, then show prediction against result. Store the gap with its direction (over or under) as a calibration measure alongside the score, since repeated test cycles can push learners towards underconfidence. Never accept 'I feel confident' or a self-rating as evidence of progress in an experiment or an app trial. In the taxonomy, authors can add a milestone such as 'predicts own score within two marks'. In the teach-back, an explanation that collapses without notes is itself a diagnostic.",
+      "kitchen_table_experiment": "After a study session, with the book open, write down how many of 20 questions you expect to get right tomorrow. Next day, take the test with the book closed and record the gap between prediction and score. The following week, repeat with new material, but do a quick closed-book self-test before predicting. See whether the gap shrinks.",
+      "cross_pollination": "Hypothesis for sports and first aid training: trainees who rate their readiness straight after watching a demonstration will overestimate it, and a cold, unprompted attempt the next day will be a more accurate guide to who needs more practice.",
+      "sources": [
+        {
+          "authors": "Koriat, A. and Bjork, R. A.",
+          "year": 2005,
+          "title": "Illusions of Competence in Monitoring One's Knowledge During Study",
+          "venue": "Journal of Experimental Psychology: Learning, Memory, and Cognition, 31(2), 187-194",
+          "url": "https://doi.org/10.1037/0278-7393.31.2.187",
+          "doi": "10.1037/0278-7393.31.2.187",
+          "kind": "randomised-trial",
+          "how_checked": "Metadata and abstract re-confirmed through OpenAlex; the quote matches the abstract. Laboratory experiments; full text not read.",
+          "quote": "The failure to discount the effects of that information when making JOLs can instill a sense of competence during learning that proves unwarranted during testing.",
+          "quote_url": "https://api.openalex.org/works/doi:10.1037/0278-7393.31.2.187"
+        },
+        {
+          "authors": "Bjork, R. A., Dunlosky, J. and Kornell, N.",
+          "year": 2013,
+          "title": "Self-Regulated Learning: Beliefs, Techniques, and Illusions",
+          "venue": "Annual Review of Psychology, 64, 417-444",
+          "url": "https://doi.org/10.1146/annurev-psych-113011-143823",
+          "doi": "10.1146/annurev-psych-113011-143823",
+          "kind": "review",
+          "how_checked": "Metadata and abstract re-confirmed through OpenAlex (which lists the online date in 2012; volume 64 is 2013). Authors' manuscript PDF from the first author's laboratory site read; the quote, the delayed-judgement figures and the caveat about testing were found there.",
+          "quote": "These findings suggest that the best way to distinguish between what one does and does not know may be to test oneself.",
+          "quote_url": "https://bjorklab.psych.ucla.edu/wp-content/uploads/sites/13/2016/07/RBjork_Dunlosky_Kornell_2012.pdf"
+        },
+        {
+          "authors": "Koriat, A., Sheffer, L. and Ma'ayan, H.",
+          "year": 2002,
+          "title": "Comparing objective and subjective learning curves: Judgments of learning exhibit increased underconfidence with practice",
+          "venue": "Journal of Experimental Psychology: General, 131(2), 147-162",
+          "url": "https://doi.org/10.1037/0096-3445.131.2.147",
+          "doi": "10.1037/0096-3445.131.2.147",
+          "kind": "randomised-trial",
+          "how_checked": "Added by the checker. Metadata and abstract confirmed through OpenAlex. Laboratory experiments; full text not read.",
+          "quote": "a shift toward marked underconfidence occurred from the 2nd cycle on.",
+          "quote_url": "https://api.openalex.org/works/doi:10.1037/0096-3445.131.2.147"
+        }
+      ]
+    },
+    {
+      "id": "dunning-kruger-is-partly-a-statistical-artefact",
+      "title": "Dunning-Kruger is partly a statistical artefact",
+      "claim": "The finding that the least skilled people overestimate themselves the most is real as a pattern in the data, but much of it can be produced by measurement noise and by most people rating themselves above average, so its true size is disputed.",
+      "plain_english": "The popular idea is that people who are bad at something are too unskilled to notice. The original charts do show low scorers guessing far too high. But you get a very similar chart from random numbers, because anyone at the bottom can only err upwards. Newer studies with better methods find a smaller effect, though probably not zero.",
+      "mechanisms": [
+        "calibration",
+        "baseline-measurement"
+      ],
+      "origin_discipline": "social psychology, with critiques from statistics and psychometrics (the science of measurement)",
+      "applies_to": [
+        "grammar",
+        "logical reasoning",
+        "humour",
+        "science literacy",
+        "intelligence tests"
+      ],
+      "effect_note": "Original study: people scoring at the 12th percentile estimated themselves at the 62nd (abstract). A study of 929 adults using methods that avoid the artefact found no significant sign of the effect for intelligence (abstract). A replication with about 4,000 participants in each of two studies found support for low scorers being less able to tell which answers they got right in grammar and logic (abstract). A simulation paper used data from 1,154 people to show that common chart types create the pattern from noise (abstract).",
+      "evidence_strength": "contested",
+      "boundary_conditions": "The pattern depends heavily on how results are charted and on how noisy the test and the self-rating are. Evidence for a genuine effect is strongest when people judge item by item whether they were right, and weakest for global self-ratings such as 'how intelligent are you'. Most people being poorly calibrated is not in dispute; whether low performers are specially so is.",
+      "criticisms": "Krueger and Mueller (2002) argued that regression to the mean plus the better-than-average habit explains the pattern without any special blindness in low performers: in their replication the lopsided errors disappeared once either was removed statistically. Gignac and Zajenkowski call it '(mostly) a statistical artefact'. Jansen and colleagues answer that a real, smaller effect survives careful modelling. The dispute is open.",
+      "use_in_test_teach_test": "Do not build features on the assumption that beginners are specially blind to their weaknesses. Measure calibration directly and for everyone: prediction before each test, result after. When the platform shows self-assessment data, plot each learner's predicted score against their actual score as dots, not as bars by quartile, since the bar chart manufactures the pattern. In experiment designs and app trials, self-rated ability must not stand in for measured ability at Test 1.",
+      "kitchen_table_experiment": "With a class or club of 15 or more, ask everyone to write down their predicted score before a quiz is marked. Plot predicted against actual as dots. Then shuffle the predictions at random between people and draw the usual four-group bar chart. If the 'bottom group overestimates most' picture still appears with shuffled predictions, you have seen how the chart, and not the people, creates it.",
+      "cross_pollination": "Hypothesis for workplace training: charts showing that the weakest performers have the most inflated self-ratings will largely disappear when predicted and actual scores are plotted person by person, changing who is thought to need 'awareness' training.",
+      "sources": [
+        {
+          "authors": "Kruger, J. and Dunning, D.",
+          "year": 1999,
+          "title": "Unskilled and unaware of it: How difficulties in recognizing one's own incompetence lead to inflated self-assessments",
+          "venue": "Journal of Personality and Social Psychology, 77(6), 1121-1134",
+          "url": "https://doi.org/10.1037/0022-3514.77.6.1121",
+          "doi": "10.1037/0022-3514.77.6.1121",
+          "kind": "observational",
+          "how_checked": "Metadata and abstract re-confirmed through OpenAlex; the quote matches the abstract. Full text not read.",
+          "quote": "Although their test scores put them in the 12th percentile, they estimated themselves to be in the 62nd.",
+          "quote_url": "https://api.openalex.org/works/doi:10.1037/0022-3514.77.6.1121"
+        },
+        {
+          "authors": "Krueger, J. and Mueller, R. A.",
+          "year": 2002,
+          "title": "Unskilled, unaware, or both? The better-than-average heuristic and statistical regression predict errors in estimates of own performance",
+          "venue": "Journal of Personality and Social Psychology, 82(2), 180-188",
+          "url": "https://doi.org/10.1037/0022-3514.82.2.180",
+          "doi": "10.1037/0022-3514.82.2.180",
+          "kind": "observational",
+          "how_checked": "Added by the checker as a listed source because the card relied on it. Metadata and abstract confirmed through OpenAlex. Full text not read.",
+          "quote": "errors were no longer asymmetric when either regression or the BTA effect was statistically removed.",
+          "quote_url": "https://api.openalex.org/works/doi:10.1037/0022-3514.82.2.180"
+        },
+        {
+          "authors": "Gignac, G. E. and Zajenkowski, M.",
+          "year": 2020,
+          "title": "The Dunning-Kruger effect is (mostly) a statistical artefact: Valid approaches to testing the hypothesis with individual differences data",
+          "venue": "Intelligence, 80, 101449",
+          "url": "https://doi.org/10.1016/j.intell.2020.101449",
+          "doi": "10.1016/j.intell.2020.101449",
+          "kind": "observational",
+          "how_checked": "Metadata re-confirmed through OpenAlex; abstract read through the Semantic Scholar API, where the quote and the sample of 929 were found. Full text not read.",
+          "quote": "although the phenomenon described by the Dunning-Kruger hypothesis may be to some degree plausible for some skills, the magnitude of the effect may be much smaller than reported previously.",
+          "quote_url": "https://api.semanticscholar.org/graph/v1/paper/DOI:10.1016/j.intell.2020.101449?fields=title,abstract,year,authors,venue"
+        },
+        {
+          "authors": "Jansen, R. A., Rafferty, A. N. and Griffiths, T. L.",
+          "year": 2021,
+          "title": "A rational model of the Dunning-Kruger effect supports insensitivity to evidence in low performers",
+          "venue": "Nature Human Behaviour, 5(6), 756-763",
+          "url": "https://doi.org/10.1038/s41562-021-01057-0",
+          "doi": "10.1038/s41562-021-01057-0",
+          "kind": "observational",
+          "how_checked": "Metadata re-confirmed through OpenAlex; abstract read through Europe PMC (PMID 33633375), where the quote was found. Full text not read.",
+          "quote": "Comparing the predictions of two variants of our rational model provides support for low performers being less able to estimate whether they are correct in the domains of grammar and logical reasoning.",
+          "quote_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI:%2210.1038/s41562-021-01057-0%22&format=json&resultType=core"
+        },
+        {
+          "authors": "Nuhfer, E., Cogan, C., Fleisher, S., Gaze, E. and Wirth, K.",
+          "year": 2016,
+          "title": "Random Number Simulations Reveal How Random Noise Affects the Measurements and Graphical Portrayals of Self-Assessed Competency",
+          "venue": "Numeracy, 9(1), Article 4",
+          "url": "https://doi.org/10.5038/1936-4660.9.1.4",
+          "doi": "10.5038/1936-4660.9.1.4",
+          "kind": "observational",
+          "how_checked": "Metadata and abstract re-confirmed through OpenAlex and the journal's own page (open-access article). The third author's name is corrected to Fleisher, as the journal page gives it. Simulation study with one real dataset.",
+          "quote": "We show that graphical conventions common in the self-assessment literature introduce artifacts that invite misinterpretation.",
+          "quote_url": "https://api.openalex.org/works/doi:10.5038/1936-4660.9.1.4"
+        }
+      ]
+    },
+    {
+      "id": "specific-challenging-goals-help-with-side-effects",
+      "title": "Specific, challenging goals help, with side effects",
+      "claim": "Setting a goal reliably improves behaviour and performance by a small to moderate amount, more so when the goal is difficult and public, but goals can narrow attention, and in sport goals about the process have beaten goals about the outcome.",
+      "plain_english": "Having a clear target usually beats vague good intentions. Harder targets, and targets other people know about, work better. But a target can make people neglect everything it does not mention, or cut corners to hit it. For learning a skill, a goal about what you will do ('keep my elbow up') can work better than a goal about the result ('win').",
+      "mechanisms": [
+        "goal-setting",
+        "social-accountability",
+        "attention-focus"
+      ],
+      "origin_discipline": "organisational psychology",
+      "applies_to": [
+        "workplace tasks",
+        "health behaviour change",
+        "sport",
+        "study behaviour"
+      ],
+      "effect_note": "A meta-analysis of randomised trials (141 papers, 384 effects, 16,523 people) found a small positive effect of goal setting alone, d = 0.34, larger when the goal was difficult, set publicly or set for a group (abstract). For groups, a separate meta-analysis found group goals raised group performance (d = 0.56, 49 effects) and specific difficult goals beat non-specific ones (d = 0.80, 23 effects) (abstract). In sport (27 studies), process goals had the largest effect on performance (d = 1.36), performance goals 0.44 and outcome goals 0.09, and specific goals were not significantly better than non-specific ones (abstract). The sport figures rest on few studies.",
+      "evidence_strength": "strong",
+      "boundary_conditions": "The average benefit is well supported; which kind of goal works best is not. The sport review found no clear advantage for specific over non-specific goals, which conflicts with the classic claim and with the group meta-analysis. Locke and Latham's summary lists moderators and limitations of the theory, but only its abstract was read in this check. The behaviour-change review covers behaviour, not exam results. Goals imposed without feedback on progress were not separately checked here.",
+      "criticisms": "Ordóñez and colleagues argue the benefits are overstated and the harms under-reported: narrow focus that neglects anything outside the goal, riskier choices, unethical shortcuts, inhibited learning and reduced intrinsic motivation. Their paper is an argued essay with examples, not a meta-analysis. The group meta-analysis gives one measured side effect: individual goals aimed at a person's own score inside a team that depends on co-operation lowered team performance (d = -1.75, though from only 6 effects).",
+      "use_in_test_teach_test": "After Test 1, let the learner or teacher set one goal for the cycle, worded as a process tied to a named stumble ('check every verb ending before I submit') with a visible target for Test 2. Record whether a goal was set, its type (process, performance or outcome) and whether it was shared with someone. In the taxonomy, milestones double as ready-made goals. In experiment designs, guard against side effects by also measuring something the goal does not mention, for example stumbles outside the targeted one.",
+      "kitchen_table_experiment": "For four weeks, alternate weeks. In 'do your best' weeks, just practise. In 'goal' weeks, write down one specific process goal and tell someone. Each week record minutes practised and the score on a Friday mini-test. Also note one thing you were not targeting (for example handwriting, or a second skill) to see whether it slipped in goal weeks.",
+      "cross_pollination": "Hypothesis from sport to language learning: a process goal for a speaking task ('pause instead of saying um, and finish every sentence') will improve the next recording more than an outcome goal ('get a band 7').",
+      "sources": [
+        {
+          "authors": "Locke, E. A. and Latham, G. P.",
+          "year": 2002,
+          "title": "Building a practically useful theory of goal setting and task motivation: A 35-year odyssey",
+          "venue": "American Psychologist, 57(9), 705-717",
+          "url": "https://doi.org/10.1037/0003-066X.57.9.705",
+          "doi": "10.1037/0003-066X.57.9.705",
+          "kind": "review",
+          "how_checked": "Metadata and abstract re-confirmed through OpenAlex; the quote matches the abstract. Full text not read, so no figures from it are used.",
+          "quote": "The authors summarize 35 years of empirical research on goal-setting theory.",
+          "quote_url": "https://api.openalex.org/works/doi:10.1037/0003-066X.57.9.705"
+        },
+        {
+          "authors": "Epton, T., Currie, S. and Armitage, C. J.",
+          "year": 2017,
+          "title": "Unique effects of setting goals on behavior change: Systematic review and meta-analysis",
+          "venue": "Journal of Consulting and Clinical Psychology, 85(12), 1182-1198",
+          "url": "https://doi.org/10.1037/ccp0000260",
+          "doi": "10.1037/ccp0000260",
+          "kind": "meta-analysis",
+          "how_checked": "Metadata and abstract re-confirmed through OpenAlex; the quote and figures match the abstract. Full text not read.",
+          "quote": "A random effects model indicated a small positive unique effect of goal setting across a range of behaviors, d = .34 (CI [.28, .41]).",
+          "quote_url": "https://api.openalex.org/works/doi:10.1037/ccp0000260"
+        },
+        {
+          "authors": "Kleingeld, A., van Mierlo, H. and Arends, L.",
+          "year": 2011,
+          "title": "The effect of goal setting on group performance: A meta-analysis",
+          "venue": "Journal of Applied Psychology, 96(6), 1289-1304",
+          "url": "https://doi.org/10.1037/a0024315",
+          "doi": "10.1037/a0024315",
+          "kind": "meta-analysis",
+          "how_checked": "Added by the checker. Metadata and abstract confirmed through OpenAlex. Full text not read.",
+          "quote": "The overall effect size for all group goals was d = 0.56 ± 0.19 (k = 49).",
+          "quote_url": "https://api.openalex.org/works/doi:10.1037/a0024315"
+        },
+        {
+          "authors": "Williamson, O., Swann, C., Bennett, K. J. M., Bird, M. D., Goddard, S. G., Schweickle, M. J. and Jackman, P. C.",
+          "year": 2024,
+          "title": "The performance and psychological effects of goal setting in sport: A systematic review and meta-analysis",
+          "venue": "International Review of Sport and Exercise Psychology, 17(2), 1050-1078",
+          "url": "https://doi.org/10.1080/1750984X.2022.2116723",
+          "doi": "10.1080/1750984X.2022.2116723",
+          "kind": "meta-analysis",
+          "how_checked": "Metadata and abstract re-confirmed through OpenAlex and the DOI record (open-access article). First published online on 2 September 2022; the issue (volume 17, issue 2) is dated 2024, so volume, pages and year have been added or corrected. The quote matches the abstract.",
+          "quote": "Process goals had the largest effect on performance (d = 1.36) compared to performance goals (d = 0.44) and outcome goals (d = 0.09).",
+          "quote_url": "https://api.openalex.org/works/doi:10.1080/1750984X.2022.2116723"
+        },
+        {
+          "authors": "Ordóñez, L. D., Schweitzer, M. E., Galinsky, A. D. and Bazerman, M. H.",
+          "year": 2009,
+          "title": "Goals Gone Wild: The Systematic Side Effects of Overprescribing Goal Setting",
+          "venue": "Academy of Management Perspectives, 23(1), 6-16",
+          "url": "https://doi.org/10.5465/amp.2009.37007999",
+          "doi": "10.5465/amp.2009.37007999",
+          "kind": "review",
+          "how_checked": "Metadata and abstract re-confirmed through OpenAlex; the quote matches the abstract. Full text not read.",
+          "quote": "we argue that the beneficial effects of goal setting have been overstated and that systematic harm caused by goal setting has been largely ignored.",
+          "quote_url": "https://api.openalex.org/works/doi:10.5465/amp.2009.37007999"
+        }
+      ]
+    },
+    {
+      "id": "growth-mindset-effects-are-small-and-contested",
+      "title": "Growth mindset effects are small and contested",
+      "claim": "Teaching learners that ability can grow has, at best, a small effect on achievement that is concentrated in lower-achieving students and supportive settings, and one large meta-analysis concludes that the apparent effect is likely due to weak study design and bias.",
+      "plain_english": "Growth mindset is the belief that you can get better at things with effort and good strategies. It is a reasonable belief, but lessons designed to instil it have not delivered the big gains once claimed. The best national study found a small improvement in grades for weaker students only, and a large trial in English primary schools found none. Critics think even the small gain may be overstated.",
+      "mechanisms": [
+        "belief-change",
+        "motivation-autonomy"
+      ],
+      "origin_discipline": "social and developmental psychology",
+      "applies_to": [
+        "secondary school grades",
+        "primary school test results",
+        "university students",
+        "short online belief interventions"
+      ],
+      "effect_note": "US national randomised study (12,490 ninth-graders in 65 schools): lower-achieving students gained 0.10 grade points, a standardised effect of 0.11; higher achievers showed no gain (0.01); advanced maths enrolment rose by 3 percentage points in an exploratory analysis of 41 schools (full text). Randomised trial in England (101 schools, 5,018 Year 6 pupils): no additional progress in literacy or numeracy (report abstract). Sisk and colleagues: 'weak' overall effects in two meta-analyses (abstract). Macnamara and Burgoyne: d = 0.05 across 63 studies, not significant after correcting for possible publication bias, and 0.02 in the six highest-quality studies (abstract). Burnette and colleagues: d = 0.14 for targeted groups with well-delivered programmes, with expected results in a new study ranging from -0.08 to 0.35 (abstract).",
+      "evidence_strength": "contested",
+      "boundary_conditions": "Where an effect appears, it is in lower-achieving or at-risk students and in schools whose peer culture supports taking on challenges. Higher achievers show no grade benefit. Evidence is mostly from adolescents and from grades, not from skill tests. In the English trial most teachers in the comparison schools already knew about growth mindset, which may have hidden any effect. Simply telling people to 'have a growth mindset' was not what was tested.",
+      "criticisms": "Macnamara and Burgoyne report major flaws in design and reporting and found that authors with a financial incentive published larger effects; they conclude the effects are 'likely attributable to inadequate study design, reporting flaws, and bias'. Burnette and colleagues, in the same journal and year, read the evidence as a real but variable effect for those who need it most. A commentary by Tipton and colleagues, several of whom worked on the US national study, argues that Macnamara and Burgoyne's method was out of date and that re-analysing their data with newer methods shows a significant effect in at-risk groups. Both camps agree the average effect is small.",
+      "use_in_test_teach_test": "Do not sell or build mindset messaging as a way to raise scores. What the platform can do instead is show the learner real evidence of their own change: Test 1 against Test 2 against the delayed retest, stumble by stumble. If an author adds a mindset element to a course, it should be declared as a twist and tested against the same recipe without it, with a sample large enough to detect a small effect. In app trials, treat 'builds a growth mindset' as a claim that needs an achievement outcome, not a survey.",
+      "kitchen_table_experiment": "With a class, toss a coin for each pupil. One half reads a short piece on how practice changes the brain and writes a note of advice to a younger pupil; the other half reads a neutral piece about the brain. Compare Test 2 minus Test 1, and the number of optional practice questions attempted. Expect a difference too small to see in one class: the honest lesson is how many learners a small effect needs before it can be detected.",
+      "cross_pollination": "Hypothesis for sleep or fitness habits: a message that 'sleep quality can be trained' will by itself change measured sleep very little, and any benefit will appear mainly in people who start with poor sleep and whose household routine supports the change.",
+      "sources": [
+        {
+          "authors": "Yeager, D. S., Hanselman, P., Walton, G. M., Murray, J. S., Crosnoe, R., Muller, C., Tipton, E. and colleagues, including Dweck, C. S.",
+          "year": 2019,
+          "title": "A national experiment reveals where a growth mindset improves achievement",
+          "venue": "Nature, 573, 364-369",
+          "url": "https://doi.org/10.1038/s41586-019-1466-y",
+          "doi": "10.1038/s41586-019-1466-y",
+          "kind": "randomised-trial",
+          "how_checked": "Metadata and abstract re-confirmed through OpenAlex; open-access full text downloaded from Europe PMC (PMC6786290), where the quote and all figures were found.",
+          "quote": "lower-achieving adolescents earned higher GPAs in core classes at the end of the ninth grade when assigned to the growth mindset intervention, B = 0.10 grade points (95% confidence interval = 0.04, 0.16)",
+          "quote_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6786290/fullTextXML"
+        },
+        {
+          "authors": "Foliano, F., Rolfe, H., Buzzeo, J., Runge, J. and Wilkinson, D.",
+          "year": 2019,
+          "title": "Changing Mindsets: Effectiveness trial",
+          "venue": "Evaluation report, Education Endowment Foundation, London",
+          "url": "https://discovery.ucl.ac.uk/id/eprint/10118795/",
+          "kind": "randomised-trial",
+          "how_checked": "Added by the checker. Authors, year, publisher and abstract read on a university repository record; the funder's press release of 11 July 2019 gives the same numbers and result. The full report was not read.",
+          "quote": "Pupils in schools that received the intervention did not make any additional progress in literacy nor numeracy",
+          "quote_url": "https://discovery.ucl.ac.uk/id/eprint/10118795/"
+        },
+        {
+          "authors": "Macnamara, B. N. and Burgoyne, A. P.",
+          "year": 2023,
+          "title": "Do growth mindset interventions impact students' academic achievement? A systematic review and meta-analysis with recommendations for best practices",
+          "venue": "Psychological Bulletin, 149(3-4), 133-173",
+          "url": "https://doi.org/10.1037/bul0000352",
+          "doi": "10.1037/bul0000352",
+          "kind": "meta-analysis",
+          "how_checked": "Metadata and abstract re-confirmed through OpenAlex; the quote and figures match the abstract. Full text not read.",
+          "quote": "We conclude that apparent effects of growth mindset interventions on academic achievement are likely attributable to inadequate study design, reporting flaws, and bias.",
+          "quote_url": "https://api.openalex.org/works/doi:10.1037/bul0000352"
+        },
+        {
+          "authors": "Sisk, V. F., Burgoyne, A. P., Sun, J., Butler, J. L. and Macnamara, B. N.",
+          "year": 2018,
+          "title": "To What Extent and Under Which Circumstances Are Growth Mind-Sets Important to Academic Achievement? Two Meta-Analyses",
+          "venue": "Psychological Science, 29(4), 549-571",
+          "url": "https://doi.org/10.1177/0956797617739704",
+          "doi": "10.1177/0956797617739704",
+          "kind": "meta-analysis",
+          "how_checked": "Metadata and abstract re-confirmed through OpenAlex; the quote matches the abstract. Full text not read.",
+          "quote": "Overall effects were weak for both meta-analyses.",
+          "quote_url": "https://api.openalex.org/works/doi:10.1177/0956797617739704"
+        },
+        {
+          "authors": "Burnette, J. L., Billingsley, J., Banks, G. C., Knouse, L. E., Hoyt, C. L., Pollack, J. M. and Simon, S.",
+          "year": 2023,
+          "title": "A systematic review and meta-analysis of growth mindset interventions: For whom, how, and why might such interventions work?",
+          "venue": "Psychological Bulletin, 149(3-4), 174-205",
+          "url": "https://doi.org/10.1037/bul0000368",
+          "doi": "10.1037/bul0000368",
+          "kind": "meta-analysis",
+          "how_checked": "Metadata and abstract re-confirmed through OpenAlex; the quote and figures match the abstract. Full text not read.",
+          "quote": "Results highlighted the extensive variation in effects to be expected from future interventions.",
+          "quote_url": "https://api.openalex.org/works/doi:10.1037/bul0000368"
+        },
+        {
+          "authors": "Tipton, E., Bryan, C. J., Murray, J. S., McDaniel, M. A., Schneider, B. and Yeager, D. S.",
+          "year": 2023,
+          "title": "Why meta-analyses of growth mindset and other interventions should follow best practices for examining heterogeneity: Commentary on Macnamara and Burgoyne (2023) and Burnette et al. (2023)",
+          "venue": "Psychological Bulletin, 149(3-4), 229-241",
+          "url": "https://doi.org/10.1037/bul0000384",
+          "doi": "10.1037/bul0000384",
+          "kind": "review",
+          "how_checked": "Added by the checker. Metadata and abstract confirmed through OpenAlex. A commentary, not a new study; four of its authors are also authors of the US national trial. Full text not read.",
+          "quote": "there was a meaningful, significant effect of growth mindset in focal (at-risk) groups",
+          "quote_url": "https://api.openalex.org/works/doi:10.1037/bul0000384"
+        }
+      ]
+    },
+    {
+      "id": "expected-rewards-can-undermine-interest",
+      "title": "Expected rewards can undermine interest",
+      "claim": "Promising a tangible reward for doing an activity that people already find interesting tends to reduce how much they choose to do it once the reward stops, while informative positive feedback tends to increase interest; how large and how general the harm is remains disputed.",
+      "plain_english": "If a child already enjoys reading and you start paying them per book, they may read less once the payments end. The reward can turn play into work. Genuine, specific encouragement does not have this problem. Researchers still argue about how big the effect is, and rewards can raise the amount of work done in the short term.",
+      "mechanisms": [
+        "motivation-autonomy",
+        "feedback"
+      ],
+      "origin_discipline": "social psychology (self-determination theory)",
+      "applies_to": [
+        "children and university students on puzzles, drawing and games",
+        "school, work and physical activity"
+      ],
+      "effect_note": "Deci and colleagues (128 experiments): rewards for taking part, for finishing or for performing well all reduced later free-choice engagement (d = -0.40, -0.36 and -0.28), while positive feedback raised it (d = 0.33); tangible rewards tended to be more harmful for children than for university students (abstract). Cameron and Pierce (96 experiments): no overall decrease, with a 'minimal' negative effect only for expected tangible rewards given simply for doing a task (abstract). Cameron, Banko and Pierce (2001) repeated the exercise and again concluded that rewards are not harmful in general, with negative effects only on high-interest tasks when rewards are tangible, expected and loosely tied to how well the person does (abstract). Cerasoli and colleagues (183 studies, 212,468 people): intrinsic motivation and incentives both predict performance, incentives predicting quantity and intrinsic motivation predicting quality (abstract).",
+      "evidence_strength": "contested",
+      "boundary_conditions": "The undermining effect needs an activity that is interesting to begin with; one of the meta-analyses found rewards for low-interest tasks raised later free-choice engagement. It concerns what people choose to do afterwards, not performance while the reward is on offer. The abstracts name expected, tangible rewards as the harmful kind; unexpected rewards are not listed among them. Positive feedback raised interest less for children than for university students. Most experiments are short laboratory sessions.",
+      "criticisms": "The main meta-analyses reach opposite headline conclusions: Cameron and Pierce find that 'overall, reward does not decrease intrinsic motivation', while Deci and colleagues find that all expected tangible rewards do. Both agree on the narrow case (expected tangible reward just for doing an interesting task), and disagree on its size and importance. Cerasoli and colleagues conclude that incentives and intrinsic motivation 'are not necessarily antagonistic'.",
+      "use_in_test_teach_test": "Do not pay or bribe learners per lesson, per test or per teach-back, and do not let apps on the platform do so unannounced. Prefer informative feedback: show what changed between Test 1 and Test 2. If an author wants prizes or certificates, declare them as a twist and add one extra measure to the protocol: voluntary practice after the reward ends (for example, optional sessions started in the two weeks after the delayed retest). In app trials, record every reward mechanism the app uses and measure whether learners keep going when it is switched off.",
+      "kitchen_table_experiment": "Choose something the learner already does by choice (drawing, a puzzle book, reading). For three days, quietly note the minutes spent on it in free time. For one week, promise and give a small reward for each session. Stop the rewards, and for three more days note free-choice minutes again. Compare before and after. One child and no comparison group means this is a hint and not proof; alternating two activities makes it fairer.",
+      "cross_pollination": "Hypothesis for workplace AI familiarisation: staff paid a bonus per completed AI training module will finish more modules but will use the tools voluntarily less in the following month than staff who received specific feedback on a real task they improved.",
+      "sources": [
+        {
+          "authors": "Deci, E. L., Koestner, R. and Ryan, R. M.",
+          "year": 1999,
+          "title": "A meta-analytic review of experiments examining the effects of extrinsic rewards on intrinsic motivation",
+          "venue": "Psychological Bulletin, 125(6), 627-668",
+          "url": "https://doi.org/10.1037/0033-2909.125.6.627",
+          "doi": "10.1037/0033-2909.125.6.627",
+          "kind": "meta-analysis",
+          "how_checked": "Metadata and abstract re-confirmed through OpenAlex; the quote and figures match the abstract. Full text not read.",
+          "quote": "engagement-contingent, completion-contingent, and performance-contingent rewards significantly undermined free-choice intrinsic motivation (d = -0.40, -0.36, and -0.28, respectively)",
+          "quote_url": "https://api.openalex.org/works/doi:10.1037/0033-2909.125.6.627"
+        },
+        {
+          "authors": "Cameron, J. and Pierce, W. D.",
+          "year": 1994,
+          "title": "Reinforcement, Reward, and Intrinsic Motivation: A Meta-Analysis",
+          "venue": "Review of Educational Research, 64(3), 363-423",
+          "url": "https://doi.org/10.3102/00346543064003363",
+          "doi": "10.3102/00346543064003363",
+          "kind": "meta-analysis",
+          "how_checked": "Metadata and abstract re-confirmed through OpenAlex; the quote matches the abstract. Full text not read.",
+          "quote": "Results indicate that, overall, reward does not decrease intrinsic motivation.",
+          "quote_url": "https://api.openalex.org/works/doi:10.3102/00346543064003363"
+        },
+        {
+          "authors": "Cameron, J., Banko, K. M. and Pierce, W. D.",
+          "year": 2001,
+          "title": "Pervasive negative effects of rewards on intrinsic motivation: The myth continues",
+          "venue": "The Behavior Analyst, 24(1), 1-44",
+          "url": "https://doi.org/10.1007/BF03392017",
+          "doi": "10.1007/BF03392017",
+          "kind": "meta-analysis",
+          "how_checked": "Added by the checker. Metadata confirmed through OpenAlex; abstract read through Europe PMC (PMID 22478353). Full text not read.",
+          "quote": "Negative effects are found on high-interest tasks when the rewards are tangible, expected (offered beforehand), and loosely tied to level of performance.",
+          "quote_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI:%2210.1007/BF03392017%22&format=json&resultType=core"
+        },
+        {
+          "authors": "Cerasoli, C. P., Nicklin, J. M. and Ford, M. T.",
+          "year": 2014,
+          "title": "Intrinsic motivation and extrinsic incentives jointly predict performance: A 40-year meta-analysis",
+          "venue": "Psychological Bulletin, 140(4), 980-1008",
+          "url": "https://doi.org/10.1037/a0035661",
+          "doi": "10.1037/a0035661",
+          "kind": "meta-analysis",
+          "how_checked": "Metadata and abstract re-confirmed through OpenAlex; the quote and figures match the abstract. Full text not read.",
+          "quote": "With respect to performance, incentives and intrinsic motivation are not necessarily antagonistic and are best considered simultaneously.",
+          "quote_url": "https://api.openalex.org/works/doi:10.1037/a0035661"
+        }
+      ]
+    },
+    {
+      "id": "gamification-gains-are-modest-and-fragile",
+      "title": "Gamification gains are modest and fragile",
+      "claim": "Adding game elements such as points, badges and leaderboards to learning shows small positive average effects on learning, motivation and behaviour, but only the learning effect held up in the more rigorous studies, and at least one classroom study is reported to have found a gamified course ending with lower motivation.",
+      "plain_english": "Points, streaks and leaderboards can help a little, but they are not a dependable engine of motivation. When only the better-designed studies are counted, the boost to motivation and behaviour is no longer clear. In one university course, students with badges and a leaderboard are reported to have ended the term less motivated than those without.",
+      "mechanisms": [
+        "motivation-autonomy",
+        "social-accountability",
+        "feedback"
+      ],
+      "origin_discipline": "educational technology",
+      "applies_to": [
+        "school and university courses",
+        "online learning",
+        "workplace training"
+      ],
+      "effect_note": "Sailer and Homner: small effects on cognitive learning outcomes (g = 0.49, 19 studies, 1,686 learners), motivation (g = 0.36, 16 studies) and behaviour (g = 0.25, 9 studies), read in the abstract. In the full text, the authors say that when only the more rigorous studies are kept, the effects on motivation and behaviour are not significant and 'not robust', while warning that those smaller analyses were underpowered. Hanus and Fox: direction only (less motivation, satisfaction and empowerment over time in the gamified class), taken from secondary descriptions; no figures were read. Rodrigues and colleagues (756 students over 14 weeks, not randomised): the effect of gamification on how much students used a practice system dipped after about four weeks and then partly recovered (abstract).",
+      "evidence_strength": "moderate",
+      "boundary_conditions": "The meta-analysis rests on few studies per outcome and the authors call the field 'emerging'. Game elements that add a story, or that combine competition with collaboration, did better for behaviour. Which elements help learning is 'somewhat unresolved' according to the authors. Whether effects last is an open question the authors raise; one 14-week study found a dip after the first month followed by a partial recovery. Hanus and Fox compared two classes and were not a randomised trial.",
+      "criticisms": "Sailer and Homner themselves state that summary effects on motivational and behavioural outcomes 'are not robust'. Hanus and Fox are reported to have found that a gamified course with a leaderboard and badges did worse on motivation; the publisher's abstract could not be retrieved in this check, so that finding rests on a machine-generated summary, search excerpts and another research team's description of the study. A correction to that paper was published in 2018 (Computers & Education, 127, 298) and its content was not read. Measures such as logins and attempts, used in the 14-week study, show engagement and not learning.",
+      "use_in_test_teach_test": "Keep game elements optional and off by default; the platform's core motivator should be the learner's own measured change. Any streak, badge or leaderboard is a declared twist that must be tested against the same recipe without it, judged on Test 2 and the delayed retest and not on time-on-app. Prefer shared or collaborative challenges to pure rankings. In app trials, separate 'engagement' (sessions, minutes) from 'learning' (independent Test 2), since gamified apps can raise the first without the second.",
+      "kitchen_table_experiment": "For four weeks use the same practice material. In weeks 1 and 3, show points and a streak counter (a paper chart works). In weeks 2 and 4, hide them. Each week record sessions started, minutes practised and a Friday mini-test score. Compare the two conditions, and check whether any boost in week 1 has faded by week 3.",
+      "cross_pollination": "Hypothesis for sleep and exercise habits: a streak counter will raise logged activity for the first few weeks but will not improve the independently measured outcome (sleep duration, fitness test) more than plain weekly feedback, and breaking a streak will reduce activity afterwards.",
+      "sources": [
+        {
+          "authors": "Sailer, M. and Homner, L.",
+          "year": 2020,
+          "title": "The Gamification of Learning: a Meta-analysis",
+          "venue": "Educational Psychology Review, 32(1), 77-112",
+          "url": "https://doi.org/10.1007/s10648-019-09498-w",
+          "doi": "10.1007/s10648-019-09498-w",
+          "kind": "meta-analysis",
+          "how_checked": "Metadata and abstract re-confirmed through OpenAlex (published online in August 2019; print issue March 2020). Open-access PDF downloaded from the publisher and read; the quote, the 'not robust' passage and the warning about low power were found there.",
+          "quote": "Whereas the positive effect of gamification on cognitive learning outcomes can be interpreted as stable, results on motivational and behavioral learning outcomes have been shown to be less stable.",
+          "quote_url": "https://link.springer.com/content/pdf/10.1007/s10648-019-09498-w.pdf"
+        },
+        {
+          "authors": "Hanus, M. D. and Fox, J.",
+          "year": 2015,
+          "title": "Assessing the effects of gamification in the classroom: A longitudinal study on intrinsic motivation, social comparison, satisfaction, effort, and academic performance",
+          "venue": "Computers & Education, 80, 152-161",
+          "url": "https://doi.org/10.1016/j.compedu.2014.08.019",
+          "doi": "10.1016/j.compedu.2014.08.019",
+          "kind": "quasi-experiment",
+          "how_checked": "Existence, authors, title, journal, volume and pages re-confirmed through OpenAlex and Semantic Scholar. The publisher's page refused the request and no abstract is held by OpenAlex or Europe PMC. The direction of the finding was read in Semantic Scholar's machine-generated summary, in search-engine excerpts, and in the description given by Rodrigues and colleagues (2022). A corrigendum exists (doi 10.1016/j.compedu.2018.09.019) and was not read. No numbers are used and no quote is given."
+        },
+        {
+          "authors": "Rodrigues, L., Pereira, F. D., Toda, A. M., Palomino, P. T., Pessoa, M., Carvalho, L. S. G., Fernandes, D., Oliveira, E., Cristea, A. I. and Isotani, S.",
+          "year": 2022,
+          "title": "Gamification suffers from the novelty effect but benefits from the familiarization effect: Findings from a longitudinal study",
+          "venue": "International Journal of Educational Technology in Higher Education, 19, 13",
+          "url": "https://doi.org/10.1186/s41239-021-00314-6",
+          "doi": "10.1186/s41239-021-00314-6",
+          "kind": "quasi-experiment",
+          "how_checked": "Added by the checker. Metadata and abstract confirmed through OpenAlex; open-access article page downloaded from the publisher and its account of Hanus and Fox read.",
+          "quote": "gamification likely suffers from the novelty effect, but also benefits from the familiarization effect",
+          "quote_url": "https://api.openalex.org/works/doi:10.1186/s41239-021-00314-6"
+        }
+      ]
+    }
+  ]
+}

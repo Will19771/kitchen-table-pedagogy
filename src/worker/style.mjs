@@ -1,0 +1,83 @@
+// The one stylesheet. No web fonts, no images and no scripts: a page is its text.
+
+export const STYLE = `
+:root {
+  color-scheme: light dark;
+  --paper: #fbf8f1; --ink: #1d1b16; --soft: #5c574d; --line: #d9d2c0; --card: #ffffff;
+  --accent: #1f5f4a; --good: #1e6b45; --bad: #a3341f; --unsure: #5c574d;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #16140f; --ink: #ece7db; --soft: #b3ac9c; --line: #3a362c; --card: #1f1c16;
+    --accent: #7fc8ab; --good: #7fd0a3; --bad: #f09a86; --unsure: #b3ac9c;
+  }
+}
+* { box-sizing: border-box; }
+html { font-size: 106.25%; -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 1rem/1.6 system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif; }
+a { color: var(--accent); text-underline-offset: 0.15em; }
+a:focus-visible, button:focus-visible, input:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+header.site, footer.site, main { max-width: 46rem; margin: 0 auto; padding: 0 1.25rem; }
+header.site { padding-top: 1.25rem; padding-bottom: 0.75rem; display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; align-items: baseline; border-bottom: 1px solid var(--line); }
+header.site .name { font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif; font-size: 1.15rem; font-weight: 700; color: var(--ink); text-decoration: none; }
+header.site nav { display: flex; flex-wrap: wrap; gap: 0.25rem 1rem; font-size: 0.95rem; }
+main { padding-top: 1.5rem; padding-bottom: 3rem; }
+footer.site { padding-top: 1rem; padding-bottom: 2rem; border-top: 1px solid var(--line); color: var(--soft); font-size: 0.9rem; }
+h1, h2, h3 { font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif; line-height: 1.2; margin: 2rem 0 0.6rem; }
+h1 { font-size: 2.1rem; margin-top: 0.5rem; }
+h2 { font-size: 1.45rem; }
+h3 { font-size: 1.15rem; }
+p, ul, ol, dl, table, blockquote { margin: 0 0 1rem; }
+.lead { font-size: 1.2rem; }
+.small, small { font-size: 0.88rem; color: var(--soft); }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 1rem 1.15rem; margin: 0 0 1rem; }
+.card > :last-child { margin-bottom: 0; }
+.card h3 { margin-top: 0; }
+.steps { counter-reset: step; list-style: none; padding: 0; }
+.steps li { counter-increment: step; position: relative; padding: 0 0 0.9rem 2.6rem; }
+.steps li::before { content: counter(step); position: absolute; left: 0; top: 0.05rem; width: 1.8rem; height: 1.8rem; border-radius: 50%; background: var(--accent); color: var(--paper); font-weight: 700; text-align: center; line-height: 1.8rem; }
+.verdict { font-weight: 700; }
+.verdict.improved, .verdict.held, .verdict.twist-better { color: var(--good); }
+.verdict.worse, .verdict.went-the-wrong-way { color: var(--bad); }
+.verdict.cannot-tell, .verdict.not-shown, .verdict.partly-held, .verdict.parent-better { color: var(--unsure); }
+.tag { display: inline-block; border: 1px solid var(--line); border-radius: 999px; padding: 0.05rem 0.6rem; font-size: 0.82rem; color: var(--soft); margin: 0 0.25rem 0.25rem 0; }
+table { border-collapse: collapse; width: 100%; font-size: 0.95rem; }
+th, td { text-align: left; padding: 0.45rem 0.6rem 0.45rem 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-weight: 600; }
+td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; }
+.scroll { overflow-x: auto; }
+code, .mono { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 0.88em; overflow-wrap: anywhere; }
+pre { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 0.85rem 1rem; overflow-x: auto; font-size: 0.85rem; line-height: 1.5; }
+blockquote { border-left: 3px solid var(--line); padding: 0.1rem 0 0.1rem 0.9rem; color: var(--soft); }
+dl.facts { display: grid; grid-template-columns: minmax(8rem, max-content) 1fr; gap: 0.3rem 1rem; }
+dl.facts dt { color: var(--soft); }
+dl.facts dd { margin: 0; }
+form.test fieldset { border: 1px solid var(--line); border-radius: 10px; background: var(--card); margin: 0 0 1rem; padding: 0.9rem 1rem; }
+form.test legend { font-weight: 600; padding: 0 0.3rem; }
+form.test label { display: flex; gap: 0.7rem; align-items: center; padding: 0.65rem 0.5rem; border-radius: 8px; cursor: pointer; min-height: 2.75rem; }
+form.test label:hover { background: var(--paper); }
+form.test input[type="radio"] { width: 1.25rem; height: 1.25rem; flex: none; accent-color: var(--accent); }
+button, .button { font: inherit; font-weight: 600; background: var(--accent); color: var(--paper); border: 0; border-radius: 8px; padding: 0.75rem 1.4rem; cursor: pointer; text-decoration: none; display: inline-block; }
+input[type="text"], input[type="password"], input[type="search"] { font: inherit; width: 100%; padding: 0.65rem 0.75rem; border: 1px solid var(--line); border-radius: 8px; background: var(--card); color: var(--ink); }
+.framed main { padding-top: 1rem; }
+`;
+
+// Tells the app that holds the test page that the learner has finished. It carries the trial
+// and the test number, which the app already knows, and nothing about the learner.
+export const TEST_SCRIPT = `
+(function () {
+  var data = document.body.dataset;
+  if (!data.ktpEvent) return;
+  var message = { source: 'kitchen-table-pedagogy', event: data.ktpEvent, trial: data.ktpTrial, test: Number(data.ktpTest) };
+  var text = JSON.stringify(message);
+  // A page inside a frame.
+  if (window.parent && window.parent !== window) window.parent.postMessage(message, '*');
+  // A React Native web view.
+  if (window.ReactNativeWebView && window.ReactNativeWebView.postMessage) window.ReactNativeWebView.postMessage(text);
+  // An iOS web view whose app registered a message handler called "ktp".
+  var ios = window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers.ktp;
+  if (ios && ios.postMessage) ios.postMessage(message);
+  // An Android web view whose app added a JavaScript interface called "ktp".
+  if (window.ktp && window.ktp.postMessage) window.ktp.postMessage(text);
+})();
+`;

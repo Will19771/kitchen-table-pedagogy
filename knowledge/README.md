@@ -8,7 +8,10 @@ This folder will hold what the project knows about teaching and learning:
 - **Lessons:** complete lessons in the test, teach, test pattern (a first test, the teaching, then a second test on fresh material), ready to run.
 - **Results:** what happened when a recipe or a lesson was tried, with nothing that identifies a person.
 
-It is empty for now.
+So far it holds the evidence cards: 140 of them, in [`evidence`](evidence/README.md). They
+are a first draft. They were drafted by an AI research assistant and checked by a second
+pass that opened each source again, and a person has not yet read every card. The other
+kinds of item are still to come.
 
 ## Licence
 
@@ -26,8 +29,9 @@ CC BY 4.0.
 - Every item shows its author, its licence and a statement that it is the author's own work.
   If part of an item comes from someone else's openly licensed work, the item says which
   part, credits the source and names its licence.
-- An item will be published only after automatic checks and then a person's approval. The
-  checks are not built yet. Until they are, a person approves each item in its pull request.
+- An item is published only after automatic checks and then a person's approval. The
+  automatic checks (`npm test`) look at an item's format, never at whether it is true, so a
+  person approves each item in its pull request.
 - Nothing a person produces or reveals as a learner while being taught or tested: none of
   their work, recordings, video, names or scores, even with the name removed. A result
   gives figures for a whole group, such as the average score before and after, never one

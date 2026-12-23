@@ -1,0 +1,955 @@
+{
+  "strand": "app-efficacy-and-standards",
+  "title": "Do learning apps work, and the standards for saying so",
+  "author": "Kitchen Table Pedagogy",
+  "licence": "CC-BY-4.0",
+  "own_work": "The cards are the project's own writing. The quotations are the words of the sources named beside them and stay the property of their authors or publishers.",
+  "how_made": "Drafted by an AI research assistant from the sources listed, then checked by a second pass that opened each source again. Not yet read in full by a person. See README.md in this folder.",
+  "checked_on": "2026-12-23",
+  "cards": [
+    {
+      "id": "developer-commissioned-trials-report-bigger-effects",
+      "title": "Maker-funded trials report bigger effects",
+      "claim": "In an analysis of studies reviewed by the US What Works Clearinghouse, evaluations run or paid for by a programme's developer reported substantially larger average effects than independent evaluations, and the gap remained when studies of the same programme were compared. An earlier review of crime-reduction trials found the same pattern.",
+      "plain_english": "When the company that makes a programme pays for or runs the study, the results tend to look better than when outsiders test the same thing. Nobody has to cheat for this to happen: disappointing studies can simply stay in a drawer, and makers may also run their own programme more carefully than anyone else would. A maker's own evidence should therefore count for less than an independent test.",
+      "mechanisms": [
+        "independent-evaluation",
+        "selective-reporting"
+      ],
+      "origin_discipline": "education research methods (research on research), with an earlier parallel in criminology",
+      "applies_to": [
+        "school reading and maths programmes",
+        "edtech products",
+        "any app trial where the maker supplies the evidence"
+      ],
+      "effect_note": "The official one-page summary of the education study says developer-commissioned studies produced average effects 1.7 times those of independent studies of the same programme, after controlling for study and programme features (read in the summary PDF; the journal article's full text was not read). In criminology, Petrosino and Soydan say in their abstract that 12 of 50 earlier meta-analyses had tested the question and 11 of those found larger effects when the evaluator was involved in delivering the treatment, and that their own meta-analysis of 300 randomised field trials found the same. Cheung and Slavin (2016) found roughly doubled effects in published, small and experimenter-measured studies, which is a related but different comparison.",
+      "evidence_strength": "moderate",
+      "boundary_conditions": "The education finding is one analysis of one US database of school programmes with studies good enough to be reviewed by the Clearinghouse. It has not been tested on consumer apps, adult learning or home experiments. Both analyses are correlational and cannot prove why the gap exists. A text search of the Clearinghouse handbook (version 5.0) in this check found rules on whether the outcome test is independent of the developer, but none that grade a study by who paid for it.",
+      "criticisms": "The authors say the cause is not clear. They found some evidence that developers are more likely to leave disappointing findings unreleased. The criminology review names two rival explanations: a 'cynical' one (a stake in the result biases it) and a 'high fidelity' one (developers deliver their own programme more faithfully, so it really does work better in their hands). Neither has been ruled out, and if the second is true, an independent trial may understate what a well-supported programme can do. The education analysis and Cheung and Slavin's review come from the same research centre, so they are not fully independent confirmations of each other. A maker-funded study is not automatically wrong, and many small makers cannot get anyone else to fund a trial.",
+      "use_in_test_teach_test": "In an app trial: label every piece of evidence with who ran the study, who paid for it and who wrote the outcome test, and show maker evidence and independent evidence in separate columns. Platform-run trials should declare the outcome test and the success rule before Test 1 (the study's authors recommend this kind of advance registration) and publish every result, including nil results. Record how closely the maker supported delivery, so that 'worked with the maker's help' can be told apart from 'worked on its own'. In experiment design: where possible the person with a stake in the twist should not mark Test 2.",
+      "kitchen_table_experiment": "Pick a method or app you already believe in. Before starting, write down the one test you will use and what change would count as 'it worked', and give the note to a friend. Take Test 1, use the method for two weeks, take a parallel Test 2. Ask the friend to mark both papers without knowing which came first. Measure before and after: your own marks and the friend's blind marks, and the gap between the two sets.",
+      "cross_pollination": "Hypothesis: in sports coaching, a coach's own rating of an athlete's technique after the coach's own drill will show bigger gains than ratings by a second coach watching unlabelled before-and-after video.",
+      "sources": [
+        {
+          "authors": "Wolf, R. (Betsy); Morrison, J. R.; Inns, A.; Slavin, R. E.; Risman, K.",
+          "year": 2020,
+          "title": "Average Effect Sizes in Developer-Commissioned and Independent Evaluations",
+          "venue": "Journal of Research on Educational Effectiveness, 13(2), 428-447",
+          "url": "https://doi.org/10.1080/19345747.2020.1726537",
+          "doi": "10.1080/19345747.2020.1726537",
+          "kind": "meta-analysis",
+          "how_checked": "Checker re-fetched the OpenAlex record by DOI (title, year, journal, volume, issue, pages, abstract) and re-read the abstract on the Best Evidence Encyclopedia page. OpenAlex lists the first author as Betsy Wolf and the third as Amanda Jean Neitzel; the summary sheet and the journal citation give Rebecca Wolf and Amanda Inns. Full text not read.",
+          "quote": "program evaluations carried out or commissioned by developers produced average effect sizes that were substantially larger than those identified in evaluations conducted by independent parties",
+          "quote_url": "https://bestevidence.org/2021/02/07/methods-methodological-features-and-effect-sizes/"
+        },
+        {
+          "authors": "Wolf, R.; Morrison, J.; Inns, A.; Slavin, R.; Risman, K.",
+          "year": 2020,
+          "title": "Effect Sizes Larger in Developer-Commissioned Studies than in Independent Studies (one-page summary of the article)",
+          "venue": "Society for Research on Educational Effectiveness, JREE research summary",
+          "url": "https://sree.memberclicks.net/assets/JREE-BLOG/1%20pager%202020_09_01%20%28Wolf%20et%20al.%2C%202020%29.pdf",
+          "kind": "report",
+          "how_checked": "Checker downloaded the PDF and read it in full in this check. The 1.7 times figure, the 'same program' wording, the explanation about unreleased findings and the call for preregistration were all read here. The year is taken from the file name and the article it summarises.",
+          "quote": "we found some evidence that developers are more likely than independent researchers to “bury” disappointing findings",
+          "quote_url": "https://sree.memberclicks.net/assets/JREE-BLOG/1%20pager%202020_09_01%20%28Wolf%20et%20al.%2C%202020%29.pdf"
+        },
+        {
+          "authors": "Cheung, A. C. K.; Slavin, R. E.",
+          "year": 2016,
+          "title": "How Methodological Features Affect Effect Sizes in Education",
+          "venue": "Educational Researcher, 45(5), 283-292",
+          "url": "https://doi.org/10.3102/0013189X16656615",
+          "doi": "10.3102/0013189X16656615",
+          "kind": "meta-analysis",
+          "how_checked": "Checker re-fetched the OpenAlex record by DOI (title, authors, year, journal, volume, issue, pages) and read the abstract, rebuilt from OpenAlex's word index. Full text not read.",
+          "quote": "Effect sizes were roughly twice as large for published articles, small-scale trials, and experimenter-made measures, compared to unpublished documents, large-scale studies, and independent measures, respectively.",
+          "quote_url": "https://api.openalex.org/works/doi:10.3102/0013189X16656615"
+        },
+        {
+          "authors": "Petrosino, A.; Soydan, H.",
+          "year": 2005,
+          "title": "The impact of program developers as evaluators on criminal recidivism: Results from meta-analyses of experimental and quasi-experimental research",
+          "venue": "Journal of Experimental Criminology, 1(4), 435-450",
+          "url": "https://doi.org/10.1007/s11292-005-3540-8",
+          "doi": "10.1007/s11292-005-3540-8",
+          "kind": "meta-analysis",
+          "how_checked": "Added by the checker. OpenAlex record (title, authors, year, journal, volume, issue, pages) and the abstract on the publisher's page (link.springer.com) read in this check. Full text not read.",
+          "quote": "Eleven of these reported that effect size increased positively, sometimes substantially so, when evaluators were influential or involved in the treatment setting.",
+          "quote_url": "https://link.springer.com/article/10.1007/s11292-005-3540-8"
+        }
+      ]
+    },
+    {
+      "id": "small-studies-and-maker-made-tests-inflate-effects",
+      "title": "Small studies and home-made tests flatter results",
+      "claim": "Across 645 education studies drawn from 12 reviews, effect sizes were roughly twice as large in small trials, in published articles and on tests written by the experimenters as in large trials, unpublished reports and independent tests, and a later analysis found the gap between test types was not explained by study quality.",
+      "plain_english": "A test written by the person who did the teaching usually shows a bigger gain than an outside test of the same skill. Small studies and studies that got published also tend to show bigger gains than large or unpublished ones. A big number from a small home-made study is a reason to look again, not proof.",
+      "mechanisms": [
+        "independent-evaluation",
+        "baseline-measurement",
+        "selective-reporting"
+      ],
+      "origin_discipline": "education research methods and statistics",
+      "applies_to": [
+        "preschool, reading, maths and science programmes",
+        "special education research",
+        "any Test 2 written by the course author"
+      ],
+      "effect_note": "All figures were read in abstracts in this check. Cheung and Slavin (645 studies from 12 reviews) report effects 'roughly twice as large' for small, published and experimenter-measured studies. Slavin and Smith (185 studies of school maths programmes) found a significant negative link between sample size and effect size, with a bigger gap between small and large studies than between randomised and matched ones. Wolf and Harbatkin report larger effects on non-independent measures after controlling for study quality (no figure in the abstract). On publication status the two meta-reviews differ widely: Polanin and colleagues found published effects larger by 0.18 standard deviations (95% interval 0.10 to 0.25; 81 meta-analyses with usable data out of 383 reviewed), while Chow and Ekholm found a difference of 0.64 across 29 education and special education meta-analyses and noted that 58% of 222 meta-analyses made no test for publication bias. The 'strong' rating applies to the direction of these gaps, not to their size.",
+      "evidence_strength": "strong",
+      "boundary_conditions": "The direction is consistent; the size is not. A test close to the teaching measures exactly what was taught, which is often the point, so the gain is real but narrow. These findings come from school-based research and have not been tested on home experiments with a handful of learners. The US Clearinghouse has acted on the test-type finding: under handbook version 5.0, in outcome areas named in its review protocol, results on tests written by the developer, or written by the study's authors and not in wider use, cannot count as a study's main findings.",
+      "criticisms": "Tests close to the teaching may be more sensitive rather than biased: Wolf and Harbatkin conclude that the two kinds of test measure partly different things. The two publication-bias reviews disagree by a factor of more than three on size, so no single correction factor can be applied. The abstracts read here do not settle why small studies show larger effects: selective publication and closer supervision in small studies are both possible. Cheung and Slavin and Slavin and Smith share an author and a research centre; Polanin and colleagues and Chow and Ekholm are separate teams and agree on direction.",
+      "use_in_test_teach_test": "In Test 2 and the delayed retest: record for every test its distance from the teaching (same items, parallel items by the author, or an independent test) and report gains separately by distance; never compare an author-made gain with an independent-test gain. In an app trial: the app's own in-app score is never the outcome. In experiment design: show the number of learners beside every result, flag small numbers, and publish nil results automatically so the repository has no file drawer.",
+      "kitchen_table_experiment": "Teach 20 words or one maths procedure for a week. Before and after, take two tests: one you wrote from the exact material, and one from an outside source covering the same skill, such as a past paper. Measure the gain on each. Expect the home-made test to show the bigger gain; the outside test shows how far the learning travels.",
+      "cross_pollination": "Hypothesis: in sleep self-experiments, improvements measured by the tracker that comes with the product being tested will be larger than improvements on an independent sleep diary or a different device.",
+      "sources": [
+        {
+          "authors": "Cheung, A. C. K.; Slavin, R. E.",
+          "year": 2016,
+          "title": "How Methodological Features Affect Effect Sizes in Education",
+          "venue": "Educational Researcher, 45(5), 283-292",
+          "url": "https://doi.org/10.3102/0013189X16656615",
+          "doi": "10.3102/0013189X16656615",
+          "kind": "meta-analysis",
+          "how_checked": "Checker re-fetched the OpenAlex record by DOI and read the abstract (rebuilt from OpenAlex's word index); the 645 studies, 12 reviews and 'roughly twice' wording were read there. Full text not read.",
+          "quote": "Effect sizes were significantly higher in quasi-experiments than in randomized experiments.",
+          "quote_url": "https://api.openalex.org/works/doi:10.3102/0013189X16656615"
+        },
+        {
+          "authors": "Wolf, B.; Harbatkin, E.",
+          "year": 2022,
+          "title": "Making Sense of Effect Sizes: Systematic Differences in Intervention Effect Sizes by Outcome Measure Type",
+          "venue": "Journal of Research on Educational Effectiveness, 16(1), 134-161 (published online 2022)",
+          "url": "https://doi.org/10.1080/19345747.2022.2071364",
+          "doi": "10.1080/19345747.2022.2071364",
+          "kind": "meta-analysis",
+          "how_checked": "Checker re-fetched the OpenAlex record by DOI (title, authors, journal, volume, issue, pages; publication date given as August 2022) and read the abstract. Full text not read.",
+          "quote": "we find larger average effect sizes for non-independent measures than for independent measures",
+          "quote_url": "https://api.openalex.org/works/doi:10.1080/19345747.2022.2071364"
+        },
+        {
+          "authors": "Polanin, J. R.; Tanner-Smith, E. E.; Hennessy, E. A.",
+          "year": 2016,
+          "title": "Estimating the Difference Between Published and Unpublished Effect Sizes: A Meta-Review",
+          "venue": "Review of Educational Research, 86(1), 207-236",
+          "url": "https://doi.org/10.3102/0034654315582067",
+          "doi": "10.3102/0034654315582067",
+          "kind": "meta-analysis",
+          "how_checked": "Checker re-fetched the OpenAlex record by DOI and read the abstract; the 0.18 figure, its interval and the counts of 383 and 81 meta-analyses were read there. Full text not read.",
+          "quote": "published studies yielded larger effect sizes than those from unpublished studies",
+          "quote_url": "https://api.openalex.org/works/doi:10.3102/0034654315582067"
+        },
+        {
+          "authors": "Chow, J. C.; Ekholm, E.",
+          "year": 2018,
+          "title": "Do Published Studies Yield Larger Effect Sizes than Unpublished Studies in Education and Special Education? A Meta-review",
+          "venue": "Educational Psychology Review, 30(3), 727-744",
+          "url": "https://doi.org/10.1007/s10648-018-9437-7",
+          "doi": "10.1007/s10648-018-9437-7",
+          "kind": "meta-analysis",
+          "how_checked": "Checker confirmed the OpenAlex record by DOI and read the abstract on the publisher's page (link.springer.com) in this check, including the 222, 29, 58% and 0.64 figures. Full text not read.",
+          "quote": "published studies were associated with significantly larger effect sizes than unpublished studies",
+          "quote_url": "https://link.springer.com/article/10.1007/s10648-018-9437-7"
+        },
+        {
+          "authors": "Slavin, R. E.; Smith, D.",
+          "year": 2009,
+          "title": "The Relationship Between Sample Sizes and Effect Sizes in Systematic Reviews in Education",
+          "venue": "Educational Evaluation and Policy Analysis, 31(4), 500-506",
+          "url": "https://doi.org/10.3102/0162373709352369",
+          "doi": "10.3102/0162373709352369",
+          "kind": "meta-analysis",
+          "how_checked": "Added by the checker. OpenAlex record (title, authors, year, journal, volume, issue, pages) and abstract read in this check. Full text not read.",
+          "quote": "there was a significant negative correlation between sample size and effect size",
+          "quote_url": "https://api.openalex.org/works/doi:10.3102/0162373709352369"
+        },
+        {
+          "authors": "What Works Clearinghouse",
+          "year": 2022,
+          "title": "What Works Clearinghouse Procedures and Standards Handbook, Version 5.0 (WWC 2022008)",
+          "venue": "U.S. Department of Education, Institute of Education Sciences, National Center for Education Evaluation and Regional Assistance",
+          "url": "https://ies.ed.gov/ncee/wwc/Docs/referenceresources/Final_WWC-HandbookVer5.0-0-508.pdf",
+          "kind": "standard",
+          "how_checked": "Added to this card by the checker. Full PDF downloaded from ies.ed.gov in this check; the summary of changes in version 5.0 and the section 'Independence of outcome measure' were read.",
+          "quote": "Measures created by developers to accompany an intervention are always nonindependent when used to estimate the impact of the same developer’s interventions.",
+          "quote_url": "https://ies.ed.gov/ncee/wwc/Docs/referenceresources/Final_WWC-HandbookVer5.0-0-508.pdf"
+        }
+      ]
+    },
+    {
+      "id": "grade-study-security-separately-from-effect",
+      "title": "Grade a study's security apart from its result",
+      "claim": "Public evidence standards in education grade how far a study can be trusted on a separate scale from how big its result was. The EEF padlocks (design, the smallest effect the trial could detect, drop-out and other threats to validity) and the What Works Clearinghouse research ratings (design, drop-out, whether the groups started level, and the outcome measures) do this regardless of the result, while the US ESSA evidence tiers also require a statistically significant positive effect.",
+      "plain_english": "Two questions are easily mixed up: how big was the gain, and how much can the study be believed? The official rating schemes answer the second question on its own scale, looking at whether there was a fair comparison group, how many people took part or dropped out, and who wrote the test. A large gain from a weak study should be shown as exactly that.",
+      "mechanisms": [
+        "independent-evaluation",
+        "randomisation",
+        "baseline-measurement"
+      ],
+      "origin_discipline": "education policy and evaluation standards",
+      "applies_to": [
+        "school programme evaluations in the US and England",
+        "grant and purchasing decisions",
+        "rating experiments and app trials on a platform"
+      ],
+      "effect_note": "These are standards, not effects. Figures read in the documents in this check: under the US Department of Education's definitions, one route to 'strong' evidence is a single experimental study that meets Clearinghouse standards without reservations, shows at least one statistically significant positive effect and has a multi-site sample of at least 350; 'moderate' evidence carries the same sample rule. For quasi-experiments (studies whose comparison groups were not formed by chance) and compromised randomised trials the Clearinghouse accepts baseline differences of up to 0.05 standard deviations as they stand, requires statistical adjustment between 0.05 and 0.25, and does not accept larger differences. EEF padlocks run from 0 to 5 and rest on four criteria (design, the smallest effect the trial could detect, drop-out, and other threats to validity).",
+      "evidence_strength": "theoretical",
+      "boundary_conditions": "All three were built for school-scale trials with hundreds of pupils. A home experiment with five people scores near the bottom on every criterion, so the platform needs lower rungs of its own. The EEF document says its padlocks largely concern whether the result is sound inside the study, not whether it transfers to another setting, and that they are meant for trials whose main purpose is to measure impact, not for pilots or feasibility studies. The ESSA guidance is non-regulatory (the Department says it does not mandate or prescribe practices) and specific to the US; its lowest tier needs only a rationale based on research plus continuing evaluation.",
+      "criticisms": "By the statute's wording the top ESSA tier can rest on 'at least one' well-designed experimental study with a significant positive effect, so it says nothing about replication. The Clearinghouse research rating takes no account of sample size; size enters only through the separate evidence tier. The requirements table in the guidance covers outcomes, design, rating and sample size but not who funded the study, which Wolf and colleagues (2020) found to matter; the Clearinghouse handbook does now check whether the outcome test is independent of the developer. None of the standards was designed for small-number or single-learner evidence.",
+      "use_in_test_teach_test": "In experiment design and app trials: give every result a platform security rating shown beside the gain, built from the same ingredients: type of comparison (none, waiting list, coin toss), number of learners who took Test 1, share who dropped out before Test 2 and before the delayed retest, and how independent the test is. Use Test 1 scores to check that compared groups started level, using the Clearinghouse 0.05 and 0.25 thresholds as a guide. Never let the rating depend on whether the result was positive.",
+      "kitchen_table_experiment": "Take any before-and-after result you already have. Before looking at the size of the gain, answer four questions: Was there a comparison group, and was it chosen by coin toss? How many people started? How many dropped out before the second test? Who wrote and marked the test? Then repeat the experiment with one weakness fixed, for example adding a coin-toss comparison group, and measure whether the gain between Test 1 and Test 2 holds.",
+      "cross_pollination": "Hypothesis: giving fitness or sleep self-experiments a visible 0 to 5 security rating will lead people to report smaller but more repeatable improvements than unrated self-reports.",
+      "sources": [
+        {
+          "authors": "U.S. Department of Education",
+          "year": 2023,
+          "title": "Non-Regulatory Guidance: Using Evidence to Strengthen Education Investments (revised 28 September 2023; first issued 2016)",
+          "venue": "U.S. Department of Education, Office of Planning, Evaluation and Policy Development",
+          "url": "https://essa.chrr.ohio-state.edu/sites/default/files/images/level-4/2023-non-regulatory-guidance-evidence.pdf",
+          "kind": "standard",
+          "how_checked": "Checker downloaded the full PDF of the 2023 revision from a university-hosted copy and read the purpose statement, introduction, statute text, tier definitions and Table 1 in this check. The ed.gov copy returned 403 again. The document itself states that it revises guidance first issued in 2016.",
+          "quote": "Demonstrates a rationale means a key project component included in the project’s logic model is informed by research or evaluation findings that suggest the project component is likely to improve relevant outcomes.",
+          "quote_url": "https://essa.chrr.ohio-state.edu/sites/default/files/images/level-4/2023-non-regulatory-guidance-evidence.pdf"
+        },
+        {
+          "authors": "What Works Clearinghouse",
+          "year": 2022,
+          "title": "What Works Clearinghouse Procedures and Standards Handbook, Version 5.0 (WWC 2022008)",
+          "venue": "U.S. Department of Education, Institute of Education Sciences, National Center for Education Evaluation and Regional Assistance",
+          "url": "https://ies.ed.gov/ncee/wwc/Docs/referenceresources/Final_WWC-HandbookVer5.0-0-508.pdf",
+          "kind": "standard",
+          "how_checked": "Checker downloaded the full PDF from ies.ed.gov and searched it in this check; the title page (August 2022), the sections on research ratings and effectiveness ratings, baseline equivalence and outcome measure standards were read.",
+          "quote": "Overalignment occurs when the outcome measure provides an unfair advantage to one group or condition over another.",
+          "quote_url": "https://ies.ed.gov/ncee/wwc/Docs/referenceresources/Final_WWC-HandbookVer5.0-0-508.pdf"
+        },
+        {
+          "authors": "Education Endowment Foundation",
+          "year": 2019,
+          "title": "Classification of the security of findings from EEF evaluations, Version 2.0 (July 2019)",
+          "venue": "Education Endowment Foundation (peer review process guidance)",
+          "url": "https://educationendowmentfoundation.org.uk/projects-and-evaluation/evaluation/evaluation-guidance-and-resources/peer-review-process",
+          "kind": "standard",
+          "how_checked": "Checker opened the EEF peer review process page, followed its link to the PDF and read the purpose, what is new, process and the four criteria in this check.",
+          "quote": "The ratings take no account of whether the intervention itself was successful in achieving an impact.",
+          "quote_url": "https://d2tic4wvo1iusb.cloudfront.net/production/documents/evaluation/peer-review-process/Classifying_the_security_of_EEF_findings_2019.pdf?v=1797946610"
+        }
+      ]
+    },
+    {
+      "id": "evidence-proportionate-to-claim-and-risk",
+      "title": "Match the evidence demanded to claim and risk",
+      "claim": "Frameworks for digital products outside the school-trial tradition scale the evidence required to what the product claims and the risk it carries. At least one prominent US edtech certification scheme judges applications only on the evidence the maker submits, so its mark shows that evidence of a stated kind was handed in and reviewed, not that the product has been independently tested.",
+      "plain_english": "Not every product needs a large trial. A diary app that makes a small claim needs less proof than a product that says it treats a problem or guarantees a grade. A badge on an edtech product usually means the maker handed in evidence that met a checklist, not that an outsider tested it.",
+      "mechanisms": [
+        "independent-evaluation",
+        "proportionate-evidence"
+      ],
+      "origin_discipline": "health technology assessment and edtech evaluation",
+      "applies_to": [
+        "digital health technologies in the NHS and social care",
+        "edtech start-ups",
+        "edtech purchasing by schools"
+      ],
+      "effect_note": "Frameworks, not effects. NICE sorts digital health technologies into tiers A, B and C by potential risk and sets 21 standards in 5 groups; the standard asking for evidence of effectiveness for claimed benefits applies only to tier C, while real-world evidence that claimed benefits are realised applies to all tiers. Digital Promise says its certifications are judged solely on submitted evidence and expire after two years; its 'ESSA Tier 3' mark asks for a well-designed quantitative study and its 'ESSA Tier 4' mark for a qualitative study by the product team. A 2025 consensus paper proposes fifteen indicators under five headings (efficacy, effectiveness, ethics, equity, environment). A news report of a company's survey says that of the 100 most-used edtech products in US schools in the first half of 2022-23, 26 had published research matched to an ESSA tier and 17 of those 26 sat at the lowest tier (read in the news article; the survey itself was not read). No study found in this check tests whether certified products teach better than uncertified ones.",
+      "evidence_strength": "theoretical",
+      "boundary_conditions": "The NICE framework was written for health and care, not education. EDUCATE was a London programme for start-ups. Certification schemes are young and are described here mainly from their organisers' own pages; only one scheme's page was read, and the international scheme's own site was not read in this check. The usage figures come from journalism about a company report.",
+      "criticisms": "This is the strand's main disagreement. The pragmatic side (EDUCATE) argues that impact trials of early-stage products are hard because the product changes faster than the trial. The strict side (Slavin and colleagues) shows that weaker and maker-supplied evidence inflates results. A mark that certifies a logic model (a diagram of how the product is supposed to lead to learning) can be mistaken by buyers for proof that the product works: two researchers writing in 2024 called the lowest ESSA tier 'too permissive' because nobody checks the quality of the logic. The 2025 consensus indicators were agreed in consultation with representatives of the edtech industry and investors, who have a stake in what counts as evidence. No independent evaluation of any certification scheme was found in this check.",
+      "use_in_test_teach_test": "In an app trial: publish a ladder and place each app on it. Rung 0, the claim stated in testable words. Rung 1, a rationale linked to evidence cards. Rung 2, Test 1 and Test 2 data from one group. Rung 3, a comparison with a waiting-list group. Rung 4, an independent randomised trial with a delayed retest. Ask for higher rungs for bigger claims and for riskier settings such as children, sleep or health. Say on every badge which rung it stands for and who supplied the evidence. Make ratings expire and re-test when the app changes substantially.",
+      "kitchen_table_experiment": "List three claims a learning app or course makes on its sales page. For each, write what evidence would be in proportion: a small claim ('practise verbs daily') needs little, a big claim ('fluent in three months') needs a controlled test. Check what the maker actually offers and score the gap. Then test the smallest claim yourself: Test 1, two weeks of use, parallel Test 2.",
+      "cross_pollination": "Hypothesis: sorting sleep and wellbeing apps as NICE does, so that apps claiming to treat a problem must show controlled evidence while simple diary apps need only show safe data handling and real use, will sort marketing claims more fairly than one rule for all, and the same split will work for learning apps.",
+      "sources": [
+        {
+          "authors": "National Institute for Health and Care Excellence (NICE)",
+          "year": 2022,
+          "title": "Evidence standards framework for digital health technologies (ECD7)",
+          "venue": "NICE corporate document; published 10 December 2018, last updated 9 August 2022",
+          "url": "https://www.nice.org.uk/corporate/ecd7/chapter/section-b-classification-of-digital-health-technologies",
+          "kind": "standard",
+          "how_checked": "Checker fetched Section B (classification) and Section C (evidence standards tables) from nice.org.uk and read them in this check, including the dates, the 21 standards in 5 groups and which tiers standards 14 and 15 apply to.",
+          "quote": "The evidence level needed for each tier is proportionate to the potential risk to service users from the DHTs in that tier.",
+          "quote_url": "https://www.nice.org.uk/corporate/ecd7/chapter/section-b-classification-of-digital-health-technologies"
+        },
+        {
+          "authors": "Cukurova, M.; Luckin, R.; Clark-Wilson, A.",
+          "year": 2018,
+          "title": "Creating the golden triangle of evidence-informed education technology with EDUCATE",
+          "venue": "British Journal of Educational Technology, 50(2), 490-504 (published online 26 December 2018)",
+          "url": "https://doi.org/10.1111/bjet.12727",
+          "doi": "10.1111/bjet.12727",
+          "kind": "report",
+          "how_checked": "Checker re-fetched the OpenAlex record by DOI (title, authors, journal, volume, issue, pages, online date) and read the abstract. The year given is the online publication year; volume 50 is the 2019 volume. Full text not read.",
+          "quote": "conducting impact evaluations of technology in education is challenging, particularly for early stage technologies, as rapid cycles of innovation and change are part of their essence",
+          "quote_url": "https://api.openalex.org/works/doi:10.1111/bjet.12727"
+        },
+        {
+          "authors": "Digital Promise",
+          "year": 2026,
+          "title": "Product Certifications (programme page)",
+          "venue": "Digital Promise website",
+          "url": "https://digitalpromise.org/programs/product-certifications/",
+          "kind": "standard",
+          "how_checked": "Checker fetched the programme page and read it in this check (undated page, read December 2026); the descriptions of the Tier 3 and Tier 4 certifications, the 'based solely on submitted evidence' statement and the two-year expiry were read here. A separate page for the Tier 4 certification returned 404.",
+          "quote": "Product Certifications expire after two years. To retain certification status, earners must reapply.",
+          "quote_url": "https://digitalpromise.org/programs/product-certifications/"
+        },
+        {
+          "authors": "Kucirkova, N. I.; Schewe, O.; Campbell, J. A.; Cermakova, A. L.; Pitchford, N. J.",
+          "year": 2025,
+          "title": "Developing evidence indicators for evaluating K12 EdTech: towards a consensus on educational impact",
+          "venue": "Humanities and Social Sciences Communications, 12, article 947",
+          "url": "https://doi.org/10.1057/s41599-025-05330-9",
+          "doi": "10.1057/s41599-025-05330-9",
+          "kind": "review",
+          "how_checked": "Checker re-fetched the OpenAlex record by DOI (title, authors, year, journal, volume, article number) and read the abstract, which says the consultation was with representatives of the edtech industry and investment. Full text not read.",
+          "quote": "fifteen impact indicators identified through an extensive literature review and a participatory Delphi study",
+          "quote_url": "https://api.openalex.org/works/doi:10.1057/s41599-025-05330-9"
+        },
+        {
+          "authors": "Kucirkova, N.; Levine, M.",
+          "year": 2024,
+          "title": "OPINION: Schools need more ways of knowing if AI and ed tech tools are working",
+          "venue": "The Hechinger Report, 23 September 2024 (opinion article)",
+          "url": "https://hechingerreport.org/opinion-schools-need-more-ways-of-knowing-if-ai-and-ed-tech-tools-are-working/",
+          "kind": "report",
+          "how_checked": "Added by the checker. Article fetched and read in this check (opinion journalism by two researchers, one of whom is the first author of the 2025 indicators paper).",
+          "quote": "is too permissive, as it only demands that companies have shown some kind of logic behind their solutions (without checking the quality of the logic)",
+          "quote_url": "https://hechingerreport.org/opinion-schools-need-more-ways-of-knowing-if-ai-and-ed-tech-tools-are-working/"
+        },
+        {
+          "authors": "Tate Sullivan, E.",
+          "year": 2023,
+          "title": "Why It's 'Imperative' That Edtech Providers Prove Their Products Work",
+          "venue": "EdSurge, 2 May 2023 (news report on a company survey)",
+          "url": "https://www.edsurge.com/news/2023-05-02-why-it-s-imperative-that-edtech-providers-prove-their-products-work",
+          "kind": "report",
+          "how_checked": "Added by the checker. Article fetched and read in this check (journalism reporting a survey by an edtech management company; the survey itself was not read). The counts of 100, 26 and 17 products were read here.",
+          "quote": "just 26 have published research aligned to one of the four tiers of evidence in the federal Every Student Succeeds Act (ESSA)",
+          "quote_url": "https://www.edsurge.com/news/2023-05-02-why-it-s-imperative-that-edtech-providers-prove-their-products-work"
+        }
+      ]
+    },
+    {
+      "id": "devices-alone-do-not-raise-attainment-targeted-software-can",
+      "title": "Devices alone do not raise attainment; targeted software can",
+      "claim": "A review of more than 100 randomised and regression-discontinuity studies in developed countries (the second kind compares people who fall just either side of a cut-off) found that giving learners devices generally did not improve learning, that computer-assisted learning software was promising especially in maths, that low-cost reminders by text message gave modest gains, and that online-only courses generally did worse than in-person ones.",
+      "plain_english": "Handing out laptops or tablets does not by itself make people learn more. What helps is specific software that gives practice at the learner's level, used in class or as required homework, and even then the average gain is small. Online-only courses tend to do worse than face-to-face ones, while mixed courses do about as well. In one school trial, a chatbot that simply answered questions made practice scores look better but left pupils worse off when they were tested alone.",
+      "mechanisms": [
+        "independent-evaluation",
+        "feedback",
+        "scaffolding-fading"
+      ],
+      "origin_discipline": "economics of education",
+      "applies_to": [
+        "school maths software",
+        "text-message reminders to students and parents",
+        "online and blended college courses",
+        "device hand-out schemes",
+        "chatbot tutors used during practice"
+      ],
+      "effect_note": "For the review, direction only: no effect sizes were read. The count of 'more than 100 experimental studies' comes from a co-author's summary of the 2017 working-paper version. For maths software, the Best Evidence Encyclopedia summary of Cheung and Slavin's meta-analysis (74 studies, 56,886 pupils) gives an overall effect of +0.16 standard deviations, with +0.19 for supplementary practice software, +0.09 for computer-managed learning and +0.06 for whole-course models; these figures were read on that summary page, which cites both the 2011 technical report and the 2013 article, and the journal article itself was not read. For chatbots, Bastani and colleagues ran a preregistered randomised trial (the analysis plan was filed in advance) with nearly 1,000 pupils in about fifty classes at one high school in Turkey: access to a plain GPT-4 chat raised practice grades by 48% and a version with safeguards by 127%, but on the later test without access the plain-chat group scored 17% lower than pupils who never had access, and the safeguards largely removed that harm (abstract and open-access full text read).",
+      "evidence_strength": "moderate",
+      "boundary_conditions": "Developed countries, schools and colleges. The summary read here describes the 2017 working paper, not the final 2020 article, whose full text could not be opened. The review predates chatbots built on large language models; the one chatbot trial read here covers four 90-minute sessions in a single school. The summary says software worked best as an in-class tool or as required homework, so results may not hold for optional use at home.",
+      "criticisms": "Reich's book argues that technologies built for large-scale learning 'have never lived up to the hype' and that improvement comes from slow institutional change, not a single product. Averages across products hide wide variation, and many of the trials were of one product in one setting. The Best Evidence summary itself notes that large randomised studies found near-zero effects of practice software on maths, so the small positive average sits alongside nil results from some of the biggest trials. The chatbot trial shows a further trap: scores earned while the tool is switched on can rise while unaided performance falls.",
+      "use_in_test_teach_test": "In an app trial: start from 'not yet shown' for every app. Test one piece of software on one skill, with the app as the Teach step and the platform's own Test 1, Test 2 and delayed retest around it. Test 2 and the retest must be taken without the app or any AI helper, because performance with the tool switched on is not evidence of learning. Record minutes of use, because an app nobody opens cannot work. Compare with ordinary teaching of the same length, not with doing nothing.",
+      "kitchen_table_experiment": "For two weeks, two matched learners (or two matched topics for one learner) work on the same maths skill for the same number of minutes: one with a practice app, one with a paper worksheet. Give the same Test 1 before, a parallel Test 2 after, and a retest two weeks later, all on paper with no app or chatbot to hand. Measure the gain per minute for each.",
+      "cross_pollination": "Hypothesis: as with handing out laptops, handing people a sleep tracker without one specific behaviour to change will not improve sleep, whereas a tracker tied to a single targeted routine with reminders will.",
+      "sources": [
+        {
+          "authors": "Escueta, M.; Nickow, A. J.; Oreopoulos, P.; Quan, V.",
+          "year": 2020,
+          "title": "Upgrading Education with Technology: Insights from Experimental Research",
+          "venue": "Journal of Economic Literature, 58(4), 897-996",
+          "url": "https://doi.org/10.1257/jel.20191507",
+          "doi": "10.1257/jel.20191507",
+          "kind": "review",
+          "how_checked": "Checker re-fetched the OpenAlex record by DOI (title, authors, year, journal, volume, issue, pages) and read the abstract. The publisher PDF returned 403 again, so the full text was not read.",
+          "quote": "we examine randomized controlled trials and regression discontinuity studies across the following categories of education technology",
+          "quote_url": "https://api.openalex.org/works/doi:10.1257/jel.20191507"
+        },
+        {
+          "authors": "Escueta, M.; Quan, V.; Nickow, A. J.; Oreopoulos, P.",
+          "year": 2017,
+          "title": "Education Technology: An Evidence-Based Review",
+          "venue": "NBER Working Paper 23744, National Bureau of Economic Research, August 2017",
+          "url": "https://www.nber.org/papers/w23744",
+          "doi": "10.3386/w23744",
+          "kind": "review",
+          "how_checked": "Added by the checker. The working-paper page on nber.org was fetched and its title, authors, number, date, DOI and abstract read in this check. This is the version the J-PAL summary describes. Full text not read.",
+          "quote": "While this review focuses on literature from developed countries, it also draws upon extensive research from developing countries.",
+          "quote_url": "https://www.nber.org/papers/w23744"
+        },
+        {
+          "authors": "Quan, V.",
+          "year": 2017,
+          "title": "Exploring the promise of education technology",
+          "venue": "J-PAL blog, 5 September 2017 (summary of the working-paper version of the review by one of its authors)",
+          "url": "https://www.povertyactionlab.org/blog/9-5-17/exploring-promise-education-technology",
+          "kind": "report",
+          "how_checked": "Checker fetched the page and read it in full in this check (the address given by the first researcher redirects here); findings on devices, computer-assisted learning, text-message nudges and online courses, and the 'more than 100 experimental studies' count, were read here.",
+          "quote": "impact evaluations found that simply providing devices to students generally did not improve learning outcomes",
+          "quote_url": "https://www.povertyactionlab.org/blog/9-5-17/exploring-promise-education-technology"
+        },
+        {
+          "authors": "Reich, J.",
+          "year": 2020,
+          "title": "Failure to Disrupt: Why Technology Alone Can't Transform Education",
+          "venue": "Harvard University Press",
+          "url": "https://doi.org/10.4159/9780674249684",
+          "doi": "10.4159/9780674249684",
+          "kind": "book",
+          "how_checked": "Checker confirmed that the DOI resolves (Crossref lists the book under Harvard University Press with a second copy on JSTOR) and read the OpenAlex record (title, author, year, publisher's description). The book itself was not read; the quotation is from the publisher's description.",
+          "quote": "technologies designed for large-scale learning have never lived up to the hype",
+          "quote_url": "https://api.openalex.org/works/doi:10.4159/9780674249684"
+        },
+        {
+          "authors": "Cheung, A. C. K.; Slavin, R. E.",
+          "year": 2013,
+          "title": "The effectiveness of educational technology applications for enhancing mathematics achievement in K-12 classrooms: A meta-analysis",
+          "venue": "Educational Research Review, 9, 88-113",
+          "url": "https://doi.org/10.1016/j.edurev.2013.01.001",
+          "doi": "10.1016/j.edurev.2013.01.001",
+          "kind": "meta-analysis",
+          "how_checked": "Checker confirmed title, authors, year, journal, volume and pages in OpenAlex. No abstract was available there and the publisher page was not reachable, so the findings and figures were read on the Best Evidence Encyclopedia summary page, which is run by the authors' own research centre and cites both the 2011 technical report and this article.",
+          "quote": "educational technology applications produce a positive but small effect (ES=+0.16) on mathematics achievement",
+          "quote_url": "https://bestevidence.org/2021/02/07/mathematics-effectiveness-of-technology/"
+        },
+        {
+          "authors": "Bastani, H.; Bastani, O.; Sungu, A.; Ge, H.; Kabakcı, Ö.; Mariman, R.",
+          "year": 2025,
+          "title": "Generative AI without guardrails can harm learning: Evidence from high school mathematics",
+          "venue": "Proceedings of the National Academy of Sciences, 122(26), e2422633122",
+          "url": "https://doi.org/10.1073/pnas.2422633122",
+          "doi": "10.1073/pnas.2422633122",
+          "kind": "randomised-trial",
+          "how_checked": "Added by the checker. OpenAlex record (title, authors, year, journal, volume, issue, article number) and abstract read; the open-access full text was fetched from Europe PMC (PMC12232635) and the design passages read (preregistered randomised trial, classrooms assigned to three arms, one high school in Turkey, about fifty classes, four 90-minute sessions).",
+          "quote": "when access is subsequently taken away, students actually perform worse than those who never had access",
+          "quote_url": "https://api.openalex.org/works/doi:10.1073/pnas.2422633122"
+        }
+      ]
+    },
+    {
+      "id": "language-app-evidence-mostly-uncontrolled",
+      "title": "Language-app evidence is mostly uncontrolled",
+      "claim": "Published studies of commercial language-learning apps generally find that learners who keep using an app improve on tests of reading, listening, vocabulary and grammar, but most follow a single group with no comparison group, several (including the one classroom comparison read here) have the app company as author, commissioner or funder, many learners drop out, and speaking and writing are measured less often.",
+      "plain_english": "People who stick with a language app for weeks usually do get better at reading, listening and vocabulary. But most studies only look at the people who kept going and do not compare them fairly with anyone else. Many are written with, or paid for by, the company that sells the app, so treat headline claims with care.",
+      "mechanisms": [
+        "independent-evaluation",
+        "baseline-measurement",
+        "retrieval"
+      ],
+      "origin_discipline": "second language acquisition and computer-assisted language learning",
+      "applies_to": [
+        "adult beginners using commercial language apps",
+        "Spanish, French and English courses",
+        "mobile language learning projects in schools and universities"
+      ],
+      "effect_note": "Figures read in this check, in abstracts unless stated. Jiang and colleagues: 225 adults who had completed beginner app courses reached Intermediate Low in reading and Novice High in listening on the ACTFL scale (a US scale of language proficiency); no other skills were assessed; four of the five authors worked for the app company. Loewen, Isbell and Sporn: 54 learners over 12 weeks at about 10 minutes a day improved in grammar, vocabulary and oral ability, with study time the strongest predictor; one author worked for the app company. Gonzalez-Fernandez and de la Vina (full text read): 337 learners who completed both tests over 16 weeks (221 app, 116 classroom); app learners did better than classroom learners on general proficiency and receptive vocabulary, classroom learners improved more in listening, and productive vocabulary gains were similar. In that study 544 people took the first test and 207 dropped out, which works out at about 38% of each group; learners had chosen their own mode of study; app learners agreed to study 30 minutes a day and were paid 100 euros on completion; and the study was paid for by a grant from the app company. Burston: of 291 mobile language learning studies, 35 met minimal conditions of length and size, 19 were judged reliable, 15 of those were positive and 4 (all on vocabulary) found no difference.",
+      "evidence_strength": "contested",
+      "boundary_conditions": "Mostly adult beginners, short periods and volunteers. Studies of people who completed a course say nothing about the many who stop. The 2025 classroom comparison was not randomised: its authors call it a natural experiment with self-selected groups, analysed only people who finished, and note that classroom learners had paid non-refundable fees while app learners were paid to finish. The app learners in it had already been using the app before the study began.",
+      "criticisms": "Selection by persistence is the central weakness. Nielson (2011), studying two commercial self-study packages used by volunteers in US government workplaces, reported severe participant attrition as its most striking finding and concluded that more resource-intensive training was more likely to be effective. Loewen and colleagues (2019), in a university-based study of nine learners, describe the favourable 2012 report on one app as commissioned research and note that the limited independent research had reported problems with persistence, motivation and efficacy. The one study read here that found app learners ahead of classroom learners was funded by the app company, although its authors state that they planned, designed and ran it independently. So neither 'apps work as well as classes' nor 'apps do not work' is established by independent controlled evidence.",
+      "use_in_test_teach_test": "In an app trial of a language app: the platform gives an independent Test 1 that includes a speaking or writing sample marked against the error taxonomy, the learner uses the app as the Teach step with minutes logged, then a parallel Test 2 and a delayed retest. Count everyone who started, report the share who stopped as a headline result, use a waiting-list comparison, and report each skill separately so that gains in recognition are not read as gains in speaking. Show who paid for each earlier study beside its result.",
+      "kitchen_table_experiment": "Before starting a language app, record yourself speaking for two minutes on a set topic and take a free placement test. Log your minutes each day for six weeks. Then repeat both with a parallel topic. Ask a teacher or fluent friend to compare the two recordings without knowing which came first. Measure before and after: placement score, the friend's blind judgement, total minutes, and the day you stopped if you did.",
+      "cross_pollination": "Hypothesis: for maths practice apps, as for language apps, gains will appear on recognition items such as multiple choice well before they appear in produced work such as written solutions, so a trial that tests only recognition will overstate what the app teaches.",
+      "sources": [
+        {
+          "authors": "Jiang, X.; Rollinson, J.; Plonsky, L.; Gustafson, E.; Pajak, B.",
+          "year": 2021,
+          "title": "Evaluating the reading and listening outcomes of beginning-level Duolingo courses",
+          "venue": "Foreign Language Annals, 54(4), 974-1002",
+          "url": "https://doi.org/10.1111/flan.12600",
+          "doi": "10.1111/flan.12600",
+          "kind": "observational",
+          "how_checked": "Checker re-fetched the OpenAlex record by DOI (title, authors, year, journal, volume, issue, pages) and read the abstract and author affiliations (four authors listed at the app company, one at a university). Full text not read.",
+          "quote": "The Duolingo learners reached Intermediate Low in reading and Novice High in listening. No other skills were assessed.",
+          "quote_url": "https://api.openalex.org/works/doi:10.1111/flan.12600"
+        },
+        {
+          "authors": "Loewen, S.; Isbell, D. R.; Sporn, Z.",
+          "year": 2020,
+          "title": "The effectiveness of app-based language instruction for developing receptive linguistic knowledge and oral communicative ability",
+          "venue": "Foreign Language Annals, 53(2), 209-233",
+          "url": "https://doi.org/10.1111/flan.12454",
+          "doi": "10.1111/flan.12454",
+          "kind": "observational",
+          "how_checked": "Checker re-fetched the OpenAlex record by DOI and read the abstract; the affiliation text OpenAlex holds for the third author names the app company in Berlin. Who funded the study was not checked. Full text not read.",
+          "quote": "The amount of Babbel study time was the strongest predictor for all three measures",
+          "quote_url": "https://api.openalex.org/works/doi:10.1111/flan.12454"
+        },
+        {
+          "authors": "González-Fernández, B.; de la Viña, I.",
+          "year": 2025,
+          "title": "The effectiveness of app-based and classroom-based instruction on L2 learning and motivation",
+          "venue": "Language Learning & Technology, 29(1), 1-18",
+          "url": "https://doi.org/10.64152/10125/73656",
+          "doi": "10.64152/10125/73656",
+          "kind": "quasi-experiment",
+          "how_checked": "Checker re-fetched the OpenAlex record by DOI and read the abstract, then downloaded the published version from the White Rose university repository and read the participants section, the discussion of limits and the acknowledgements in this check. The funding statement, the self-selected groups, the drop-out counts and the payments were read there. A university news page also says the lead author won a grant from the app company in 2022.",
+          "quote": "This project was funded by a Duolingo Efficacy Study grant, but was planned, designed and conducted independently by the authors.",
+          "quote_url": "https://eprints.whiterose.ac.uk/id/eprint/234521/1/29_01_10125-73656.pdf"
+        },
+        {
+          "authors": "Burston, J.",
+          "year": 2014,
+          "title": "Twenty years of MALL project implementation: A meta-analysis of learning outcomes",
+          "venue": "ReCALL, 27(1), 4-20 (published online March 2014)",
+          "url": "https://doi.org/10.1017/S0958344014000159",
+          "doi": "10.1017/S0958344014000159",
+          "kind": "meta-analysis",
+          "how_checked": "Checker re-fetched the OpenAlex record by DOI (title, author, journal, volume, issue, pages; online date March 2014) and read the abstract. Full text not read.",
+          "quote": "Of the 291 distinct studies examined in this review only 35 meet minimal conditions of duration and sample size, i.e., ten experimental subjects over a period of at least a month.",
+          "quote_url": "https://api.openalex.org/works/doi:10.1017/S0958344014000159"
+        },
+        {
+          "authors": "Loewen, S.; Crowther, D.; Isbell, D. R.; Kim, K. M.; Maloney, J.; Miller, Z. F.; Rawal, H.",
+          "year": 2019,
+          "title": "Mobile-assisted language learning: A Duolingo case study",
+          "venue": "ReCALL, 31(3), 293-311",
+          "url": "https://doi.org/10.1017/S0958344019000065",
+          "doi": "10.1017/S0958344019000065",
+          "kind": "observational",
+          "how_checked": "Added as a source by the checker (the first researcher cited it only in the criticisms). OpenAlex record (title, authors, year, journal, volume, issue, pages) and abstract read in this check; all listed affiliations are universities or a military academy. Full text not read.",
+          "quote": "limited independent research has reported issues related to learner persistence, motivation, and program efficacy",
+          "quote_url": "https://api.openalex.org/works/doi:10.1017/S0958344019000065"
+        },
+        {
+          "authors": "Nielson, K. B.",
+          "year": 2011,
+          "title": "Self-study with language learning software in the workplace: What happens?",
+          "venue": "Language Learning & Technology, 15(3), 110-129",
+          "url": "https://doi.org/10.64152/10125/44265",
+          "doi": "10.64152/10125/44265",
+          "kind": "observational",
+          "how_checked": "Added by the checker. OpenAlex record (title, author, year, journal, volume, issue, pages, DOI) and abstract read in this check. Full text not read.",
+          "quote": "The most striking finding was severe participant attrition, which was likely due to a variety of technological problems as well as the lack of sufficient support for autonomous learning in the workplace.",
+          "quote_url": "https://api.openalex.org/works/doi:10.64152/10125/44265"
+        }
+      ]
+    },
+    {
+      "id": "rapid-cycle-pilots-guide-local-decisions",
+      "title": "Rapid-cycle pilots guide local decisions, not proof",
+      "claim": "Short, low-cost pilots of an edtech product, as supported by the US Department of Education's free Rapid Cycle Evaluation Coach built with Mathematica and SRI International, can help a school decide whether to keep a tool, but reported pilots were limited by missing vendor data, reluctance to randomise and results that were hard to compare from one site to another.",
+      "plain_english": "A school does not need a three-year study to decide whether to keep an app. A quick, planned trial over a few weeks with a clear question can be enough for that local choice. It is not enough to tell everyone else that the app works.",
+      "mechanisms": [
+        "baseline-measurement",
+        "debrief-review",
+        "independent-evaluation"
+      ],
+      "origin_discipline": "programme evaluation and education policy",
+      "applies_to": [
+        "school district edtech purchasing",
+        "short classroom pilots of maths and literacy products"
+      ],
+      "effect_note": "No pooled effect exists. The evidence is descriptive: two news reports on the tool (announced November 2016, reported on again in January 2017) and a July 2016 case-study report of pilots of five products in three school districts in 2015 to 2016, involving over 700 students and 30 teachers. In two of those pilots no learning data were available from the product, so the researchers relied mostly on interviews and classroom observation.",
+      "evidence_strength": "emerging",
+      "boundary_conditions": "US school districts only. The tool's own project pages refused automated access again in this check, so its present availability and methods were not confirmed; search results that could not be opened indicate the contractor now calls it the Evidence to Insights Coach. Nothing read here tests rapid-cycle pilots against slower trials of the same product.",
+      "criticisms": "The Hechinger report says the tool 'will not provide the same results as working closely with a traditional researcher'. Quick pilots are small and short, the conditions under which Cheung and Slavin found inflated effects. The EdWeek report says schools had reservations about randomising because some pupils in a comparison group would go without the tool, which removes the strongest design. It also says districts could choose whether to publish their results and that people were apprehensive about posting them, so the pilots that become public may be the flattering ones. The case-study authors found their five products too varied to compare across sites.",
+      "use_in_test_teach_test": "In experiment design and app trials: offer a rapid-cycle template with one outcome, one comparison, four to eight weeks and a decision rule written in advance (keep, change or drop). The platform supplies Test 1 and Test 2 so the vendor's data are not needed. Label the result 'local decision' and not 'efficacy', publish every pilot whatever it finds, and let repeated rapid cycles of the same recipe with the same tests add up in the shared repository.",
+      "kitchen_table_experiment": "Choose one tool your class or family already uses. Write the decision rule first, for example 'keep it if the average score rises by at least two more marks than in the weeks without it'. Run four weeks with the tool and four without (or half the class each), using the same kind of short test at the start and end of each block. Decide by the rule you wrote, not by how it felt.",
+      "cross_pollination": "Hypothesis: a sports club running the same four-week keep-or-drop cycle on a new warm-up routine, with one agreed measure such as sprint time, would drop more routines than it does when deciding by the coach's impression.",
+      "sources": [
+        {
+          "authors": "Molnar, M.",
+          "year": 2017,
+          "title": "Schools Can Evaluate Their Own Ed-Tech With 'Rapid Cycle' Coaching Tool",
+          "venue": "EdWeek Market Brief, 26 January 2017",
+          "url": "https://marketbrief.edweek.org/product-development/schools-can-evaluate-their-own-ed-tech-with-rapid-cycle-coaching-tool/2017/01",
+          "kind": "report",
+          "how_checked": "Checker fetched and read the article in this check (journalism, quoting staff of Mathematica and SRI International). The address given by the first researcher redirects to this one.",
+          "quote": "While creating randomized trials is the best way to learn with confidence about a product’s effectiveness, the researchers said that schools had reservations about using this method.",
+          "quote_url": "https://marketbrief.edweek.org/product-development/schools-can-evaluate-their-own-ed-tech-with-rapid-cycle-coaching-tool/2017/01"
+        },
+        {
+          "authors": "Dobo, N.",
+          "year": 2016,
+          "title": "The U.S. Department of Education offers a new tool to help schools measure ed tech results",
+          "venue": "The Hechinger Report, 2 November 2016",
+          "url": "https://hechingerreport.org/u-s-department-education-offers-new-tool-help-schools-measure-ed-tech-results/",
+          "kind": "report",
+          "how_checked": "Checker fetched and read the article in this check (journalism). The department's and the contractor's own pages returned 403.",
+          "quote": "The tool will not provide the same results as working closely with a traditional researcher, but it will allow schools to measure if technology is helping them meet whatever goal school leaders have set for themselves.",
+          "quote_url": "https://hechingerreport.org/u-s-department-education-offers-new-tool-help-schools-measure-ed-tech-results/"
+        },
+        {
+          "authors": "Gadgil, S.; Louw, M.",
+          "year": 2016,
+          "title": "Rapid Cycle Pilots: Improving Ed-Tech Products through Feedback. Case Study Reports",
+          "venue": "Report to Digital Promise, Learning Media Design Center, Carnegie Mellon University, 7 July 2016",
+          "url": "https://digitalpromise.org/wp-content/uploads/2016/07/DP-rapid-cycle.pdf",
+          "kind": "report",
+          "how_checked": "Checker downloaded the PDF in this check and read the title page, executive summary and the conclusions and study limitations section.",
+          "quote": "not all product companies were willing or able to share anonymized data on student progress and it was sometimes challenging to obtain usable data in a machine-readable format",
+          "quote_url": "https://digitalpromise.org/wp-content/uploads/2016/07/DP-rapid-cycle.pdf"
+        }
+      ]
+    },
+    {
+      "id": "waitlist-and-stepped-wedge-designs",
+      "title": "Waitlist and stepped-wedge designs let everyone be taught",
+      "claim": "Designs in which every participant eventually receives the intervention, either after a waiting period or in a randomly ordered staged rollout, make a controlled comparison possible when withholding is unacceptable, but waiting-list comparisons can overstate effects and staged rollouts are more open to bias from changes over time than an ordinary two-group trial, especially with few groups.",
+      "plain_english": "If nobody wants to be the group that misses out, let one group start now and the other start later, chosen by coin toss, and compare them while the second group waits. Everyone gets the teaching in the end. Two cautions: people who are told to wait may put off improving on their own, and things change with time anyway.",
+      "mechanisms": [
+        "randomisation",
+        "baseline-measurement"
+      ],
+      "origin_discipline": "medicine and health services research (trial design)",
+      "applies_to": [
+        "health service changes rolled out in stages",
+        "psychological and behavioural treatments",
+        "brief alcohol interventions"
+      ],
+      "effect_note": "Figures from abstracts read in this check. Cunningham and colleagues randomised 185 people who all received the same material, telling half it was the intervention and half that they were on a waiting list; 85% were followed up at four weeks; a difference appeared on one of four outcomes, and change stalled among waiting-list members who had been readier to change. Furukawa and colleagues pooled 49 trials (2,730 participants) in a network meta-analysis, a method that combines direct and indirect comparisons, and found the odds of response were higher with no treatment than on a waiting list (odds ratio 2.9, 95% interval 1.3 to 5.7), a result that did not hold in sensitivity analyses adjusting for publication bias. Hemming and colleagues give no single figure: a staged rollout is more powerful than a parallel trial when groups are large or differ a great deal, and less powerful otherwise.",
+      "evidence_strength": "moderate",
+      "boundary_conditions": "The evidence read here is from health and psychotherapy, not education. In learning, people on a waiting list might instead study on their own, which would shrink the measured effect; this was not tested in the sources read. A staged rollout needs several groups, several test points and an analysis that allows for time. Once the waiting group starts, there is no untaught group left for the delayed retest.",
+      "criticisms": "The waiting-list inflation finding is not settled: the network analysis lost significance after adjustment for publication bias, and the randomised test found a difference on only one of four outcomes and was exploratory. Staged rollouts draw sharper criticism than the first researcher recorded. Hemming and Taljaard (2020) argue that they carry a greater risk of bias than an ordinary two-group cluster trial (one that randomises whole groups such as classes or clinics) because the analysis has to model the trend over time correctly, that this is worst when a small number of unlike groups is randomised, and that where an ordinary trial is feasible it is likely to be the better design. A 2012 critical appraisal by Kotz and colleagues is titled 'Use of the stepped wedge design cannot be recommended' (its argument was not read in this check). A platform trial across a handful of classes is exactly the small, mixed case they warn about.",
+      "use_in_test_teach_test": "In experiment design: make a coin-toss waiting list the default comparison for class and home experiments. Both groups take Test 1 and Test 2 on the same days; the waiting group is then taught and takes its own Test 2, which repeats the experiment. Tell waiters to carry on as usual and record what they did. In app trials across several classes: prefer the simple two-group waiting list; use a staged start in random order only when many classes take part and every class is tested at every step. State plainly that the delayed retest has no comparison group.",
+      "kitchen_table_experiment": "With a friend, or two halves of a class, toss a coin to decide who starts a new study method this fortnight and who starts next fortnight. Everyone takes the same short test at the start, at two weeks and at four weeks. At two weeks compare starters with waiters; at four weeks see whether the waiters catch up. Ask the waiters what they did while waiting.",
+      "cross_pollination": "Hypothesis: a sports club that introduces a new strength routine one squad at a time in random order, testing every squad at each step, can separate the routine's effect from ordinary pre-season improvement.",
+      "sources": [
+        {
+          "authors": "Hemming, K.; Haines, T. P.; Chilton, P. J.; Girling, A. J.; Lilford, R. J.",
+          "year": 2015,
+          "title": "The stepped wedge cluster randomised trial: rationale, design, analysis, and reporting",
+          "venue": "BMJ, 350, h391",
+          "url": "https://doi.org/10.1136/bmj.h391",
+          "doi": "10.1136/bmj.h391",
+          "kind": "review",
+          "how_checked": "Checker re-fetched the OpenAlex record by DOI (title, authors, year, journal, volume, article number) and read the abstract. Full text not read.",
+          "quote": "This implies that the effect of the intervention might be confounded with any underlying temporal trend.",
+          "quote_url": "https://api.openalex.org/works/doi:10.1136/bmj.h391"
+        },
+        {
+          "authors": "Cunningham, J. A.; Kypri, K.; McCambridge, J.",
+          "year": 2013,
+          "title": "Exploratory randomized controlled trial evaluating the impact of a waiting list control design",
+          "venue": "BMC Medical Research Methodology, 13, 150",
+          "url": "https://doi.org/10.1186/1471-2288-13-150",
+          "doi": "10.1186/1471-2288-13-150",
+          "kind": "randomised-trial",
+          "how_checked": "Checker re-fetched the OpenAlex record by DOI and read the abstract (open-access article); the figures of 185, 157 and 85% and the one-in-four outcome result were read there. Full text not read.",
+          "quote": "Trials with waiting list control conditions may overestimate treatment effects, though the extent of any such bias appears likely to vary between study populations.",
+          "quote_url": "https://api.openalex.org/works/doi:10.1186/1471-2288-13-150"
+        },
+        {
+          "authors": "Furukawa, T. A.; Noma, H.; Caldwell, D. M.; Honyashiki, M.; Shinohara, K.; Imai, H.; Chen, P.; Hunot, V.; Churchill, R.",
+          "year": 2014,
+          "title": "Waiting list may be a nocebo condition in psychotherapy trials: a contribution from network meta-analysis",
+          "venue": "Acta Psychiatrica Scandinavica, 130(3), 181-192",
+          "url": "https://doi.org/10.1111/acps.12275",
+          "doi": "10.1111/acps.12275",
+          "kind": "meta-analysis",
+          "how_checked": "Checker re-fetched the OpenAlex record by DOI (title, authors, year, journal, volume, issue, pages) and read the abstract, including the trial count, the odds ratio and the sensitivity-analysis caveat. Full text not read.",
+          "quote": "There may be important differences in control conditions currently used in psychotherapy trials.",
+          "quote_url": "https://api.openalex.org/works/doi:10.1111/acps.12275"
+        },
+        {
+          "authors": "Hemming, K.; Taljaard, M.",
+          "year": 2020,
+          "title": "Reflection on modern methods: when is a stepped-wedge cluster randomized trial a good study design choice?",
+          "venue": "International Journal of Epidemiology, 49(3), 1043-1052",
+          "url": "https://doi.org/10.1093/ije/dyaa077",
+          "doi": "10.1093/ije/dyaa077",
+          "kind": "review",
+          "how_checked": "Added by the checker. OpenAlex record (title, authors, year, journal, volume, issue, pages) and abstract read in this check. Full text not read.",
+          "quote": "In situations when a conventional parallel-CRT is feasible, it is likely to be the preferred design.",
+          "quote_url": "https://api.openalex.org/works/doi:10.1093/ije/dyaa077"
+        },
+        {
+          "authors": "Kotz, D.; Spigt, M.; Arts, I. C. W.; Crutzen, R.; Viechtbauer, W.",
+          "year": 2012,
+          "title": "Use of the stepped wedge design cannot be recommended: A critical appraisal and comparison with the classic cluster randomized controlled trial design",
+          "venue": "Journal of Clinical Epidemiology, 65(12), 1249-1252",
+          "url": "https://doi.org/10.1016/j.jclinepi.2012.06.004",
+          "doi": "10.1016/j.jclinepi.2012.06.004",
+          "kind": "theory",
+          "how_checked": "Added by the checker. Existence, title, authors, year, journal, volume, issue and pages confirmed in OpenAlex and Europe PMC in this check. No abstract is available from either service, so only the title's stated position is used; the argument itself was not read."
+        }
+      ]
+    },
+    {
+      "id": "plug-apps-in-with-lti-and-xapi",
+      "title": "Apps can plug in through LTI and xAPI",
+      "claim": "Open standards already let a host platform launch an outside learning app with a secure sign-on and receive results back: LTI 1.3 with its Advantage services for launch and scores, and xAPI (IEEE 9274.1.1-2023), its cmi5 profile or Caliper Analytics for detailed activity records.",
+      "plain_english": "There are agreed technical 'plugs' that let one learning site open another company's app for a learner and get back a record of what the learner did. Using them means an app can be tested without the two sides building a special connection. The plug carries the data; it does not make the data trustworthy.",
+      "mechanisms": [
+        "interoperability",
+        "baseline-measurement"
+      ],
+      "origin_discipline": "learning technology standards",
+      "applies_to": [
+        "learning management systems and external tools",
+        "tracking learner activity across products",
+        "app trials that need usage data"
+      ],
+      "effect_note": "Standards, not effects. Dates read on the specifications in this check: LTI 1.3 core and LTI Assignment and Grade Services 2.0 issued 16 April 2019; Caliper Analytics 1.2 issued 27 March 2020; IEEE 9274.1.1-2023 published 6 October 2023 as a standardised form of xAPI version 1.0.3 (the IEEE page also lists a 2025 ISO/IEC/IEEE international edition numbered 39274-1-1); cmi5's first production release dated June 2016. Nothing was read in this check on how widely each is adopted.",
+      "evidence_strength": "theoretical",
+      "boundary_conditions": "LTI was designed for institutions connecting a learning management system to a tool; whether consumer mobile apps implement any of these standards was not checked and should not be assumed. The cmi5 project page says plain xAPI is so general that extra rules are needed before two products understand each other. SCORM, the older packaging standard, is described on the cmi5 page as what cmi5 was meant to replace; its own documentation was not read. Of the LTI Advantage services only Assignment and Grade Services was read.",
+      "criticisms": "Interoperability moves data but does not make it meaningful. A score sent back by an app is still the maker's own measure, with the inflation risk shown by Wolf and Harbatkin. A report on a US government evaluation tool quotes its researchers saying that developers capture and report usage data in widely varying ways, so a shared format does not guarantee comparable numbers. Several overlapping standards (xAPI, cmi5, Caliper, SCORM) cost small developers effort, and none read here is aimed at home users. No study of whether using these standards improves the quality of app trials was looked for or found.",
+      "use_in_test_teach_test": "In an app trial: the platform gives Test 1, launches the app as the Teach step through LTI with a made-up learner number in place of a name, receives minutes and activities as xAPI statements into its own record store, then gives Test 2 and the delayed retest itself. Use the activity records to ask whether more use goes with more gain. For apps that implement no standard, offer the minimum plug: a link out and a manual session log.",
+      "kitchen_table_experiment": "No code needed: be the record store yourself. For one app, keep a log with one line per session in the form 'who did what, with what result, when' (for example 'Sam completed Unit 3 quiz, 8 out of 10, Tuesday'). After three weeks, see whether total minutes go with the change between your own Test 1 and Test 2. Measure before: Test 1 score. After: Test 2 score and total minutes logged.",
+      "cross_pollination": "Hypothesis: the same 'who did what, with what result' record could bring training sessions from a fitness watch or nights from a sleep tracker into a learner's record, so that sleep or exercise can be tested as an influence on Test 2 scores.",
+      "sources": [
+        {
+          "authors": "1EdTech Consortium (formerly IMS Global Learning Consortium)",
+          "year": 2019,
+          "title": "Learning Tools Interoperability Core Specification 1.3 (with LTI Assignment and Grade Services 2.0)",
+          "venue": "1EdTech final release specification, issued 16 April 2019",
+          "url": "https://www.imsglobal.org/spec/lti/v1p3/",
+          "kind": "standard",
+          "how_checked": "Checker fetched the specification page and read the header, abstract and history in this check (the move to OpenID Connect, signed tokens and OAuth 2.0 was read there). The Assignment and Grade Services 2.0 page at https://www.imsglobal.org/spec/lti-ags/v2p0/ was also fetched and its header and abstract read.",
+          "quote": "The IMS Learning Tools Interoperability (LTI)® specification allows Learning Management Systems (LMS) or platforms to integrate remote tools and content in a standard way.",
+          "quote_url": "https://www.imsglobal.org/spec/lti/v1p3/"
+        },
+        {
+          "authors": "IEEE Learning Technology Standards Committee (xAPI Base Standard working group)",
+          "year": 2023,
+          "title": "IEEE 9274.1.1-2023: IEEE Standard for Learning Technology: JavaScript Object Notation (JSON) Data Model Format and Representational State Transfer (RESTful) Web Service for Learner Experience Data Tracking and Access",
+          "venue": "IEEE Standards Association, published 6 October 2023",
+          "url": "https://standards.ieee.org/ieee/9274.1.1/7321/",
+          "kind": "standard",
+          "how_checked": "Checker fetched the IEEE Standards Association page for the standard and read it in this check (title, scope summary, active status, publication date, and the listing of the 2025 international edition). The standard's full text is paid for and was not read.",
+          "quote": "The LRS is a system that exposes the RESTful Web Service API for the purpose of tracking and accessing experiential data, especially in learning and human performance.",
+          "quote_url": "https://standards.ieee.org/ieee/9274.1.1/7321/"
+        },
+        {
+          "authors": "cmi5 working group (started in the AICC, transferred to the Advanced Distributed Learning Initiative)",
+          "year": 2016,
+          "title": "The cmi5 Project: an xAPI profile for launching content from a learning management system (Quartz release)",
+          "venue": "cmi5 project site",
+          "url": "https://aicc.github.io/CMI-5_Spec_Current/",
+          "kind": "standard",
+          "how_checked": "Checker fetched the project page and read the sections on what cmi5 is, its goals, history and versions in this check. The specification text itself was not read.",
+          "quote": "The cmi5 profile ensures plug and play interoperability between learning content and LMS systems.",
+          "quote_url": "https://aicc.github.io/CMI-5_Spec_Current/"
+        },
+        {
+          "authors": "1EdTech Consortium",
+          "year": 2020,
+          "title": "Caliper Analytics 1.2 Specification",
+          "venue": "1EdTech final release specification, issued 27 March 2020",
+          "url": "https://www.imsglobal.org/spec/caliper/v1p2",
+          "kind": "standard",
+          "how_checked": "Checker fetched the specification page in this check and read the header and abstract.",
+          "quote": "a structured set of vocabulary that assists institutions in collecting learning and usage data from digital resources and learning tools",
+          "quote_url": "https://www.imsglobal.org/spec/caliper/v1p2"
+        },
+        {
+          "authors": "Molnar, M.",
+          "year": 2017,
+          "title": "Schools Can Evaluate Their Own Ed-Tech With 'Rapid Cycle' Coaching Tool",
+          "venue": "EdWeek Market Brief, 26 January 2017",
+          "url": "https://marketbrief.edweek.org/product-development/schools-can-evaluate-their-own-ed-tech-with-rapid-cycle-coaching-tool/2017/01",
+          "kind": "report",
+          "how_checked": "Added to this card by the checker for the point about uneven usage data. Article fetched and read in this check (journalism quoting a researcher at SRI International).",
+          "quote": "there’s a wide variety of practices in place for how those data are captured by developers",
+          "quote_url": "https://marketbrief.edweek.org/product-development/schools-can-evaluate-their-own-ed-tech-with-rapid-cycle-coaching-tool/2017/01"
+        }
+      ]
+    },
+    {
+      "id": "portable-test-items-and-verifiable-proof",
+      "title": "Portable test items and verifiable proof of learning",
+      "claim": "Open specifications exist for moving test questions and results between systems (QTI 3.0), for packaging interactive exercises that report what learners do (H5P with xAPI), and for issuing cryptographically verifiable records of achievement that a learner can carry elsewhere (Open Badges 3.0 and the Comprehensive Learner Record 2.0).",
+      "plain_english": "A test question can be saved in a shared format so another site can use it, and a result can be issued as a digital badge that anyone can check is genuine. This lets tests and proof of learning travel with the author and the learner instead of being locked in one website. A badge proves who said you passed, not that the test was any good.",
+      "mechanisms": [
+        "interoperability",
+        "progression-mapping",
+        "baseline-measurement"
+      ],
+      "origin_discipline": "learning technology standards",
+      "applies_to": [
+        "item banks and test delivery systems",
+        "digital credentials in education and work",
+        "authoring interactive exercises"
+      ],
+      "effect_note": "Standards, not effects. Dates read on the pages in this check: QTI 3.0 overview issued 1 May 2022; Open Badges 3.0 current document (version 1.4.5) issued 29 June 2026; Comprehensive Learner Record 2.0 current document (version 1.1) issued 14 October 2025. Nothing was read in this check on whether badges improve learning or help people get work.",
+      "evidence_strength": "theoretical",
+      "boundary_conditions": "The QTI overview says version 3.0 has built-in support for custom interaction types, but nothing read here shows how well it carries speaking or extended writing tasks, which in any case still need a human or a separately validated marker. The H5P documentation says activity statements are available to the site that hosts the content, not when it is embedded from another site, and that H5P has no record store of its own. A verifiable badge depends entirely on the quality of the test behind it.",
+      "criticisms": "Portable does not mean valid: a verifiable badge for passing a weak test is still weak evidence. No outcome evidence on badges was found in this check. Sharing parallel test forms openly also exposes the questions, so later scores can rise for reasons other than learning. All four sources are the standards bodies' or project's own documents, so they describe what the formats are meant to do, not how well they work in practice.",
+      "use_in_test_teach_test": "In Test 1, Test 2 and the delayed retest: store items in QTI so parallel forms can be shared between authors and reused elsewhere, and let authors turn existing worksheets into QTI items or H5P exercises. In the taxonomy: issue an Open Badge when a milestone is confirmed at the delayed retest, not at Test 2, and write into the badge which milestone, which kind of test, the retest interval and the security rating. Use the learner record to bundle milestones across courses, with the teach-back recording linked as evidence.",
+      "kitchen_table_experiment": "Write two parallel versions of a ten-question test on something you teach: same skills, different questions. Swap one version with another teacher or parent who teaches the same thing. Each of you uses your own version as Test 1 and the other person's as Test 2. Measure whether your learners' gains hold up on questions you did not write.",
+      "cross_pollination": "Hypothesis: a verifiable record stating exactly what was tested, when it was retested and by whom would serve first-aid refreshers or coaching qualifications better than a certificate of attendance, because the retest date makes fading skill visible.",
+      "sources": [
+        {
+          "authors": "1EdTech Consortium",
+          "year": 2022,
+          "title": "Question and Test Interoperability (QTI) 3.0 Overview",
+          "venue": "1EdTech final release specification, issued 1 May 2022",
+          "url": "https://www.imsglobal.org/spec/qti/v3p0/oview",
+          "kind": "standard",
+          "how_checked": "Checker fetched the overview page and read the header, executive summary and introduction in this check, including the statement that version 3.0 natively supports Portable Custom Interactions.",
+          "quote": "the specification enables the exchange of this item, test and results data between authoring tools, item banks, test constructional tools, learning platforms and assessment delivery systems",
+          "quote_url": "https://www.imsglobal.org/spec/qti/v3p0/oview"
+        },
+        {
+          "authors": "1EdTech Consortium",
+          "year": 2026,
+          "title": "Open Badges Specification, Spec Version 3.0 (Final Release, document version 1.4.5)",
+          "venue": "1EdTech specification; current document issued 29 June 2026",
+          "url": "https://www.imsglobal.org/spec/ob/v3p0/",
+          "kind": "standard",
+          "how_checked": "Checker fetched the specification page in this check and read the header, abstract and overview. The year is that of the current document revision shown on the page, not of the first 3.0 release.",
+          "quote": "Portability and learner data privacy are improved by expanding the usage of cryptographic proofs/signatures",
+          "quote_url": "https://www.imsglobal.org/spec/ob/v3p0/"
+        },
+        {
+          "authors": "1EdTech Consortium",
+          "year": 2025,
+          "title": "Comprehensive Learner Record Standard Version 2.0 (Final Release, document version 1.1)",
+          "venue": "1EdTech specification; current document issued 14 October 2025",
+          "url": "https://www.imsglobal.org/spec/clr/v2p0/",
+          "kind": "standard",
+          "how_checked": "Checker fetched the specification page in this check and read the header and abstract. The year is that of the current document revision shown on the page.",
+          "quote": "designed to create, transmit, and render an individual's set of achievements, as issued by multiple learning providers, in a machine-readable format that can be curated into verifiable digital records of achievement",
+          "quote_url": "https://www.imsglobal.org/spec/clr/v2p0/"
+        },
+        {
+          "authors": "H5P project",
+          "year": 2026,
+          "title": "H5P and xAPI (developer documentation)",
+          "venue": "h5p.org documentation",
+          "url": "https://h5p.org/documentation/x-api",
+          "kind": "standard",
+          "how_checked": "Checker fetched the documentation page and read it in this check. The page is undated; the year given is the year it was read.",
+          "quote": "H5P's approach is to generate xAPI statements and make them available through events in JavaScript.",
+          "quote_url": "https://h5p.org/documentation/x-api"
+        }
+      ]
+    },
+    {
+      "id": "learner-data-research-needs-minimisation-and-consent",
+      "title": "Research with learner data needs minimisation and consent",
+      "claim": "Data-protection rules in the EU, UK and US allow learner data to be used for research and evaluation only with safeguards: data minimisation and pseudonymisation under GDPR Article 89, age-appropriate design for services children are likely to use under the UK code, verifiable parental consent for children under 13 under the US COPPA rule (which counts a photo, video or audio file of a child as personal information), and written consent or a tightly bounded studies exception under FERPA.",
+      "plain_english": "You can study how people learn, but only by collecting as little as you need, replacing names with codes where you can, and getting proper permission. For children the rules are stricter and a parent usually has to agree, and a recording of a child's voice or face counts as personal information. This is a summary to help planning, not legal advice.",
+      "mechanisms": [
+        "consent-privacy"
+      ],
+      "origin_discipline": "data protection law",
+      "applies_to": [
+        "research and evaluation with learner data in the EU and UK",
+        "online services used by children",
+        "US schools sharing education records for studies"
+      ],
+      "effect_note": "Legal rules, not effects. Ages and provisions read in this check: the COPPA rule defines a child as under 13, and its current text (amended in April 2025) lists among personal information a photograph, video or audio file containing a child's image or voice and biometric identifiers such as voiceprints; it also requires separate parental consent before a child's information is passed to third parties unless that is integral to the service. GDPR Article 8 sets 16 as the age at which a child can consent to an online service, and lets member states lower it to no less than 13; the UK version of Article 8 sets it at 13. FERPA's definitions count voiceprints and facial characteristics as biometric records. The UK statute requires a code for services 'likely to be accessed by children' and tells the regulator to have regard to the UN Convention on the Rights of the Child; that the code treats everyone under 18 as a child was seen only in search summaries, because the regulator's pages refused access.",
+      "evidence_strength": "theoretical",
+      "boundary_conditions": "High-level only; rules differ by country and change (the COPPA rule was amended in 2025 and the UK section was amended again in 2026). Article 89 lets national law set aside some individual rights for research, so details vary within Europe. FERPA applies to the educational agencies and institutions covered by its regulations, not to a family experimenting at home. The search summaries of the UK regulator's guidance also suggested the children's code does not cover schools processing pupils' data for education; this was not confirmed. No lawyer has reviewed this card.",
+      "criticisms": "Meaningful consent from children and parents is hard to obtain, and strict consent rules can skew a trial towards the families who opt in. A recording of someone's voice or face remains identifiable after the name is removed, so the Article 89 route of removing identification does not fit recordings well, and US rules name such recordings and voiceprints explicitly. Passing a child's data to a plugged-in app is a disclosure to a third party, which the amended US rule treats as needing its own consent. The text of the UK code itself was not read in this check, only the statute that requires it.",
+      "use_in_test_teach_test": "Across the whole protocol: ask separately for consent to take part, to be recorded (student recordings and the teach-back), to have data passed to any plugged-in app, and to have anonymised results shared in the open repository. Pass only a made-up learner number to plugged-in apps, never a name, email or recording. Keep raw recordings out of the public repository, which should hold only totals or anonymised results. Build a parental consent step for children and child-appropriate defaults for every user who may be a child, checking the age limits for each country before launch. Delete study data when the study ends, and give schools a written agreement stating purpose, scope and duration.",
+      "kitchen_table_experiment": "Before any home or class experiment, write a half-page data note: what you will collect, the least you need, where it is kept, who sees it, when it is deleted and who has agreed. Replace names with numbers on the score sheet and keep the key somewhere separate. The test is whether you can run the whole experiment, from Test 1 to the retest, using only the numbered sheet.",
+      "cross_pollination": "Hypothesis: sports clubs that film young athletes for technique feedback and adopt the same three-part consent (taking part, recording, sharing) with numbered records will see more families agree to filming than clubs using one all-or-nothing form.",
+      "sources": [
+        {
+          "authors": "European Parliament and Council of the European Union",
+          "year": 2016,
+          "title": "Regulation (EU) 2016/679 (General Data Protection Regulation), Article 89: Safeguards and derogations relating to processing for archiving purposes in the public interest, scientific or historical research purposes or statistical purposes",
+          "venue": "Official Journal of the European Union (text read on gdpr-info.eu)",
+          "url": "https://gdpr-info.eu/art-89-gdpr/",
+          "kind": "standard",
+          "how_checked": "Checker fetched the article text from gdpr-info.eu and read it in this check (minimisation, pseudonymisation and the derogations for research).",
+          "quote": "Those safeguards shall ensure that technical and organisational measures are in place in particular in order to ensure respect for the principle of data minimisation.",
+          "quote_url": "https://gdpr-info.eu/art-89-gdpr/"
+        },
+        {
+          "authors": "European Parliament and Council of the European Union",
+          "year": 2016,
+          "title": "Regulation (EU) 2016/679 (General Data Protection Regulation), Article 8: Conditions applicable to child's consent in relation to information society services",
+          "venue": "Official Journal of the European Union (text read on gdpr-info.eu; the UK version read on legislation.gov.uk)",
+          "url": "https://gdpr-info.eu/art-8-gdpr/",
+          "kind": "standard",
+          "how_checked": "Added by the checker. Article text fetched from gdpr-info.eu and read in this check. The UK version at https://www.legislation.gov.uk/eur/2016/679/article/8 was also fetched; it reads 'at least 13 years old' where the EU text reads 16.",
+          "quote": "Member States may provide by law for a lower age for those purposes provided that such lower age is not below 13 years.",
+          "quote_url": "https://gdpr-info.eu/art-8-gdpr/"
+        },
+        {
+          "authors": "UK Parliament",
+          "year": 2018,
+          "title": "Data Protection Act 2018, section 123: Age-appropriate design code",
+          "venue": "legislation.gov.uk",
+          "url": "https://www.legislation.gov.uk/ukpga/2018/12/section/123",
+          "kind": "standard",
+          "how_checked": "Checker fetched the section from legislation.gov.uk and read it in this check (the site says it is up to date with changes in force on or before 17 December 2026, including a September 2026 amendment). The regulator's code made under this section returned 403 by every route tried and was seen only in search summaries.",
+          "quote": "the design of services so that they are appropriate for use by, and meet the development needs of, children",
+          "quote_url": "https://www.legislation.gov.uk/ukpga/2018/12/section/123"
+        },
+        {
+          "authors": "U.S. Federal Trade Commission",
+          "year": 2025,
+          "title": "Children's Online Privacy Protection Rule, 16 CFR Part 312 (as amended at 90 FR 16977, 22 April 2025)",
+          "venue": "Electronic Code of Federal Regulations (version in force on 21 December 2026)",
+          "url": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-21/title-16.xml?part=312",
+          "kind": "standard",
+          "how_checked": "Checker fetched Part 312 from the eCFR service for two dates (1 January 2025 and 21 December 2026; the service needs a client that accepts compressed responses) and read the definitions, general requirements, consent and data retention sections. The under-13 definition and the listing of photo, video and audio files appear in both versions; biometric identifiers and separate consent for disclosure to third parties appear only in the later one. The year is that of the latest amendment; the rule itself is older.",
+          "quote": "A photograph, video, or audio file where such file contains a child's image or voice",
+          "quote_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-21/title-16.xml?part=312"
+        },
+        {
+          "authors": "U.S. Department of Education",
+          "year": 2011,
+          "title": "Family Educational Rights and Privacy Act regulations, 34 CFR Part 99",
+          "venue": "U.S. Department of Education, Student Privacy Policy Office",
+          "url": "https://studentprivacy.ed.gov/ferpa",
+          "kind": "standard",
+          "how_checked": "Checker fetched the regulation text on studentprivacy.ed.gov and read it in this check (the definition of biometric record, sections 99.30 and 99.31 including the studies exception and its written-agreement terms). The year is the latest amendment notice shown in the text read (December 2011).",
+          "quote": "The information is destroyed when no longer needed for the purposes for which the study was conducted",
+          "quote_url": "https://studentprivacy.ed.gov/ferpa"
+        }
+      ]
+    },
+    {
+      "id": "consumer-testing-independence-model",
+      "title": "Independent testers buy products and refuse maker money",
+      "claim": "The two best-known consumer-testing organisations say they protect their independence by buying the products they test, refusing advertising and free samples, and funding themselves mainly from members; Which? adds that makers get no approval over what is published.",
+      "plain_english": "Which? and Consumer Reports are trusted because makers cannot buy a good review from them. They pay for the products themselves, take no adverts, and publish bad verdicts as well as good ones. A body that tests learning apps could copy these rules.",
+      "mechanisms": [
+        "independent-evaluation"
+      ],
+      "origin_discipline": "consumer protection and product testing",
+      "applies_to": [
+        "consumer product testing in the UK and US",
+        "governance of an independent app-testing scheme"
+      ],
+      "effect_note": "Practices described by the organisations themselves, not measured effects. Consumer Reports' donation page says it buys every product it rates and spends 33 million dollars a year on testing; Which? says it buys nearly all the products it tests and that most of its income comes from around 500,000 paying subscribers a year. No independent audit of these statements was read in this check.",
+      "evidence_strength": "theoretical",
+      "boundary_conditions": "Self-descriptions, one of them on a fundraising page. The model rests on paying members. A learning app is a service that changes every few weeks, unlike a washing machine bought once, so a verdict dates quickly. Where buying is impractical Which? says it uses other methods such as surveying owners or sharing testing costs with consumer bodies abroad.",
+      "criticisms": "Independence is managed, not absolute: Which? states that businesses whose products earn its endorsement can pay a fee to use its name, and that it earns commission from some retailer links. Results behind a membership paywall reach fewer people. A one-off test tells you little about software that is updated constantly. Nothing read here shows that this model produces more accurate verdicts than others; the claim is about governance, and it rests on the organisations' own word.",
+      "use_in_test_teach_test": "In app trials, as governance rules: sign up to the app as an ordinary user where possible; the maker cannot pay for a rating, cannot approve the report before publication, and may post a public reply afterwards; every trial is declared in advance and every result is published, including nil results and 'do not rely on this' verdicts; trials are paid for from a common pool, not by a fee per app; if a tested app may later pay to display its result, say so openly; record the app version tested and let the rating expire.",
+      "kitchen_table_experiment": "Pick two competing free apps or worksheets for the same skill. Without contacting the makers, use each for two weeks, with a coin toss deciding the order and a Test 1 and Test 2 around each fortnight. Write the verdict rule before you start and share both results, including the loser's. Measure the gain per fortnight for each.",
+      "cross_pollination": "Hypothesis: a parents' or teachers' cooperative funded by small member fees could test revision guides or sleep aids in the same way, and its verdicts would be trusted more than reviews on the sellers' own sites.",
+      "sources": [
+        {
+          "authors": "Which? (Consumers' Association)",
+          "year": 2026,
+          "title": "Which? Editorial Code: Our statement of editorial independence",
+          "venue": "which.co.uk, page first published October 2021 and marked as updated 25 August 2026",
+          "url": "https://www.which.co.uk/about-which/our-statement-of-editorial-independence-aFnFu0X8HMSl",
+          "kind": "report",
+          "how_checked": "Checker fetched the page and read it in full in this check, including the statements on buying products, taking no advertising or sponsorship, giving companies no copy approval, and earning affiliate commission.",
+          "quote": "We don’t rely on companies to send them to us, or accept freebies - which means nobody can withhold access or influence the score we give.",
+          "quote_url": "https://www.which.co.uk/about-which/our-statement-of-editorial-independence-aFnFu0X8HMSl"
+        },
+        {
+          "authors": "Which? (Consumers' Association)",
+          "year": 2026,
+          "title": "Who we are (section: How we're funded)",
+          "venue": "which.co.uk, page marked as updated 7 July 2026",
+          "url": "https://www.which.co.uk/about-which/who-we-are-azQ8t7R93VDg",
+          "kind": "report",
+          "how_checked": "Checker fetched the page and read the funding section in this check, including endorsement fees and retailer commission. The address given by the first researcher redirects to this one.",
+          "quote": "businesses whose products or services earn our endorsement can, for a fee, use the Which? name to promote them",
+          "quote_url": "https://www.which.co.uk/about-which/who-we-are-azQ8t7R93VDg"
+        },
+        {
+          "authors": "Consumer Reports",
+          "year": 2026,
+          "title": "Donate (donation page describing testing and funding practices)",
+          "venue": "consumerreports.org",
+          "url": "https://www.consumerreports.org/make-a-donation/",
+          "kind": "report",
+          "how_checked": "Checker fetched the page and read it in this check (undated page, read December 2026). The 'support our work' address given by the first researcher now redirects to this donation page, whose title is 'Donate'. It is fundraising copy, so it is weak evidence of practice.",
+          "quote": "We don't accept free samples, so our testing remains unbiased.",
+          "quote_url": "https://www.consumerreports.org/make-a-donation/"
+        }
+      ]
+    }
+  ]
+}

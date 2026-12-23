@@ -1,0 +1,786 @@
+{
+  "strand": "fair-tests-and-fair-trials",
+  "title": "Fair tests and fair trials",
+  "author": "Kitchen Table Pedagogy",
+  "licence": "CC-BY-4.0",
+  "own_work": "The cards are the project's own writing. The quotations are the words of the sources named beside them and stay the property of their authors or publishers.",
+  "how_made": "Drafted by an AI research assistant from the sources listed, then checked by a second pass that opened each source again. Not yet read in full by a person. See README.md in this folder.",
+  "checked_on": "2026-12-23",
+  "cards": [
+    {
+      "id": "item-writing-rules-flawed-items-distort-scores",
+      "title": "Flawed test items distort scores; follow writing rules",
+      "claim": "Test questions that break established item-writing rules distorted results in two health-education studies, but in different ways: in a medical school they were harder than clean questions on the same content, while in a nursing programme they let more borderline students pass and held back high scorers. A meta-analysis of 80 years of research concludes that three answer options are generally enough for a multiple-choice question.",
+      "plain_english": "A badly written question can be hard, or easy, for reasons that have nothing to do with the skill. Confusing wording can trip up people who know the answer, and a clue in the options can hand the answer to people who do not. There is a published list of 31 rules for writing multiple-choice questions, and breaking them changed who passed in two studies. You do not need four or five options: three good ones do the job and leave time for more questions.",
+      "mechanisms": [
+        "item-quality",
+        "checklist",
+        "diagnosis-first",
+        "baseline-measurement"
+      ],
+      "origin_discipline": "educational measurement (psychometrics) and medical education",
+      "applies_to": [
+        "classroom multiple-choice tests",
+        "medical and nursing school examinations",
+        "large-scale achievement tests"
+      ],
+      "effect_note": "Downing (2005), read in the Europe PMC abstract: across four medical school exams, 36 to 65 per cent of items were flawed; flawed items were 0 to 15 percentage points harder than clean items on the same content; the median difference in pass rate was 3.5 percentage points, with a range from minus 1 to 35; reliability was hardly affected, so the usual quality statistic did not reveal the problem. Tarrant and Ware (2008), read in the abstract: across ten nursing test papers in Hong Kong, 28 to 75 per cent of items were flawed (47.3 per cent overall); 90.6 per cent of examinees passed on the clean questions alone against 94.3 per cent on the whole paper, while the share scoring 80 per cent or more was higher on the clean questions (20.9 against 14.5 per cent). Haladyna, Downing and Rodriguez (2002), read in the abstract: 31 guidelines, checked against 27 textbooks and 27 research studies and reviews published since 1990. Rodriguez (2005) gives no single figure in its abstract; the direction is that three options do no harm to score quality.",
+      "evidence_strength": "moderate",
+      "boundary_conditions": "Both flawed-item studies are observational and each comes from one institution, in medical and nursing education; the questions were sorted into flawed and clean after the exams had been sat, not assigned by experiment. Most of the 31 rules rest on agreement between textbooks, not on experiments. The rules are for multiple-choice questions; open tasks such as writing or speaking need a marking guide instead. No research was found in this check on turning practice worksheets into tests, so the worksheet advice below is a design inference, not a tested finding.",
+      "criticisms": "The direction of the distortion is not consistent. Tarrant and Ware (2008) report that flawed questions did not disadvantage borderline students, contrary to Downing, and that high achievers were the ones penalised. So 'flawed means harder' is not a safe rule; 'flawed means the score is less trustworthy' is the most the evidence supports. The guideline list is largely consensus: only 27 studies and reviews stood behind 31 rules, so several rules are untested. With three options a pure guess is right one time in three, so a short three-option test is noisy and needs more questions. Polikoff (2010) adds a separate warning: whether a test can detect teaching at all (its instructional sensitivity) is rarely checked, and following the writing rules does not guarantee it.",
+      "use_in_test_teach_test": "In the taxonomy and in test authoring. Give every author a short pre-publication checklist built from the 31 rules. Build wrong options from the author's recorded stumbles, three options per question. When a worksheet is turned into a test, remove hints and worked examples, mix the order so difficulty does not rise step by step, and do not reuse the exact items practised in Teach. After the first 20 to 30 runs, show per question the share correct at Test 1 and at Test 2: flag questions that almost everyone gets right before teaching (they may contain a clue), and questions that do not move after teaching, because those cannot show learning.",
+      "kitchen_table_experiment": "Take a ten-question multiple-choice worksheet. Rewrite five questions to follow the rules (plain wording, three plausible options taken from real mistakes, no grammatical clues, no 'all of the above') and leave five as they are. Before any teaching, give all ten to a class. Measure the share of correct answers on each half: untaught learners scoring well on the unrewritten half suggests those questions can be answered from clues. After teaching, give a matching set and compare which half shows the clearer gain.",
+      "cross_pollination": "Hypothesis: in adult workplace training quizzes (for example food hygiene or fire safety), replacing invented wrong options with the three most common real mistakes will make the quiz better at separating trained from untrained staff.",
+      "sources": [
+        {
+          "authors": "Haladyna, T. M., Downing, S. M., & Rodriguez, M. C.",
+          "year": 2002,
+          "title": "A Review of Multiple-Choice Item-Writing Guidelines for Classroom Assessment",
+          "venue": "Applied Measurement in Education, 15(3), 309-333",
+          "url": "https://doi.org/10.1207/S15324818AME1503_5",
+          "doi": "10.1207/S15324818AME1503_5",
+          "kind": "review",
+          "how_checked": "Rechecked independently: OpenAlex record fetched by DOI; title, three authors, year, volume, issue, pages and abstract all matched; quote found word for word in the abstract.",
+          "quote": "A taxonomy of 31 multiple-choice item-writing guidelines was validated through a logical process that included two sources of evidence",
+          "quote_url": "https://api.openalex.org/works/doi:10.1207/S15324818AME1503_5"
+        },
+        {
+          "authors": "Downing, S. M.",
+          "year": 2005,
+          "title": "The effects of violating standard item writing principles on tests and students: the consequences of using flawed test items on achievement examinations in medical education",
+          "venue": "Advances in Health Sciences Education, 10(2), 133-143",
+          "url": "https://doi.org/10.1007/s10459-004-4019-5",
+          "doi": "10.1007/s10459-004-4019-5",
+          "kind": "observational",
+          "how_checked": "Rechecked independently: OpenAlex record by DOI confirmed title, author, year, volume, issue and pages (no abstract there); abstract read through the Europe PMC API (PMID 16078098), where every figure in the card and the quote were found.",
+          "quote": "Flawed items were 0-15 percentage points more difficult than standard items measuring the same construct.",
+          "quote_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI:10.1007/s10459-004-4019-5&format=json&resultType=core"
+        },
+        {
+          "authors": "Tarrant, M., & Ware, J.",
+          "year": 2008,
+          "title": "Impact of item-writing flaws in multiple-choice questions on student achievement in high-stakes nursing assessments",
+          "venue": "Medical Education, 42(2), 198-206",
+          "url": "https://doi.org/10.1111/j.1365-2923.2007.02957.x",
+          "doi": "10.1111/j.1365-2923.2007.02957.x",
+          "kind": "observational",
+          "how_checked": "Added by the checker as counter-evidence: found by title search in OpenAlex, then the record fetched by DOI; title, authors, year, venue and abstract read; figures and quote taken from the abstract.",
+          "quote": "Flawed MCQ items were common in high-stakes nursing assessments but did not disadvantage borderline students, as has been previously demonstrated.",
+          "quote_url": "https://api.openalex.org/works/doi:10.1111/j.1365-2923.2007.02957.x"
+        },
+        {
+          "authors": "Rodriguez, M. C.",
+          "year": 2005,
+          "title": "Three Options Are Optimal for Multiple-Choice Items: A Meta-Analysis of 80 Years of Research",
+          "venue": "Educational Measurement: Issues and Practice, 24(2), 3-13",
+          "url": "https://doi.org/10.1111/j.1745-3992.2005.00006.x",
+          "doi": "10.1111/j.1745-3992.2005.00006.x",
+          "kind": "meta-analysis",
+          "how_checked": "Rechecked independently: OpenAlex record fetched by DOI; title, author, year, volume, issue, pages and abstract matched; quote found word for word. The abstract gives no effect size.",
+          "quote": "More 3‐option items can be administered than 4‐ or 5‐option items per testing time while improving content coverage, without detrimental effects on psychometric quality of test scores.",
+          "quote_url": "https://api.openalex.org/works/doi:10.1111/j.1745-3992.2005.00006.x"
+        },
+        {
+          "authors": "Polikoff, M. S.",
+          "year": 2010,
+          "title": "Instructional Sensitivity as a Psychometric Property of Assessments",
+          "venue": "Educational Measurement: Issues and Practice, 29(4), 3-14",
+          "url": "https://doi.org/10.1111/j.1745-3992.2010.00189.x",
+          "doi": "10.1111/j.1745-3992.2010.00189.x",
+          "kind": "review",
+          "how_checked": "Rechecked independently: OpenAlex record fetched by DOI; title, author, year, volume, issue, pages and abstract matched; quote found word for word. The abstract also states that instructional sensitivity is rarely, if ever, investigated.",
+          "quote": "In this paper, the literature on the psychometric property of instructional sensitivity is reviewed.",
+          "quote_url": "https://api.openalex.org/works/doi:10.1111/j.1745-3992.2010.00189.x"
+        }
+      ]
+    },
+    {
+      "id": "counterbalance-test-forms-across-learners",
+      "title": "Swap test form order across learners",
+      "claim": "When two forms of a test cannot be shown to be equally hard, giving half the learners form A first and the other half form B first lets the difference in difficulty balance out across the group, and this design needs far fewer test takers than comparing separate groups.",
+      "plain_english": "If Test 2 is a little easier than Test 1, everyone seems to improve even if nobody learned anything. You rarely have enough learners to prove two tests are equally hard. The simple fix is to split the group: half take version A first and B second, the other half take B first and A second, so an easy or hard version affects both ends equally.",
+      "mechanisms": [
+        "counterbalancing",
+        "randomisation",
+        "baseline-measurement"
+      ],
+      "origin_discipline": "educational measurement (test equating)",
+      "applies_to": [
+        "large-scale testing programmes",
+        "equating studies for two forms of a test",
+        "constructed-response tests"
+      ],
+      "effect_note": "This is a design standard, not an effect. Livingston (2014), read in the ETS booklet: comparing two separate groups 'could require from 5 to 15 times as many test takers for the same degree of accuracy' as the counterbalanced design. His footnote adds that this comparison depends on how closely scores on the two forms go together, rests on formulas from an older textbook, and may overstate the number needed when the two groups are formed by handing out the forms in alternating order. Livingston and Kim (2009), read in the abstract: a small-sample method for lining up scores on two forms (the circle-arc method) compared well with other methods in a resampling study, with no figure given.",
+      "evidence_strength": "theoretical",
+      "boundary_conditions": "Testing practice uses the design with the two forms taken close together and no teaching in between; using it across a Teach step is an adaptation. It makes the group average fair, not each person's gain: one learner's gain still depends on which form came second. It assumes order effects balance out, which Livingston warns can fail if the two half-groups differ substantially in ability (he adds that modest differences usually do no harm). He also notes the design can almost never be built into a live test sitting and usually needs a special study. Very small or odd-numbered groups, and drop-out before Test 2, unbalance the halves. A delayed retest needs a third form or a planned rotation.",
+      "criticisms": "Swapping form order deals with unequal forms, not with the effect of having been tested before. Greenwald (1976) points out that designs in which the same people are measured more than once are open to practice, sensitisation (the first test alerts people to what matters) and carry-over effects. In a test-teach-test loop every learner has sat a test before Test 2, so part of any gain may come from that and not from the teaching; only a comparison group that takes both tests without the teaching can separate the two. Counterbalancing also does not make forms parallel; it only stops an unequal pair from manufacturing or hiding a group gain. Statistical equating in small samples stays imprecise, and the circle-arc method was tested by resampling, not on class-sized groups.",
+      "use_in_test_teach_test": "In Test 1 and Test 2, as an experiment design rule. The platform should assign form order to each learner at random, record it, and report the group gain averaged over both orders. It should also show the gap between the A-first and B-first halves as a running check on whether the forms differ. An individual learner's gain should carry a note that it depends on the form until the forms have been shown comparable. For the delayed retest, use a third form or rotate forms so each appears equally often in each position. Where numbers allow, add a group that takes both tests with no teaching, to show how much gain comes from simply being tested twice.",
+      "kitchen_table_experiment": "Write two versions of a ten-question test on the same skill. With a class or club of about twenty, toss a coin for each person: heads takes A then B, tails takes B then A, on the same day with no teaching in between. Measure the average score on A and on B across everyone. The difference is your estimate of how unequal the forms are. Also compare first sittings with second sittings: that difference is the gain from practice alone. Then run the real loop with the same coin-toss rule and compare the gain before and after allowing for both differences.",
+      "cross_pollination": "Hypothesis: in sports coaching, where a skill is tested on two different drill circuits before and after a training block, swapping circuit order across athletes will remove some apparent gains that were really an easier second circuit.",
+      "sources": [
+        {
+          "authors": "Livingston, S. A.",
+          "year": 2014,
+          "title": "Equating Test Scores (Without IRT), Second Edition",
+          "venue": "Educational Testing Service",
+          "url": "https://www.ets.org/Media/Research/pdf/LIVINGSTON2ed.pdf",
+          "kind": "report",
+          "how_checked": "Rechecked independently: PDF downloaded from ets.org (HTTP 200) and converted to text; title page, author and 2014 copyright line confirmed; the sections on the counterbalanced and equivalent-groups designs and footnote 12 read in full; both quoted passages found word for word.",
+          "quote": "The main advantage of the counterbalanced design is the same as that of the single-group design: accurate results from a relatively small number of test takers.",
+          "quote_url": "https://www.ets.org/Media/Research/pdf/LIVINGSTON2ed.pdf"
+        },
+        {
+          "authors": "Livingston, S. A., & Kim, S.",
+          "year": 2009,
+          "title": "The Circle-Arc Method for Equating in Small Samples",
+          "venue": "Journal of Educational Measurement, 46(3), 330-343",
+          "url": "https://doi.org/10.1111/j.1745-3984.2009.00084.x",
+          "doi": "10.1111/j.1745-3984.2009.00084.x",
+          "kind": "theory",
+          "how_checked": "Rechecked independently: OpenAlex record fetched by DOI; title, authors, year, volume, issue, pages and abstract matched; quote found word for word.",
+          "quote": "This article suggests a method for estimating a test‐score equating relationship from small samples of test takers.",
+          "quote_url": "https://api.openalex.org/works/doi:10.1111/j.1745-3984.2009.00084.x"
+        },
+        {
+          "authors": "Greenwald, A. G.",
+          "year": 1976,
+          "title": "Within-subjects designs: To use or not to use?",
+          "venue": "Psychological Bulletin, 83(2), 314-320",
+          "url": "https://doi.org/10.1037/0033-2909.83.2.314",
+          "doi": "10.1037/0033-2909.83.2.314",
+          "kind": "theory",
+          "how_checked": "Added by the checker as a criticism: found by title search in OpenAlex, then the record fetched by DOI; title, author, year, volume, issue, pages and abstract read; quote found word for word in the abstract. The full article was not read.",
+          "quote": "Within-subjects designs, however, are often faulted for being subject to context effects of practice, sensitization, and carry-over that may limit interpretation of results.",
+          "quote_url": "https://api.openalex.org/works/doi:10.1037/0033-2909.83.2.314"
+        },
+        {
+          "authors": "Kolen, M. J., & Brennan, R. L.",
+          "year": 2014,
+          "title": "Test Equating, Scaling, and Linking: Methods and Practices (3rd ed.)",
+          "venue": "Springer",
+          "url": "https://doi.org/10.1007/978-1-4939-0317-7",
+          "doi": "10.1007/978-1-4939-0317-7",
+          "kind": "book",
+          "how_checked": "Rechecked independently: OpenAlex record for the DOI confirms title, both authors and 2014; the publisher's book page (link.springer.com) confirms edition number 3 and the 2014 copyright. The book text itself was not read, so no claim rests on it alone."
+        }
+      ]
+    },
+    {
+      "id": "pool-runs-random-effects-show-prediction-interval",
+      "title": "Pool runs and show the spread, not just average",
+      "claim": "When results from many runs of the same recipe are pooled, the average should be reported together with a prediction interval, the range in which the true effect in a new setting is expected to fall, because in health research the average alone often hides settings where the effect is absent or reversed. With only a handful of runs the interval itself is unreliable.",
+      "plain_english": "If a recipe works well in some classes and not at all in others, the average looks fine and misleads the next teacher. A prediction interval answers the question a parent or teacher really has: what might happen in my setting? Pooling only makes sense when the runs used the same kind of test and the same kind of comparison, and the interval only means something once there are enough runs.",
+      "mechanisms": [
+        "evidence-pooling",
+        "heterogeneity",
+        "independent-evaluation"
+      ],
+      "origin_discipline": "statistics (meta-analysis) and medicine",
+      "applies_to": [
+        "meta-analyses of health trials",
+        "combined single-patient (N-of-1) trials",
+        "behavioural science interventions"
+      ],
+      "effect_note": "IntHout and colleagues (2016), read in the abstract: among 479 statistically significant meta-analyses with some variation between studies in the Cochrane Database 2009 to 2013, the 95 per cent prediction interval showed the effect could be nil or reversed in 72.4 per cent, and could be completely opposite to the pooled estimate in 20.3 per cent. Zucker and colleagues (1997), read in the abstract: a hierarchical model combined 23 single-patient trials of one drug for fibromyalgia to give both a population estimate and an adjusted estimate for each individual. Partlett and Riley (2017), read in the abstract: in computer simulations the usual way of calculating the interval was valid only when variation between studies was large and the studies were of similar size; otherwise it covered the truth far too rarely.",
+      "evidence_strength": "moderate",
+      "boundary_conditions": "Read in the IntHout full text: the interval is imprecise when it rests on only a few, small studies, it assumes effects are spread in a bell-shaped way, and it is valid only for settings similar to those pooled. Pooling needs a common outcome; runs that used different tests or different comparison groups should not be merged. The single-patient method was demonstrated on a drug for a long-term condition, where treatment can be switched on and off; learning does not switch off, so the method transfers only to designs where that is handled. The 72.4 per cent figure describes health meta-analyses that were already statistically significant; nothing comparable was found for education in this check.",
+      "criticisms": "Partlett and Riley (2017) found that standard prediction intervals often claim more certainty than they have, especially when variation between studies is small and study sizes are mixed, and that adding more studies did not reliably fix this; they advise caution until a better method is agreed. Small home and classroom runs of very different sizes are exactly that case. Simpson (2017) argues that standardised effect sizes (gains expressed in units of spread) depend on design choices such as the test used, the comparison group and how mixed the sample is, so combining or ranking them is legitimate only in very restricted circumstances. Bryan, Tipton and Yeager (2021) argue that variation between settings is to be expected and should be studied in planned, varied samples, not averaged away.",
+      "use_in_test_teach_test": "In the experiment design and on each recipe page. Pool only runs that used the same test forms and the same comparison. Show the pooled gain, the number of runs and learners, and the prediction interval, in plain words such as 'a new class can expect between X and Y'. Do not show an interval at all until there are enough runs for it to mean something, say so, and label it as approximate even then; until that point show every run's result as a dot. Record setting details at registration (age, group size, who taught, minutes spent) so differences between settings can be examined. For single-learner trials use a model that gives both the overall estimate and each learner's own estimate.",
+      "kitchen_table_experiment": "Ask five families or classes to run the same recipe with the same Test 1 and Test 2. Each reports its number of learners and its average gain. Put the five gains as dots on one line with the overall average marked. Before the sixth group runs it, everyone writes down the range they expect the sixth result to fall in. Measure whether the sixth result lands inside the range of the first five and how far it sits from the average.",
+      "cross_pollination": "Hypothesis: amateur sports clubs that each try the same warm-up routine with small squads could pool results the same way, and the prediction interval would show that the routine helps in most clubs but not all, which a single club's trial could never show.",
+      "sources": [
+        {
+          "authors": "IntHout, J., Ioannidis, J. P. A., Rovers, M. M., & Goeman, J. J.",
+          "year": 2016,
+          "title": "Plea for routinely presenting prediction intervals in meta-analysis",
+          "venue": "BMJ Open, 6(7), e010247",
+          "url": "https://doi.org/10.1136/bmjopen-2015-010247",
+          "doi": "10.1136/bmjopen-2015-010247",
+          "kind": "observational",
+          "how_checked": "Rechecked independently: OpenAlex record fetched by DOI (title, four authors, year, venue and abstract matched; the 479, 72.4 and 20.3 per cent figures and the quote found there); open full text read through the Europe PMC API (PMC4947751), where the three stated limitations were found.",
+          "quote": "A prediction interval is less complicated: it presents the expected range of true effects in similar studies.",
+          "quote_url": "https://api.openalex.org/works/doi:10.1136/bmjopen-2015-010247"
+        },
+        {
+          "authors": "Partlett, C., & Riley, R. D.",
+          "year": 2017,
+          "title": "Random effects meta-analysis: Coverage performance of 95% confidence and prediction intervals following REML estimation",
+          "venue": "Statistics in Medicine, 36(2), 301-317",
+          "url": "https://doi.org/10.1002/sim.7140",
+          "doi": "10.1002/sim.7140",
+          "kind": "theory",
+          "how_checked": "Added by the checker as a criticism: found by title search in OpenAlex; record fetched by DOI and the abstract read; Europe PMC (PMID 27714841) gives the 2017 issue, volume and pages (the article went online in October 2016). A simulation study; quote found word for word in the abstract.",
+          "quote": "researchers should be cautious in deriving 95% prediction intervals following a frequentist random-effects meta-analysis until a more reliable solution is identified",
+          "quote_url": "https://api.openalex.org/works/doi:10.1002/sim.7140"
+        },
+        {
+          "authors": "Zucker, D. R., Schmid, C. H., McIntosh, M. W., D'Agostino, R. B., Selker, H. P., & Lau, J.",
+          "year": 1997,
+          "title": "Combining single patient (N-of-1) trials to estimate population treatment effects and to evaluate individual patient responses to treatment",
+          "venue": "Journal of Clinical Epidemiology, 50(4), 401-410",
+          "url": "https://doi.org/10.1016/S0895-4356(96)00429-5",
+          "doi": "10.1016/S0895-4356(96)00429-5",
+          "kind": "theory",
+          "how_checked": "Rechecked independently: OpenAlex record fetched by DOI; title, six authors, year, volume, issue, pages and abstract matched; the 23 trials and the quote found in the abstract.",
+          "quote": "We present a hierarchical Bayesian random effects model to combine N-of-1 studies to obtain an estimate of treatment effectiveness for the population and to use this population information to aid in the evaluation of an individual patient's trial results.",
+          "quote_url": "https://api.openalex.org/works/doi:10.1016/S0895-4356(96)00429-5"
+        },
+        {
+          "authors": "Bryan, C. J., Tipton, E., & Yeager, D. S.",
+          "year": 2021,
+          "title": "Behavioural science is unlikely to change the world without a heterogeneity revolution",
+          "venue": "Nature Human Behaviour, 5(8), 980-989",
+          "url": "https://doi.org/10.1038/s41562-021-01143-3",
+          "doi": "10.1038/s41562-021-01143-3",
+          "kind": "review",
+          "how_checked": "Rechecked independently: OpenAlex record fetched by DOI (title, three authors, year, volume, issue, pages matched; no abstract there); abstract read in the author manuscript retrieved from PubMed Central (PMC8928154) through the NCBI API, where the quote was found word for word.",
+          "quote": "most treatment effects are heterogeneous, so the variation in effect estimates across studies that defines the replication crisis is to be expected",
+          "quote_url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=8928154"
+        },
+        {
+          "authors": "Simpson, A.",
+          "year": 2017,
+          "title": "The misdirection of public policy: comparing and combining standardised effect sizes",
+          "venue": "Journal of Education Policy, 32(4), 450-466",
+          "url": "https://doi.org/10.1080/02680939.2017.1280183",
+          "doi": "10.1080/02680939.2017.1280183",
+          "kind": "theory",
+          "how_checked": "Rechecked independently: OpenAlex record fetched by DOI; title, author, year, volume, issue, pages and abstract matched; quote found word for word.",
+          "quote": "standardised effect size is open to researcher manipulations which violate the assumptions required for legitimately comparing and combining studies in all but the most restricted circumstances",
+          "quote_url": "https://api.openalex.org/works/doi:10.1080/02680939.2017.1280183"
+        }
+      ]
+    },
+    {
+      "id": "register-every-run-before-it-starts",
+      "title": "Register every run first, count the silent ones",
+      "claim": "Fixing the pooling rules before any results are known, and registering each run before it starts, makes missing results visible and limits selective pooling. This matters because studies with null results are far less often written up. Registration alone does not make people report, or keep to their plan.",
+      "plain_english": "People report experiments that worked and stay quiet about the ones that did not, so the public record looks better than the truth. If every run is logged before it begins, the platform can count how many never reported back. A pooled answer is then honest about what is missing, even though logging a run cannot force anyone to finish it.",
+      "mechanisms": [
+        "preregistration",
+        "evidence-pooling",
+        "independent-evaluation",
+        "social-accountability"
+      ],
+      "origin_discipline": "medicine (research synthesis) and political science",
+      "applies_to": [
+        "prospective meta-analyses of health trials",
+        "survey experiments in the social sciences",
+        "continuously updated systematic reviews"
+      ],
+      "effect_note": "Franco, Malhotra and Simonovits (2014), read in the abstract: in a known set of 221 survey experiments, strong results were 40 percentage points more likely to be published than null results and 60 percentage points more likely to be written up at all; the authors located the loss at the stage where researchers do not write up null findings. DeVito, Bacon and Goldacre (2020), read in the Europe PMC abstract: of 4,209 registered clinical trials that United States law required to post results within a year, 40.9 per cent did so on time and 63.8 per cent had posted results at any time. Claesen and colleagues (2021), read in the abstract: of 27 preregistered psychology studies, two had no deviations from the registered plan and nine disclosed none of their deviations. Seidler and colleagues (2019) is a methods guide and reports no effect size.",
+      "evidence_strength": "moderate",
+      "boundary_conditions": "Registration records that a run began; it does not make anyone report. Runs that go silent still bias the pooled answer, so the count of silent runs has to be shown next to it. Read in the Seidler abstract: the method 'remains rare, novel, and often misunderstood', and the experience is mostly from health research. It requires the runs to share an outcome measure. The figures above come from professional researchers (survey experiments, clinical trials, psychology papers), not volunteers, so the size of the reporting gap among parents and teachers is unknown.",
+      "criticisms": "Registration is weaker in practice than on paper. Even where reporting was a legal duty, a large share of registered clinical trials had not posted results (DeVito and colleagues, 2020), and most early preregistered psychology studies departed from their plan, often without saying so (Claesen and colleagues, 2021). A platform should therefore expect many silent or altered runs and design for them. A practical objection is that any registration step adds friction and may reduce the number of runs.",
+      "use_in_test_teach_test": "In the experiment design. A run should not be able to open Test 1 until it is registered with the recipe, the one declared twist, the test forms, the planned number of learners and the date of the delayed retest. Each recipe page shows three counts: registered, reported, silent. A reported run shows its registered plan beside what was done, with any differences listed. The pooled result updates as runs report, in the manner of a living review, and carries a plain certainty label for the evidence as a whole, separate from the security rating of any single run, in the spirit of the GRADE system for rating quality of evidence. Rules for pooling are written before the first result arrives and changes to them are logged.",
+      "kitchen_table_experiment": "Ask ten families to try one recipe. Before anyone starts, each writes their plan on a shared sheet: who, which test, what date they will report. After four weeks count how many reported. Then contact the silent ones and ask what happened. Measure the average gain among those who reported unprompted and compare it with what the silent families say when asked.",
+      "cross_pollination": "Hypothesis: people running self-experiments on sleep routines would show smaller average benefits if every attempt were logged before it started, because abandoned attempts would be counted.",
+      "sources": [
+        {
+          "authors": "Seidler, A. L., Hunter, K. E., Cheyne, S., Ghersi, D., Berlin, J. A., & Askie, L.",
+          "year": 2019,
+          "title": "A guide to prospective meta-analysis",
+          "venue": "BMJ, 367, l5342",
+          "url": "https://doi.org/10.1136/bmj.l5342",
+          "doi": "10.1136/bmj.l5342",
+          "kind": "review",
+          "how_checked": "Rechecked independently: OpenAlex record fetched by DOI; title, six authors, year, volume, article number and abstract matched; both quoted phrases found word for word. Only the abstract was read.",
+          "quote": "In a prospective meta-analysis (PMA), study selection criteria, hypotheses, and analyses are specified before the results of the studies related to the PMA research question are known",
+          "quote_url": "https://api.openalex.org/works/doi:10.1136/bmj.l5342"
+        },
+        {
+          "authors": "Franco, A., Malhotra, N., & Simonovits, G.",
+          "year": 2014,
+          "title": "Publication bias in the social sciences: Unlocking the file drawer",
+          "venue": "Science, 345(6203), 1502-1505",
+          "url": "https://doi.org/10.1126/science.1255484",
+          "doi": "10.1126/science.1255484",
+          "kind": "observational",
+          "how_checked": "Rechecked independently: OpenAlex record fetched by DOI; title, three authors, year, volume, issue, pages and abstract matched; the 221, 40 and 60 figures and the quote found in the abstract.",
+          "quote": "Strong results are 40 percentage points more likely to be published than are null results and 60 percentage points more likely to be written up.",
+          "quote_url": "https://api.openalex.org/works/doi:10.1126/science.1255484"
+        },
+        {
+          "authors": "DeVito, N. J., Bacon, S., & Goldacre, B.",
+          "year": 2020,
+          "title": "Compliance with legal requirement to report clinical trial results on ClinicalTrials.gov: a cohort study",
+          "venue": "The Lancet, 395(10221), 361-369",
+          "url": "https://doi.org/10.1016/S0140-6736(19)33220-9",
+          "doi": "10.1016/S0140-6736(19)33220-9",
+          "kind": "observational",
+          "how_checked": "Added by the checker as counter-evidence: found by title search in OpenAlex (title, authors, year, volume, issue, pages confirmed; no abstract there); abstract read through the Europe PMC API (PMID 31958402), where the figures and the quote were found.",
+          "quote": "4209 trials were due to report results; 1722 (40·9%; 95% CI 39·4-42·2) did so within the 1-year deadline.",
+          "quote_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI:%2210.1016/S0140-6736(19)33220-9%22&format=json&resultType=core"
+        },
+        {
+          "authors": "Claesen, A., Gomes, S., Tuerlinckx, F., & Vanpaemel, W.",
+          "year": 2021,
+          "title": "Comparing dream to reality: an assessment of adherence of the first generation of preregistered studies",
+          "venue": "Royal Society Open Science, 8(10), 211037",
+          "url": "https://doi.org/10.1098/rsos.211037",
+          "doi": "10.1098/rsos.211037",
+          "kind": "observational",
+          "how_checked": "Added by the checker as counter-evidence: found by title search in OpenAlex, then the record fetched by DOI; title, four authors, year, volume, issue, article number and abstract read; figures and quote taken from the abstract.",
+          "quote": "Two out of 27 preregistered studies contained no deviations from the preregistration plan.",
+          "quote_url": "https://api.openalex.org/works/doi:10.1098/rsos.211037"
+        },
+        {
+          "authors": "Elliott, J. H., Turner, T., Clavisi, O., Thomas, J., Higgins, J. P. T., Mavergames, C., & Gruen, R. L.",
+          "year": 2014,
+          "title": "Living Systematic Reviews: An Emerging Opportunity to Narrow the Evidence-Practice Gap",
+          "venue": "PLoS Medicine, 11(2), e1001603",
+          "url": "https://doi.org/10.1371/journal.pmed.1001603",
+          "doi": "10.1371/journal.pmed.1001603",
+          "kind": "theory",
+          "how_checked": "Rechecked independently: OpenAlex record fetched by DOI; title, seven authors, year, volume, issue, article number and abstract matched; quote found word for word.",
+          "quote": "Living systematic reviews are high quality, up-to-date online summaries of health research, updated as new research becomes available",
+          "quote_url": "https://api.openalex.org/works/doi:10.1371/journal.pmed.1001603"
+        },
+        {
+          "authors": "Guyatt, G. H., Oxman, A. D., Vist, G. E., Kunz, R., Falck-Ytter, Y., Alonso-Coello, P., & Schunemann, H. J., for the GRADE Working Group",
+          "year": 2008,
+          "title": "GRADE: an emerging consensus on rating quality of evidence and strength of recommendations",
+          "venue": "BMJ, 336(7650), 924-926",
+          "url": "https://doi.org/10.1136/bmj.39489.470347.AD",
+          "doi": "10.1136/bmj.39489.470347.AD",
+          "kind": "standard",
+          "how_checked": "Rechecked independently: OpenAlex record fetched by DOI; title, seven named authors, year, volume, issue, pages and the article summary matched; quote found word for word. The PubMed Central record (PMC2335261) adds the GRADE Working Group as a group author but serves only the summary, so the body of the article was not read and the card does not describe the GRADE criteria.",
+          "quote": "Guidelines are inconsistent in how they rate the quality of evidence and the strength of recommendations.",
+          "quote_url": "https://api.openalex.org/works/doi:10.1136/bmj.39489.470347.AD"
+        }
+      ]
+    },
+    {
+      "id": "eu-ai-act-marking-ai-high-risk-emotion-ban",
+      "title": "EU law: AI marking is high-risk, emotion inference banned",
+      "claim": "Under the EU Artificial Intelligence Act, AI intended to evaluate learning outcomes in educational and vocational training institutions is listed as high-risk, and using AI to infer a person's emotions in education institutions is prohibited except for medical or safety reasons; a 2026 amending regulation moved the start of the high-risk duties for such systems from 2 August 2026 to 2 December 2027.",
+      "plain_english": "In the European Union, using AI to mark or judge learners in schools, colleges and training providers puts the system in a category with strict duties such as human oversight. Using AI to read emotions from a learner's face or voice in education is simply not allowed, apart from medical or safety uses. The date for the strict duties was pushed back in July 2026, but the emotion ban has applied since February 2025.",
+      "mechanisms": [
+        "human-oversight",
+        "independent-evaluation",
+        "consent-privacy"
+      ],
+      "origin_discipline": "standards (European Union law)",
+      "applies_to": [
+        "AI-assisted marking in schools, universities and vocational training in the EU",
+        "providers outside the EU whose system output is used in the EU",
+        "workplace training (the emotion ban also covers the workplace)"
+      ],
+      "effect_note": "A legal standard, not an effect. Dates read in the Official Journal texts in this check: the prohibitions (Chapter II) apply from 2 February 2025; the high-risk duties for systems listed in Annex III, which includes education, apply from 2 December 2027 under Regulation (EU) 2026/1744, dated 8 July 2026 and published on 24 July 2026 (the original date was 2 August 2026). The European Commission's AI Act page, also read in this check, gives the same date and says the amendment entered into force on 27 July 2026. The same amendment rewrote Article 4: organisations must now take measures to 'support the development of AI literacy' of staff, and the new text adds that this does not require them to guarantee any specific level, where the 2024 text required measures to ensure 'a sufficient level'.",
+      "evidence_strength": "theoretical",
+      "boundary_conditions": "This card covers EU law only; United Kingdom rules were not checked in this check. The high-risk wording refers to use 'in educational and vocational training institutions at all levels', so whether use at home is covered is unclear. Separately, Article 2(10) says the Act does not apply to the obligations of individuals who use AI in a purely personal, non-professional activity, which suggests a parent at home carries no duties as a user, though the organisation supplying the system still may. The Act's definition of an emotion recognition system refers to inferring emotions or intentions from biometric data such as face or voice, and a recital says physical states such as pain or fatigue are not included; whether inferring mood from typed text alone is caught by the ban is not settled by the wording read here. Article 6(3) lets a listed system escape the high-risk label if it poses no significant risk, for example where it performs a narrow procedural task, improves the result of a previously completed human activity, or does a preparatory task; under Article 6(4) the provider must document that assessment and register the system, and a system that profiles people is always high-risk. No change to those two paragraphs was found in the 2026 amendment. Article 2 applies the Act to providers outside the EU when the system's output is used in the EU. This is a reading of the text, not legal advice.",
+      "criticisms": "The regime is still moving: the 2026 amendment itself says the delay was needed because standards, guidance and national authorities were not ready, and it changed the Act about two years after its adoption, so further changes are plausible. How regulators will treat AI that only suggests a mark to a human, and what counts as an educational institution, is untested. No court rulings were found in this check.",
+      "use_in_test_teach_test": "In Test 1, Test 2 and the teach-back, and in app trials. Where AI helps mark a learner's work, a named human should make the final judgement and the record should show what the AI contributed. Never analyse teach-back video or voice recordings for emotion, stress or engagement. Write down, per recipe, the role AI plays in evaluation and why it is or is not high-risk. Ask every app that plugs in to declare whether it uses AI to evaluate learners and whether it infers emotions; refuse the second.",
+      "kitchen_table_experiment": "A teacher marks twenty pieces of work without help and records the marks. The teacher then sees an AI's suggested mark for each and may change their own. Measure, before and after seeing the suggestion, how many marks changed and in which direction. This shows how far the AI is influencing the outcome in practice, which is the question the law turns on.",
+      "cross_pollination": "Hypothesis: the same rule, human final judgement plus no emotion inference, will transfer directly to workplace skills sign-off, since the Act's emotion ban names the workplace alongside education.",
+      "sources": [
+        {
+          "authors": "European Parliament and Council of the European Union",
+          "year": 2024,
+          "title": "Regulation (EU) 2024/1689 (Artificial Intelligence Act), Annex III, point 3: Education and vocational training",
+          "venue": "Official Journal of the European Union, L series",
+          "url": "https://eur-lex.europa.eu/eli/reg/2024/1689/oj/eng",
+          "kind": "standard",
+          "how_checked": "Rechecked independently: the Official Journal text was fetched from EUR-Lex at the ELI address and again from the EU Publications Office (the EUR-Lex 'legal-content' HTML address returned an empty holding response to an automated request, so the ELI address is given). Annex III point 3(b), Article 2(1)(c) and 2(10), Article 4, Article 6(3) and 6(4) and Article 113 read; quote found word for word.",
+          "quote": "AI systems intended to be used to evaluate learning outcomes, including when those outcomes are used to steer the learning process of natural persons in educational and vocational training institutions at all levels",
+          "quote_url": "https://eur-lex.europa.eu/eli/reg/2024/1689/oj/eng"
+        },
+        {
+          "authors": "European Parliament and Council of the European Union",
+          "year": 2024,
+          "title": "Regulation (EU) 2024/1689 (Artificial Intelligence Act), Article 5(1)(f): prohibited AI practices",
+          "venue": "Official Journal of the European Union, L series",
+          "url": "https://eur-lex.europa.eu/eli/reg/2024/1689/oj/eng",
+          "kind": "standard",
+          "how_checked": "Same retrieval as above; Article 5(1)(f), the Article 3(39) definition of an emotion recognition system and the recital on that definition read; quote found word for word.",
+          "quote": "the use of AI systems to infer emotions of a natural person in the areas of workplace and education institutions",
+          "quote_url": "https://eur-lex.europa.eu/eli/reg/2024/1689/oj/eng"
+        },
+        {
+          "authors": "European Parliament and Council of the European Union",
+          "year": 2026,
+          "title": "Regulation (EU) 2026/1744 of 8 July 2026 amending Regulations (EU) 2024/1689, (EU) 2018/1139 and (EU) 2023/1230 as regards the simplification of the implementation of harmonised rules on artificial intelligence (Digital Omnibus on AI)",
+          "venue": "Official Journal of the European Union, L series, 24.7.2026",
+          "url": "https://eur-lex.europa.eu/eli/reg/2026/1744/oj/eng",
+          "kind": "standard",
+          "how_checked": "Rechecked independently: the Official Journal text was fetched from EUR-Lex at the ELI address and from the EU Publications Office; number, date, title and publication date confirmed on the first page; the amended Article 113, the replaced Article 4, the amendments to Articles 5 and 6 and the recital explaining the delay read; quote found word for word. The European Commission's 'AI Act' policy page (digital-strategy.ec.europa.eu), fetched in this check, gives the same 2 December 2027 date and an entry into force of 27 July 2026.",
+          "quote": "2 December 2027 as regards AI systems classified as high-risk pursuant to Article 6(2) and Annex III",
+          "quote_url": "https://eur-lex.europa.eu/eli/reg/2026/1744/oj/eng"
+        }
+      ]
+    },
+    {
+      "id": "learner-recordings-outside-permanent-history",
+      "title": "Keep learner recordings out of permanent repository history",
+      "claim": "UK data protection law gives a person the right to have personal data erased when they withdraw consent, and requires a parent's consent for a child under 13 where an online service relies on consent, while a shared repository's history cannot be reliably purged once others have copied it, so learner work and recordings should never be stored in the repository.",
+      "plain_english": "A family can change its mind and ask for a child's video to be deleted, and the law says it must then be deleted without undue delay. A code repository keeps every past version, and anyone who has copied it keeps theirs too. So the knowledge repository should hold recipes and anonymous results only, and real work should live somewhere that can truly delete it.",
+      "mechanisms": [
+        "consent-privacy",
+        "data-erasure"
+      ],
+      "origin_discipline": "standards (data protection law and software practice)",
+      "applies_to": [
+        "online services offered to children in the UK",
+        "video and audio recordings of learners",
+        "public or shared git repositories"
+      ],
+      "effect_note": "A legal and technical standard, not an effect. Read in the legislation.gov.uk text in this check: the UK age for a child's own consent to an online service is 13, and since 29 April 2026 ministers may change it by regulations to any age from 13 to 16. Article 17 lists, as a ground for erasure in its own right, that the data were collected in relation to an online service offered to a child, and says that an organisation which has made the data public must take reasonable steps to tell others processing it that erasure has been requested. Read in GitHub's documentation: rewriting history does not remove data from other people's copies or from forks.",
+      "evidence_strength": "theoretical",
+      "boundary_conditions": "Article 8 applies only where consent is the legal ground and the service is offered directly to a child; a school may rely on a different legal ground, which changes the erasure position, so take advice. The erasure right has exceptions, including research and archiving where deletion would make the research impossible or seriously impair it. Face and voice recordings count as specially protected biometric data only when processed to uniquely identify a person, but they are personal data in every case. Other countries set different ages; they were not checked in this check. The UK regulator's guidance pages could not be retrieved in this check (the site refused the request), so this card rests on the statute text and is not legal advice.",
+      "criticisms": "Keeping learner work out of the open repository makes results harder for outsiders to verify, which pulls against the aim of open, checkable evidence. Anonymous codes and aggregates reduce the problem but do not remove it: a very small run can still point to an identifiable child. No source was found in this check that tests how well deletion from private storage works in practice, and no court or regulator decision applying these rules to a learning platform was looked for.",
+      "use_in_test_teach_test": "In the teach-back, in storage design and in consent. The repository holds evidence cards, recipes, tests and aggregated anonymous results only. Writing, audio and teach-back video sit in a private store where each item can be deleted on request, with results linked to a random run code and never to a name. Results from fewer than a set minimum number of learners are not published. For under-13s the sign-up needs a parent's consent with a reasonable check that the adult is the parent. Withdrawal means deleting the stored work and recalculating any aggregate that used it.",
+      "kitchen_table_experiment": "Run an erasure drill before any real learner joins. Create a made-up learner, upload a made-up recording, take it through the whole loop, then ask for it to be deleted. Measure before: the number of places the recording and the name sit (private store, backups, email, exports, shared sheets, the repository). Measure after: how many places still hold it, and how long deletion took.",
+      "cross_pollination": "Hypothesis: junior sports clubs that film players for video feedback would get more parents to agree if they offered the same promise, private storage plus deletion on request with nothing posted to shared channels.",
+      "sources": [
+        {
+          "authors": "United Kingdom (retained Regulation (EU) 2016/679, the UK GDPR)",
+          "year": 2016,
+          "title": "UK GDPR, Article 17: Right to erasure ('right to be forgotten')",
+          "venue": "legislation.gov.uk",
+          "url": "https://www.legislation.gov.uk/eur/2016/679/article/17",
+          "kind": "standard",
+          "how_checked": "Rechecked independently: current text fetched from legislation.gov.uk and read in full, including paragraph 1 points (b) and (f), paragraph 2 and paragraph 3(d); quote found word for word.",
+          "quote": "The data subject shall have the right to obtain from the controller the erasure of personal data concerning him or her without undue delay",
+          "quote_url": "https://www.legislation.gov.uk/eur/2016/679/article/17"
+        },
+        {
+          "authors": "United Kingdom (retained Regulation (EU) 2016/679, the UK GDPR)",
+          "year": 2016,
+          "title": "UK GDPR, Article 8: Conditions applicable to child's consent in relation to information society services",
+          "venue": "legislation.gov.uk",
+          "url": "https://www.legislation.gov.uk/eur/2016/679/article/8",
+          "kind": "standard",
+          "how_checked": "Rechecked independently: current text fetched from legislation.gov.uk and read in full, including paragraphs 2A and 2B and the amendment note stating they were inserted on 29 April 2026 by the Children's Wellbeing and Schools Act 2026 (c. 21); quote found word for word.",
+          "quote": "such processing shall be lawful only if and to the extent that consent is given or authorised by the holder of parental responsibility over the child",
+          "quote_url": "https://www.legislation.gov.uk/eur/2016/679/article/8"
+        },
+        {
+          "authors": "United Kingdom (retained Regulation (EU) 2016/679, the UK GDPR)",
+          "year": 2016,
+          "title": "UK GDPR, Article 9: Processing of special categories of personal data",
+          "venue": "legislation.gov.uk",
+          "url": "https://www.legislation.gov.uk/eur/2016/679/article/9",
+          "kind": "standard",
+          "how_checked": "Rechecked independently: current text of Article 9(1) and the Article 4(14) definition of biometric data fetched from legislation.gov.uk and read; quote found word for word.",
+          "quote": "biometric data for the purpose of uniquely identifying a natural person",
+          "quote_url": "https://www.legislation.gov.uk/eur/2016/679/article/9"
+        },
+        {
+          "authors": "GitHub",
+          "year": 2026,
+          "title": "Removing sensitive data from a repository",
+          "venue": "GitHub Docs (undated page, read on 23 December 2026)",
+          "url": "https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/removing-sensitive-data-from-a-repository",
+          "kind": "report",
+          "how_checked": "Rechecked independently: page fetched with curl (HTTP 200) and converted to text; the quoted sentence and the passage on forks found in the page.",
+          "quote": "You cannot remove sensitive data from other users' clones of your repository",
+          "quote_url": "https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/removing-sensitive-data-from-a-repository"
+        }
+      ]
+    },
+    {
+      "id": "test-wording-can-measure-language-not-skill",
+      "title": "Hard wording can test language instead of skill",
+      "claim": "Simplifying the language of maths word problems raised scores slightly in one large study, with more benefit for weaker and English-learner groups, but two meta-analyses find that language adjustments close only a small part of the gap, and a research review finds that extra time tends to raise everyone's score.",
+      "plain_english": "A maths question written in difficult English partly measures English. Plainer wording helps a little, and helps most those who struggle with the language, but it is not a cure. Extra time helps nearly everyone, so if speed is not the skill being taught, give generous time to all.",
+      "mechanisms": [
+        "test-fairness",
+        "load-management",
+        "baseline-measurement"
+      ],
+      "origin_discipline": "educational measurement",
+      "applies_to": [
+        "school mathematics and science tests in the United States",
+        "learners of English as an additional language",
+        "students with disabilities"
+      ],
+      "effect_note": "Abedi and Lord (2001), read in the abstract: 1,174 eighth-grade students; scores on the plain-language version were 'slightly higher', with more benefit for students in low and average maths classes, English learners and low-income students. Kieffer and colleagues (2009), read in the abstract: of seven adjustments studied, only English dictionaries or glossaries had a statistically significant effect, equal to a small reduction in the gap. Pennock-Roman and Rivera (2011), read in the abstract: 14 US studies; plain English had very small average effects, though possibly more for learners at an intermediate level of English; for Spanish speakers with low English, a Spanish version of the test had the largest single effect reported (1.45 standard deviations). Sireci, Scarpati and Li (2005), read in the abstract: extended time tended to improve all students' scores, with relatively greater gains for students with disabilities.",
+      "evidence_strength": "moderate",
+      "boundary_conditions": "The studies are of US school tests in maths and science, mostly large-scale. Nothing here covers adults, learners who stammer, or timed speaking tasks; effects on those were not checked in this check. Where language is the skill being taught, as in a language course, difficult wording is part of the target and should not be stripped out. For learners with very little of the test language, plain wording may not be enough and a version in their own language may be needed. Sireci and colleagues found results inconsistent across studies because adjustments and learners varied so much.",
+      "criticisms": "Kieffer and colleagues conclude that adjustments meant to reduce the effect of limited English 'are not particularly effective' and suggest that academic language may be a necessary part of maths and science skill itself, which would mean the gap is partly real and not a flaw in the test. Because extra time helps everyone, giving it only to some learners can add an advantage as well as remove a barrier. Pennock-Roman and Rivera add that adjustments which involve extra printed material only work when the time limit is generous for everyone.",
+      "use_in_test_teach_test": "In Test 1 and Test 2 authoring and in the taxonomy. Each test should state whether reading the question and working at speed are part of the skill. If they are not, authors run a plain-language pass on every question, offer a glossary, and set time limits generous enough for all. The taxonomy should hold a separate stumble for 'did not understand the question', so that a language barrier is not recorded as a maths mistake. Once numbers allow, compare each question's results for learners with different first languages who have similar total scores.",
+      "kitchen_table_experiment": "Write eight maths word problems, then a plain-wording twin of each with the same numbers. Half the class gets plain versions of questions 1 to 4 and original versions of 5 to 8; the other half gets the reverse. Measure the share correct on plain versus original wording, overall and for learners who are still learning the language of the test.",
+      "cross_pollination": "Hypothesis: in adult safety or first-aid courses, a plain-wording version of the end test will raise pass rates for second-language adults without changing pass rates for fluent readers.",
+      "sources": [
+        {
+          "authors": "Abedi, J., & Lord, C.",
+          "year": 2001,
+          "title": "The Language Factor in Mathematics Tests",
+          "venue": "Applied Measurement in Education, 14(3), 219-234",
+          "url": "https://doi.org/10.1207/S15324818AME1403_2",
+          "doi": "10.1207/S15324818AME1403_2",
+          "kind": "quasi-experiment",
+          "how_checked": "Rechecked independently: OpenAlex record fetched by DOI; title, authors, year, volume, issue, pages and abstract matched; the 1,174 figure and the quote found in the abstract. The abstract does not say how test versions were assigned to students.",
+          "quote": "Linguistic modification of test items resulted in significant differences in math performance; scores on the linguistically modified version were slightly higher.",
+          "quote_url": "https://api.openalex.org/works/doi:10.1207/S15324818AME1403_2"
+        },
+        {
+          "authors": "Kieffer, M. J., Lesaux, N. K., Rivera, M., & Francis, D. J.",
+          "year": 2009,
+          "title": "Accommodations for English Language Learners Taking Large-Scale Assessments: A Meta-Analysis on Effectiveness and Validity",
+          "venue": "Review of Educational Research, 79(3), 1168-1201",
+          "url": "https://doi.org/10.3102/0034654309332490",
+          "doi": "10.3102/0034654309332490",
+          "kind": "meta-analysis",
+          "how_checked": "Rechecked independently: OpenAlex record fetched by DOI; title, four authors, year, volume, issue, pages and abstract matched; quote found word for word.",
+          "quote": "Findings suggest that accommodations to reduce the impact of limited language proficiency on academic skill assessment are not particularly effective.",
+          "quote_url": "https://api.openalex.org/works/doi:10.3102/0034654309332490"
+        },
+        {
+          "authors": "Sireci, S. G., Scarpati, S. E., & Li, S.",
+          "year": 2005,
+          "title": "Test Accommodations for Students With Disabilities: An Analysis of the Interaction Hypothesis",
+          "venue": "Review of Educational Research, 75(4), 457-490",
+          "url": "https://doi.org/10.3102/00346543075004457",
+          "doi": "10.3102/00346543075004457",
+          "kind": "review",
+          "how_checked": "Rechecked independently: OpenAlex record fetched by DOI; title, three authors, year, volume, issue, pages and abstract matched; quote found word for word. This is a narrative review, not a meta-analysis.",
+          "quote": "Extended time tended to improve the performance of all students, although students with disabilities tended to exhibit relatively greater score gains",
+          "quote_url": "https://api.openalex.org/works/doi:10.3102/00346543075004457"
+        },
+        {
+          "authors": "Pennock-Roman, M., & Rivera, C.",
+          "year": 2011,
+          "title": "Mean Effects of Test Accommodations for ELLs and Non-ELLs: A Meta-Analysis of Experimental Studies",
+          "venue": "Educational Measurement: Issues and Practice, 30(3), 10-28",
+          "url": "https://doi.org/10.1111/j.1745-3992.2011.00207.x",
+          "doi": "10.1111/j.1745-3992.2011.00207.x",
+          "kind": "meta-analysis",
+          "how_checked": "Rechecked independently: OpenAlex record fetched by DOI; title, authors, year, volume, issue, pages and abstract matched; the 14 studies, the 1.45 figure and the quote found in the abstract.",
+          "quote": "Although the Plain English accommodation had very small average effect sizes, inspection of individual effect sizes suggests that it may be much more effective for ELLs at intermediate levels of English language proficiency.",
+          "quote_url": "https://api.openalex.org/works/doi:10.1111/j.1745-3992.2011.00207.x"
+        }
+      ]
+    },
+    {
+      "id": "automated-tools-err-more-for-some-speakers-and-writers",
+      "title": "Automated tools err more for some speakers and writers",
+      "claim": "Five commercial speech recognisers made nearly twice as many word errors for Black American speakers as for white speakers in a 2020 study, and seven AI-text detectors wrongly flagged, on average, more than half of a set of essays by non-native English writers in a small 2023 study, so automated tools applied to learners' work need checking group by group before anyone relies on them.",
+      "plain_english": "Software that turns speech into text, or claims to spot AI-written essays, does not work equally well for everyone. It has made more mistakes with some accents and with writing by people using English as a second language. If such a tool feeds into a learner's mark, some learners are marked down by the tool and not by their work.",
+      "mechanisms": [
+        "test-fairness",
+        "independent-evaluation"
+      ],
+      "origin_discipline": "computer science (machine learning fairness)",
+      "applies_to": [
+        "automatic speech recognition for English (mainly American English)",
+        "AI-text detectors applied to English essays"
+      ],
+      "effect_note": "Koenecke and colleagues (2020), read in the abstract: five systems tested on interviews with 42 white and 73 Black speakers, 19.8 hours of audio; average word error rate 0.35 for Black speakers against 0.19 for white speakers. Liang and colleagues (2023), read in the full text: seven detectors, 91 English-test essays by non-native writers taken from a Chinese forum and 88 essays by US eighth-grade students; average false-positive rate 61.3 per cent on the non-native essays, with 97.8 per cent flagged by at least one detector, while the US essays were classified accurately; asking a language model to enrich the word choice cut the average false-positive rate to 11.6 per cent. Weber-Wulff and colleagues (2023), read in the abstract: 12 publicly available tools and two commercial systems tested; the authors judged them neither accurate nor reliable. DiChristofano and colleagues (2022, a preprint), read in the abstract: in an audit of popular speech services on recordings of more than 2,700 English speakers born in 171 countries, accuracy had a statistically significant relationship with how politically aligned the speaker's country of birth is with the United States, even when several language factors were allowed for; this held for every service tested.",
+      "evidence_strength": "emerging",
+      "boundary_conditions": "These studies tested the tools of their time and such tools change quickly, so current error rates are unknown. The 2020 speech study is about varieties of American English; the evidence here for foreign accents is a single preprint that has not been confirmed as peer reviewed, so each platform must test its own tool on its own learners. The detector paper by Liang and colleagues is labelled an opinion article and uses a small sample of essays from one online forum. None of the studies covers children's voices, people who stammer or deaf speakers.",
+      "criticisms": "The detector comparison sets English-test essays against essays by US eighth-grade pupils (aged about thirteen), so age and task are likely to differ as well as language background. In the larger test by Weber-Wulff and colleagues the main error ran the other way, with tools tending to pass AI text as human-written, so the high false-accusation rate in the small 2023 sample may not hold elsewhere; what the two studies share is that the tools were unreliable. Vendors may have improved their systems since. A study by Jiang and colleagues (2024, Computers and Education) examines the same bias question on essays from a large-scale test; its record was found but its text could not be read in this check, so its result is not reported here. The strongest practical objection runs the other way: a tool can pass a fairness check on one group and still fail on a group nobody tested.",
+      "use_in_test_teach_test": "In Test 2, in the teach-back and in app trials. Do not use AI-text detectors as evidence against any learner. Where a speech transcript feeds marking or feedback, a human checks a sample against the audio, and the platform measures the transcript error rate for each first-language group on its own recordings before trusting the tool. Automatic captions on teach-back videos are corrected before deaf learners rely on them. Apps that plug in for an efficacy trial are asked to report accuracy by learner group, and the trial reports results by group too.",
+      "kitchen_table_experiment": "Ask ten learners with different accents to read the same 100-word passage aloud into the same device. Run each recording through a speech-to-text tool. Count the wrong, missing and extra words for each learner and compare across accent groups. Then change one thing, the tool or the microphone, and count again to see whether the gap moves.",
+      "cross_pollination": "Hypothesis: in clinical communication training, where trainees' recorded consultations are auto-transcribed for feedback, transcripts will contain more errors for trainees with non-local accents, and feedback built on them will be less accurate for those trainees.",
+      "sources": [
+        {
+          "authors": "Koenecke, A., Nam, A., Lake, E., Nudell, J., Quartey, M., Mengesha, Z., Toups, C., Rickford, J. R., Jurafsky, D., & Goel, S.",
+          "year": 2020,
+          "title": "Racial disparities in automated speech recognition",
+          "venue": "Proceedings of the National Academy of Sciences, 117(14), 7684-7689",
+          "url": "https://doi.org/10.1073/pnas.1915768117",
+          "doi": "10.1073/pnas.1915768117",
+          "kind": "observational",
+          "how_checked": "Rechecked independently: OpenAlex record fetched by DOI; title, year, volume, issue, pages and abstract matched, and the full record lists all ten authors as given here; figures and quote found in the abstract.",
+          "quote": "all five ASR systems exhibited substantial racial disparities, with an average word error rate (WER) of 0.35 for black speakers compared with 0.19 for white speakers",
+          "quote_url": "https://api.openalex.org/works/doi:10.1073/pnas.1915768117"
+        },
+        {
+          "authors": "Liang, W., Yuksekgonul, M., Mao, Y., Wu, E., & Zou, J.",
+          "year": 2023,
+          "title": "GPT detectors are biased against non-native English writers",
+          "venue": "Patterns, 4(7), 100779",
+          "url": "https://doi.org/10.1016/j.patter.2023.100779",
+          "doi": "10.1016/j.patter.2023.100779",
+          "kind": "observational",
+          "how_checked": "Rechecked independently: OpenAlex record fetched by DOI (title, five authors, year, volume, issue, article number matched); open full text read through the Europe PMC API (PMC10382961), where the article is labelled 'Opinion' and the 91, 88, 61.3, 97.8 and 11.6 figures and the quote were found.",
+          "quote": "they incorrectly labeled more than half of the TOEFL essays as \"AI-generated\" (average false-positive rate: 61.3%)",
+          "quote_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC10382961/fullTextXML"
+        },
+        {
+          "authors": "Weber-Wulff, D., Anohina-Naumeca, A., Bjelobaba, S., Foltýnek, T., Guerrero-Dib, J., Popoola, O., Šigut, P., & Waddington, L.",
+          "year": 2023,
+          "title": "Testing of detection tools for AI-generated text",
+          "venue": "International Journal for Educational Integrity, 19, article 26",
+          "url": "https://doi.org/10.1007/s40979-023-00146-z",
+          "doi": "10.1007/s40979-023-00146-z",
+          "kind": "observational",
+          "how_checked": "Added by the checker as a wider test of detectors: OpenAlex record fetched by DOI; title, eight authors, year, venue, volume and abstract read; the count of tools and the quote taken from the abstract. The full text was not read.",
+          "quote": "the available detection tools are neither accurate nor reliable and have a main bias towards classifying the output as human-written rather than detecting AI-generated text",
+          "quote_url": "https://api.openalex.org/works/doi:10.1007/s40979-023-00146-z"
+        },
+        {
+          "authors": "DiChristofano, A., Shuster, H., Chandra, S., & Patwari, N.",
+          "year": 2022,
+          "title": "Global Performance Disparities Between English-Language Accents in Automatic Speech Recognition",
+          "venue": "arXiv preprint arXiv:2208.01157",
+          "url": "https://arxiv.org/abs/2208.01157",
+          "kind": "observational",
+          "how_checked": "Added by the checker to cover foreign accents: found through the arXiv API by title and the arXiv abstract page then fetched; title, four authors, dates (submitted 1 August 2022, revised 9 February 2023, version 2) and abstract read; quote found word for word. A preprint: the arXiv page lists no journal reference, and whether it was later published after peer review was not checked.",
+          "quote": "which includes over 2,700 speakers of English born in 171 different countries",
+          "quote_url": "https://arxiv.org/abs/2208.01157"
+        }
+      ]
+    },
+    {
+      "id": "dropout-bias-report-attrition-by-group",
+      "title": "Drop-out biases results; report it by group",
+      "claim": "Losing participants between the first test and the last can bias a comparison even when the remaining scores look good, and a published education evidence standard judges the risk from two numbers together: overall drop-out and the difference in drop-out between the groups being compared.",
+      "plain_english": "The people who finish a course are not the same as the people who started it: they are usually keener, or were doing better. If you only look at finishers, a recipe can look as if it works when it has just lost the people it did not suit. In free online learning most starters never finish, so this is the normal case, not a rare one.",
+      "mechanisms": [
+        "attrition",
+        "baseline-measurement",
+        "randomisation"
+      ],
+      "origin_discipline": "education evaluation standards and digital health research",
+      "applies_to": [
+        "randomised trials in schools",
+        "internet-based health programmes",
+        "massive open online courses"
+      ],
+      "effect_note": "What Works Clearinghouse Handbook version 5.0, read in the PDF: high attrition is defined as potential bias of 0.05 standard deviations or more; in its Table C.1, with no overall drop-out the 'cautious' limit allows a gap of 5.7 percentage points between groups (10.0 under the 'optimistic' limit), and with 30 per cent overall drop-out the limits fall to 4.1 and 8.2; once overall drop-out reaches 58 per cent, no study counts as low attrition under the cautious limit. The handbook says the cautious limit should typically be used for programmes delivered outside regular school hours and for elective courses. Jordan (2014), read in the abstract: the average open online course enrolled about 43,000 people and 6.5 per cent completed. Kizilcec and colleagues (2020), read in the abstract: across 247 courses and a quarter of a million students, short exercises meant to help learners manage their own study raised engagement in the first few weeks but not completion.",
+      "evidence_strength": "moderate",
+      "boundary_conditions": "The Clearinghouse limits were built for randomised trials in schools and rest on assumptions about how drop-out relates to results, which is why there are two sets. They cannot be applied mechanically to a run with six learners. The completion figure comes from the earliest wave of free university courses (the paper was published in January 2014) and from figures that had reached the public domain. A before-and-after run with no comparison group has only overall drop-out to report, and its finishers-only gain will usually flatter the recipe.",
+      "criticisms": "Eysenbach (2005) argues that heavy drop-out is a natural feature of self-help tools on the internet and should be measured and published as a result in its own right, not treated as a failed study. He also notes the opposite distortion: counting everyone who started understates the benefit for those who keep using a tool. Both numbers are needed. Measured against the Clearinghouse table, almost any free online course would count as high attrition, so the standard is better used to label risk than to exclude runs. Nudges to keep learners going were far weaker at scale than in earlier small studies (Kizilcec and colleagues report average effects about a tenth of the size), although one kind did raise completion for learners in developing countries in some courses, so drop-out cannot be designed away cheaply.",
+      "use_in_test_teach_test": "In the experiment design and at the delayed retest. Every run reports how many learners started and how many completed each step, for each group separately. Gains are shown two ways: for everyone who took Test 1, with missing results shown as missing, and for finishers only. The platform compares the Test 1 scores of those who left with those who stayed. Pooled results flag runs whose drop-out is beyond the published limits. Each recipe page shows a drop-out curve across the steps. Keep the delayed retest short so fewer people skip it.",
+      "kitchen_table_experiment": "Run the full loop with a class or club of about twenty and keep a register of who completes each step. Before: record everyone's Test 1 score. After: work out the average gain for those who finished, then compare the Test 1 scores of the learners who skipped the delayed retest with those who took it. If the leavers started lower, the finishers-only gain is flattering the recipe.",
+      "cross_pollination": "Hypothesis: home exercise or sleep-routine trials run by volunteers will show the same pattern, with most starters gone before the final measurement and leavers differing from stayers at the start.",
+      "sources": [
+        {
+          "authors": "What Works Clearinghouse (Institute of Education Sciences, US Department of Education)",
+          "year": 2022,
+          "title": "What Works Clearinghouse Procedures and Standards Handbook, Version 5.0",
+          "venue": "US Department of Education, WWC 2022008REV (August 2022, revised December 2022)",
+          "url": "https://ies.ed.gov/ncee/wwc/Docs/referenceresources/Final_WWC-HandbookVer5_0-0-508.pdf",
+          "kind": "standard",
+          "how_checked": "Rechecked independently: PDF downloaded from ies.ed.gov (HTTP 200) and converted to text; title page, report number and dates confirmed; the attrition passage (printed pages 39 to 40) and Table C.1 with its note (printed pages 150 to 151) read; all figures and the quote found there.",
+          "quote": "Differential attrition is the absolute value of the percentage point difference between attrition rates for the intervention group and the comparison group",
+          "quote_url": "https://ies.ed.gov/ncee/wwc/Docs/referenceresources/Final_WWC-HandbookVer5_0-0-508.pdf"
+        },
+        {
+          "authors": "Eysenbach, G.",
+          "year": 2005,
+          "title": "The Law of Attrition",
+          "venue": "Journal of Medical Internet Research, 7(1), e11",
+          "url": "https://doi.org/10.2196/jmir.7.1.e11",
+          "doi": "10.2196/jmir.7.1.e11",
+          "kind": "theory",
+          "how_checked": "Rechecked independently: OpenAlex record fetched by DOI; title, author, year, volume, issue, article number and abstract matched; quote found word for word.",
+          "quote": "in any eHealth trial a substantial proportion of users drop out before completion or stop using the application",
+          "quote_url": "https://api.openalex.org/works/doi:10.2196/jmir.7.1.e11"
+        },
+        {
+          "authors": "Jordan, K.",
+          "year": 2014,
+          "title": "Initial trends in enrolment and completion of massive open online courses",
+          "venue": "The International Review of Research in Open and Distributed Learning, 15(1), 133-160",
+          "url": "https://doi.org/10.19173/irrodl.v15i1.1651",
+          "doi": "10.19173/irrodl.v15i1.1651",
+          "kind": "observational",
+          "how_checked": "Rechecked independently: OpenAlex record fetched by DOI; title, author, year, volume, issue, pages and abstract matched; quote found word for word.",
+          "quote": "The average MOOC course is found to enroll around 43,000 students, 6.5% of whom complete the course.",
+          "quote_url": "https://api.openalex.org/works/doi:10.19173/irrodl.v15i1.1651"
+        },
+        {
+          "authors": "Kizilcec, R. F., Reich, J., Yeomans, M., Dann, C., Brunskill, E., Lopez, G., Turkay, S., Williams, J. J., & Tingley, D.",
+          "year": 2020,
+          "title": "Scaling up behavioral science interventions in online education",
+          "venue": "Proceedings of the National Academy of Sciences, 117(26), 14900-14905",
+          "url": "https://doi.org/10.1073/pnas.1921417117",
+          "doi": "10.1073/pnas.1921417117",
+          "kind": "randomised-trial",
+          "how_checked": "Rechecked independently: OpenAlex record fetched by DOI; title, year, volume, issue, pages and abstract matched, and the full record lists all nine authors as given here; figures and quote found in the abstract.",
+          "quote": "Scaling behavioral science interventions across various online learning contexts can reduce their average effectiveness by an order-of-magnitude.",
+          "quote_url": "https://api.openalex.org/works/doi:10.1073/pnas.1921417117"
+        }
+      ]
+    },
+    {
+      "id": "low-effort-on-tests-that-do-not-count",
+      "title": "Low effort on no-stakes tests distorts scores",
+      "claim": "Learners who do not try on a test that does not count tend to score below what they can do, and very fast answers are a usable sign of this, but the best-known estimate of how much incentives raise test scores was retracted in 2025, newer experiments find the effect small, and simply deleting low-effort attempts can bias results the other way.",
+      "plain_english": "If a test does not matter to the learner, some will click through without thinking, and their score says little about what they know. That can make Test 2 look worse or better than Test 1 for reasons that have nothing to do with learning. The effect is real but probably smaller than was once claimed, so measure effort instead of assuming it, and be careful about throwing results away.",
+      "mechanisms": [
+        "test-effort",
+        "baseline-measurement",
+        "motivation-autonomy"
+      ],
+      "origin_discipline": "educational measurement and intelligence research",
+      "applies_to": [
+        "low-stakes university assessment testing",
+        "computer-based tests with timed responses",
+        "intelligence tests with adult volunteers"
+      ],
+      "effect_note": "Wise and DeMars (2005), read in the abstract: a synthesis finding low motivation 'associated with a substantial decrease in test performance', with no figure in the abstract. Retraction notice for Duckworth and colleagues, read in full: once a retracted study was removed the pooled incentive effect fell from 0.64 to 0.47 standard deviations, and after adjusting for publication bias to 0.16, with a 95 per cent interval from minus 0.02 to 0.34, which includes zero. Bates and Gignac (2022), read in the abstract: six studies, 4,208 adults; self-reported effort correlated about 0.28 with scores; in three randomised experiments with 1,201 people, money incentives had no statistically significant effect, jointly 0.166 standard deviations. Rios and colleagues (2017), read in the abstract, in a study where the true group average was known: careless answers pulled a group's average down by around 0.20 standard deviations once they passed a certain share (6.25 per cent on easy tests, 12.5 per cent on harder ones), but removing all results from low-effort test takers pushed the average up by as much as 0.42 standard deviations when low effort went with low ability.",
+      "evidence_strength": "contested",
+      "boundary_conditions": "The evidence is mostly from university students and adult volunteers, and the experiments are on intelligence tests, not on tests of something just taught. Children were not covered by the sources read here. Flagging fast answers needs a computer-timed test and a sensible threshold for each question. The figures from Rios and colleagues describe group averages, not individual learners, and appear to come from simulated data (the abstract speaks of a known true average but does not describe the method). Raising the stakes to buy effort conflicts with the existing card on keeping practice tests low-stakes.",
+      "criticisms": "The original two-part paper by Duckworth and colleagues (2011) was retracted by three of its authors in 2025 because its meta-analysis had included a study that was itself later retracted, and showed strong signs of publication bias once that study was removed. Bates and Gignac argue that the link between effort and score partly runs the other way: more able people find the test easier and report trying harder. Rios and colleagues show the remedy has its own risk: if weaker learners are the ones who stop trying, dropping their results makes the group look better than it is.",
+      "use_in_test_teach_test": "In Test 1, Test 2 and the delayed retest. Record the time taken on each question and flag answers given faster than the question could be read. Report results with and without flagged attempts, side by side, and never show the filtered figure alone, because filtering can inflate the average. Ask one question after each test: how hard did you try, from 1 to 5. Keep the conditions of Test 1 and Test 2 the same (setting, time of day, what the learner is told it counts for), because a difference in effort between them can fake or hide a gain. Do not attach a reward to one test and not the other.",
+      "kitchen_table_experiment": "Make two matching short quizzes and swap their order across learners. On one day say 'this is just a warm-up, it does not matter'. On another day say 'go for your personal best, we will put it on your chart'. Each time record the score, the minutes taken and a 1 to 5 effort rating. Compare the two days: if scores and time both rise with the second instruction, effort is moving your results.",
+      "cross_pollination": "Hypothesis: in sports fitness testing, a baseline test taken half-heartedly at the start of a season makes later gains look bigger than they are, and a brief effort rating plus a time check would expose it.",
+      "sources": [
+        {
+          "authors": "Wise, S. L., & DeMars, C. E.",
+          "year": 2005,
+          "title": "Low Examinee Effort in Low-Stakes Assessment: Problems and Potential Solutions",
+          "venue": "Educational Assessment, 10(1), 1-17",
+          "url": "https://doi.org/10.1207/s15326977ea1001_1",
+          "doi": "10.1207/s15326977ea1001_1",
+          "kind": "review",
+          "how_checked": "Rechecked independently: OpenAlex record fetched by DOI; title, authors, year, volume, issue, pages and abstract matched; quote found word for word. The abstract gives no figure.",
+          "quote": "low student motivation is associated with a substantial decrease in test performance",
+          "quote_url": "https://api.openalex.org/works/doi:10.1207/s15326977ea1001_1"
+        },
+        {
+          "authors": "Wise, S. L., & Kong, X.",
+          "year": 2005,
+          "title": "Response Time Effort: A New Measure of Examinee Motivation in Computer-Based Tests",
+          "venue": "Applied Measurement in Education, 18(2), 163-183",
+          "url": "https://doi.org/10.1207/s15324818ame1802_2",
+          "doi": "10.1207/s15324818ame1802_2",
+          "kind": "observational",
+          "how_checked": "Rechecked independently: OpenAlex record fetched by DOI; title, authors, year, volume, issue, pages and abstract matched; quote found word for word.",
+          "quote": "unmotivated examinees will answer too quickly (i.e., before they have time to read and fully consider the item)",
+          "quote_url": "https://api.openalex.org/works/doi:10.1207/s15324818ame1802_2"
+        },
+        {
+          "authors": "Duckworth, A. L., Quinn, P. D., & Lynam, D. R.",
+          "year": 2025,
+          "title": "Retraction for Duckworth et al., Role of test motivation in intelligence testing",
+          "venue": "Proceedings of the National Academy of Sciences, 122(18), e2508040122",
+          "url": "https://doi.org/10.1073/pnas.2508040122",
+          "doi": "10.1073/pnas.2508040122",
+          "kind": "report",
+          "how_checked": "Rechecked independently: OpenAlex lists the notice (2025, volume 122, issue 18) and marks the 2011 article (DOI 10.1073/pnas.1018601108) as retracted; the full notice was read through the Europe PMC API (PMC12067236). It is signed by three of the five original authors (one has died and one could not be reached), so the author list here was corrected to those three. All figures and the quote found in the notice.",
+          "quote": "there is now strong evidence of publication bias for all four tests",
+          "quote_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC12067236/fullTextXML"
+        },
+        {
+          "authors": "Bates, T. C., & Gignac, G. E.",
+          "year": 2022,
+          "title": "Effort impacts IQ test scores in a minor way: A multi-study investigation with healthy adult volunteers",
+          "venue": "Intelligence, 92, 101652",
+          "url": "https://doi.org/10.1016/j.intell.2022.101652",
+          "doi": "10.1016/j.intell.2022.101652",
+          "kind": "randomised-trial",
+          "how_checked": "Rechecked independently: OpenAlex record fetched by DOI; title, authors, year, volume, article number and abstract matched; figures and quote found in the abstract.",
+          "quote": "incentive effects were statistically non-significant in each study, showed no dose dependency, and jointly indicated an effect one quarter the size previously estimated (d = 0.166)",
+          "quote_url": "https://api.openalex.org/works/doi:10.1016/j.intell.2022.101652"
+        },
+        {
+          "authors": "Rios, J. A., Guo, H., Mao, L., & Liu, O. L.",
+          "year": 2017,
+          "title": "Evaluating the Impact of Careless Responding on Aggregated-Scores: To Filter Unmotivated Examinees or Not?",
+          "venue": "International Journal of Testing, 17(1), 74-104",
+          "url": "https://doi.org/10.1080/15305058.2016.1231193",
+          "doi": "10.1080/15305058.2016.1231193",
+          "kind": "theory",
+          "how_checked": "Added by the checker as a criticism of filtering: found by title search in OpenAlex, then the record fetched by DOI; title, four authors, volume, issue, pages and abstract read; Crossref gives print publication in January 2017 (online October 2016). Figures and quote taken from the abstract, which does not state the method; the full text was not read.",
+          "quote": "listwise deleting data from unmotivated examinees artificially inflated the true mean by as much as .42 SDs when ability was related to careless responding",
+          "quote_url": "https://api.openalex.org/works/doi:10.1080/15305058.2016.1231193"
+        }
+      ]
+    }
+  ]
+}

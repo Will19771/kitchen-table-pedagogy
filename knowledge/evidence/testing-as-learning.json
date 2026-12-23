@@ -1,0 +1,1037 @@
+{
+  "strand": "testing-as-learning",
+  "title": "Testing as a way of learning",
+  "author": "Kitchen Table Pedagogy",
+  "licence": "CC-BY-4.0",
+  "own_work": "The cards are the project's own writing. The quotations are the words of the sources named beside them and stay the property of their authors or publishers.",
+  "how_made": "Drafted by an AI research assistant from the sources listed, then checked by a second pass that opened each source again. Not yet read in full by a person. See README.md in this folder.",
+  "checked_on": "2026-12-23",
+  "cards": [
+    {
+      "id": "retrieval-practice-beats-restudy",
+      "title": "Recalling from memory beats rereading for retention",
+      "claim": "Trying to recall material from memory produces better later retention than spending the same time restudying it, and the advantage is larger when the final test comes a day or more later and when feedback follows the practice test.",
+      "plain_english": "Closing the book and trying to remember what you learned makes it stick better than reading it again. The gain is clearest when you are checked days later, and when you are shown the right answers after each attempt.",
+      "mechanisms": [
+        "retrieval",
+        "desirable-difficulty",
+        "feedback"
+      ],
+      "origin_discipline": "cognitive psychology",
+      "applies_to": [
+        "word pairs and single words",
+        "prose passages",
+        "mostly university students in laboratory studies"
+      ],
+      "effect_note": "Medium and reliable in laboratory work, but variable. Read in the full text of Rowland (2014): mean weighted g = 0.50 (95% CI 0.42 to 0.58) across 159 effect sizes against a restudy control (g is a standardised difference between two groups; 0.5 is conventionally called medium); g = 0.69 when the final test came at least a day later against g = 0.41 for under a day; g = 0.73 with feedback against g = 0.39 without. Results varied a lot between studies (I squared = 84, meaning most of the spread reflects real differences between studies rather than chance). Adesope and colleagues (2017, abstract) report the same direction against restudy and every other comparison they examined. Their figures were not read in their own paper in this check; Yang and colleagues (2021, full text) report them as g = 0.51 against restudying and g = 0.93 against a filler task or no activity.",
+      "evidence_strength": "strong",
+      "boundary_conditions": "On a test five minutes later, rereading beat testing in Roediger and Karpicke (2006), so the benefit can be invisible straight away. Without feedback, practice tests on which learners got half or fewer of the answers right gave no reliable benefit (g = 0.03 across 17 effect sizes in Rowland's full text). Practice by recognition (picking from options) helped less than practice by cued recall (g = 0.29 against g = 0.61 in Rowland's full data set). Most laboratory participants were university students (136 of the 159 effect sizes) learning word pairs, single words or short prose.",
+      "criticisms": "Rowland found published studies gave larger effects than unpublished ones (g = 0.58 against g = 0.25 in the full data set), which hints that the published record flatters the effect. Rowland himself urges caution about that reading: most unpublished studies gave no feedback and had low practice-test scores, and in a subset that controlled for this the two were similar (g = 0.67 and g = 0.60). Some of the benefit may be extra exposure rather than recall itself: in classrooms the advantage over restudying (g = 0.33) is about half the advantage over doing nothing extra (g = 0.61; see the card classroom-quizzing-raises-achievement). The effect is disputed for complex materials (see the card testing-effect-with-complex-materials), and one headline comparison with concept mapping has been challenged (see the card retrieval-versus-concept-mapping-time-confound).",
+      "use_in_test_teach_test": "Treat Test 2 and the delayed retest as part of the teaching, not only as measurement: every recipe should end Teach with a recall task (write down or say everything you can, then check). Prefer answer-producing items over pick-an-option items. Always show the correct answer afterwards, because the benefit is weak when learners fail and get no feedback. In experiment designs and app trials, a restudy control of equal time is the fair comparison.",
+      "kitchen_table_experiment": "Pick 20 facts or words nobody in the house knows. Study all 20 for five minutes. Then split them by coin toss: for 10, cover the answers and try to recall each one, checking afterwards; for the other 10, simply read them again for the same number of minutes. Before: confirm a score of zero on a quick pre-check. After: test all 20 two days later without warning and compare the two halves.",
+      "cross_pollination": "Hypothesis for sports coaching: athletes who are asked to recall and state the tactical plan from memory before each session, then check it against the coach's sheet, will make fewer positional errors a week later than athletes who are re-shown the plan for the same time.",
+      "sources": [
+        {
+          "authors": "Rowland, C. A.",
+          "year": 2014,
+          "title": "The effect of testing versus restudy on retention: A meta-analytic review of the testing effect",
+          "venue": "Psychological Bulletin, 140(6), 1432-1463",
+          "url": "https://doi.org/10.1037/a0037559",
+          "doi": "10.1037/a0037559",
+          "kind": "meta-analysis",
+          "how_checked": "OpenAlex record by DOI re-fetched in this check (title, author, year, venue, abstract); DOI resolves at doi.org. Full text downloaded from an author-uploaded copy on a university courseware site and read: every effect size cited from this paper was found in its text or tables.",
+          "quote": "Studies with retention intervals of at least 1 day were associated with larger testing effects",
+          "quote_url": "https://courseware.epfl.ch/assets/courseware/v1/fdde2f0aa590bf3b1324077a6bf1540c/asset-v1%3AEPFL%2BDEMO%2B2020%2Btype%40asset%2Bblock/Rowland2014-meta-analysis.pdf"
+        },
+        {
+          "authors": "Adesope, O. O., Trevisan, D. A., and Sundararajan, N.",
+          "year": 2017,
+          "title": "Rethinking the Use of Tests: A Meta-Analysis of Practice Testing",
+          "venue": "Review of Educational Research, 87(3), 659-701",
+          "url": "https://doi.org/10.3102/0034654316689306",
+          "doi": "10.3102/0034654316689306",
+          "kind": "meta-analysis",
+          "how_checked": "OpenAlex record by DOI re-fetched in this check (title, authors, year, venue, abstract); DOI resolves. Full text not reachable, so no figure is taken from the paper itself; two of its figures are given second-hand as reported in the full text of Yang and colleagues (2021).",
+          "quote": "Results reveal that practice tests are more beneficial for learning than restudying and all other comparison conditions.",
+          "quote_url": "https://api.openalex.org/works/doi:10.3102/0034654316689306"
+        },
+        {
+          "authors": "Roediger, H. L., and Karpicke, J. D.",
+          "year": 2006,
+          "title": "Test-Enhanced Learning: Taking Memory Tests Improves Long-Term Retention",
+          "venue": "Psychological Science, 17(3), 249-255",
+          "url": "https://doi.org/10.1111/j.1467-9280.2006.01693.x",
+          "doi": "10.1111/j.1467-9280.2006.01693.x",
+          "kind": "randomised-trial",
+          "how_checked": "OpenAlex record by DOI re-fetched in this check (title, authors, year, venue, abstract); DOI resolves. Abstract only: the design and the 5-minute, 2-day and 1-week results are stated there.",
+          "quote": "Testing is a powerful means of improving learning, not just assessing it.",
+          "quote_url": "https://api.openalex.org/works/doi:10.1111/j.1467-9280.2006.01693.x"
+        },
+        {
+          "authors": "Yang, C., Luo, L., Vadillo, M. A., Yu, R., and Shanks, D. R.",
+          "year": 2021,
+          "title": "Testing (quizzing) boosts classroom learning: A systematic and meta-analytic review",
+          "venue": "Psychological Bulletin, 147(4), 399-435",
+          "url": "https://doi.org/10.1037/bul0000309",
+          "doi": "10.1037/bul0000309",
+          "kind": "meta-analysis",
+          "how_checked": "OpenAlex record by DOI re-fetched in this check (title, authors, year, venue, abstract with the headline figures); DOI resolves. The publisher copy is paywalled; the full text of the published article was read in this check from a copy on a third-party archive site (gwern.net), where the comparison-group, feedback, format, timing, knowledge-type and stakes figures were read.",
+          "quote": "The results show that overall testing (quizzing) raises student academic achievement to a medium extent (g = 0.499).",
+          "quote_url": "https://api.openalex.org/works/doi:10.1037/bul0000309"
+        }
+      ]
+    },
+    {
+      "id": "classroom-quizzing-raises-achievement",
+      "title": "Classroom quizzes raise results, but compared with what?",
+      "claim": "In real classrooms, regular quizzing on taught material raises later achievement by a small-to-medium amount on average. The gain is largest against doing nothing extra, about half as large against restudying and close to nil against other active study methods. Gains are larger when feedback is given, when quiz and final-test formats match and when quizzes are repeated.",
+      "plain_english": "This is not only a laboratory trick. When teachers add short quizzes to ordinary lessons, pupils and students tend to do better on later assessments. But much of that gain shows up against classes that did nothing extra. Against classes that went over the same material in another active way, quizzing has little or no edge.",
+      "mechanisms": [
+        "retrieval",
+        "feedback"
+      ],
+      "origin_discipline": "educational psychology",
+      "applies_to": [
+        "primary, secondary and university classrooms",
+        "a range of school subjects",
+        "medical and health education",
+        "factual knowledge most clearly"
+      ],
+      "effect_note": "Two meta-analyses agree on direction and differ on size. Yang and colleagues (2021), abstract and full text: 222 independent studies, 48,478 students, overall g = 0.499; by comparison group, g = 0.610 against no or filler activity, g = 0.330 against restudying and g = 0.095 against other elaborative strategies; g = 0.537 with corrective feedback against 0.374 without; g = 0.531 when quiz and exam formats matched against 0.399 when they did not; more repetitions gave larger gains. Ruitenburg and colleagues (2026), abstract and full text, limited to primary and secondary classrooms with stricter inclusion rules: 120 effect sizes from 31 studies with 3,391 pupils, g = 0.37 (95% CI 0.18 to 0.56) against restudying, copying or elaborative activities, or 0.30 with four outlying effects removed. Agarwal, Nunes and Blunt (2021), abstract and preprint: 50 classroom experiments, 49 effect sizes, total n = 5,374; 57% showed medium or large benefits and three of the 49 favoured the comparison condition.",
+      "evidence_strength": "strong",
+      "boundary_conditions": "What is being learned matters, and the two meta-analyses disagree about it. In school classrooms Ruitenburg and colleagues found a reliable benefit for factual knowledge (g = 0.53) but none for conceptual or procedural knowledge, and reliable benefits on recognition and retention measures but none on comprehension or transfer measures; they warn that several of these sub-group estimates rest on ten or fewer effect sizes, the transfer estimate on nine. Yang and colleagues found benefits of similar size for facts, concepts and problem solving. Question format matters too: in one university lecture course (N = 92, random assignment, no feedback) short-answer review questions helped and multiple-choice ones did not (Greving and Richter 2018). Agarwal and colleagues found 94% of experiments came from the United States and Western Europe, and every middle-school study came from one school district.",
+      "criticisms": "Yang and colleagues conclude that three explanations each have support: additional exposure, matching the kind of thinking the final test needs, and motivation. Their comparison-group figures bear this out: much of the classroom gain is simply more time with the content. Ruitenburg and colleagues point out that Yang's review used a broad definition of a classroom study and did not rate the quality of the experiments. In Agarwal's review 29 of the 50 experiments compared quizzed with unquizzed material within the same students, 12 compared groups without random assignment and 9 with it; 32 of 49 samples had fewer than 100 students and unpublished studies were left out. A field experiment in a university course found that restudying beat multiple-choice quizzing on a surprise test (Greving, Lenhard and Richter 2020), although exploratory analyses suggested the restudy advantage disappeared at longer delays.",
+      "use_in_test_teach_test": "Tests inside a course are an intervention in their own right, which is the main licence for the whole loop. Build short, repeated, corrected quizzes into Teach. Match the format of practice items to the format of Test 2 and the delayed retest. In experiments and app trials, always record what the comparison group did with the same minutes: a recipe that beats doing nothing extra has shown little, so the fair comparison is another active use of the same time. Do not assume a quizzing gain measured on facts will appear on understanding or transfer items; report those separately.",
+      "kitchen_table_experiment": "A teacher with two parallel classes on the same unit gives one class a five-question quiz with answers at the end of each lesson for three weeks, and gives the other class a five-minute recap of the same points. Before: both classes sit the same short baseline. After: both sit the same unit test and the same surprise retest three weeks later. Swap the classes over for the next unit so each acts as its own comparison.",
+      "cross_pollination": "Hypothesis for sleep education: adults on a sleep course who answer a three-question recall quiz about the previous week's guidance at the start of each session will follow more of the guidance, measured by a sleep diary, than adults who hear a recap.",
+      "sources": [
+        {
+          "authors": "Yang, C., Luo, L., Vadillo, M. A., Yu, R., and Shanks, D. R.",
+          "year": 2021,
+          "title": "Testing (quizzing) boosts classroom learning: A systematic and meta-analytic review",
+          "venue": "Psychological Bulletin, 147(4), 399-435",
+          "url": "https://doi.org/10.1037/bul0000309",
+          "doi": "10.1037/bul0000309",
+          "kind": "meta-analysis",
+          "how_checked": "OpenAlex record by DOI re-fetched in this check (title, authors, year, venue, abstract with the headline figures); DOI resolves. The publisher copy is paywalled; the full text of the published article was read in this check from a copy on a third-party archive site (gwern.net), where the comparison-group, feedback, format, timing, knowledge-type and stakes figures were read.",
+          "quote": "The results show that overall testing (quizzing) raises student academic achievement to a medium extent (g = 0.499).",
+          "quote_url": "https://api.openalex.org/works/doi:10.1037/bul0000309"
+        },
+        {
+          "authors": "Ruitenburg, S. K., Goos, M., Lambert, G., Kirschner, P. A., Jarodzka, H., and Camp, G.",
+          "year": 2026,
+          "title": "A Meta-Analysis of the Effectiveness and Boundary Conditions of Retrieval Practice, Distributed Practice, and Interleaved Practice in Authentic School Classrooms",
+          "venue": "Educational Psychology Review, 38(1), article 137",
+          "url": "https://doi.org/10.1007/s10648-026-10225-5",
+          "doi": "10.1007/s10648-026-10225-5",
+          "kind": "meta-analysis",
+          "how_checked": "Added by the checker. Found by OpenAlex title search in this check (title, authors, year, venue); DOI resolves. Abstract read on the publisher page (published online October 2026) and the open-access PDF downloaded from the publisher and read for the confidence interval and the moderator results.",
+          "quote": "Observed moderator patterns suggest that the testing, spacing, and interleaving effects only occur reliably if their underlying cognitive processes are elicited during practice.",
+          "quote_url": "https://link.springer.com/article/10.1007/s10648-026-10225-5"
+        },
+        {
+          "authors": "Agarwal, P. K., Nunes, L. D., and Blunt, J. R.",
+          "year": 2021,
+          "title": "Retrieval Practice Consistently Benefits Student Learning: a Systematic Review of Applied Research in Schools and Classrooms",
+          "venue": "Educational Psychology Review, 33(4), 1409-1453",
+          "url": "https://doi.org/10.1007/s10648-021-09595-9",
+          "doi": "10.1007/s10648-021-09595-9",
+          "kind": "systematic-review",
+          "how_checked": "OpenAlex record by DOI re-fetched in this check (title, authors, year, venue, abstract); DOI resolves. Author preprint PDF downloaded from PsyArXiv and read for the counts of negative effects, countries, study designs and sample sizes.",
+          "quote": "however, only 6% of experiments were conducted in non-WEIRD countries",
+          "quote_url": "https://api.openalex.org/works/doi:10.1007/s10648-021-09595-9"
+        },
+        {
+          "authors": "Greving, S., and Richter, T.",
+          "year": 2018,
+          "title": "Examining the Testing Effect in University Teaching: Retrievability and Question Format Matter",
+          "venue": "Frontiers in Psychology, 9, article 2412",
+          "url": "https://doi.org/10.3389/fpsyg.2018.02412",
+          "doi": "10.3389/fpsyg.2018.02412",
+          "kind": "randomised-trial",
+          "how_checked": "Added by the checker. Found by OpenAlex title search in this check (title, authors, year, venue, abstract); DOI resolves. Open-access PDF downloaded from the publisher and read for the design (random assignment to review condition in each session, review questions given without feedback).",
+          "quote": "The results indicated no testing effect for multiple-choice testing.",
+          "quote_url": "https://api.openalex.org/works/doi:10.3389/fpsyg.2018.02412"
+        },
+        {
+          "authors": "Greving, S., Lenhard, W., and Richter, T.",
+          "year": 2020,
+          "title": "Adaptive retrieval practice with multiple-choice questions in the university classroom",
+          "venue": "Journal of Computer Assisted Learning, 36(6), 799-809",
+          "url": "https://doi.org/10.1111/jcal.12445",
+          "doi": "10.1111/jcal.12445",
+          "kind": "randomised-trial",
+          "how_checked": "Added by the checker. Found by OpenAlex title search in this check (title, authors, year, venue, abstract); DOI resolves. Abstract only: the publisher PDF was not reachable, so design details beyond the abstract (described there as a field experiment) were not read.",
+          "quote": "Restudy outperformed both testing conditions",
+          "quote_url": "https://api.openalex.org/works/doi:10.1111/jcal.12445"
+        }
+      ]
+    },
+    {
+      "id": "delayed-retest-shows-real-learning",
+      "title": "Immediate scores mislead; the delayed retest decides",
+      "claim": "Performance measured straight after teaching is an unreliable guide to lasting learning: methods that look best on an immediate test can be worse a few days later, and learners' own confidence tends to favour the method that lasts less well.",
+      "plain_english": "How well someone does at the end of a lesson tells you little about what they will remember next week. Rereading feels good and can score well straight away, then fades. Recalling feels harder but lasts, so the only honest check is a later one.",
+      "mechanisms": [
+        "desirable-difficulty",
+        "retrieval",
+        "baseline-measurement"
+      ],
+      "origin_discipline": "cognitive psychology",
+      "applies_to": [
+        "verbal learning",
+        "motor skill learning",
+        "study habits of university students"
+      ],
+      "effect_note": "Consistent in direction. In Roediger and Karpicke (2006, abstract) repeated study beat repeated testing after 5 minutes, and the order reversed after 2 days and 1 week, even though repeated study left students more confident. Rowland's (2014) meta-analysis, read in full text, found the testing advantage was larger at a day or more (g = 0.69, 56 effect sizes) than under a day (g = 0.41, 103 effect sizes). So across studies testing was on average already ahead at short delays; a full reversal on the immediate test is not the general rule, but a gap that grows with delay is. In a survey of 177 university students (Karpicke, Butler and Roediger 2009, abstract) most reread and few tested themselves.",
+      "evidence_strength": "moderate",
+      "boundary_conditions": "The pattern has mostly been shown with memory for facts and prose and, according to the review, with motor skills. How long the delay needs to be for a given skill is not fixed by this evidence; the studies read here used delays from one day to one week. Not every method that feels hard is better, so difficulty alone is not a guide.",
+      "criticisms": "Soderstrom and Bjork is a narrative review, not a meta-analysis, and the evidence on study habits is one self-report survey. The delay figures compare different studies with one another inside a meta-analysis, which is weaker than varying the delay within one large trial. No failed replication of the immediate-versus-delayed pattern was found in this check, but the search for one was brief.",
+      "use_in_test_teach_test": "Make the delayed retest compulsory in the unified protocol and treat it, not Test 2, as the headline result for any recipe, experiment or app trial. Report Test 2 and the delayed retest separately so that a drop between them is visible. Do not use learner confidence or enjoyment ratings as evidence that a recipe works; store them as a separate field. In the taxonomy, a milestone counts as reached only when it survives the delayed retest.",
+      "kitchen_table_experiment": "Learn two matched sets of 12 items, one by rereading and one by self-testing, for equal time. Before: rate from 0 to 10 how well you expect to remember each set. After: test both sets five minutes later and again a week later. Record three things: the five-minute scores, the one-week scores, and whether your prediction pointed the right way.",
+      "cross_pollination": "Hypothesis for AI familiarisation courses: learners who rate a hands-on prompting session as harder and less satisfying than a demonstration will nonetheless complete more unaided tasks correctly two weeks later, so end-of-session satisfaction scores will not predict the delayed result.",
+      "sources": [
+        {
+          "authors": "Soderstrom, N. C., and Bjork, R. A.",
+          "year": 2015,
+          "title": "Learning Versus Performance: An Integrative Review",
+          "venue": "Perspectives on Psychological Science, 10(2), 176-199",
+          "url": "https://doi.org/10.1177/1745691615569000",
+          "doi": "10.1177/1745691615569000",
+          "kind": "review",
+          "how_checked": "OpenAlex record by DOI re-fetched in this check (title, authors, year, venue, abstract); DOI resolves. Abstract only.",
+          "quote": "people often mistakenly interpret their performance during acquisition as a reliable guide to long-term learning",
+          "quote_url": "https://api.openalex.org/works/doi:10.1177/1745691615569000"
+        },
+        {
+          "authors": "Roediger, H. L., and Karpicke, J. D.",
+          "year": 2006,
+          "title": "Test-Enhanced Learning: Taking Memory Tests Improves Long-Term Retention",
+          "venue": "Psychological Science, 17(3), 249-255",
+          "url": "https://doi.org/10.1111/j.1467-9280.2006.01693.x",
+          "doi": "10.1111/j.1467-9280.2006.01693.x",
+          "kind": "randomised-trial",
+          "how_checked": "OpenAlex record by DOI re-fetched in this check (title, authors, year, venue, abstract); DOI resolves. Abstract only: the design and the 5-minute, 2-day and 1-week results are stated there.",
+          "quote": "on the delayed tests, prior testing produced substantially greater retention than studying, even though repeated studying increased students' confidence in their ability to remember the material",
+          "quote_url": "https://api.openalex.org/works/doi:10.1111/j.1467-9280.2006.01693.x"
+        },
+        {
+          "authors": "Rowland, C. A.",
+          "year": 2014,
+          "title": "The effect of testing versus restudy on retention: A meta-analytic review of the testing effect",
+          "venue": "Psychological Bulletin, 140(6), 1432-1463",
+          "url": "https://doi.org/10.1037/a0037559",
+          "doi": "10.1037/a0037559",
+          "kind": "meta-analysis",
+          "how_checked": "OpenAlex record by DOI re-fetched in this check (title, author, year, venue, abstract); DOI resolves at doi.org. Full text downloaded from an author-uploaded copy on a university courseware site and read: every effect size cited from this paper was found in its text or tables.",
+          "quote": "Studies with retention intervals of at least 1 day were associated with larger testing effects",
+          "quote_url": "https://courseware.epfl.ch/assets/courseware/v1/fdde2f0aa590bf3b1324077a6bf1540c/asset-v1%3AEPFL%2BDEMO%2B2020%2Btype%40asset%2Bblock/Rowland2014-meta-analysis.pdf"
+        },
+        {
+          "authors": "Karpicke, J. D., Butler, A. C., and Roediger, H. L.",
+          "year": 2009,
+          "title": "Metacognitive strategies in student learning: Do students practise retrieval when they study on their own?",
+          "venue": "Memory, 17(4), 471-479",
+          "url": "https://doi.org/10.1080/09658210802647009",
+          "doi": "10.1080/09658210802647009",
+          "kind": "observational",
+          "how_checked": "OpenAlex record by DOI re-fetched in this check (title, authors, year, venue, abstract with the sample size); DOI resolves. Abstract only.",
+          "quote": "relatively few engage in self-testing or retrieval practise while studying",
+          "quote_url": "https://api.openalex.org/works/doi:10.1080/09658210802647009"
+        }
+      ]
+    },
+    {
+      "id": "failed-guess-before-teaching-helps",
+      "title": "A wrong guess first can strengthen later learning",
+      "claim": "Attempting to answer a question before being taught the answer, even when the attempt fails, often improves later memory for that answer compared with simply reading it, provided the correct answer is studied afterwards. For fact questions, one set of experiments found the advantage disappeared when total study time was held equal.",
+      "plain_english": "Being asked something you cannot yet answer is not wasted time. Having a go, getting it wrong and then seeing the right answer often leaves a stronger memory than being told the answer straight away. The correction afterwards is essential, and some of the gain may simply come from spending longer on the question.",
+      "mechanisms": [
+        "retrieval",
+        "error-correction",
+        "feedback",
+        "desirable-difficulty"
+      ],
+      "origin_discipline": "cognitive psychology",
+      "applies_to": [
+        "general-knowledge questions",
+        "weakly related word pairs",
+        "text passages, videos and lectures",
+        "foreign vocabulary (on recognition tests only when the words are unfamiliar)"
+      ],
+      "effect_note": "Positive in most laboratory studies, variable in size; no pooled effect size for this guess-then-answer design was read in this check. Kornell, Hays and Bjork (2009, abstract) found the benefit in six experiments using questions built so that the first attempt would fail. Arnold and McDermott (2013), abstract and full text, used 25 Russian-English word pairs and showed that failed recall attempts made the following restudy more effective; their learners had already studied the pairs once, so this is a related procedure rather than a pure guess-before-teaching design. Pan and Carpenter's (2023) review concludes the benefit is common but varies with procedure and with how learning is measured.",
+      "evidence_strength": "moderate",
+      "boundary_conditions": "The correct answer must follow. The benefit is weaker or absent when the guess has no meaningful link to the answer: the review notes that with unrelated word pairs and unfamiliar foreign-language translations, pretesting helped on recognition tests but not on recall tests. With word pairs the answer had to be shown straight after the guess, and delaying it removed the benefit; with trivia facts a delay did not matter. Classroom evidence is still small. One online-course study described in the review found no overall benefit of pretests on later exam scores: learners given pretests were more likely to drop out, although those who stayed did better.",
+      "criticisms": "Butowska, Hanczakowski and Zawadzka (2024) found across five experiments that with trivia questions the advantage of guessing first appeared only when the guessing group had extra time, and vanished when total study time was equal. They add that with weakly related word pairs the benefit does survive equal time, but they regard such pairs as having little educational relevance; their study was not preregistered. Against a pure time explanation, Richland, Kornell and Kao (2009, abstract) gave the comparison group extra reading time and still found the pretested group ahead on a text passage in all five experiments.",
+      "use_in_test_teach_test": "Test 1 is not neutral measurement: it primes the learner for Teach. Tell learners plainly that getting Test 1 wrong is expected and useful. Never leave a Test 1 error uncorrected: Teach must present the correct answer to every Test 1 item the learner missed. In an experiment design, give both arms the same Test 1, or the arm that was pretested gains an unfair advantage. Record time spent, so a twist cannot win merely by taking longer.",
+      "kitchen_table_experiment": "Take 20 quiz questions with answers nobody at the table knows. For 10 chosen by coin toss, each person guesses aloud for eight seconds and then reads the answer for five seconds. For the other 10, each person reads question and answer together for thirteen seconds, so total time is equal. Before: confirm nobody knows the answers. After: test all 20 the next day and compare guessed-first with read-only.",
+      "cross_pollination": "Hypothesis for cookery teaching: novices asked to predict the oven temperature and timing for a dish before being shown the recipe will remember the correct settings better a week later than novices shown the recipe for the same total time.",
+      "sources": [
+        {
+          "authors": "Kornell, N., Hays, M. J., and Bjork, R. A.",
+          "year": 2009,
+          "title": "Unsuccessful retrieval attempts enhance subsequent learning",
+          "venue": "Journal of Experimental Psychology: Learning, Memory, and Cognition, 35(4), 989-998",
+          "url": "https://doi.org/10.1037/a0015729",
+          "doi": "10.1037/a0015729",
+          "kind": "randomised-trial",
+          "how_checked": "OpenAlex record by DOI re-fetched in this check (title, authors, year, venue, abstract describing Experiments 1 to 6); DOI resolves. Abstract only.",
+          "quote": "Unsuccessful retrieval attempts enhanced learning with both types of materials.",
+          "quote_url": "https://api.openalex.org/works/doi:10.1037/a0015729"
+        },
+        {
+          "authors": "Pan, S. C., and Carpenter, S. K.",
+          "year": 2023,
+          "title": "Prequestioning and Pretesting Effects: a Review of Empirical Research, Theoretical Perspectives, and Implications for Educational Practice",
+          "venue": "Educational Psychology Review, 35(4), article 97",
+          "url": "https://doi.org/10.1007/s10648-023-09814-5",
+          "doi": "10.1007/s10648-023-09814-5",
+          "kind": "review",
+          "how_checked": "OpenAlex record by DOI re-fetched in this check (title, authors, year, venue, abstract); DOI resolves. Open-access PDF downloaded from the publisher and read for the passages on unrelated word pairs, feedback timing and the online-course study.",
+          "quote": "The evidence to date indicates that prequestioning and pretesting can often enhance learning, but the extent of that enhancement may vary due to differences in procedure or how learning is assessed.",
+          "quote_url": "https://link.springer.com/content/pdf/10.1007/s10648-023-09814-5.pdf"
+        },
+        {
+          "authors": "Arnold, K. M., and McDermott, K. B.",
+          "year": 2013,
+          "title": "Test-potentiated learning: Distinguishing between direct and indirect effects of tests",
+          "venue": "Journal of Experimental Psychology: Learning, Memory, and Cognition, 39(3), 940-945",
+          "url": "https://doi.org/10.1037/a0029199",
+          "doi": "10.1037/a0029199",
+          "kind": "randomised-trial",
+          "how_checked": "OpenAlex and Europe PMC records re-fetched in this check (title, authors, year, venue, abstract); DOI resolves. Free full text on PubMed Central (PMC3764602) read through a page fetch for the materials and design; the direct download of that page was blocked, so the quote is taken from the abstract.",
+          "quote": "The results indicate that unsuccessful retrieval attempts enhance the effectiveness of subsequent restudy, demonstrating that tests do potentiate subsequent learning.",
+          "quote_url": "https://api.openalex.org/works/doi:10.1037/a0029199"
+        },
+        {
+          "authors": "Butowska, E., Hanczakowski, M., and Zawadzka, K.",
+          "year": 2024,
+          "title": "Errorful learning of trivia questions and answers: The role of study time",
+          "venue": "Memory & Cognition, 53(3), 804-819",
+          "url": "https://doi.org/10.3758/s13421-024-01608-6",
+          "doi": "10.3758/s13421-024-01608-6",
+          "kind": "randomised-trial",
+          "how_checked": "OpenAlex record by DOI re-fetched in this check (title, authors, venue, abstract); DOI resolves. Published online July 2024; the issue is dated 2025. Open-access PDF downloaded from the publisher and read (equal-time result for word pairs, statement that the study was not preregistered).",
+          "quote": "We conclude that the benefits of errorful learning for trivia questions emerge only when guessing gives more time to process target questions.",
+          "quote_url": "https://api.openalex.org/works/doi:10.3758/s13421-024-01608-6"
+        },
+        {
+          "authors": "Richland, L. E., Kornell, N., and Kao, L. S.",
+          "year": 2009,
+          "title": "The pretesting effect: Do unsuccessful retrieval attempts enhance learning?",
+          "venue": "Journal of Experimental Psychology: Applied, 15(3), 243-257",
+          "url": "https://doi.org/10.1037/a0016496",
+          "doi": "10.1037/a0016496",
+          "kind": "randomised-trial",
+          "how_checked": "OpenAlex record by DOI re-fetched in this check (title, authors, year, venue, abstract); DOI resolves. Abstract only.",
+          "quote": "Posttest performance was better in the test condition than in the extended study condition in all experiments",
+          "quote_url": "https://api.openalex.org/works/doi:10.1037/a0016496"
+        }
+      ]
+    },
+    {
+      "id": "pretest-benefit-stays-with-questions-asked",
+      "title": "Pretests help only the questions they ask",
+      "claim": "Questions asked before a lesson improve later learning of the specific content those questions covered by a medium amount, but give essentially no benefit for other content in the same lesson.",
+      "plain_english": "If you quiz people before teaching, they learn the answers to those particular questions better. They do not learn the rest of the lesson any better. So the questions you choose for the first test quietly decide what gets learned.",
+      "mechanisms": [
+        "attention-focus",
+        "retrieval",
+        "baseline-measurement",
+        "diagnosis-first"
+      ],
+      "origin_discipline": "cognitive and educational psychology",
+      "applies_to": [
+        "text passages",
+        "lecture videos",
+        "school and university classes from sixth grade (about age 11) upwards"
+      ],
+      "effect_note": "Two meta-analyses of the same research literature agree closely. St. Hilaire, Chan and Ahn (abstract and full text): specific effect g = 0.54 (95% CI 0.42 to 0.66) across 97 effects, or 0.45 after an adjustment for publication bias; general effect g = 0.04 across 91 effects; preregistered. King-Shepard and colleagues (2025, abstract): specific g = .66, general g = .01, with a larger specific benefit when feedback accompanied the prequestions. A many-classes experiment (Motz and colleagues 2026, abstract) in 30 real classes with 1,571 students, using ungraded multiple-choice prequestions with no answers shown, confirmed an average benefit on delayed class assessments that included the prequestions. For scale: across classroom studies generally, quizzes given before the content was taught helped much less (g = 0.186, 34 effects) than quizzes given after it (g = 0.536, 487 effects; Yang and colleagues 2021, full text). Many of those pre-class quizzes covered assigned reading, so they are not all pure guessing tests.",
+      "evidence_strength": "strong",
+      "boundary_conditions": "The benefit shows on items that repeat or closely match the prequestions. In the many-classes study, prequestions made some students skip the assigned video entirely, and students who answered prequestions correctly benefited more, which the authors describe as a possible rich-get-richer pattern in which learners with less prior knowledge may disengage. Feedback on the prequestions strengthens the specific effect.",
+      "criticisms": "Because the gain is tied to the questions asked, a pretest can make a course look more effective than it is if the final test reuses the same questions. The two meta-analyses draw on one body of studies, so they are not independent confirmations. The many-classes authors found no increase in the amount of video watched after prequestions and argue against the simple attention explanation, so the mechanism is not settled.",
+      "use_in_test_teach_test": "Three design rules follow. First, Test 1 items should sample the outcomes that matter most, since those are the ones Test 1 will boost. Second, Test 2 and the delayed retest should contain both repeated items and fresh parallel items, reported separately, so that gain on repeated items is not mistaken for general learning. Third, in experiments and app trials every arm must sit the same Test 1, and the protocol should record that some learners disengage after a hard pretest, counting them rather than dropping them. Test 1 earns its place mainly as diagnosis: its direct teaching effect is real but narrow, and smaller than that of quizzes after teaching.",
+      "kitchen_table_experiment": "Choose a 10-minute explainer video and write 12 questions about it. Before watching, each person attempts 6 of them chosen by coin toss, with no answers given. After: two days later everyone answers all 12. Compare the 6 asked beforehand with the 6 not asked. Also note whether anyone stopped watching early.",
+      "cross_pollination": "Hypothesis for workplace safety training: staff asked five questions before a safety briefing will recall those five points better a month later, but will recall the unasked points no better than staff given no questions, so the prequestions should be the five highest-risk points.",
+      "sources": [
+        {
+          "authors": "St. Hilaire, K. J., Chan, J. C. K., and Ahn, D.",
+          "year": 2024,
+          "title": "Guessing as a learning intervention: A meta-analytic review of the prequestion effect",
+          "venue": "Psychonomic Bulletin & Review, 31(2), 411-441",
+          "url": "https://doi.org/10.3758/s13423-023-02353-8",
+          "doi": "10.3758/s13423-023-02353-8",
+          "kind": "meta-analysis",
+          "how_checked": "OpenAlex record by DOI re-fetched in this check (title, authors, venue); DOI resolves. Published online August 2023, issue dated April 2024. Abstract read on the publisher page; open-access PDF downloaded from the publisher and read for the confidence interval and the publication-bias adjustment.",
+          "quote": "This preregistered meta-analysis demonstrated a moderate specific effect (g = 0.54, k = 97) but a virtually nonexistent general effect (g = 0.04, k = 91).",
+          "quote_url": "https://link.springer.com/article/10.3758/s13423-023-02353-8"
+        },
+        {
+          "authors": "King-Shepard, Q. W., Walker, J., Nokes-Malach, T. J., Carpenter, S. K., and Fraundorf, S. H.",
+          "year": 2025,
+          "title": "The Effect of Prequestions on Learning: A Multilevel Meta-Analysis",
+          "venue": "Educational Psychology Review, 37(4), article 115",
+          "url": "https://doi.org/10.1007/s10648-025-10075-7",
+          "doi": "10.1007/s10648-025-10075-7",
+          "kind": "meta-analysis",
+          "how_checked": "OpenAlex record by DOI re-fetched in this check (title, authors, year, venue); DOI resolves. Abstract read on the publisher page (published online December 2025). Full text not read.",
+          "quote": "we found no evidence of a general learning benefit of prequestions for other, non-prequestioned, information present within the educational activity (g = .01)",
+          "quote_url": "https://link.springer.com/article/10.1007/s10648-025-10075-7"
+        },
+        {
+          "authors": "Motz, B. A., Chinni, A., de Leeuw, J. R., Jankowski, H. E., and 29 others (last author Fyfe, E. R.)",
+          "year": 2026,
+          "title": "ManyClasses 2: The effects of prequestions on media interactions and learning",
+          "venue": "Journal of Educational Psychology, 118(2), 153-175",
+          "url": "https://doi.org/10.1037/edu0000978",
+          "doi": "10.1037/edu0000978",
+          "kind": "randomised-trial",
+          "how_checked": "OpenAlex record by DOI re-fetched in this check (title, 33 authors, year, venue, abstract with the figures cited); DOI resolves. Abstract and impact statement only.",
+          "quote": "we found that prequestions also caused some students to disengage, skipping the assigned video entirely",
+          "quote_url": "https://api.openalex.org/works/doi:10.1037/edu0000978"
+        },
+        {
+          "authors": "Richland, L. E., Kornell, N., and Kao, L. S.",
+          "year": 2009,
+          "title": "The pretesting effect: Do unsuccessful retrieval attempts enhance learning?",
+          "venue": "Journal of Experimental Psychology: Applied, 15(3), 243-257",
+          "url": "https://doi.org/10.1037/a0016496",
+          "doi": "10.1037/a0016496",
+          "kind": "randomised-trial",
+          "how_checked": "OpenAlex record by DOI re-fetched in this check (title, authors, year, venue, abstract); DOI resolves. Abstract only.",
+          "quote": "Posttest performance was better in the test condition than in the extended study condition in all experiments",
+          "quote_url": "https://api.openalex.org/works/doi:10.1037/a0016496"
+        },
+        {
+          "authors": "Yang, C., Luo, L., Vadillo, M. A., Yu, R., and Shanks, D. R.",
+          "year": 2021,
+          "title": "Testing (quizzing) boosts classroom learning: A systematic and meta-analytic review",
+          "venue": "Psychological Bulletin, 147(4), 399-435",
+          "url": "https://doi.org/10.1037/bul0000309",
+          "doi": "10.1037/bul0000309",
+          "kind": "meta-analysis",
+          "how_checked": "OpenAlex record by DOI re-fetched in this check (title, authors, year, venue, abstract with the headline figures); DOI resolves. The publisher copy is paywalled; the full text of the published article was read in this check from a copy on a third-party archive site (gwern.net), where the comparison-group, feedback, format, timing, knowledge-type and stakes figures were read. Used in this card only for the before-teaching and after-teaching quiz figures, read in the full text."
+        }
+      ]
+    },
+    {
+      "id": "retrieval-versus-concept-mapping-time-confound",
+      "title": "Recall beat concept mapping, but the comparison was uneven",
+      "claim": "A famous finding that recalling a science text produces more learning than drawing a concept map of it has been repeated with the original method, but a preregistered study found the advantage disappeared when the concept-mapping group was also given a spell of deliberate memorising, as the recall group had been.",
+      "plain_english": "One well-known study said that testing yourself beats making a diagram of the ideas. Both groups had the same total time, but the testing group's time included a second go at memorising the text, while the diagram group never stopped to memorise. When the diagram group spent its last five minutes memorising too, the two methods came out level.",
+      "mechanisms": [
+        "retrieval",
+        "independent-evaluation"
+      ],
+      "origin_discipline": "cognitive psychology",
+      "applies_to": [
+        "science texts",
+        "university students"
+      ],
+      "effect_note": "The original advantage was large and included inference questions (Karpicke and Blunt 2011, abstract). Mayrhofer, Kuhbandner and Frischholz (2023), read in full text, tested 240 participants (230 after exclusions) at one German university in a preregistered study with 30 minutes of learning in every condition and a test one week later. The recall condition was 5 minutes of study, 10 of recall, 5 more of study and 10 of recall; the original concept-mapping condition was 5 minutes of study and 25 of mapping with the text to hand. On word-for-word questions recall beat original concept mapping (73% against 59% correct) but did not differ from a new condition of 5 minutes of study, 20 of mapping and 5 of memorising the map (70%; p = .854). On the two inference questions the recall group scored lower than the concept-mapping groups, the reverse of the original finding, though two questions are a thin measure. The authors report that a large replication project (Camerer and colleagues 2018) also reproduced the original result with a notably smaller advantage; that project's own abstract says replication effects were on average about half the original size across its 21 studies.",
+      "evidence_strength": "contested",
+      "boundary_conditions": "The dispute concerns one comparison, recall against concept mapping, with a short science text and university students. It does not overturn the broader finding that recall beats restudy when time is equal (see the card retrieval-practice-beats-restudy). The levelling result comes from a single study at one university and needs its own replication. Total time was equal in the original design, and the concept-mapping group had the text in front of it throughout, so whether the recall group really had more memorising is partly a matter of interpretation.",
+      "criticisms": "This card is itself the criticism: a headline result in favour of testing depended on what else was packed into the testing condition. On the other side, O'Day and Karpicke (2021, abstract) again found recall ahead of concept mapping after one week in two experiments, and adding concept mapping to recall gave no extra benefit even though it took substantially more time. Mayrhofer and colleagues note that this study used the same method as the original, so their objection applies to it as well. The original authors also reported that recall won when the final test was itself a concept map, which is hard to explain by memorising alone. Mayrhofer and colleagues enlarged their sample beyond the preregistered target of 160, which they declare in the paper.",
+      "use_in_test_teach_test": "A rule for every experiment and app trial on the platform: the write-up must state exactly what each arm did minute by minute, and the arms should match on total time and on every ingredient except the one being tested. Equal total time is not enough: here both arms had 30 minutes and still differed in more than one way. Label a condition by everything in it, not by its most interesting ingredient. When the platform's assistant suggests that recipe A beats recipe B, it should check what the comparison arm actually did before saying so.",
+      "kitchen_table_experiment": "Two people of similar background study the same two-page explanation for ten minutes. One then spends ten minutes writing down everything remembered and five minutes re-reading; the other spends ten minutes drawing a diagram of the ideas and five minutes re-reading, with the clock strictly equal. Before: both answer five questions to check they start level. After: both answer ten new questions a week later. Swap roles with a second text.",
+      "cross_pollination": "Hypothesis for evaluating fitness apps: when two training plans are compared with total weekly minutes and every other ingredient held equal, many advertised differences between them will shrink or vanish, as happened here when both groups were given a memorising phase.",
+      "sources": [
+        {
+          "authors": "Karpicke, J. D., and Blunt, J. R.",
+          "year": 2011,
+          "title": "Retrieval Practice Produces More Learning than Elaborative Studying with Concept Mapping",
+          "venue": "Science, 331(6018), 772-775",
+          "url": "https://doi.org/10.1126/science.1199327",
+          "doi": "10.1126/science.1199327",
+          "kind": "randomised-trial",
+          "how_checked": "OpenAlex record by DOI re-fetched in this check (title, authors, year, venue, abstract); DOI resolves. Abstract only; the minute-by-minute procedure is taken from the description in Mayrhofer and colleagues (2023).",
+          "quote": "practicing retrieval produces greater gains in meaningful learning than elaborative studying with concept mapping",
+          "quote_url": "https://api.openalex.org/works/doi:10.1126/science.1199327"
+        },
+        {
+          "authors": "Mayrhofer, R., Kuhbandner, C., and Frischholz, K.",
+          "year": 2023,
+          "title": "Re-examining the testing effect as a learning strategy: the advantage of retrieval practice over concept mapping as a methodological artifact",
+          "venue": "Frontiers in Psychology, 14, article 1258359",
+          "url": "https://doi.org/10.3389/fpsyg.2023.1258359",
+          "doi": "10.3389/fpsyg.2023.1258359",
+          "kind": "randomised-trial",
+          "how_checked": "OpenAlex record by DOI re-fetched in this check (title, authors, year, venue, abstract); DOI resolves. Open-access PDF downloaded from the publisher and read in full for the sample, the timing of each condition and the results.",
+          "quote": "this advantage of retrieval practice over concept mapping vanished when participants in the concept mapping condition, too, memorized the learning material after having created a concept map",
+          "quote_url": "https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2023.1258359/pdf"
+        },
+        {
+          "authors": "Camerer, C. F., Dreber, A., Holzmeister, F., Ho, T.-H., Huber, J., Johannesson, M., and 18 others",
+          "year": 2018,
+          "title": "Evaluating the replicability of social science experiments in Nature and Science between 2010 and 2015",
+          "venue": "Nature Human Behaviour, 2(9), 637-644",
+          "url": "https://doi.org/10.1038/s41562-018-0399-z",
+          "doi": "10.1038/s41562-018-0399-z",
+          "kind": "report",
+          "how_checked": "OpenAlex record by DOI re-fetched in this check (title, 24 authors, year, venue); DOI resolves. Abstract read through Europe PMC. The specific result for the concept-mapping study was not read in this paper; it is reported second-hand from Mayrhofer and colleagues (2023).",
+          "quote": "the effect size of the replications is on average about 50% of the original effect size",
+          "quote_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI:10.1038/s41562-018-0399-z&format=json&resultType=core"
+        },
+        {
+          "authors": "O'Day, G. M., and Karpicke, J. D.",
+          "year": 2021,
+          "title": "Comparing and combining retrieval practice and concept mapping",
+          "venue": "Journal of Educational Psychology, 113(5), 986-997",
+          "url": "https://doi.org/10.1037/edu0000486",
+          "doi": "10.1037/edu0000486",
+          "kind": "randomised-trial",
+          "how_checked": "Added by the checker. Found by OpenAlex title search in this check (title, authors, year, venue, abstract); DOI resolves. Abstract only.",
+          "quote": "On a 1-week delayed assessment, practicing retrieval enhanced learning relative to creating concept maps.",
+          "quote_url": "https://api.openalex.org/works/doi:10.1037/edu0000486"
+        }
+      ]
+    },
+    {
+      "id": "problem-first-or-instruction-first",
+      "title": "Struggle before teaching: promising, disputed, age-dependent",
+      "claim": "Letting learners attempt a new kind of problem before they are taught it improves conceptual understanding and transfer on average in secondary and older learners when the following lesson builds on their attempts, with no difference in procedural skill, but controlled studies with primary-age children have found the reverse order better or no difference.",
+      "plain_english": "Some researchers find that wrestling with a problem you have not been taught, failing, and then being shown how it works gives deeper understanding. Others find that, especially for younger children and difficult material, it is better to explain first and practise afterwards. Both sides have controlled studies.",
+      "mechanisms": [
+        "desirable-difficulty",
+        "load-management",
+        "error-correction",
+        "worked-example"
+      ],
+      "origin_discipline": "learning sciences and cognitive load research",
+      "applies_to": [
+        "mathematics",
+        "science",
+        "secondary and university learners",
+        "primary-age learners, with contrary results"
+      ],
+      "effect_note": "Sinha and Kapur's (2021) meta-analysis, abstract and full text: 53 studies and 166 comparisons; for conceptual knowledge and transfer g = 0.36 (95% CI 0.20 to 0.51) in favour of problem solving first, rising to between 0.37 and 0.58 when the design followed productive-failure principles closely; for procedural knowledge there was no difference (g = -0.03, 95% CI -0.20 to 0.15); effects favoured instruction first for pupils in the second to fifth years of school and for domain-general skills. Kapur (2014, abstract): two randomised studies in mathematics found equal procedural skill but better conceptual understanding and transfer after problem solving first.",
+      "evidence_strength": "contested",
+      "boundary_conditions": "Works less well or not at all with young children and with general skills (Sinha and Kapur). Ashman, Kalyuga and Sweller (2020, abstract) ran two fully randomised experiments with Year 5 pupils (N = 64 and N = 71) and found explicit instruction first was better, on transfer as well when the material had many interacting parts. Mazziotti and colleagues (2019, abstract), a quasi-experiment with 228 fifth graders, found no support for problem solving first. Proponents hold that the benefit depends on the lesson afterwards comparing learners' own attempts with the standard solution; Mazziotti's study included that step for every pupil and still found no benefit at that age. Nearly three quarters of the comparisons in the meta-analysis came from mathematics and physics.",
+      "criticisms": "Cognitive load researchers argue that for material with many interacting parts, unguided problem solving overloads novices and explicit instruction should come first. The meta-analysis is co-authored by the originator of productive failure, and it searched only among articles that cite the founding productive-failure papers, which may miss studies from other traditions. Its figure of g = 0.87 after accounting for publication bias comes from a p-curve analysis, a method that estimates an effect from the statistically significant results alone; it is far above the pooled estimate, which is unusual and deserves caution. About half the comparisons (85 of 166) were quasi-experiments, and effects were somewhat larger in those, though not significantly so.",
+      "use_in_test_teach_test": "Test 1 can double as the struggle phase only if Teach then works directly from what the learner produced: show their attempt beside the correct solution and explain the difference. Make this an explicit, declared choice in a recipe (problem first or instruction first), not a default. For primary-age learners and for dense, multi-step material, default to instruction first. This is a prime candidate for platform experiments, because the order is easy to swap as the one declared twist.",
+      "kitchen_table_experiment": "Pick two similar new maths topics, for example two kinds of average. For topic A, the learner spends ten minutes inventing a way to solve a puzzle, then gets a ten-minute explanation that refers to their attempts. For topic B, the explanation comes first and the puzzle second. Before: a three-question check on each topic. After: next day and one week later, five procedural questions and two explain-why questions per topic. Note the learner's age.",
+      "cross_pollination": "Hypothesis for AI familiarisation: adults who first try to get a chatbot to complete a task unaided, and are then taught prompting principles using their own failed prompts as examples, will write better prompts for a new task a week later than adults taught the principles first.",
+      "sources": [
+        {
+          "authors": "Sinha, T., and Kapur, M.",
+          "year": 2021,
+          "title": "When Problem Solving Followed by Instruction Works: Evidence for Productive Failure",
+          "venue": "Review of Educational Research, 91(5), 761-798",
+          "url": "https://doi.org/10.3102/00346543211019105",
+          "doi": "10.3102/00346543211019105",
+          "kind": "meta-analysis",
+          "how_checked": "OpenAlex record by DOI re-fetched in this check (title, authors, year, venue, abstract with the headline figures); DOI resolves. Open-access copy of the published article downloaded from the authors' university repository and read for the search method, the procedural-knowledge result, the design counts and the publication-bias method. In the quote, I-PS means instruction followed by problem solving.",
+          "quote": "Contrasting trends were, however, observed for younger age learners (second to fifth graders) and for the learning of domain-general skills, for which effect sizes favored I-PS.",
+          "quote_url": "https://api.openalex.org/works/doi:10.3102/00346543211019105"
+        },
+        {
+          "authors": "Ashman, G., Kalyuga, S., and Sweller, J.",
+          "year": 2020,
+          "title": "Problem-solving or Explicit Instruction: Which Should Go First When Element Interactivity Is High?",
+          "venue": "Educational Psychology Review, 32(1), 229-247",
+          "url": "https://doi.org/10.1007/s10648-019-09500-5",
+          "doi": "10.1007/s10648-019-09500-5",
+          "kind": "randomised-trial",
+          "how_checked": "OpenAlex record by DOI re-fetched in this check (title, authors, venue); DOI resolves. Published online August 2019, issue dated March 2020. Abstract read on the publisher page, including both sample sizes. Full text not read.",
+          "quote": "Specifically, for learning where element interactivity is high, explicit instruction should precede problem-solving.",
+          "quote_url": "https://link.springer.com/article/10.1007/s10648-019-09500-5"
+        },
+        {
+          "authors": "Kapur, M.",
+          "year": 2014,
+          "title": "Productive Failure in Learning Math",
+          "venue": "Cognitive Science, 38(5), 1008-1022",
+          "url": "https://doi.org/10.1111/cogs.12107",
+          "doi": "10.1111/cogs.12107",
+          "kind": "randomised-trial",
+          "how_checked": "OpenAlex record by DOI re-fetched in this check (title, author, year, venue, abstract); DOI resolves. Abstract only.",
+          "quote": "students who engaged in problem solving before being taught demonstrated significantly greater conceptual understanding and ability to transfer to novel problems than those who were taught first",
+          "quote_url": "https://api.openalex.org/works/doi:10.1111/cogs.12107"
+        },
+        {
+          "authors": "Mazziotti, C., Rummel, N., Deiglmayr, A., and Loibl, K.",
+          "year": 2019,
+          "title": "Probing boundary conditions of Productive Failure and analyzing the role of young students' collaboration",
+          "venue": "npj Science of Learning, 4, article 2",
+          "url": "https://doi.org/10.1038/s41539-019-0041-5",
+          "doi": "10.1038/s41539-019-0041-5",
+          "kind": "quasi-experiment",
+          "how_checked": "OpenAlex record by DOI re-fetched in this check (title, authors, year, venue, abstract with the sample size and design); DOI resolves. Abstract only.",
+          "quote": "We found no empirical support for either of our hypotheses.",
+          "quote_url": "https://api.openalex.org/works/doi:10.1038/s41539-019-0041-5"
+        }
+      ]
+    },
+    {
+      "id": "confident-errors-correct-well-but-return",
+      "title": "Confident mistakes correct easily, then creep back",
+      "claim": "When people are given the correct answer after an error, errors they made with high confidence are more likely to be corrected on a retest than errors made with low confidence, but a week later high-confidence errors are also the ones most likely to reappear if the correction has been forgotten.",
+      "plain_english": "If you were sure and turned out to be wrong, you are more likely to take in the right answer than if you were guessing. But old confident mistakes are stubborn. A week later, if the correction has faded, the old wrong answer is the one that comes back.",
+      "mechanisms": [
+        "error-correction",
+        "feedback",
+        "attention-focus"
+      ],
+      "origin_discipline": "cognitive psychology",
+      "applies_to": [
+        "general-knowledge questions",
+        "science misconceptions",
+        "university students"
+      ],
+      "effect_note": "Reliable in direction in laboratory studies of factual questions; no pooled effect size was read in this check. Butterfield and Metcalfe (2001, abstract) found, against their own prediction, that highly confident errors were the most likely to be corrected. Butler, Fazio and Marsh (2011), abstract and full text, tested 50 undergraduates on 120 science questions with a retest after six minutes or one week: the pattern held at both delays, but correction dropped at one week and high-confidence errors were more likely than low-confidence ones to be reproduced.",
+      "evidence_strength": "moderate",
+      "boundary_conditions": "Shown mainly with factual questions that have one right answer, in adults. Metcalfe's review (2017, abstract) limits its claims about learning from errors to neurologically typical learners. It has not been established in this check for skills such as pronunciation or writing habits, where an error is a practised behaviour rather than a belief. If confidence mostly signals background knowledge (see criticisms), the easy correction may not extend to learners who are confidently wrong in an area they know little about.",
+      "criticisms": "The return of confident errors after a week (Butler, Fazio and Marsh 2011) is the main qualification: a single correction is not a cure. The usual explanation, that surprise sharpens attention to the correction, is disputed, and confidence in these studies was measured rather than assigned, so the link is a correlation. Sitzman, Rhodes and Tauber (2014, abstract) found that prior knowledge of the topic predicted correction while the separate contribution of confidence was small. Metcalfe and Finn (2011, abstract) showed that people who made confident errors were more likely to half-know the right answer already. No failed replication of the basic pattern was found in this check.",
+      "use_in_test_teach_test": "Add a quick confidence rating (sure, think so, guessing) to every Test 1 answer. In Teach, tackle the sure-but-wrong items first and explain the reasoning behind the mistake, not just the right answer. Flag each sure-but-wrong item so that it is always re-asked in the delayed retest, since those are the errors most likely to return. In the taxonomy, record a stumble as resolved only after it stays away at the delayed retest; a recurrence of a previously confident error is a distinct, expected event to log. Treat confidence as a useful flag rather than a proven cause: it may simply mark learners who already know the area.",
+      "kitchen_table_experiment": "Write 30 tricky general-knowledge questions. Each person answers and marks every answer sure, think so or guessing, then is shown the correct answers once. Before: count the wrong answers in each confidence band. After: retest only the wrong ones ten minutes later and again a week later. Compare what share of sure-but-wrong answers were fixed at each point, and how many old wrong answers came back.",
+      "cross_pollination": "Hypothesis for language teaching: a fossilised error that a learner confidently believes is correct will be fixed faster after explicit correction than a hesitant error, but will reappear more often in unplanned speech a week later unless it is retested in between.",
+      "sources": [
+        {
+          "authors": "Butterfield, B., and Metcalfe, J.",
+          "year": 2001,
+          "title": "Errors committed with high confidence are hypercorrected",
+          "venue": "Journal of Experimental Psychology: Learning, Memory, and Cognition, 27(6), 1491-1494",
+          "url": "https://doi.org/10.1037/0278-7393.27.6.1491",
+          "doi": "10.1037/0278-7393.27.6.1491",
+          "kind": "randomised-trial",
+          "how_checked": "OpenAlex record by DOI re-fetched in this check (title, authors, year, venue, abstract); DOI resolves. Abstract only. Confidence was measured, not assigned, so the link between confidence and correction is a correlation within a laboratory task.",
+          "quote": "highly confident errors were the most likely to be corrected in a subsequent retest",
+          "quote_url": "https://api.openalex.org/works/doi:10.1037/0278-7393.27.6.1491"
+        },
+        {
+          "authors": "Butler, A. C., Fazio, L. K., and Marsh, E. J.",
+          "year": 2011,
+          "title": "The hypercorrection effect persists over a week, but high-confidence errors return",
+          "venue": "Psychonomic Bulletin & Review, 18(6), 1238-1244",
+          "url": "https://doi.org/10.3758/s13423-011-0173-y",
+          "doi": "10.3758/s13423-011-0173-y",
+          "kind": "randomised-trial",
+          "how_checked": "OpenAlex record by DOI re-fetched in this check (title, authors, year, venue); DOI resolves. Abstract read on the publisher page; open-access PDF downloaded from the publisher and read for the sample, materials and delays.",
+          "quote": "high-confidence errors are more likely to be corrected, but they are also more likely to be reproduced if the correct answer is forgotten",
+          "quote_url": "https://link.springer.com/article/10.3758/s13423-011-0173-y"
+        },
+        {
+          "authors": "Metcalfe, J.",
+          "year": 2017,
+          "title": "Learning from Errors",
+          "venue": "Annual Review of Psychology, 68, 465-489",
+          "url": "https://doi.org/10.1146/annurev-psych-010416-044022",
+          "doi": "10.1146/annurev-psych-010416-044022",
+          "kind": "review",
+          "how_checked": "OpenAlex record by DOI re-fetched in this check (title, author, venue, abstract); DOI resolves. OpenAlex gives 2016 for online publication; volume 68 is dated 2017. Abstract only.",
+          "quote": "Corrective feedback, including analysis of the reasoning leading up to the mistake, is crucial.",
+          "quote_url": "https://api.openalex.org/works/doi:10.1146/annurev-psych-010416-044022"
+        },
+        {
+          "authors": "Sitzman, D. M., Rhodes, M. G., and Tauber, S. K.",
+          "year": 2014,
+          "title": "Prior knowledge is more predictive of error correction than subjective confidence",
+          "venue": "Memory & Cognition, 42(1), 84-96",
+          "url": "https://doi.org/10.3758/s13421-013-0344-3",
+          "doi": "10.3758/s13421-013-0344-3",
+          "kind": "randomised-trial",
+          "how_checked": "Added by the checker. Found by OpenAlex title search in this check (title, authors, venue); DOI resolves. Published online June 2013, issue dated January 2014. Abstract read on the publisher page. Full text not read.",
+          "quote": "prior knowledge likely plays a primary role in error correction, while confidence may play a small role or merely serve as a proxy for prior knowledge",
+          "quote_url": "https://link.springer.com/article/10.3758/s13421-013-0344-3"
+        },
+        {
+          "authors": "Metcalfe, J., and Finn, B.",
+          "year": 2011,
+          "title": "People's hypercorrection of high-confidence errors: Did they know it all along?",
+          "venue": "Journal of Experimental Psychology: Learning, Memory, and Cognition, 37(2), 437-448",
+          "url": "https://doi.org/10.1037/a0021962",
+          "doi": "10.1037/a0021962",
+          "kind": "randomised-trial",
+          "how_checked": "Added by the checker. Found by OpenAlex title search in this check (title, authors, year, venue, abstract); DOI resolves. Abstract only.",
+          "quote": "These results converge on the conclusion that when people said that they knew it all along, they were right.",
+          "quote_url": "https://api.openalex.org/works/doi:10.1037/a0021962"
+        }
+      ]
+    },
+    {
+      "id": "feedback-after-tests-prevents-false-learning",
+      "title": "Tests without answers can teach the wrong thing",
+      "claim": "Giving the correct answers after a practice test increases what is later remembered and reduces the false knowledge that multiple-choice tests can otherwise create by exposing learners to plausible wrong options.",
+      "plain_english": "A quiz with tempting wrong options can plant those wrong options in memory. Showing the correct answers afterwards largely prevents this and makes the quiz teach more. A quiz with no answers is a risk, especially when learners are getting a lot wrong.",
+      "mechanisms": [
+        "feedback",
+        "error-correction",
+        "retrieval"
+      ],
+      "origin_discipline": "cognitive psychology",
+      "applies_to": [
+        "multiple-choice tests",
+        "short-answer tests",
+        "prose passages",
+        "general-knowledge questions"
+      ],
+      "effect_note": "Consistent across controlled experiments and two meta-analyses. Butler and Roediger (2008), abstract and full text, 72 undergraduates: feedback given straight after each question or at the end of the test both raised correct recall a week later and reduced wrong answers carried over from the test; 75% of the carried-over wrong answers in the no-feedback group were options the learner had wrongly chosen on the first test. Kang, McDermott and Roediger (2007, abstract): with feedback, short-answer practice beat multiple-choice practice and rereading on a test three days later; without feedback it did not. Rowland's (2014) laboratory meta-analysis found larger testing benefits with feedback (g = 0.73) than without (g = 0.39), and the classroom meta-analysis of Yang and colleagues (2021, full text) found g = 0.537 with corrective feedback against 0.374 without.",
+      "evidence_strength": "moderate",
+      "boundary_conditions": "Timing is less settled than presence. Butler, Karpicke and Roediger (2007, abstract) and Butler and Roediger (2008, full text: 56% against 45% correct) found feedback after a delay better than feedback straight away, which the authors link to spacing; in the 2008 study the delay was only until the end of the test. For guesses made before teaching, studies with word pairs found the opposite: only immediate feedback helped (Pan and Carpenter 2023, full text). So the platform should not hard-code one rule. Letting learners keep answering until correct did no better than simply showing the answer. Evidence is mostly from university students and factual material.",
+      "criticisms": "Roediger and Marsh (2005, abstract) show the harm side clearly: reading more wrong options reduced the testing benefit and increased wrong answers later, even when learners were warned not to guess. The individual experiments are small laboratory studies, and Butler and Roediger themselves note that the wider literature disagrees about the best timing of feedback. No failed replication was found in this check.",
+      "use_in_test_teach_test": "No scored attempt on the platform should end without the learner seeing the correct answers, at the latest before Test 2. For Test 1 this means Teach must cover every missed item. Prefer answer-producing items to multiple choice; where multiple choice is used, keep the number of wrong options small and always give feedback. In app trials, record whether the app shows correct answers after its quizzes, because that single feature changes what its quizzes do. Feedback timing (now or later) is a good declared twist for an experiment.",
+      "kitchen_table_experiment": "Write 20 multiple-choice questions with four options on a topic the family half knows. Everyone answers all 20. For 10 chosen by coin toss, read out the right answers; for the other 10, say nothing. Before: note each person's first score and which wrong options they picked. After: a week later ask all 20 as open questions with no options. Count correct answers and count how often a previously picked wrong option comes back, with and without feedback.",
+      "cross_pollination": "Hypothesis for first-aid training: trainees who take a scenario quiz and are not debriefed will later repeat the incorrect actions they chose in the quiz more often than trainees who were debriefed, so an undebriefed drill can be worse than no drill.",
+      "sources": [
+        {
+          "authors": "Butler, A. C., and Roediger, H. L.",
+          "year": 2008,
+          "title": "Feedback enhances the positive effects and reduces the negative effects of multiple-choice testing",
+          "venue": "Memory & Cognition, 36(3), 604-616",
+          "url": "https://doi.org/10.3758/MC.36.3.604",
+          "doi": "10.3758/MC.36.3.604",
+          "kind": "randomised-trial",
+          "how_checked": "OpenAlex record by DOI re-fetched in this check (title, authors, year, venue); DOI resolves. Abstract read on the publisher page; open-access PDF downloaded from the publisher and read for the sample, the one-week delay, the 75% figure and the feedback-timing result.",
+          "quote": "Educators should provide feedback when using multiple-choice tests.",
+          "quote_url": "https://link.springer.com/article/10.3758/MC.36.3.604"
+        },
+        {
+          "authors": "Roediger, H. L., and Marsh, E. J.",
+          "year": 2005,
+          "title": "The Positive and Negative Consequences of Multiple-Choice Testing",
+          "venue": "Journal of Experimental Psychology: Learning, Memory, and Cognition, 31(5), 1155-1159",
+          "url": "https://doi.org/10.1037/0278-7393.31.5.1155",
+          "doi": "10.1037/0278-7393.31.5.1155",
+          "kind": "randomised-trial",
+          "how_checked": "OpenAlex record by DOI re-fetched in this check (title, authors, year, venue, abstract); DOI resolves. Abstract only.",
+          "quote": "Multiple-choice testing may inadvertently lead to the creation of false knowledge.",
+          "quote_url": "https://api.openalex.org/works/doi:10.1037/0278-7393.31.5.1155"
+        },
+        {
+          "authors": "Kang, S. H. K., McDermott, K. B., and Roediger, H. L.",
+          "year": 2007,
+          "title": "Test format and corrective feedback modify the effect of testing on long-term retention",
+          "venue": "European Journal of Cognitive Psychology, 19(4-5), 528-558",
+          "url": "https://doi.org/10.1080/09541440601056620",
+          "doi": "10.1080/09541440601056620",
+          "kind": "randomised-trial",
+          "how_checked": "OpenAlex record by DOI re-fetched in this check (title, authors, year, venue, abstract); DOI resolves. Abstract only. In the quote SA means short answer and MC means multiple choice.",
+          "quote": "regular SA quizzes with feedback may be more effective in enhancing student learning than repeated presentation of target facts or taking an MC quiz",
+          "quote_url": "https://api.openalex.org/works/doi:10.1080/09541440601056620"
+        },
+        {
+          "authors": "Butler, A. C., Karpicke, J. D., and Roediger, H. L.",
+          "year": 2007,
+          "title": "The effect of type and timing of feedback on learning from multiple-choice tests",
+          "venue": "Journal of Experimental Psychology: Applied, 13(4), 273-281",
+          "url": "https://doi.org/10.1037/1076-898X.13.4.273",
+          "doi": "10.1037/1076-898X.13.4.273",
+          "kind": "randomised-trial",
+          "how_checked": "OpenAlex record by DOI re-fetched in this check (title, authors, year, venue, abstract); DOI resolves. Abstract only.",
+          "quote": "delayed feedback led to superior final test performance relative to immediate feedback",
+          "quote_url": "https://api.openalex.org/works/doi:10.1037/1076-898X.13.4.273"
+        },
+        {
+          "authors": "Pan, S. C., and Carpenter, S. K.",
+          "year": 2023,
+          "title": "Prequestioning and Pretesting Effects: a Review of Empirical Research, Theoretical Perspectives, and Implications for Educational Practice",
+          "venue": "Educational Psychology Review, 35(4), article 97",
+          "url": "https://doi.org/10.1007/s10648-023-09814-5",
+          "doi": "10.1007/s10648-023-09814-5",
+          "kind": "review",
+          "how_checked": "OpenAlex record by DOI re-fetched in this check (title, authors, year, venue, abstract); DOI resolves. Open-access PDF downloaded from the publisher and read for the passages on unrelated word pairs, feedback timing and the online-course study.",
+          "quote": "only the provision of immediate correct answer feedback yielded a pretesting effect relative to a non-testing control condition",
+          "quote_url": "https://link.springer.com/content/pdf/10.1007/s10648-023-09814-5.pdf"
+        },
+        {
+          "authors": "Rowland, C. A.",
+          "year": 2014,
+          "title": "The effect of testing versus restudy on retention: A meta-analytic review of the testing effect",
+          "venue": "Psychological Bulletin, 140(6), 1432-1463",
+          "url": "https://doi.org/10.1037/a0037559",
+          "doi": "10.1037/a0037559",
+          "kind": "meta-analysis",
+          "how_checked": "OpenAlex record by DOI re-fetched in this check (title, author, year, venue, abstract); DOI resolves at doi.org. Full text downloaded from an author-uploaded copy on a university courseware site and read: every effect size cited from this paper was found in its text or tables. Used in this card only for the with-feedback and without-feedback figures."
+        },
+        {
+          "authors": "Yang, C., Luo, L., Vadillo, M. A., Yu, R., and Shanks, D. R.",
+          "year": 2021,
+          "title": "Testing (quizzing) boosts classroom learning: A systematic and meta-analytic review",
+          "venue": "Psychological Bulletin, 147(4), 399-435",
+          "url": "https://doi.org/10.1037/bul0000309",
+          "doi": "10.1037/bul0000309",
+          "kind": "meta-analysis",
+          "how_checked": "OpenAlex record by DOI re-fetched in this check (title, authors, year, venue, abstract with the headline figures); DOI resolves. The publisher copy is paywalled; the full text of the published article was read in this check from a copy on a third-party archive site (gwern.net), where the comparison-group, feedback, format, timing, knowledge-type and stakes figures were read. Used in this card only for the classroom feedback figures, read in the full text."
+        }
+      ]
+    },
+    {
+      "id": "transfer-of-test-enhanced-learning-is-conditional",
+      "title": "Practice tests transfer, but only under conditions",
+      "claim": "Practice testing produces learning that carries over to different question formats and to application and inference questions by a small-to-medium amount on average in mainly laboratory studies, but transfer is weak to untested material and to rearranged items, has not shown up reliably in school classrooms, and may be absent unless the practice involves explanation-rich retrieval, overlapping answers or reasonably high initial success.",
+      "plain_english": "Quizzing does more than help you repeat the same answers. It can help with new questions that use the same knowledge. But it does not automatically help with parts of the lesson you were never quizzed on, and the carry-over depends on how the quizzing is done.",
+      "mechanisms": [
+        "retrieval",
+        "analogy-transfer",
+        "variability",
+        "feedback"
+      ],
+      "origin_discipline": "cognitive psychology",
+      "applies_to": [
+        "facts and concepts from prose",
+        "medical diagnosis problems",
+        "application and inference questions",
+        "university students"
+      ],
+      "effect_note": "Pan and Rickard's (2018) meta-analysis, abstract and preprint: 192 transfer effect sizes from 122 experiments in 67 articles (N = 10,382), overall d = 0.40 (95% CI 0.31 to 0.50) against a re-exposure control (d, like g, is a standardised difference between groups). Transfer was greatest across test formats, to application and inference questions and to medical diagnosis problems; weakest to rearranged items, to untested material seen during study and to worked-example problems. Butler (2010, abstract) found in four experiments that repeated testing beat repeated study on new inferential questions a week later, including questions from a different knowledge domain.",
+      "evidence_strength": "moderate",
+      "boundary_conditions": "Three things strongly raised the chance of transfer in the meta-analysis: the practice answer being the same as or largely overlapping the final answer, retrieval practice that included explanation or broad recall, and high performance on the practice test. Classroom evidence is cooler. In school classrooms Ruitenburg and colleagues (2026, full text) found no reliable benefit of quizzing on transfer or comprehension measures, although their transfer estimate rests on only nine effect sizes. Yang and colleagues (2021, full text) found a smaller gain on untested material (g = 0.321) than on tested material (g = 0.512). With a university biology textbook, quizzing helped repeated questions but not related-but-different ones (Wooldridge and colleagues 2014, abstract), and fact quizzes did not raise scores on higher-order questions while higher-order and mixed quizzes did (Agarwal 2019, abstract). Most evidence is from adults.",
+      "criticisms": "The authors' own publication-bias analysis left the moderator effects largely intact but cut the baseline estimate substantially, to about zero when none of the favourable conditions was present. So the plain claim that testing transfers is weaker than its reputation; the conditional claim is the defensible one.",
+      "use_in_test_teach_test": "Design Test 2 and the delayed retest in two labelled parts: near items (same knowledge, new wording or format) and far items (apply or infer in a new context). Report them separately and never infer far transfer from near gains. In Teach, make practice questions ask for the reason as well as the answer, pitch them at the level wanted at Test 2 (fact quizzes should not be expected to lift application questions), and give feedback so that initial success is high. In the taxonomy, a milestone can carry two levels: can reproduce, and can apply in a new setting. The teach-back is a natural far-transfer check.",
+      "kitchen_table_experiment": "After a short lesson on a topic such as how interest on savings works, split six key ideas by coin toss: three get practice questions with explain-why answers and feedback, three are reread for equal time. Before: a baseline of two questions per idea. After: a week later ask, for every idea, one same-style question and one new real-life problem. Compare quizzed with reread ideas separately on the same-style and the real-life questions.",
+      "cross_pollination": "Hypothesis for music teaching: pupils who are quizzed on why a fingering or bowing is chosen, not only which one, will choose sensible fingerings in an unseen piece more often than pupils who are quizzed only on the fingerings of the studied piece.",
+      "sources": [
+        {
+          "authors": "Pan, S. C., and Rickard, T. C.",
+          "year": 2018,
+          "title": "Transfer of test-enhanced learning: Meta-analytic review and synthesis",
+          "venue": "Psychological Bulletin, 144(7), 710-756",
+          "url": "https://doi.org/10.1037/bul0000151",
+          "doi": "10.1037/bul0000151",
+          "kind": "meta-analysis",
+          "how_checked": "OpenAlex record by DOI re-fetched in this check (title, authors, year, venue, abstract with the figures cited); DOI resolves. Accepted-manuscript preprint downloaded from PsyArXiv and read for the definitions of the three moderators and the publication-bias results.",
+          "quote": "the intercept predictions were substantially reduced, often indicating no positive transfer when none of the aforementioned moderators are present",
+          "quote_url": "https://api.openalex.org/works/doi:10.1037/bul0000151"
+        },
+        {
+          "authors": "Butler, A. C.",
+          "year": 2010,
+          "title": "Repeated testing produces superior transfer of learning relative to repeated studying",
+          "venue": "Journal of Experimental Psychology: Learning, Memory, and Cognition, 36(5), 1118-1133",
+          "url": "https://doi.org/10.1037/a0019902",
+          "doi": "10.1037/a0019902",
+          "kind": "randomised-trial",
+          "how_checked": "OpenAlex record by DOI re-fetched in this check (title, author, year, venue, abstract); DOI resolves. Abstract only.",
+          "quote": "Repeated testing produced superior retention and transfer on the final test relative to repeated studying.",
+          "quote_url": "https://api.openalex.org/works/doi:10.1037/a0019902"
+        },
+        {
+          "authors": "Wooldridge, C. L., Bugg, J. M., McDaniel, M. A., and Liu, Y.",
+          "year": 2014,
+          "title": "The testing effect with authentic educational materials: A cautionary note",
+          "venue": "Journal of Applied Research in Memory and Cognition, 3(3), 214-221",
+          "url": "https://doi.org/10.1037/h0101801",
+          "doi": "10.1037/h0101801",
+          "kind": "randomised-trial",
+          "how_checked": "Added by the checker. Found by OpenAlex title search in this check (title, authors, year, venue, abstract); the journal's older DOI redirects to this one at doi.org. Abstract only.",
+          "quote": "there was no significant effect of testing for topically related items",
+          "quote_url": "https://api.openalex.org/works/doi:10.1037/h0101801"
+        },
+        {
+          "authors": "Agarwal, P. K.",
+          "year": 2019,
+          "title": "Retrieval practice & Bloom's taxonomy: Do students need fact knowledge before higher order learning?",
+          "venue": "Journal of Educational Psychology, 111(2), 189-209",
+          "url": "https://doi.org/10.1037/edu0000282",
+          "doi": "10.1037/edu0000282",
+          "kind": "randomised-trial",
+          "how_checked": "Added by the checker. Found by OpenAlex title search in this check (title, author, year, venue, abstract); DOI resolves. Abstract only.",
+          "quote": "higher order and mixed quizzes improved higher order test performance, but fact quizzes did not",
+          "quote_url": "https://api.openalex.org/works/doi:10.1037/edu0000282"
+        },
+        {
+          "authors": "Ruitenburg, S. K., Goos, M., Lambert, G., Kirschner, P. A., Jarodzka, H., and Camp, G.",
+          "year": 2026,
+          "title": "A Meta-Analysis of the Effectiveness and Boundary Conditions of Retrieval Practice, Distributed Practice, and Interleaved Practice in Authentic School Classrooms",
+          "venue": "Educational Psychology Review, 38(1), article 137",
+          "url": "https://doi.org/10.1007/s10648-026-10225-5",
+          "doi": "10.1007/s10648-026-10225-5",
+          "kind": "meta-analysis",
+          "how_checked": "Added by the checker. Found by OpenAlex title search in this check (title, authors, year, venue); DOI resolves. Abstract read on the publisher page (published online October 2026) and the open-access PDF downloaded from the publisher and read for the confidence interval and the moderator results. Used in this card for the transfer and comprehension results, read in the full text.",
+          "quote": "Observed moderator patterns suggest that the testing, spacing, and interleaving effects only occur reliably if their underlying cognitive processes are elicited during practice.",
+          "quote_url": "https://link.springer.com/article/10.1007/s10648-026-10225-5"
+        },
+        {
+          "authors": "Yang, C., Luo, L., Vadillo, M. A., Yu, R., and Shanks, D. R.",
+          "year": 2021,
+          "title": "Testing (quizzing) boosts classroom learning: A systematic and meta-analytic review",
+          "venue": "Psychological Bulletin, 147(4), 399-435",
+          "url": "https://doi.org/10.1037/bul0000309",
+          "doi": "10.1037/bul0000309",
+          "kind": "meta-analysis",
+          "how_checked": "OpenAlex record by DOI re-fetched in this check (title, authors, year, venue, abstract with the headline figures); DOI resolves. The publisher copy is paywalled; the full text of the published article was read in this check from a copy on a third-party archive site (gwern.net), where the comparison-group, feedback, format, timing, knowledge-type and stakes figures were read. Used in this card only for the tested and untested material figures, read in the full text."
+        }
+      ]
+    },
+    {
+      "id": "keep-practice-tests-low-stakes",
+      "title": "Ungraded quizzes teach as well as graded ones and calm nerves",
+      "claim": "Practice tests tend to reduce test anxiety overall, and in classrooms quizzes that do not count raise achievement about as much as quizzes that do. Whether pressure actually removes the learning benefit is disputed: one laboratory study found that it did, while a large classroom meta-analysis found no difference between graded and ungraded quizzes. Anxious learners, and learners facing a high-stakes exam, tend to avoid self-testing.",
+      "plain_english": "Regular small quizzes usually make people less nervous about the real exam, not more. Making a practice quiz count towards a grade does not make it teach better, and one laboratory study suggests it can make it teach worse. Worried learners also tend to dodge self-testing, which is the very thing that would help them.",
+      "mechanisms": [
+        "motivation-autonomy",
+        "retrieval",
+        "load-management"
+      ],
+      "origin_discipline": "educational and cognitive psychology",
+      "applies_to": [
+        "secondary school classrooms",
+        "university students",
+        "laboratory text learning"
+      ],
+      "effect_note": "Yang and colleagues' (2023) meta-analysis, abstract: 24 studies, 25 effects, 3,374 participants; practice tests reduced test anxiety by a medium amount (Hedges' g = -0.52) with minimal evidence of publication bias, and easy practice tests tended to reduce it more than hard ones. Yang and colleagues' (2021) classroom meta-analysis, full text: quizzes whose scores counted towards a grade or earned a reward (g = 0.441) and quizzes whose scores did not (g = 0.477) helped about equally. Hinze and Rapp (2014, abstract): in two laboratory experiments quiz scores were the same under high and low stakes, but only low-stakes quizzes beat a rereading control on the final test. In a survey of 1,408 secondary pupils (Agarwal and colleagues 2014, abstract), 72% said retrieval practice made them less nervous for unit tests and exams.",
+      "evidence_strength": "moderate",
+      "boundary_conditions": "The anxiety meta-analysis notes that quizzes themselves may be more stressful than other learning activities even though they lower anxiety about later exams, and describes the research as still in its infancy. The finding that pressure removes the benefit rests on two laboratory experiments in one paper and is not matched in the classroom meta-analysis, so treat it as unsettled. The survey had no comparison group and relies on what pupils said.",
+      "criticisms": "The original version of this card said high stakes make the benefit disappear; the classroom meta-analysis does not support that as a general rule, only that stakes add nothing. The classroom survey cannot show cause. Liu and colleagues (2024, abstract) add a further problem across five studies, including a survey of 459 secondary pupils and a quasi-experiment: test anxiety and high stakes reduced how much learners chose to self-test, and that in turn went with poorer learning, so a platform that leaves testing optional will lose the learners who need it most. No direct replication of the Hinze and Rapp result was found in this check.",
+      "use_in_test_teach_test": "Frame Test 1, in-lesson quizzes and Test 2 as practice that helps learning, with no grade, ranking or public score attached: stakes add no reliable learning benefit and may cost anxious learners. Start Test 1 with items most learners can do. Keep any high-stakes element out of the learning loop itself; if a recipe needs a formal assessment, place it after the delayed retest. Because anxious learners avoid self-testing, build the tests into the default path so they are not an optional extra. Collect a one-question nervousness rating before Test 1 and before the delayed retest so that authors can see whether a recipe calms or stresses learners.",
+      "kitchen_table_experiment": "For four weeks, run two short weekly quizzes with a class or family group on different topics. Announce one as counting towards a prize or a mark, and the other as practice only, alternating which topic gets which. Before each quiz: everyone rates nervousness from 0 to 10. After: an unannounced retest on both topics a week later. Compare nervousness ratings and retest scores between the counted and the practice-only topics.",
+      "cross_pollination": "Hypothesis for sports coaching: skill drills run as unscored practice will produce retention of the skill a week later that is at least as good as the same drills run as selection trials, with lower reported nerves.",
+      "sources": [
+        {
+          "authors": "Yang, C., Li, J., Zhao, W., Luo, L., and Shanks, D. R.",
+          "year": 2023,
+          "title": "Do Practice Tests (Quizzes) Reduce or Provoke Test Anxiety? A Meta-Analytic Review",
+          "venue": "Educational Psychology Review, 35(3), article 87",
+          "url": "https://doi.org/10.1007/s10648-023-09801-w",
+          "doi": "10.1007/s10648-023-09801-w",
+          "kind": "meta-analysis",
+          "how_checked": "OpenAlex record by DOI re-fetched in this check (title, authors, year, venue); DOI resolves. Abstract read on the publisher page, including all figures cited. Full text not read.",
+          "quote": "instructors should be aware that quizzes themselves may be more stressful than other learning activities",
+          "quote_url": "https://link.springer.com/article/10.1007/s10648-023-09801-w"
+        },
+        {
+          "authors": "Yang, C., Luo, L., Vadillo, M. A., Yu, R., and Shanks, D. R.",
+          "year": 2021,
+          "title": "Testing (quizzing) boosts classroom learning: A systematic and meta-analytic review",
+          "venue": "Psychological Bulletin, 147(4), 399-435",
+          "url": "https://doi.org/10.1037/bul0000309",
+          "doi": "10.1037/bul0000309",
+          "kind": "meta-analysis",
+          "how_checked": "OpenAlex record by DOI re-fetched in this check (title, authors, year, venue, abstract with the headline figures); DOI resolves. The publisher copy is paywalled; the full text of the published article was read in this check from a copy on a third-party archive site (gwern.net), where the comparison-group, feedback, format, timing, knowledge-type and stakes figures were read. Used in this card only for the graded and ungraded quiz figures, read in the full text."
+        },
+        {
+          "authors": "Hinze, S. R., and Rapp, D. N.",
+          "year": 2014,
+          "title": "Retrieval (Sometimes) Enhances Learning: Performance Pressure Reduces the Benefits of Retrieval Practice",
+          "venue": "Applied Cognitive Psychology, 28(4), 597-606",
+          "url": "https://doi.org/10.1002/acp.3032",
+          "doi": "10.1002/acp.3032",
+          "kind": "randomised-trial",
+          "how_checked": "OpenAlex record by DOI re-fetched in this check (title, authors, year, venue, abstract); DOI resolves. Abstract only. The source prints a typographic hyphen in the quoted sentence; the wording is unchanged.",
+          "quote": "These data highlight the benefits of retrieval practice but indicate that they can be disrupted under pressure-driven conditions.",
+          "quote_url": "https://api.openalex.org/works/doi:10.1002/acp.3032"
+        },
+        {
+          "authors": "Agarwal, P. K., D'Antonio, L., Roediger, H. L., McDermott, K. B., and McDaniel, M. A.",
+          "year": 2014,
+          "title": "Classroom-based programs of retrieval practice reduce middle school and high school students' test anxiety",
+          "venue": "Journal of Applied Research in Memory and Cognition, 3(3), 131-139",
+          "url": "https://doi.org/10.1016/j.jarmac.2014.07.002",
+          "doi": "10.1016/j.jarmac.2014.07.002",
+          "kind": "observational",
+          "how_checked": "OpenAlex record by DOI re-fetched in this check (title, authors, year, venue, abstract with the figures cited); DOI resolves. Abstract only.",
+          "quote": "72% reported that retrieval practice made them less nervous for unit tests and exams",
+          "quote_url": "https://api.openalex.org/works/doi:10.1016/j.jarmac.2014.07.002"
+        },
+        {
+          "authors": "Liu, S., Zhao, W., Shanks, D. R., Hu, X., Luo, L., and Yang, C.",
+          "year": 2024,
+          "title": "Effects of Test Anxiety on Self-Testing and Learning Performance",
+          "venue": "Educational Psychology Review, 36(2), article 59",
+          "url": "https://doi.org/10.1007/s10648-024-09882-1",
+          "doi": "10.1007/s10648-024-09882-1",
+          "kind": "quasi-experiment",
+          "how_checked": "OpenAlex record by DOI re-fetched in this check (title, authors, year, venue); DOI resolves. Abstract read on the publisher page. The paper calls all five studies experiments; the abstract describes the first as a survey, the second as a laboratory experiment and the third as a quasi-experiment. Whether the last two used random assignment was not confirmed, so the kind is given conservatively. Full text not read.",
+          "quote": "students were less likely to test themselves when preparing for a high-stake than a low-stake exam",
+          "quote_url": "https://link.springer.com/article/10.1007/s10648-024-09882-1"
+        }
+      ]
+    },
+    {
+      "id": "testing-effect-with-complex-materials",
+      "title": "Does testing still help with complex material? Disputed",
+      "claim": "Whether the benefit of practice testing shrinks or disappears for complex material whose parts must be understood together, such as multi-step problem solving learned from worked examples, is disputed: cognitive load researchers say it does, while memory researchers say the null results reflect weak retrieval tasks and that a small positive effect remains.",
+      "plain_english": "Quizzing clearly helps with facts and vocabulary. For harder things, like learning to solve a type of maths problem from worked examples, some studies found no advantage of testing over studying another example. Researchers disagree about whether that is a real limit or a result of how those studies were run.",
+      "mechanisms": [
+        "load-management",
+        "retrieval",
+        "worked-example"
+      ],
+      "origin_discipline": "cognitive load research and cognitive psychology",
+      "applies_to": [
+        "worked examples in problem solving",
+        "science texts",
+        "school subjects with many interacting ideas"
+      ],
+      "effect_note": "No agreed size. Van Gog and Sweller (2015), abstract and full text, argue the effect decreases as complexity rises and may disappear when it is very high. Karpicke and Aue (2015, abstract) reply that complexity was never measured or manipulated in the worked-example studies, that studies showing benefits with complex materials were left out, and that the worked-example data still show a small positive effect. Rawson (2015, abstract) concludes that the advice to use practice testing for complex materials stands. Later meta-analyses split the same way. Pan and Rickard (2018) found transfer from testing weakest for problems involving worked examples. In classrooms, Yang and colleagues (2021, full text) found benefits for concepts (g = 0.644) and problem solving (g = 0.453) as well as facts (g = 0.524), whereas Ruitenburg and colleagues (2026, full text), using stricter inclusion rules in school classrooms, found a reliable benefit for factual knowledge only (g = 0.53) and none for conceptual or procedural knowledge.",
+      "evidence_strength": "contested",
+      "boundary_conditions": "Karpicke and Aue say the null results came from tasks that involved recalling isolated words within sentences or required immediate, massed practice straight after study, which they argue do not call for real retrieval. Spaced or delayed problem-solving practice with feedback was not what those experiments tested. The measure of complexity used by one side, the number of interacting elements, has no agreed way of being counted. In the classroom meta-analyses, quizzing was often compared with doing nothing extra, which flatters it for every kind of knowledge.",
+      "criticisms": "Each side's strongest point is a criticism of the other. Against the limit: the idea of interacting elements is not defined in a measurable way and was applied inconsistently. Against the reassurance: a small positive effect is not the medium effect seen with simple materials, and both the transfer meta-analysis and the 2026 school-classroom meta-analysis point the same way. The original debate took place in one journal special issue, and no large preregistered study settling it was found in this check.",
+      "use_in_test_teach_test": "Do not assume the quizzing benefit measured on vocabulary carries over at full size to multi-step skills. In the taxonomy, tag each milestone as simple (a fact or single rule) or compound (several ideas used together). For compound milestones, let recipes pair worked examples with spaced problem-solving attempts and feedback, and let the platform's own trials compare a second worked example against a practice problem for equal time. Report results for simple and compound milestones separately so the platform's data can speak to this dispute.",
+      "kitchen_table_experiment": "Choose a multi-step skill such as long division or balancing a simple chemical equation. Study one worked example of type A and one of type B. Then for type A study a second worked example, and for type B try a problem unaided and check it against the solution, with equal minutes. Before: one baseline problem of each type. After: one new problem of each type the next day and a week later. Repeat with a simple fact set to see whether the pattern differs.",
+      "cross_pollination": "Hypothesis for language teaching: self-testing will show a clear advantage over restudy for vocabulary items, and a smaller or no advantage for producing a complex sentence structure after one session, unless the practice is spaced over several days.",
+      "sources": [
+        {
+          "authors": "van Gog, T., and Sweller, J.",
+          "year": 2015,
+          "title": "Not New, but Nearly Forgotten: the Testing Effect Decreases or even Disappears as the Complexity of Learning Materials Increases",
+          "venue": "Educational Psychology Review, 27(2), 247-264",
+          "url": "https://doi.org/10.1007/s10648-015-9310-x",
+          "doi": "10.1007/s10648-015-9310-x",
+          "kind": "review",
+          "how_checked": "OpenAlex record by DOI re-fetched in this check (title, authors, year, venue, abstract); DOI resolves. Open-access PDF downloaded from the publisher and read.",
+          "quote": "Studies presented in this special issue suggest that the effect may even disappear when the complexity of learning material is very high.",
+          "quote_url": "https://link.springer.com/content/pdf/10.1007/s10648-015-9310-x.pdf"
+        },
+        {
+          "authors": "Karpicke, J. D., and Aue, W. R.",
+          "year": 2015,
+          "title": "The Testing Effect Is Alive and Well with Complex Materials",
+          "venue": "Educational Psychology Review, 27(2), 317-326",
+          "url": "https://doi.org/10.1007/s10648-015-9309-3",
+          "doi": "10.1007/s10648-015-9309-3",
+          "kind": "review",
+          "how_checked": "OpenAlex record by DOI re-fetched in this check (title, authors, year, venue); DOI resolves. Abstract read on the publisher page, which labels the article a commentary. Full text not read.",
+          "quote": "The experiments failed to observe retrieval practice effects because of the retrieval tasks, not because of the complexity of the materials.",
+          "quote_url": "https://link.springer.com/article/10.1007/s10648-015-9309-3"
+        },
+        {
+          "authors": "Rawson, K. A.",
+          "year": 2015,
+          "title": "The Status of the Testing Effect for Complex Materials: Still a Winner",
+          "venue": "Educational Psychology Review, 27(2), 327-331",
+          "url": "https://doi.org/10.1007/s10648-015-9308-4",
+          "doi": "10.1007/s10648-015-9308-4",
+          "kind": "review",
+          "how_checked": "OpenAlex record by DOI re-fetched in this check (title, author, year, venue); DOI resolves. Abstract read on the publisher page, which labels the article a commentary. Full text not read.",
+          "quote": "the weight of the available evidence does not alter the prescription for teachers and students to use practice testing to enhance learning of complex materials",
+          "quote_url": "https://link.springer.com/article/10.1007/s10648-015-9308-4"
+        },
+        {
+          "authors": "Pan, S. C., and Rickard, T. C.",
+          "year": 2018,
+          "title": "Transfer of test-enhanced learning: Meta-analytic review and synthesis",
+          "venue": "Psychological Bulletin, 144(7), 710-756",
+          "url": "https://doi.org/10.1037/bul0000151",
+          "doi": "10.1037/bul0000151",
+          "kind": "meta-analysis",
+          "how_checked": "OpenAlex record by DOI re-fetched in this check (title, authors, year, venue, abstract with the figures cited); DOI resolves. Accepted-manuscript preprint downloaded from PsyArXiv and read for the definitions of the three moderators and the publication-bias results.",
+          "quote": "it is weakest to rearranged stimulus-response items, to untested materials seen during initial study, and to problems involving worked examples",
+          "quote_url": "https://api.openalex.org/works/doi:10.1037/bul0000151"
+        },
+        {
+          "authors": "Yang, C., Luo, L., Vadillo, M. A., Yu, R., and Shanks, D. R.",
+          "year": 2021,
+          "title": "Testing (quizzing) boosts classroom learning: A systematic and meta-analytic review",
+          "venue": "Psychological Bulletin, 147(4), 399-435",
+          "url": "https://doi.org/10.1037/bul0000309",
+          "doi": "10.1037/bul0000309",
+          "kind": "meta-analysis",
+          "how_checked": "OpenAlex record by DOI re-fetched in this check (title, authors, year, venue, abstract with the headline figures); DOI resolves. The publisher copy is paywalled; the full text of the published article was read in this check from a copy on a third-party archive site (gwern.net), where the comparison-group, feedback, format, timing, knowledge-type and stakes figures were read. Used in this card only for the facts, concepts and problem-solving figures, read in the full text."
+        },
+        {
+          "authors": "Ruitenburg, S. K., Goos, M., Lambert, G., Kirschner, P. A., Jarodzka, H., and Camp, G.",
+          "year": 2026,
+          "title": "A Meta-Analysis of the Effectiveness and Boundary Conditions of Retrieval Practice, Distributed Practice, and Interleaved Practice in Authentic School Classrooms",
+          "venue": "Educational Psychology Review, 38(1), article 137",
+          "url": "https://doi.org/10.1007/s10648-026-10225-5",
+          "doi": "10.1007/s10648-026-10225-5",
+          "kind": "meta-analysis",
+          "how_checked": "Added by the checker. Found by OpenAlex title search in this check (title, authors, year, venue); DOI resolves. Abstract read on the publisher page (published online October 2026) and the open-access PDF downloaded from the publisher and read for the confidence interval and the moderator results. Used in this card for the type-of-knowledge result, read in the full text.",
+          "quote": "Observed moderator patterns suggest that the testing, spacing, and interleaving effects only occur reliably if their underlying cognitive processes are elicited during practice.",
+          "quote_url": "https://link.springer.com/article/10.1007/s10648-026-10225-5"
+        }
+      ]
+    }
+  ]
+}

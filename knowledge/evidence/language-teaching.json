@@ -1,0 +1,1155 @@
+{
+  "strand": "language-teaching",
+  "title": "Language teaching",
+  "author": "Kitchen Table Pedagogy",
+  "licence": "CC-BY-4.0",
+  "own_work": "The cards are the project's own writing. The quotations are the words of the sources named beside them and stay the property of their authors or publishers.",
+  "how_made": "Drafted by an AI research assistant from the sources listed, then checked by a second pass that opened each source again. Not yet read in full by a person. See README.md in this folder.",
+  "checked_on": "2026-12-23",
+  "cards": [
+    {
+      "id": "explicit-instruction-beats-implicit-on-typical-tests",
+      "title": "Explicit language instruction beats implicit on most tests",
+      "claim": "Three meta-analyses of instructed second language learning found that teaching which explains a rule or directs attention to it (explicit instruction) produced larger measured gains than teaching which does not (implicit instruction). A fourth, later meta-analysis detected only a minor difference, and the tests used in these studies tend to favour the kind of knowledge explicit teaching builds.",
+      "plain_english": "If you want a learner to get a grammar point right, telling them the rule and then practising it usually beats hoping they pick it up from examples. The catch is that most studies checked this with careful, slow tests such as gap-fills, so we know less about whether it changes what people say when they are talking freely. One later summary of the research found the gap between the two approaches to be small.",
+      "mechanisms": [
+        "attention-focus",
+        "deliberate-practice",
+        "worked-example"
+      ],
+      "origin_discipline": "second language acquisition",
+      "applies_to": [
+        "second language grammar teaching",
+        "classroom and laboratory studies, mostly with adolescents and adults",
+        "simple and complex grammatical features of English"
+      ],
+      "effect_note": "Norris and Ortega (2000) pooled 49 studies published 1980 to 1998 and reported, in their abstract, large gains for focused instruction, an advantage for explicit over implicit types, and durable effects. Goo and colleagues (2015) repeated the comparison with 34 studies (11 carried over from Norris and Ortega, 23 new) and again found explicit instruction more effective. Spada and Tomita (2010), with 41 studies of English grammar, found the explicit advantage for both simple and complex features, and their abstract adds that explicit instruction contributed to spontaneous use as well as controlled knowledge. Against this, Kang, Sok and Han (2019) pooled 54 studies (5,051 learners) from six journals covering 1980 to 2015: instruction overall had a large effect (g = 1.06, 95% interval 0.84 to 1.29, read in the abstract), but they detected only a minor difference between explicit and implicit instruction, while the type of outcome measure, starting proficiency, setting and intensity of instruction all mattered. A caution on the word 'large': Plonsky and Oswald (2014), drawing on 346 primary studies and 91 meta-analyses, showed that effects in this field run bigger than the general benchmarks borrowed from psychology. Their field-specific scale, as quoted in the full text of Saito and Plonsky (2019) where I read it, is d = 0.4 small, 0.7 medium, 1.0 large for comparisons between groups, and 0.6, 1.0, 1.4 for before-and-after comparisons within one group. The exact pooled effect sizes from Norris and Ortega are not in the abstract and are not given here.",
+      "evidence_strength": "moderate",
+      "boundary_conditions": "Norris and Ortega themselves say the type of outcome measure probably affects the size of the effect and that generalisability is limited because key constructs had not been rigorously defined or replicated. The three supportive meta-analyses are not independent of one another: Goo and colleagues reused 11 of Norris and Ortega's studies, and Spada and Tomita classified treatments in the same way. Two further points are commonly made in the field but were not confirmed in the texts read for this card: that most outcome tests were controlled ones (gap-fills, judgements of correctness) which suit knowledge that can be stated as a rule, and that implicit treatments in experiments are usually too short to give slow, unconscious learning a fair chance. Evidence on young children and on free conversation was not examined here.",
+      "criticisms": "The strongest objection is measurement bias: the explicit advantage may partly reflect tests that reward explicit knowledge. The most recent synthesis found in this check (Kang, Sok and Han 2019) reported only a minor difference between explicit and implicit instruction, so the size of the advantage is not settled. A systematic review of replication in the field (Marsden and colleagues 2018) found about one published replication per 400 articles and no exact replications in a sample of 67, so even well-known findings here have rarely been directly re-tested.",
+      "use_in_test_teach_test": "In Teach: make a short, explicit explanation plus practice the default recipe for rule-based content, and let authors declare an implicit alternative as a twist. In Test 2 and the delayed retest: always pair a controlled item set with at least one free-production task and report the two separately, so the platform does not repeat the field's measurement bias. In experiment design and app trials: show the field-specific benchmarks next to any effect size, and prefer between-group comparisons because learners improve on a retest even without teaching (see the pronunciation and oral feedback cards for the size of that retest gain).",
+      "kitchen_table_experiment": "Pick two grammar points of similar difficulty. Before teaching, give a 10-item gap-fill on each and ask for a short free piece of writing or speech that needs both; count correct uses out of the places where each form was required. Teach point A with a rule explanation and examples, and point B with the same number of examples but no rule, for equal time. Re-test both the next day and two weeks later with new items and a new free task. With a second learner, swap which point gets the rule.",
+      "cross_pollination": "Hypothesis for maths: stating a procedure's rule explicitly before practice (for example the rules for signs when multiplying negatives) gives larger gains on routine items than letting pupils infer it from worked examples alone, but the gap shrinks or disappears on unfamiliar problems that test flexible use.",
+      "sources": [
+        {
+          "authors": "Norris, J. M. and Ortega, L.",
+          "year": 2000,
+          "title": "Effectiveness of L2 Instruction: A Research Synthesis and Quantitative Meta-analysis",
+          "venue": "Language Learning, 50(3), 417-528",
+          "url": "https://doi.org/10.1111/0023-8333.00136",
+          "doi": "10.1111/0023-8333.00136",
+          "kind": "meta-analysis",
+          "how_checked": "Checker's own OpenAlex lookup by DOI in this check: title, authors, year, volume, issue and pages matched. Abstract rebuilt from OpenAlex's word index and read in full; the quote was matched against it word for word.",
+          "quote": "explicit types of instruction are more effective than implicit types, and that Focus on Form and Focus on Forms interventions result in equivalent and large effects",
+          "quote_url": "https://api.openalex.org/works/doi:10.1111/0023-8333.00136"
+        },
+        {
+          "authors": "Goo, J., Granena, G., Yilmaz, Y. and Novella, M.",
+          "year": 2015,
+          "title": "Implicit and explicit instruction in L2 learning: Norris & Ortega (2000) revisited and updated",
+          "venue": "In P. Rebuschat (Ed.), Implicit and Explicit Learning of Languages (Studies in Bilingualism 48), pp. 443-482. John Benjamins",
+          "url": "https://doi.org/10.1075/sibil.48.18goo",
+          "doi": "10.1075/sibil.48.18goo",
+          "kind": "meta-analysis",
+          "how_checked": "OpenAlex and Crossref records by DOI in this check: title, authors, year and pages matched; abstract read. The volume editor (Patrick Rebuschat) was confirmed from the Crossref record for the book, doi 10.1075/sibil.48.",
+          "quote": "Overall, explicit instruction was found to have been more effective than implicit instruction.",
+          "quote_url": "https://api.openalex.org/works/doi:10.1075/sibil.48.18goo"
+        },
+        {
+          "authors": "Spada, N. and Tomita, Y.",
+          "year": 2010,
+          "title": "Interactions Between Type of Instruction and Type of Language Feature: A Meta-Analysis",
+          "venue": "Language Learning, 60(2), 263-308",
+          "url": "https://doi.org/10.1111/j.1467-9922.2010.00562.x",
+          "doi": "10.1111/j.1467-9922.2010.00562.x",
+          "kind": "meta-analysis",
+          "how_checked": "OpenAlex record by DOI in this check: bibliographic details matched; abstract read and quote matched word for word.",
+          "quote": "The results indicate larger effect sizes for explicit over implicit instruction for simple and complex features.",
+          "quote_url": "https://api.openalex.org/works/doi:10.1111/j.1467-9922.2010.00562.x"
+        },
+        {
+          "authors": "Kang, E. Y., Sok, S. and Han, Z.",
+          "year": 2019,
+          "title": "Thirty-five years of ISLA on form-focused instruction: A meta-analysis",
+          "venue": "Language Teaching Research, 23(4), 428-453",
+          "url": "https://doi.org/10.1177/1362168818776671",
+          "doi": "10.1177/1362168818776671",
+          "kind": "meta-analysis",
+          "how_checked": "Added by the checker as counter-evidence. OpenAlex record by DOI in this check (published online 2018, issue dated 2019); abstract read, including the numbers given in the card.",
+          "quote": "While a minor difference was detected between explicit and implicit instruction, statistically significant effects were found for modes of outcome measures, learners’ onset L2 proficiency, research settings, and intensity of instruction.",
+          "quote_url": "https://api.openalex.org/works/doi:10.1177/1362168818776671"
+        },
+        {
+          "authors": "Plonsky, L. and Oswald, F. L.",
+          "year": 2014,
+          "title": "How Big Is \"Big\"? Interpreting Effect Sizes in L2 Research",
+          "venue": "Language Learning, 64(4), 878-912",
+          "url": "https://doi.org/10.1111/lang.12079",
+          "doi": "10.1111/lang.12079",
+          "kind": "systematic-review",
+          "how_checked": "OpenAlex record by DOI in this check; abstract read. The benchmark numbers are not in the abstract; I read them as quoted in the open accepted manuscript of Saito and Plonsky (2019) at https://discovery.ucl.ac.uk/10068780/1/LL2019.pdf, downloaded in this check.",
+          "quote": "Results reveal that Cohen's benchmarks generally underestimate the effects obtained in L2 research.",
+          "quote_url": "https://api.openalex.org/works/doi:10.1111/lang.12079"
+        },
+        {
+          "authors": "Marsden, E., Morgan-Short, K., Thompson, S. and Abugaber, D.",
+          "year": 2018,
+          "title": "Replication in Second Language Research: Narrative and Systematic Reviews and Recommendations for the Field",
+          "venue": "Language Learning, 68(2), 321-391",
+          "url": "https://doi.org/10.1111/lang.12286",
+          "doi": "10.1111/lang.12286",
+          "kind": "systematic-review",
+          "how_checked": "OpenAlex record by DOI in this check; abstract read, including the figures of 67 studies and one replication per 400 articles.",
+          "quote": "Our sample contained no direct (exact) replication attempts",
+          "quote_url": "https://api.openalex.org/works/doi:10.1111/lang.12286"
+        }
+      ]
+    },
+    {
+      "id": "oral-feedback-prompts-versus-recasts",
+      "title": "Spoken correction works; prompts often beat recasts",
+      "claim": "Two meta-analyses of corrective feedback agree that it produces gains that last. In the one restricted to spoken feedback in classrooms, prompts that push learners to repair the error themselves produced larger gains than recasts, in which the teacher simply says the correct version back, but other researchers dispute that comparison.",
+      "plain_english": "When a learner says something wrong, correcting it helps, and the help is still visible weeks later. It seems to help more if you nudge the learner to fix it themselves (\"Sorry, she what?\") than if you just repeat it correctly, which may not register as a correction. Not every researcher accepts that recasts are the weaker option.",
+      "mechanisms": [
+        "feedback",
+        "error-correction",
+        "retrieval",
+        "desirable-difficulty"
+      ],
+      "origin_discipline": "second language acquisition",
+      "applies_to": [
+        "spoken language classes",
+        "immersion and foreign language classrooms",
+        "children and adults (larger effects for younger learners)",
+        "live tutoring"
+      ],
+      "effect_note": "Lyster and Saito (2010) pooled 15 classroom studies (827 learners). I read in the full text a mean between-group effect of d = 0.74, with 0.53 for recasts, 0.83 for prompts and 0.84 for explicit correction. The intervals for recasts and prompts overlap in the between-group comparison; prompts were reliably larger than recasts only in the before-and-after contrasts (1.14 against 0.70), and explicit correction could not be separated from either. Gains were clearest on free-response measures (0.97 between groups, against 0.70 for constrained responses and 0.45 for judgements of correctness). Control groups who got no feedback still improved by d = 0.39 on retest. Li (2010), with 33 studies (22 published, 11 doctoral dissertations), reported a medium overall effect that was maintained over time, larger in laboratories than classrooms. Lyster and Ranta (1997) analysed 18.3 hours of lessons in four primary immersion classrooms and found that teachers overwhelmingly used recasts, although recasts were ineffective at getting pupils to repair their own errors, whereas elicitation, comments on the rule, requests for clarification and repetition of the error did so more successfully. By the field's own benchmarks (see the explicit instruction card) 0.74 between groups is a medium effect.",
+      "evidence_strength": "moderate",
+      "boundary_conditions": "Confidence intervals for each feedback type are wide and the number of studies per type is small (six or seven). Laboratory effects are larger than classroom effects. Younger learners benefited more. Prompts withhold the correct form and rely on the learner retrieving it from what they already know, so they cannot supply a form the learner has never met; this follows from the authors' description of prompts and is not a tested result here. Li found implicit feedback was better maintained than explicit, which sits awkwardly with the prompt advantage and shows the categories are not clean.",
+      "criticisms": "Lyster and Ranta measured 'uptake', the learner's immediate response, which is not the same as learning. Goo and Mackey (2013) argue that the case against recasts rests on a small number of studies with methodological and interpretative problems, including unequal chances to produce corrected output, comparing one feedback type against several, accompanying form-focused teaching, learners' prior knowledge and exposure outside the experiment; they conclude that making a case against recasts is neither convincing nor useful. The meta-analyses also disagree on dose: Li found shorter treatments gave larger effects, which the sceptic John Truscott reads as a sign that the strong results come from brief, artificial studies (interview, 2021, read in this check), while Lyster and Saito found long treatments (more than seven hours, three studies only) gave larger effects than short-to-medium ones and could not be separated from brief ones.",
+      "use_in_test_teach_test": "In Teach, for any live or AI tutor: when the learner makes an error on a targeted code, prompt first (pause, repeat the error with a questioning tone, or give a hint), and fall back to a recast or explanation only if the prompt fails. Log which feedback type was used for each error so trials can compare them, since the ranking of feedback types is disputed. In Test 2 and the delayed retest: use free spoken responses, since that is where the effect showed most clearly. In app trials: require the app to declare whether its feedback is a prompt, a recast or an explanation.",
+      "kitchen_table_experiment": "Choose two error types a learner makes when telling a story aloud (for example past tense endings and plural endings). Record a two-minute unrehearsed story and count errors of each type per chance to make them. For two weeks, in ten-minute chats, prompt on type A (\"Try that bit again\") and recast on type B (just say it correctly and move on). Record a new story at the end and again one week later, and compare the two error rates.",
+      "cross_pollination": "Hypothesis for music teaching: telling a pupil \"something was off in bar four, find it and play it again\" leads to fewer repeats of that mistake a week later than the teacher simply playing the bar correctly for them.",
+      "sources": [
+        {
+          "authors": "Lyster, R. and Saito, K.",
+          "year": 2010,
+          "title": "Oral Feedback in Classroom SLA: A Meta-Analysis",
+          "venue": "Studies in Second Language Acquisition, 32(2), 265-302",
+          "url": "https://doi.org/10.1017/S0272263109990520",
+          "doi": "10.1017/S0272263109990520",
+          "kind": "meta-analysis",
+          "how_checked": "OpenAlex record by DOI in this check; open full text downloaded from the McGill repository and read, including the results section and Table 3 where every effect size in the card appears. The quote was matched against the abstract on the first page of that PDF.",
+          "quote": "The effects were larger for prompts than recasts and most apparent in measures that elicit free constructed responses.",
+          "quote_url": "https://mcgill.scholaris.ca/bitstreams/4e16166d-1cd7-49c1-8858-caf69e7be576/download"
+        },
+        {
+          "authors": "Li, S.",
+          "year": 2010,
+          "title": "The Effectiveness of Corrective Feedback in SLA: A Meta-Analysis",
+          "venue": "Language Learning, 60(2), 309-365",
+          "url": "https://doi.org/10.1111/j.1467-9922.2010.00561.x",
+          "doi": "10.1111/j.1467-9922.2010.00561.x",
+          "kind": "meta-analysis",
+          "how_checked": "OpenAlex record by DOI in this check; abstract read. No effect sizes are given in the abstract, so none are quoted.",
+          "quote": "there was a medium overall effect for corrective feedback and the effect was maintained over time",
+          "quote_url": "https://api.openalex.org/works/doi:10.1111/j.1467-9922.2010.00561.x"
+        },
+        {
+          "authors": "Lyster, R. and Ranta, L.",
+          "year": 1997,
+          "title": "Corrective Feedback and Learner Uptake: Negotiation of Form in Communicative Classrooms",
+          "venue": "Studies in Second Language Acquisition, 19(1), 37-66",
+          "url": "https://doi.org/10.1017/S0272263197001034",
+          "doi": "10.1017/S0272263197001034",
+          "kind": "observational",
+          "how_checked": "OpenAlex record by DOI in this check; abstract read.",
+          "quote": "The findings indicate an overwhelming tendency for teachers to use recasts in spite of the latter's ineffectiveness at eliciting student-generated repair.",
+          "quote_url": "https://api.openalex.org/works/doi:10.1017/s0272263197001034"
+        },
+        {
+          "authors": "Goo, J. and Mackey, A.",
+          "year": 2013,
+          "title": "The Case Against the Case Against Recasts",
+          "venue": "Studies in Second Language Acquisition, 35(1), 127-165",
+          "url": "https://doi.org/10.1017/S0272263112000708",
+          "doi": "10.1017/S0272263112000708",
+          "kind": "review",
+          "how_checked": "Added by the checker as the main criticism the card missed. OpenAlex record by DOI in this check; abstract read.",
+          "quote": "making a case against recasts is neither convincing nor useful for advancing the field",
+          "quote_url": "https://api.openalex.org/works/doi:10.1017/s0272263112000708"
+        },
+        {
+          "authors": "Mohebbi, H.",
+          "year": 2021,
+          "title": "25 years on, the written error correction debate continues: an interview with John Truscott",
+          "venue": "Asian-Pacific Journal of Second and Foreign Language Education, 6, article 3",
+          "url": "https://doi.org/10.1186/s40862-021-00110-9",
+          "doi": "10.1186/s40862-021-00110-9",
+          "kind": "report",
+          "how_checked": "OpenAlex record by DOI; open-access PDF downloaded from the publisher and read in this check. It is a published interview, so it records Truscott's opinion, not a study. He says the pattern holds in meta-analyses of both written and oral correction.",
+          "quote": "The strongest results come from studies that did very little correcting, typically providing students with feedback only one time.",
+          "quote_url": "https://sfleducation.springeropen.com/track/pdf/10.1186/s40862-021-00110-9"
+        }
+      ]
+    },
+    {
+      "id": "written-correction-revision-is-not-learning",
+      "title": "Written error correction: revising well is not learning",
+      "claim": "Two meta-analyses find that correcting errors in second language writing improves accuracy on later writing, and the more recent one describes the effect as moderate and lasting. The effect depends on the learner and the task, a long-standing sceptical position holds that correction does not help, and one controlled study showed that fixing errors in a corrected draft did not carry over to a new piece.",
+      "plain_english": "Marking mistakes in someone's writing probably helps, on average, but this is one of the most argued-over questions in language teaching. The trap is judging by the corrected draft: almost anyone can fix a mistake that has been underlined. The honest test is whether the same mistake turns up in a fresh piece of writing later.",
+      "mechanisms": [
+        "feedback",
+        "error-correction",
+        "baseline-measurement",
+        "attention-focus"
+      ],
+      "origin_discipline": "second language writing",
+      "applies_to": [
+        "second language writing classes",
+        "error-coded marking",
+        "focused feedback on single grammar features such as English articles",
+        "comprehensive marking of whole texts (less clear)"
+      ],
+      "effect_note": "Kang and Han (2015) pooled 21 studies and concluded that written correction can lead to greater grammatical accuracy, with the result depending on proficiency, setting and type of writing task; the pooled effect size is not in the abstract and is not given here. Brown, Liu and Norouzian (2023) used a Bayesian meta-analysis starting from 52 studies with control groups and reported a moderate effect that lasted over time, with direct correction, indirect marking and comments on the rule all giving similar effects. Against this, Truscott and Hsu (2008), as summarised in an open review I read (Meng 2013), randomly assigned 47 university students in Taiwan to have errors underlined or not: the underlined group revised far more accurately, but on a new narrative written a week after the revision the two groups' error rates were virtually identical. Bitchener (2008), also read through Meng's summary, found the opposite pattern for 75 intermediate learners given feedback on two uses of English articles: all three feedback groups beat the no-feedback group immediately and two months later.",
+      "evidence_strength": "contested",
+      "boundary_conditions": "The clearest positive results come from feedback targeted at one or two rule-governed features over a short period. Evidence for marking every error across a whole course is weaker and more mixed. Results vary by proficiency, setting and genre. Most studies measure grammatical accuracy only, not the overall quality of writing. Neither Truscott and Hsu (2008) nor Bitchener (2008) could be read at source, because the publisher withholds the abstracts; both are described from Meng's review.",
+      "criticisms": "Truscott (1996) argued that grammar correction should be abandoned as ineffective and harmful, and in a 2021 published interview he maintained that position, pointing to a paradox: the strongest results come from studies that corrected once, the weakest from studies that corrected repeatedly over time. He also published his own research synthesis in 2007 (Journal of Second Language Writing 16(4), 255-272; record confirmed, abstract withheld by the publisher); an automated summary on Semantic Scholar describes its conclusion as a small negative effect of correction, which I could not confirm by reading the paper. His own experiment has been criticised in turn: Meng (2013) reports Bruton's objections that the corrected group made few errors to begin with, and that comparing overall error rates hides whether the specific errors that were corrected came back; in the one participant whose texts were published, the most frequent corrected error fell by 75% in the new piece. Ferris (1999) published the classic reply to Truscott (Journal of Second Language Writing 8(1), 1-11; record confirmed, abstract not retrievable). Both sides' evidence remains disputed.",
+      "use_in_test_teach_test": "This card speaks most directly to a system that stores each mistake against a code and checks whether it returns. In Test 2: always use a new piece of writing on a parallel task, never a revision of the corrected draft, as the measure of learning; a revision can be logged separately as 'could use the feedback'. In the taxonomy and data model: record recurrence per error code per learner, counted against the number of places where the form was needed, not only an overall error rate, and note when a learner stops attempting a structure. In the delayed retest: check again after weeks. In experiment design: the platform is unusually well placed to settle the dispute, because it can compare corrected and uncorrected codes within the same learner.",
+      "kitchen_table_experiment": "Write two short pieces a week for four weeks. From the first two, pick two error types that keep appearing (say, articles and verb agreement). Ask your marker to correct type A only and leave type B alone. In each new piece, count errors of each type and the number of places where each form was needed. Plot both lines over the four weeks and write one more piece a month later. If A falls and B does not, correction is doing something for you.",
+      "cross_pollination": "Hypothesis for maths homework: marking only one recurring error type (for example sign errors) and tracking whether it returns in new problem sets reduces that error more than marking everything, and success at correcting the marked sheet does not predict success on the next sheet.",
+      "sources": [
+        {
+          "authors": "Brown, D., Liu, Q. and Norouzian, R.",
+          "year": 2023,
+          "title": "Effectiveness of written corrective feedback in developing L2 accuracy: A Bayesian meta-analysis",
+          "venue": "Language Teaching Research, 30(3), 1357-1389 (published online February 2023; issue dated March 2026)",
+          "url": "https://doi.org/10.1177/13621688221147374",
+          "doi": "10.1177/13621688221147374",
+          "kind": "meta-analysis",
+          "how_checked": "OpenAlex and Crossref records by DOI in this check; abstract read. Crossref now gives the volume, issue and pages, which the original card did not have.",
+          "quote": "revealing robust evidence of the durability of moderate effectiveness of WCF over time",
+          "quote_url": "https://api.openalex.org/works/doi:10.1177/13621688221147374"
+        },
+        {
+          "authors": "Kang, E. and Han, Z.",
+          "year": 2015,
+          "title": "The Efficacy of Written Corrective Feedback in Improving L2 Written Accuracy: A Meta-Analysis",
+          "venue": "The Modern Language Journal, 99(1), 1-18",
+          "url": "https://doi.org/10.1111/modl.12189",
+          "doi": "10.1111/modl.12189",
+          "kind": "meta-analysis",
+          "how_checked": "OpenAlex record by DOI in this check; abstract read. The pooled effect size is not in the abstract, so none is quoted.",
+          "quote": "its efficacy is mediated by a host of variables, including learners' proficiency, the setting, and the genre of the writing task",
+          "quote_url": "https://api.openalex.org/works/doi:10.1111/modl.12189"
+        },
+        {
+          "authors": "Truscott, J.",
+          "year": 1996,
+          "title": "The Case Against Grammar Correction in L2 Writing Classes",
+          "venue": "Language Learning, 46(2), 327-369",
+          "url": "https://doi.org/10.1111/j.1467-1770.1996.tb01238.x",
+          "doi": "10.1111/j.1467-1770.1996.tb01238.x",
+          "kind": "review",
+          "how_checked": "OpenAlex record by DOI in this check; abstract read and quote matched word for word.",
+          "quote": "Substantial research shows it to be ineffective and none shows it to be helpful in any interesting sense",
+          "quote_url": "https://api.openalex.org/works/doi:10.1111/j.1467-1770.1996.tb01238.x"
+        },
+        {
+          "authors": "Truscott, J. and Hsu, A. Y.",
+          "year": 2008,
+          "title": "Error correction, revision, and learning",
+          "venue": "Journal of Second Language Writing, 17(4), 292-305",
+          "url": "https://doi.org/10.1016/j.jslw.2008.05.003",
+          "doi": "10.1016/j.jslw.2008.05.003",
+          "kind": "randomised-trial",
+          "how_checked": "OpenAlex and Semantic Scholar records matched title, authors, year, volume and pages in this check; the publisher withholds the abstract. Design and results were read in Meng's open review (listed below), not in the article itself."
+        },
+        {
+          "authors": "Bitchener, J.",
+          "year": 2008,
+          "title": "Evidence in support of written corrective feedback",
+          "venue": "Journal of Second Language Writing, 17(2), 102-118",
+          "url": "https://doi.org/10.1016/j.jslw.2007.11.004",
+          "doi": "10.1016/j.jslw.2007.11.004",
+          "kind": "quasi-experiment",
+          "how_checked": "Added by the checker because the card relies on it. OpenAlex record by DOI matched title, author, year, volume and pages in this check; no abstract available. Design and results were read in Meng's open review (listed below), not in the article itself. Meng does not say whether learners were assigned at random."
+        },
+        {
+          "authors": "Meng, Y.-Y.",
+          "year": 2013,
+          "title": "Written Corrective Feedback: A Review of Studies since Truscott (1996)",
+          "venue": "Studies in Applied Linguistics and TESOL (Teachers College, Columbia University), 13(2), 69-84",
+          "url": "https://journals.library.columbia.edu/index.php/SALT/article/view/1339",
+          "doi": "10.7916/salt.v13i2.1339",
+          "kind": "review",
+          "how_checked": "Added by the checker as the text actually read for the two experiments above. OpenAlex record matched title, author, year, volume, issue and pages; the DOI is the one given in the journal's own page metadata (OpenAlex lists a different, older one). PDF downloaded from the journal site and read in this check, including the passages on Truscott and Hsu, Bitchener and Bruton.",
+          "quote": "for the new writing task, the error rate between the two groups was virtually identical",
+          "quote_url": "https://journals.library.columbia.edu/index.php/SALT/article/download/1339/403/3401"
+        },
+        {
+          "authors": "Mohebbi, H.",
+          "year": 2021,
+          "title": "25 years on, the written error correction debate continues: an interview with John Truscott",
+          "venue": "Asian-Pacific Journal of Second and Foreign Language Education, 6, article 3",
+          "url": "https://doi.org/10.1186/s40862-021-00110-9",
+          "doi": "10.1186/s40862-021-00110-9",
+          "kind": "report",
+          "how_checked": "Added by the checker as the source of Truscott's current position. OpenAlex record by DOI; open-access PDF downloaded from the publisher and read in this check. It is a published interview and records opinion, not a study.",
+          "quote": "The strongest results come from studies that did very little correcting, typically providing students with feedback only one time.",
+          "quote_url": "https://sfleducation.springeropen.com/track/pdf/10.1186/s40862-021-00110-9"
+        }
+      ]
+    },
+    {
+      "id": "noticing-pushed-output-and-interaction",
+      "title": "Noticing, pushed output and interaction: supported but disputed",
+      "claim": "Three linked hypotheses hold that learners acquire what they consciously notice, that having to produce language makes them notice the gaps in what they know, and that conversation with feedback supplies both; interaction has meta-analytic support, while the claim that conscious noticing is necessary remains disputed.",
+      "plain_english": "People learn a language partly by spotting the difference between what they said and what a good speaker would say. Being made to speak or write, rather than only listen and read, is one of the best ways to make that difference visible. Researchers still argue about whether you have to be consciously aware of the difference for it to stick.",
+      "mechanisms": [
+        "attention-focus",
+        "retrieval",
+        "feedback",
+        "diagnosis-first"
+      ],
+      "origin_discipline": "second language acquisition",
+      "applies_to": [
+        "conversation-based language teaching",
+        "speaking and writing tasks",
+        "laboratory and classroom interaction studies"
+      ],
+      "effect_note": "Schmidt (1990) is a theoretical review that concluded noticing is the necessary and sufficient condition for input to become learning. Swain and Lapkin (1995) offered data to argue that producing language makes learners notice problems and rework what they say. Mackey and Goo (2007) pooled 28 interaction studies; as reported in Lyster and Saito (2010), where I read the figures, feedback during interaction showed an effect of 0.71 on immediate tests and 1.09 on delayed tests, with smaller effects in classrooms (0.57 immediate) than in laboratories (0.96 immediate). Two further studies sharpen the picture. Shintani, Li and Ellis (2013), pooling 35 research projects from 30 published studies that compared the two directly, found comprehension-based and production-based grammar teaching both had large effects, with production practice ahead for productive knowledge on delayed tests. Izumi (2002) found learners who had to produce output outgained those who only read for comprehension, whereas highlighting the target form in the text raised noticing but produced no measurable learning.",
+      "evidence_strength": "contested",
+      "boundary_conditions": "Effects are larger in laboratory pairs than in real classrooms. Noticing is hard to measure and has to be inferred from what learners say during or after a task. Drawing attention to a form is not enough on its own (Izumi's highlighting result). Comprehension practice was better for receptive knowledge in the short term, an advantage Shintani and colleagues trace largely to one technique (Processing Instruction), so output is not superior for everything. The interaction figures were read second-hand in Lyster and Saito, not in the Mackey and Goo chapter.",
+      "criticisms": "Truscott (1998) argued that the noticing hypothesis rests on weak foundations in cognitive psychology, is too vague to test, and should be narrowed to the claim that noticing is needed for knowledge about language rather than for the ability to use it. Direct tests of whether learning can happen without awareness conflict: Williams (2005) reported that learners picked up a hidden pattern in a miniature language without being aware of it, but Hama and Leow (2010), extending that study with 34 participants and checking awareness during the task as well as afterwards, found that unaware learners could not choose or produce the correct forms. Krashen published a reply to the output hypothesis in 1998 (\"Comprehensible output?\", System 26(2), 175-182); its record was confirmed in this check but its text was not read. Swain's original 1985 chapter was not checked at source, so the 1995 article is cited instead.",
+      "use_in_test_teach_test": "Test 1 is itself a pushed-output event: have the learner attempt the skill before any teaching, then show their attempt beside a model so the gap is visible. Add one field after Test 1 asking the learner what they noticed, which gives authors cheap data on whether noticing predicts gains. In Teach: include production with feedback, not only input. In Test 2 and the delayed retest: test production as well as recognition, because the two respond differently to input-based and output-based teaching. The teach-back is a second pushed-output event.",
+      "kitchen_table_experiment": "Take 16 useful phrases in a language you are learning and split them into two sets of 8. For set A, first try to say or write each phrase from an English prompt, then look at the correct version and underline every difference. For set B, simply study the correct versions for the same number of minutes. Two days later and two weeks later, test yourself on all 16 from the prompts and compare the scores for A and B.",
+      "cross_pollination": "Hypothesis for first aid training: making a first attempt at chest compressions on a manikin before the demonstration, then comparing it with the model, improves retention of the steps a month later compared with watching the demonstration first.",
+      "sources": [
+        {
+          "authors": "Schmidt, R. W.",
+          "year": 1990,
+          "title": "The Role of Consciousness in Second Language Learning",
+          "venue": "Applied Linguistics, 11(2), 129-158",
+          "url": "https://doi.org/10.1093/applin/11.2.129",
+          "doi": "10.1093/applin/11.2.129",
+          "kind": "theory",
+          "how_checked": "OpenAlex record by DOI in this check; abstract read and quote matched word for word.",
+          "quote": "noticing is the necessary and sufficient condition for converting input to intake",
+          "quote_url": "https://api.openalex.org/works/doi:10.1093/applin/11.2.129"
+        },
+        {
+          "authors": "Swain, M. and Lapkin, S.",
+          "year": 1995,
+          "title": "Problems in Output and the Cognitive Processes They Generate: A Step Towards Second Language Learning",
+          "venue": "Applied Linguistics, 16(3), 371-391",
+          "url": "https://doi.org/10.1093/applin/16.3.371",
+          "doi": "10.1093/applin/16.3.371",
+          "kind": "observational",
+          "how_checked": "OpenAlex record by DOI in this check; abstract read. The abstract does not describe the method, so the card no longer says the data came from learners thinking aloud.",
+          "quote": "output sets ‘noticing’ in train, triggering mental processes that lead to modified output",
+          "quote_url": "https://api.openalex.org/works/doi:10.1093/applin/16.3.371"
+        },
+        {
+          "authors": "Mackey, A. and Goo, J.",
+          "year": 2007,
+          "title": "Interaction research in SLA: A meta-analysis and research synthesis",
+          "venue": "In A. Mackey (Ed.), Conversational Interaction in Second Language Acquisition: A Collection of Empirical Studies, pp. 407-452. Oxford University Press",
+          "url": "https://openalex.org/W1564248703",
+          "kind": "meta-analysis",
+          "how_checked": "OpenAlex record W1564248703 matched title, year and first page in this check (it gives the last page as 453 and misnames the second author). The full reference and the effect sizes were read in the open full text of Lyster and Saito (2010), not in the chapter itself. The repository page OpenAlex links to (https://eprints.lancs.ac.uk/id/eprint/59863/) could not be reached from this check, so the OpenAlex record is given as the URL."
+        },
+        {
+          "authors": "Shintani, N., Li, S. and Ellis, R.",
+          "year": 2013,
+          "title": "Comprehension-Based Versus Production-Based Grammar Instruction: A Meta-Analysis of Comparative Studies",
+          "venue": "Language Learning, 63(2), 296-329",
+          "url": "https://doi.org/10.1111/lang.12001",
+          "doi": "10.1111/lang.12001",
+          "kind": "meta-analysis",
+          "how_checked": "Added by the checker because the card relies on it. OpenAlex record by DOI in this check; abstract read. The abstract says 35 research projects in 30 published studies, which corrects the original card's '35 comparisons'.",
+          "quote": "for productive knowledge, CBI and PBI had similar effects in short‐term measurement but PBI was more effective in the delayed tests",
+          "quote_url": "https://api.openalex.org/works/doi:10.1111/lang.12001"
+        },
+        {
+          "authors": "Izumi, S.",
+          "year": 2002,
+          "title": "Output, Input Enhancement, and the Noticing Hypothesis: An Experimental Study on ESL Relativization",
+          "venue": "Studies in Second Language Acquisition, 24(4), 541-577",
+          "url": "https://doi.org/10.1017/S0272263102004023",
+          "doi": "10.1017/S0272263102004023",
+          "kind": "quasi-experiment",
+          "how_checked": "Added by the checker because the card relies on it. OpenAlex record by DOI in this check; abstract read. The abstract calls it a controlled experimental study and does not say how learners were assigned.",
+          "quote": "those who received visual input enhancement failed to show measurable gains in learning, despite the documented positive impact of enhancement on the noticing of the target form items in the input",
+          "quote_url": "https://api.openalex.org/works/doi:10.1017/s0272263102004023"
+        },
+        {
+          "authors": "Truscott, J.",
+          "year": 1998,
+          "title": "Noticing in second language acquisition: a critical review",
+          "venue": "Second Language Research, 14(2), 103-135",
+          "url": "https://doi.org/10.1191/026765898674803209",
+          "doi": "10.1191/026765898674803209",
+          "kind": "review",
+          "how_checked": "OpenAlex record by DOI in this check; abstract read and quote matched word for word.",
+          "quote": "the foundations of the hypothesis in cognitive psychology are weak",
+          "quote_url": "https://api.openalex.org/works/doi:10.1191/026765898674803209"
+        },
+        {
+          "authors": "Williams, J. N.",
+          "year": 2005,
+          "title": "Learning Without Awareness",
+          "venue": "Studies in Second Language Acquisition, 27(2), 269-304",
+          "url": "https://doi.org/10.1017/S0272263105050138",
+          "doi": "10.1017/S0272263105050138",
+          "kind": "quasi-experiment",
+          "how_checked": "Added by the checker as evidence against the strong noticing claim. OpenAlex record by DOI in this check; abstract read.",
+          "quote": "This ability to generalize provided evidence of learning form-meaning connections without awareness.",
+          "quote_url": "https://api.openalex.org/works/doi:10.1017/s0272263105050138"
+        },
+        {
+          "authors": "Hama, M. and Leow, R. P.",
+          "year": 2010,
+          "title": "Learning Without Awareness Revisited: Extending Williams (2005)",
+          "venue": "Studies in Second Language Acquisition, 32(3), 465-491",
+          "url": "https://doi.org/10.1017/S0272263110000045",
+          "doi": "10.1017/S0272263110000045",
+          "kind": "quasi-experiment",
+          "how_checked": "Added by the checker as a study that extended Williams (2005) and did not reproduce its result. OpenAlex record by DOI in this check; abstract read.",
+          "quote": "unaware learners do not appear capable of selecting or producing the correct determiner-noun combination when required to do so from options that include both animacy and distance information",
+          "quote_url": "https://api.openalex.org/works/doi:10.1017/s0272263110000045"
+        }
+      ]
+    },
+    {
+      "id": "task-based-teaching-headline-effect-disputed",
+      "title": "Task-based teaching: promising, but the headline number is disputed",
+      "claim": "A meta-analysis drawing on 52 studies reported a strong positive effect for task-based language programmes, but a re-examination that included the original authors, a re-analysis by a separate team and a later follow-up found the estimate either too high or not supportable from the comparison studies available.",
+      "plain_english": "Teaching through real tasks, such as planning a trip or solving a problem in the new language, is popular and the studies mostly look good. But when researchers went back through the studies behind the best-known summary figure, they found that many did not really compare task-based courses with anything in a fair way. The approach may well work; the big number should not be quoted as proof.",
+      "mechanisms": [
+        "task-based-practice",
+        "feedback",
+        "scaffolding-fading",
+        "independent-evaluation"
+      ],
+      "origin_discipline": "second language acquisition",
+      "applies_to": [
+        "whole language courses built around communicative tasks",
+        "school, university and adult programmes"
+      ],
+      "effect_note": "Bryfonski and McKay (2019) reported an overall effect of d = 0.93 from a sample of 52 studies of task-based programmes, with positive views from teachers and learners. Boers, Bryfonski, Faez and McKay (2021) re-examined that analysis as one of three cases and found that replication attempts gave different outcomes. Xuan, Cheung and Liu (2022) criticised its loose inclusion criteria and its handling of effect sizes, re-analysed a reduced set of studies and reported a more modest effect (g = 0.61, read in the abstract), which they say should itself be interpreted with caution. Boers and Faez (2023) report that the headline figure was calculated from 27 comparative studies, all but one of which had been judged unsuitable for the purpose; that Xuan and colleagues' re-analysis covered 16 of them, treated as 'task-supported' programmes; and that after revisiting those and newer studies the field is still not ready for a meaningful estimate.",
+      "evidence_strength": "contested",
+      "boundary_conditions": "Studies define 'task' and 'task-based' so differently that pooling them may be meaningless. Swan (2005) argued that heavily task-based courses suit learners who already have language to draw on and plenty of exposure outside class, and are less effective for systematically teaching new language when time is short. No estimate here separates strict task-based courses from ordinary courses that add tasks.",
+      "criticisms": "The dispute above is the criticism. In defence, Long (2016) answered fourteen published criticisms of tasks and task-based teaching and judged most of them non-issues while accepting that a few touch on important matters. The standard books by Ellis (2003) and Long (2015) were confirmed to exist through published reviews but were not read.",
+      "use_in_test_teach_test": "In Teach: offer 'task first, then language help' as one recipe among several, not as a proven winner. In experiment design: require every recipe to state exactly what the learner does, so that trials of 'the same' method really are the same; require the comparison arm to get equal time; and never let Test 2 be written to suit only one arm. For the knowledge base as a whole: this case is a warning about pooling. The platform should only combine trials that share an intervention definition and an outcome measure, and should store enough detail for an outsider to check eligibility.",
+      "kitchen_table_experiment": "Choose two everyday situations of similar difficulty, such as ordering food and asking for directions. For one, start with the task: act it out with a partner using a real menu, then get help with the phrases you lacked, then act it out again. For the other, study and drill the phrases first, then act it out once. Keep the minutes equal. Before teaching, straight after and a week later, record yourself doing each situation and score it with a checklist: task completed, number of target phrases used correctly, number of long pauses.",
+      "cross_pollination": "Hypothesis for learning to code: starting with a realistic task (fix this small broken program) and then teaching the concept the learner was missing produces better performance on a new, different bug a week later than teaching the concept first and practising afterwards, when total time is equal.",
+      "sources": [
+        {
+          "authors": "Bryfonski, L. and McKay, T. H.",
+          "year": 2019,
+          "title": "TBLT implementation and evaluation: A meta-analysis",
+          "venue": "Language Teaching Research, 23(5), 603-632",
+          "url": "https://doi.org/10.1177/1362168817744389",
+          "doi": "10.1177/1362168817744389",
+          "kind": "meta-analysis",
+          "how_checked": "OpenAlex record by DOI in this check (published online December 2017, issue dated 2019); abstract read and quote matched word for word.",
+          "quote": "revealed an overall positive and strong effect ( d = 0.93) for TBLT implementation on a variety of learning outcomes",
+          "quote_url": "https://api.openalex.org/works/doi:10.1177/1362168817744389"
+        },
+        {
+          "authors": "Boers, F., Bryfonski, L., Faez, F. and McKay, T.",
+          "year": 2021,
+          "title": "A Call for Cautious Interpretation of Meta-Analytic Reviews",
+          "venue": "Studies in Second Language Acquisition, 43(1), 2-24",
+          "url": "https://doi.org/10.1017/S0272263120000327",
+          "doi": "10.1017/S0272263120000327",
+          "kind": "review",
+          "how_checked": "OpenAlex record by DOI in this check (published online October 2020, volume 43 dated 2021); abstract read.",
+          "quote": "Replication attempts yield outcomes that differ from the three original meta-analyses",
+          "quote_url": "https://api.openalex.org/works/doi:10.1017/s0272263120000327"
+        },
+        {
+          "authors": "Xuan, Q., Cheung, A. and Liu, J.",
+          "year": 2022,
+          "title": "How effective is task-based language teaching to enhance second language learning? A technical comment on Bryfonski and McKay (2019)",
+          "venue": "Language Teaching Research, 29(7), 2949-2962 (published online November 2022)",
+          "url": "https://doi.org/10.1177/13621688221131127",
+          "doi": "10.1177/13621688221131127",
+          "kind": "meta-analysis",
+          "how_checked": "Added by the checker: this is the 'separate team' the original card mentioned without naming. OpenAlex record found by title search in this check; abstract read, including both effect sizes.",
+          "quote": "our results point to a more modest effect of TBLT on second language achievement (g = 0.61)",
+          "quote_url": "https://api.openalex.org/works/doi:10.1177/13621688221131127"
+        },
+        {
+          "authors": "Boers, F. and Faez, F.",
+          "year": 2023,
+          "title": "Meta-analysis to estimate the relative effectiveness of TBLT programs: Are we there yet?",
+          "venue": "Language Teaching Research, 30(3), 1525-1543 (published online April 2023; issue dated March 2026)",
+          "url": "https://doi.org/10.1177/13621688231167573",
+          "doi": "10.1177/13621688231167573",
+          "kind": "review",
+          "how_checked": "OpenAlex and Crossref records by DOI in this check; abstract read. Crossref now gives the volume, issue and pages.",
+          "quote": "the field is not ripe yet for a meaningful meta-analysis of the relative effectiveness of either task-based or task-supported programs",
+          "quote_url": "https://api.openalex.org/works/doi:10.1177/13621688231167573"
+        },
+        {
+          "authors": "Swan, M.",
+          "year": 2005,
+          "title": "Legislation by Hypothesis: The Case of Task-Based Instruction",
+          "venue": "Applied Linguistics, 26(3), 376-401",
+          "url": "https://doi.org/10.1093/applin/ami013",
+          "doi": "10.1093/applin/ami013",
+          "kind": "review",
+          "how_checked": "OpenAlex record by DOI in this check; abstract read and quote matched word for word.",
+          "quote": "While TBI may successfully develop learners’ command of what is known, it is considerably less effective for the systematic teaching of new language.",
+          "quote_url": "https://api.openalex.org/works/doi:10.1093/applin/ami013"
+        },
+        {
+          "authors": "Long, M. H.",
+          "year": 2016,
+          "title": "In Defense of Tasks and TBLT: Nonissues and Real Issues",
+          "venue": "Annual Review of Applied Linguistics, 36, 5-33",
+          "url": "https://doi.org/10.1017/S0267190515000057",
+          "doi": "10.1017/S0267190515000057",
+          "kind": "review",
+          "how_checked": "Added by the checker because the card relies on it. OpenAlex record by DOI in this check; abstract read, including the count of 14 criticisms.",
+          "quote": "A few of the criticisms touch on important matters, but most, I will suggest, are nonissues.",
+          "quote_url": "https://api.openalex.org/works/doi:10.1017/s0267190515000057"
+        }
+      ]
+    },
+    {
+      "id": "repeating-a-talk-against-the-clock-builds-fluency",
+      "title": "Repeating a talk against the clock builds fluency",
+      "claim": "Giving the same short talk three times in shrinking time slots (the 4/3/2 technique) increases speaking fluency. In one small classroom experiment the gain lasted on later tests only for learners who repeated the same talk rather than changing topic, and two other small studies found no gain in accuracy under the time pressure.",
+      "plain_english": "Say the same thing three times, with less time each go, and you get faster and smoother. In one small study the smoothness carried over to new topics some weeks later. It does not make you more correct, though, and people tend to repeat their own mistakes word for word, so fluency practice and accuracy practice need to be planned separately.",
+      "mechanisms": [
+        "deliberate-practice",
+        "desirable-difficulty",
+        "retrieval",
+        "proceduralisation"
+      ],
+      "origin_discipline": "second language acquisition, drawing on the cognitive psychology of skill learning",
+      "applies_to": [
+        "speaking fluency in a second language",
+        "adult classroom learners",
+        "recorded monologues"
+      ],
+      "effect_note": "De Jong and Perfetti (2011) analysed 24 adult learners from three class sections, each doing three sessions of 4, 3 and 2 minute recorded talks. Students in two sections were randomly split between repeating one topic and speaking on three different topics; the third section did the repetition training later in the term and served first as an untrained comparison. Everyone got more fluent during training, but only those who repeated the same topic kept the gain on post-tests with new topics, given about one and four weeks after training. Thai and Boers (2016), with 20 learners, found fluency rose most with shrinking time but accuracy and complexity did not change; with constant time, fluency rose less and accuracy and complexity improved modestly. Boers (2014), with ten adult learners, had found the same pattern: time pressure appeared to compromise accuracy gains, and learners reused long strings of words from their first version. Nation's original 1989 report, as described by de Jong and Perfetti, found faster speech and fewer false starts, repeated words and hesitations in the last delivery, with accuracy improving only slightly for half of the speakers. Behind this sits skill acquisition theory: DeKeyser (1997) trained 61 learners on an invented language for eight weeks and found that rule use became automatic slowly, following the same curve as other skills, and only for the skill practised (understanding or producing).",
+      "evidence_strength": "emerging",
+      "boundary_conditions": "All three studies of the technique are small (24, 20 and 10 learners), and the largest was only partly randomised. Under time pressure learners mostly repeat their first version word for word, errors included. Gains are specific to the skill practised: DeKeyser found rule learning highly skill-specific. The longest follow-up read here was four weeks.",
+      "criticisms": "Thai and Boers conclude that the 4/3/2 format is not the best choice if the aim is anything beyond fluency, and that chances to fix language need to be built in early in the sequence. The claim sometimes made for 4/3/2, that it also improves accuracy and complexity, is weaker than its reputation. No independent replication of the de Jong and Perfetti retention result was found in this check.",
+      "use_in_test_teach_test": "In Teach, for any spoken skill: offer a 'three takes, shrinking time' recording activity, with a feedback step between the first and second take so errors are not rehearsed. In Test 2: use a new topic, since the point is transfer, and report fluency measures (words per minute, number of long pauses) separately from accuracy. In the teach-back: have the learner record their explanation of the skill three times with shrinking time, which doubles as fluency practice and as evidence. In the taxonomy: treat fluency and accuracy as separate milestones. In design generally: match the test to the skill practised, and say so when it does not.",
+      "kitchen_table_experiment": "With a phone, record yourself talking about an unprepared topic for two minutes and count words per minute and pauses longer than a second. Then, three times in one week, give the same talk for 3 minutes, then 2, then 1.5, on one topic per day. At the end of the week and a week later, record two minutes on a brand new topic and count again. For a comparison, a second person does the same amount of talking but on a different topic each time.",
+      "cross_pollination": "Hypothesis for maths: explaining a worked solution aloud three times with shrinking time makes a pupil faster at explaining new problems of the same type a week later, without changing how often they get the answer right.",
+      "sources": [
+        {
+          "authors": "de Jong, N. and Perfetti, C. A.",
+          "year": 2011,
+          "title": "Fluency Training in the ESL Classroom: An Experimental Study of Fluency Development and Proceduralization",
+          "venue": "Language Learning, 61(2), 533-568",
+          "url": "https://doi.org/10.1111/j.1467-9922.2010.00620.x",
+          "doi": "10.1111/j.1467-9922.2010.00620.x",
+          "kind": "quasi-experiment",
+          "how_checked": "OpenAlex record by DOI; open preprint downloaded from the VU Amsterdam repository (https://research.vu.nl/ws/files/18460570/DeJong_Perfetti_LL_2011_preprint.pdf) and read in this check, including the procedure, the account of Nation (1989) and the timing of the post-tests. Reclassified from randomised trial: only two of the three class sections were randomised between conditions, and the third was assigned as a whole.",
+          "quote": "fluency improved for both groups during training but was maintained on posttests only by the students who repeated their speeches",
+          "quote_url": "https://api.openalex.org/works/doi:10.1111/j.1467-9922.2010.00620.x"
+        },
+        {
+          "authors": "Thai, C. and Boers, F.",
+          "year": 2016,
+          "title": "Repeating a Monologue Under Increasing Time Pressure: Effects on Fluency, Complexity, and Accuracy",
+          "venue": "TESOL Quarterly, 50(2), 369-393",
+          "url": "https://doi.org/10.1002/tesq.232",
+          "doi": "10.1002/tesq.232",
+          "kind": "quasi-experiment",
+          "how_checked": "OpenAlex record by DOI in this check (published online 2015, volume 50 dated 2016); abstract read. The abstract does not say how learners were assigned to conditions.",
+          "quote": "no significant changes regarding complexity or accuracy were attested in that condition",
+          "quote_url": "https://api.openalex.org/works/doi:10.1002/tesq.232"
+        },
+        {
+          "authors": "Boers, F.",
+          "year": 2014,
+          "title": "A Reappraisal of the 4/3/2 Activity",
+          "venue": "RELC Journal, 45(3), 221-235",
+          "url": "https://doi.org/10.1177/0033688214546964",
+          "doi": "10.1177/0033688214546964",
+          "kind": "quasi-experiment",
+          "how_checked": "Added by the checker as a second study of accuracy under time pressure. OpenAlex record by DOI in this check; abstract read. Ten learners each gave one talk with and one without shrinking time.",
+          "quote": "the potential of task repetition to bring about improvements in accuracy appeared to be compromised by the increasing time pressure",
+          "quote_url": "https://api.openalex.org/works/doi:10.1177/0033688214546964"
+        },
+        {
+          "authors": "Nation, P.",
+          "year": 1989,
+          "title": "Improving speaking fluency",
+          "venue": "System, 17(3), 377-384",
+          "url": "https://doi.org/10.1016/0346-251X(89)90010-9",
+          "doi": "10.1016/0346-251X(89)90010-9",
+          "kind": "observational",
+          "how_checked": "OpenAlex and Semantic Scholar records matched title, author, year, volume and pages in this check; the publisher withholds the abstract. Findings were read as described in the de Jong and Perfetti preprint, not in the article itself."
+        },
+        {
+          "authors": "DeKeyser, R. M.",
+          "year": 1997,
+          "title": "Beyond Explicit Rule Learning: Automatizing Second Language Morphosyntax",
+          "venue": "Studies in Second Language Acquisition, 19(2), 195-221",
+          "url": "https://doi.org/10.1017/S0272263197002040",
+          "doi": "10.1017/S0272263197002040",
+          "kind": "quasi-experiment",
+          "how_checked": "OpenAlex record by DOI in this check; abstract read and quote matched word for word.",
+          "quote": "the learning of morphosyntactic rules is highly skill-specific and that these skills develop very gradually over time",
+          "quote_url": "https://api.openalex.org/works/doi:10.1017/s0272263197002040"
+        }
+      ]
+    },
+    {
+      "id": "learner-errors-are-systematic-evidence",
+      "title": "Errors are systematic evidence, partly shaped by first language",
+      "claim": "Since the late 1960s second language research has treated learners' errors as evidence of a developing system of their own (an interlanguage) that is partly shaped by their first language, which makes errors classifiable and partly predictable, although counting errors alone misses what learners avoid attempting.",
+      "plain_english": "Learners' mistakes are not random. They follow patterns, and many of the patterns come from the learner's first language or from stretching a rule too far. That is why mistakes can be sorted into types and why a teacher can often guess what a Spanish or Japanese speaker will find hard. But a learner who never tries a difficult structure makes no errors in it, so a clean page can hide a gap.",
+      "mechanisms": [
+        "diagnosis-first",
+        "progression-mapping",
+        "error-correction",
+        "baseline-measurement"
+      ],
+      "origin_discipline": "applied linguistics (error analysis, interlanguage studies, learner corpus research)",
+      "applies_to": [
+        "second language writing and speech",
+        "error taxonomies",
+        "materials tailored to learners' first language",
+        "large collections of learner texts (learner corpora)"
+      ],
+      "effect_note": "This is a framework, not an effect. Corder (1967) and Selinker (1972) are the founding papers; both were confirmed bibliographically, and the standard summary of their content (errors as systematic and distinct from slips, the learner's language as a system in its own right, the tendency of that system to stop developing, which Selinker called fossilisation) was read from encyclopaedia entries, not the originals. Swan and Smith (2001) is a practical guide that compares English with learners' own languages so teachers can predict problems. Granger (2015) reviews the method of comparing learner corpora to find features typical of learners and to see how far they generalise across groups. Two studies show the limits and the reality of first-language influence: Schachter (1974), studying speakers of Persian, Arabic, Chinese and Japanese, found that an analysis based only on errors hid the fact that the Chinese and Japanese learners had more difficulty with English relative clauses and therefore avoided them, and Jarvis (2000) found a subtle but demonstrable first-language effect in the word choices of Finnish-speaking and Swedish-speaking learners of English.",
+      "evidence_strength": "theoretical",
+      "boundary_conditions": "Not every error comes from the first language, and the cause of an error often cannot be read off the text alone. Predictions from the first language are probabilities, not certainties, and Jarvis argues that claims of transfer need three kinds of evidence at once: similarity within a language group, difference between groups, and a match with the first language. Error counts only cover what learners produce. Granger reports that corpus comparison has drawn criticism on several fronts and revises the method to give variation in learner language a more central place.",
+      "criticisms": "Schachter (1974), \"An error in error analysis\", is the classic objection: error analysis misses avoidance. Bley-Vroman (1983) made a second objection, the 'comparative fallacy': describing learner language only by how it departs from the target language (errors, places where a form was required) can hide the learner's own system. The encyclopaedia entry on error analysis read in this check adds that the approach was beset with methodological problems from the start, chiefly that the type of error often cannot be reliably determined from the data.",
+      "use_in_test_teach_test": "In the taxonomy: let authors define stumbles as recurring patterns, each with a description, examples and a hypothesised cause (carried over from prior knowledge, a rule stretched too far, or a slip), with the cause clearly marked as a hypothesis. Count each stumble against the number of chances to make it, and track attempts so that avoidance shows up as a fall in attempts rather than as progress. Only call something a stumble, rather than a slip, when it recurs across attempts. In Test 1: record relevant prior knowledge (for languages, the first language) and use it to choose which stumbles to probe first, with tasks that force the structure. Over time the platform's own data becomes a learner corpus that can show which stumbles are general and which belong to particular backgrounds.",
+      "kitchen_table_experiment": "Collect five pieces of writing by one learner. Tally every error and group the ones that repeat. For the top three, write down your guess at the cause. Then write ten short prompts that force each structure (so it cannot be avoided) and see whether the error appears every time, sometimes or never. Teach the top one, and repeat the ten-prompt check a week later. Measure errors per chance before and after, not the raw count.",
+      "cross_pollination": "Hypothesis for arithmetic: children's errors with fractions are similarly systematic and partly predictable from prior knowledge (whole-number rules applied where they do not fit), so a stumble taxonomy organised by 'which earlier rule is being over-applied' would predict a child's next errors better than a list of wrong answers.",
+      "sources": [
+        {
+          "authors": "Corder, S. P.",
+          "year": 1967,
+          "title": "The Significance of Learner's Errors",
+          "venue": "IRAL: International Review of Applied Linguistics in Language Teaching, 5(1-4), 161-170",
+          "url": "https://doi.org/10.1515/iral.1967.5.1-4.161",
+          "doi": "10.1515/iral.1967.5.1-4.161",
+          "kind": "theory",
+          "how_checked": "OpenAlex record by DOI in this check matched title, author, year, venue and pages; it carries no usable abstract. Content not read at source; described from the Wikipedia entry 'Error analysis (linguistics)' fetched in this check."
+        },
+        {
+          "authors": "Selinker, L.",
+          "year": 1972,
+          "title": "Interlanguage",
+          "venue": "IRAL: International Review of Applied Linguistics in Language Teaching, 10(1-4), 209-231",
+          "url": "https://doi.org/10.1515/iral.1972.10.1-4.209",
+          "doi": "10.1515/iral.1972.10.1-4.209",
+          "kind": "theory",
+          "how_checked": "OpenAlex record by DOI in this check matched title, author, year, venue and pages; no abstract. Content not read at source; described from the Wikipedia entry 'Interlanguage' fetched in this check, which credits Selinker with the terms interlanguage and fossilisation."
+        },
+        {
+          "authors": "Swan, M. and Smith, B. (Eds.)",
+          "year": 2001,
+          "title": "Learner English: A Teacher's Guide to Interference and Other Problems (2nd edition)",
+          "venue": "Cambridge University Press",
+          "url": "https://doi.org/10.1017/CBO9780511667121",
+          "doi": "10.1017/CBO9780511667121",
+          "kind": "book",
+          "how_checked": "OpenAlex and Crossref records by DOI in this check; publisher's description read (it calls this an updated edition). The book itself was not read.",
+          "quote": "compares the relevant features of a student's own language with English, helping teachers to predict and understand the problems their students have",
+          "quote_url": "https://api.openalex.org/works/doi:10.1017/cbo9780511667121"
+        },
+        {
+          "authors": "Granger, S.",
+          "year": 2015,
+          "title": "Contrastive interlanguage analysis: A reappraisal",
+          "venue": "International Journal of Learner Corpus Research, 1(1), 7-24",
+          "url": "https://doi.org/10.1075/ijlcr.1.1.01gra",
+          "doi": "10.1075/ijlcr.1.1.01gra",
+          "kind": "review",
+          "how_checked": "OpenAlex record by DOI in this check; abstract read. The abstract says the method has drawn criticism on several fronts but does not list the criticisms, so the card no longer attributes a specific one to Granger.",
+          "quote": "uncover a wide range of features distinctive of learner language and assess their degree of generalizability across learner populations",
+          "quote_url": "https://api.openalex.org/works/doi:10.1075/ijlcr.1.1.01gra"
+        },
+        {
+          "authors": "Schachter, J.",
+          "year": 1974,
+          "title": "An Error in Error Analysis",
+          "venue": "Language Learning, 24(2), 205-214",
+          "url": "https://doi.org/10.1111/j.1467-1770.1974.tb00502.x",
+          "doi": "10.1111/j.1467-1770.1974.tb00502.x",
+          "kind": "observational",
+          "how_checked": "Added by the checker because the card relies on it. OpenAlex record by DOI in this check; abstract read.",
+          "quote": "the Chinese and Japanese learners have more difficulty with relative clauses and therefore avoid them",
+          "quote_url": "https://api.openalex.org/works/doi:10.1111/j.1467-1770.1974.tb00502.x"
+        },
+        {
+          "authors": "Jarvis, S.",
+          "year": 2000,
+          "title": "Methodological Rigor in the Study of Transfer: Identifying L1 Influence in the Interlanguage Lexicon",
+          "venue": "Language Learning, 50(2), 245-309",
+          "url": "https://doi.org/10.1111/0023-8333.00118",
+          "doi": "10.1111/0023-8333.00118",
+          "kind": "observational",
+          "how_checked": "Added by the checker because the card relies on it. OpenAlex record by DOI in this check; abstract read.",
+          "quote": "The results suggest a subtle yet demonstrable presence for L1 influence in this area of interlanguage performance.",
+          "quote_url": "https://api.openalex.org/works/doi:10.1111/0023-8333.00118"
+        },
+        {
+          "authors": "Bley-Vroman, R.",
+          "year": 1983,
+          "title": "The Comparative Fallacy in Interlanguage Studies: The Case of Systematicity",
+          "venue": "Language Learning, 33(1), 1-17",
+          "url": "https://doi.org/10.1111/j.1467-1770.1983.tb00983.x",
+          "doi": "10.1111/j.1467-1770.1983.tb00983.x",
+          "kind": "theory",
+          "how_checked": "Added by the checker as a criticism the card missed. OpenAlex record by DOI in this check; abstract read.",
+          "quote": "this practice can be a serious obstacle to the investigation of crucial questions about the nature of learners' languages",
+          "quote_url": "https://api.openalex.org/works/doi:10.1111/j.1467-1770.1983.tb00983.x"
+        }
+      ]
+    },
+    {
+      "id": "words-need-many-meetings-wide-reading-helps-modestly",
+      "title": "Words need many meetings; wide reading helps modestly",
+      "claim": "The more often learners meet a word in context the more likely they are to learn it, but the link is only moderate and no fixed number of meetings guarantees learning, and programmes of extensive easy reading show small to medium gains in reading proficiency.",
+      "plain_english": "One meeting with a new word is rarely enough, and more meetings help. But there is no magic number: how you meet the word (spaced out, with pictures, with some effort) matters as much as how many times. Reading lots of easy books helps reading, by a modest amount, and works best as part of a course rather than as an extra. One book on its own teaches very few new words that last.",
+      "mechanisms": [
+        "spacing",
+        "retrieval",
+        "variability",
+        "repeated-exposure"
+      ],
+      "origin_discipline": "second language vocabulary research",
+      "applies_to": [
+        "second language vocabulary learning from reading and listening",
+        "extensive reading programmes in schools and universities"
+      ],
+      "effect_note": "Uchihara, Webb and Yanagisawa (2019) pooled 45 effect sizes from 26 studies (1,918 learners) and found a medium correlation (r = .34) between number of encounters and learning, which varied with learners' age and vocabulary size, spacing, visual support, engagement and how the word was tested. Webb (2007) had 121 Japanese learners meet invented words 1, 3, 7 or 10 times: each increase helped at least one aspect of word knowledge, ten meetings gave sizeable gains, and full knowledge may need more than ten. For extensive reading, Nakanishi (2015) pooled 34 studies (3,942 learners) and found d = 0.46 when reading groups were compared with control groups and d = 0.71 for before-and-after comparisons; Jeon and Day (2016) pooled 49 studies (5,919 learners) and found small to medium effects, highest when reading was part of the curriculum. Nakanishi calls 0.46 a medium effect; by the field's own benchmarks (see the explicit instruction card) it is nearer small. Schmitt's (2008) review sets the scale of the task at 8,000 to 9,000 word families for reading and concludes that both deliberate study and large amounts of exposure are needed.",
+      "evidence_strength": "moderate",
+      "boundary_conditions": "A correlation of .34 means the number of meetings explains only a modest share of who learns which word. Webb used invented words in controlled texts, which is cleaner than real reading. In Nakanishi's reading studies, before-and-after effects are larger than controlled comparisons, which suggests part of the gain is ordinary progress or retesting. Jeon and Day found larger effects for adults than for children and adolescents. Extra time spent reading is hard to separate from the reading method itself.",
+      "criticisms": "The popular rule that a word must be met about ten times is weaker than its reputation: the study usually cited for it says more than ten may be needed, and the meta-analysis shows the count matters less than the conditions of each meeting. Retention is the sharper problem. Waring and Takaki (2003) tested 15 learners on 25 words after they had read one graded reader: on average the meaning of only one of the 25 was remembered three months later, and none of the words met fewer than eight times. For extensive reading, the controlled effect is modest and the stronger figure comes from designs without a comparison group.",
+      "use_in_test_teach_test": "In Teach: have authors tag target items so the platform can count how many times, and across how many sessions, each learner has met each one; treat that count as a dose that experiments can vary. In Test 1 and Test 2: test more than one aspect of knowing an item (recognise it, recall its meaning, use it), because gains differ by aspect. In the delayed retest: check which items survived and relate that to dose and spacing; the evidence on forgetting makes this the test that matters most. In app trials: ask the app to export exposures per item, so a trial can tell whether an app works through repetition, through the quality of each encounter, or not at all.",
+      "kitchen_table_experiment": "Choose 20 new words. Write short sentences so that 10 of the words appear twice and 10 appear eight times across a week of ten-minute reading sessions. Before starting, the next day after finishing, and two weeks later, test each word two ways: say what it means, and use it in a sentence. Compare the twice-met and eight-times-met sets on both tests.",
+      "cross_pollination": "Hypothesis for science teaching: the number of spaced encounters a pupil has with a technical term in varied contexts (for example 'denominator' or 'osmosis') predicts later correct use only moderately, and adding a retrieval step at each encounter raises learning more than adding further encounters.",
+      "sources": [
+        {
+          "authors": "Uchihara, T., Webb, S. and Yanagisawa, A.",
+          "year": 2019,
+          "title": "The Effects of Repetition on Incidental Vocabulary Learning: A Meta-Analysis of Correlational Studies",
+          "venue": "Language Learning, 69(3), 559-599",
+          "url": "https://doi.org/10.1111/lang.12343",
+          "doi": "10.1111/lang.12343",
+          "kind": "meta-analysis",
+          "how_checked": "OpenAlex record by DOI in this check; abstract read, including the study count, sample size and correlation.",
+          "quote": "there was a medium effect (r = .34) of repetition on incidental vocabulary learning",
+          "quote_url": "https://api.openalex.org/works/doi:10.1111/lang.12343"
+        },
+        {
+          "authors": "Webb, S.",
+          "year": 2007,
+          "title": "The Effects of Repetition on Vocabulary Knowledge",
+          "venue": "Applied Linguistics, 28(1), 46-65",
+          "url": "https://doi.org/10.1093/applin/aml048",
+          "doi": "10.1093/applin/aml048",
+          "kind": "quasi-experiment",
+          "how_checked": "OpenAlex record by DOI in this check; abstract read.",
+          "quote": "to develop full knowledge of a word more than ten repetitions may be needed",
+          "quote_url": "https://api.openalex.org/works/doi:10.1093/applin/aml048"
+        },
+        {
+          "authors": "Nakanishi, T.",
+          "year": 2015,
+          "title": "A Meta-Analysis of Extensive Reading Research",
+          "venue": "TESOL Quarterly, 49(1), 6-37",
+          "url": "https://doi.org/10.1002/tesq.157",
+          "doi": "10.1002/tesq.157",
+          "kind": "meta-analysis",
+          "how_checked": "OpenAlex record by DOI in this check (published online 2014, volume 49 dated 2015); abstract read, including both effect sizes.",
+          "quote": "the available research to date suggests that extensive reading improves students' reading proficiency and should be a part of language learning curricula",
+          "quote_url": "https://api.openalex.org/works/doi:10.1002/tesq.157"
+        },
+        {
+          "authors": "Jeon, E.-Y. and Day, R. R.",
+          "year": 2016,
+          "title": "The effectiveness of ER on reading proficiency: A meta-analysis",
+          "venue": "Reading in a Foreign Language, 28(2), 246-265",
+          "url": "https://doi.org/10.64152/10125/66901",
+          "doi": "10.64152/10125/66901",
+          "kind": "meta-analysis",
+          "how_checked": "Added by the checker because the card relies on it. OpenAlex record found by title search in this check; abstract read. The DOI is the one OpenAlex gives for the journal's repository copy.",
+          "quote": "Small to medium effect was found in both study designs.",
+          "quote_url": "https://api.openalex.org/works/doi:10.64152/10125/66901"
+        },
+        {
+          "authors": "Waring, R. and Takaki, M.",
+          "year": 2003,
+          "title": "At what rate do learners learn and retain new vocabulary from reading a graded reader?",
+          "venue": "Reading in a Foreign Language, 15(2), 130-163",
+          "url": "https://doi.org/10.64152/10125/66776",
+          "doi": "10.64152/10125/66776",
+          "kind": "quasi-experiment",
+          "how_checked": "Added by the checker as counter-evidence on retention. OpenAlex record found by title search in this check; abstract read, including the figures given in the card. One group of 15 learners, no comparison group.",
+          "quote": "The results show that words can be learned incidentally but that most of the words were not learned.",
+          "quote_url": "https://api.openalex.org/works/doi:10.64152/10125/66776"
+        },
+        {
+          "authors": "Schmitt, N.",
+          "year": 2008,
+          "title": "Review article: Instructed second language vocabulary learning",
+          "venue": "Language Teaching Research, 12(3), 329-363",
+          "url": "https://doi.org/10.1177/1362168808089921",
+          "doi": "10.1177/1362168808089921",
+          "kind": "review",
+          "how_checked": "OpenAlex record by DOI in this check; abstract read.",
+          "quote": "The overriding principle for maximizing vocabulary learning is to increase the amount of engagement learners have with lexical items.",
+          "quote_url": "https://api.openalex.org/works/doi:10.1177/1362168808089921"
+        }
+      ]
+    },
+    {
+      "id": "teach-pronunciation-for-intelligibility-not-accent",
+      "title": "Teach pronunciation for intelligibility, not accent removal",
+      "claim": "Pronunciation teaching reliably improves the specific sounds or patterns taught when learners speak carefully, the evidence for gains in spontaneous speech as judged by listeners is much less clear, and research shows that a strong accent does not necessarily make speech hard to understand.",
+      "plain_english": "Pronunciation lessons work, especially for the particular sound you practised and when you are concentrating. Whether they change how you sound in ordinary conversation is less certain. And sounding foreign is not the same as being hard to understand, so the sensible goal is being understood, not sounding native.",
+      "mechanisms": [
+        "feedback",
+        "goal-setting",
+        "attention-focus",
+        "deliberate-practice"
+      ],
+      "origin_discipline": "second language pronunciation research",
+      "applies_to": [
+        "second language pronunciation teaching",
+        "speech assessment",
+        "computer-assisted pronunciation practice"
+      ],
+      "effect_note": "Lee, Jang and Plonsky (2015) pooled 86 reports and found large effects (d = 0.89 before-and-after, 0.80 between groups), larger for longer courses, for teaching that included feedback, and for more controlled tests. Saito and Plonsky (2019) re-examined 77 studies from 1982 to 2017 and found d = 0.68 between groups (95% interval 0.49 to 0.86) and 0.73 before-and-after, which by the field's benchmarks they describe as roughly medium and small respectively. They found teaching most effective for monitored production of specific features and relatively unclear for overall, listener-judged, spontaneous speech. Importantly, untaught control groups in 29 studies (612 learners) improved by d = 0.31 from first test to second. Munro and Derwing (1995) had 18 listeners transcribe and rate speech from 10 Mandarin speakers of English: the speech was mostly highly intelligible even though a noteworthy share of it was rated as heavily accented, and fewer listeners showed a link between accent ratings and intelligibility than between accent ratings and the errors they heard.",
+      "evidence_strength": "moderate",
+      "boundary_conditions": "Most outcomes are controlled tasks such as reading aloud. Intelligibility depends on the listener as well as the speaker. The key listener study is small. Longer-term retention and transfer to conversation are under-studied in what I read.",
+      "criticisms": "The main weakness is measurement: results depend heavily on what is measured and how, which is the point of Saito and Plonsky's paper. A narrative review of 75 studies (Thomson and Derwing 2015) found that most still treated native-like pronunciation as the target, that reading aloud was the most common test, that very few studies measured spontaneous speech, and that some lacked a control group. On goals, the Council of Europe's 2020 Companion Volume, read in this check, says its own 2001 pronunciation scale was the least successful of its scales and that a focus on accent and accuracy instead of intelligibility has been detrimental to pronunciation teaching. Derwing and Munro (2005) add that the social consequences of accent must also be taken into account, so intelligibility is not the whole story.",
+      "use_in_test_teach_test": "In the taxonomy: write pronunciation milestones in terms of being understood (\"a listener who has not seen the text can write down what was said\"), not closeness to a native model. In Test 1 and Test 2: collect both a controlled sample and a spontaneous one, and score intelligibility by having a listener, or several, transcribe new recordings and counting words correctly understood. In the delayed retest: repeat with fresh material. In experiment design and app trials: an untaught comparison is essential because learners improve on retest anyway (about 0.3 in this literature), and an app that reports only read-aloud accuracy has not shown that it improves real speech.",
+      "kitchen_table_experiment": "Record a learner saying 20 unseen sentences and speaking freely for one minute. Ask a family member who has not seen the sentences to write down what they hear, and count the percentage of words they get right. Practise one feature (for example word stress) for ten minutes a day for two weeks, with feedback. Record 20 new sentences and another minute of free speech, give them to the same listener, and compare. If possible have a second learner do the recordings without the practice.",
+      "cross_pollination": "Hypothesis for teaching presentation skills in any subject: judging a talk by whether listeners can afterwards state its main points produces more useful practice and faster improvement than judging it by polish of delivery.",
+      "sources": [
+        {
+          "authors": "Saito, K. and Plonsky, L.",
+          "year": 2019,
+          "title": "Effects of Second Language Pronunciation Teaching Revisited: A Proposed Measurement Framework and Meta-Analysis",
+          "venue": "Language Learning, 69(3), 652-708",
+          "url": "https://doi.org/10.1111/lang.12345",
+          "doi": "10.1111/lang.12345",
+          "kind": "meta-analysis",
+          "how_checked": "OpenAlex record by DOI; open accepted manuscript downloaded from UCL Discovery (https://discovery.ucl.ac.uk/10068780/1/LL2019.pdf) and the results section read in this check. Every number in the card attributed to this paper was found there.",
+          "quote": "The efficacy of instruction remains relatively unclear when gains are measured globally via subjective, human judgments, especially at a spontaneous level.",
+          "quote_url": "https://api.openalex.org/works/doi:10.1111/lang.12345"
+        },
+        {
+          "authors": "Lee, J., Jang, J. and Plonsky, L.",
+          "year": 2015,
+          "title": "The Effectiveness of Second Language Pronunciation Instruction: A Meta-Analysis",
+          "venue": "Applied Linguistics, 36(3), 345-366",
+          "url": "https://doi.org/10.1093/applin/amu040",
+          "doi": "10.1093/applin/amu040",
+          "kind": "meta-analysis",
+          "how_checked": "OpenAlex record by DOI in this check (published online 2014, volume 36 dated 2015); abstract read, including both effect sizes.",
+          "quote": "moderator analyses revealed larger effects for (i) longer interventions, (ii) treatments providing feedback, and (iii) more controlled outcome measures",
+          "quote_url": "https://api.openalex.org/works/doi:10.1093/applin/amu040"
+        },
+        {
+          "authors": "Thomson, R. I. and Derwing, T. M.",
+          "year": 2015,
+          "title": "The Effectiveness of L2 Pronunciation Instruction: A Narrative Review",
+          "venue": "Applied Linguistics, 36(3), 326-344",
+          "url": "https://doi.org/10.1093/applin/amu076",
+          "doi": "10.1093/applin/amu076",
+          "kind": "review",
+          "how_checked": "Added by the checker as a criticism the card missed. OpenAlex record by DOI in this check (published online 2014, volume 36 dated 2015); abstract read.",
+          "quote": "Reading-aloud tasks were the most common form of assessment; very few studies measured spontaneous speech.",
+          "quote_url": "https://api.openalex.org/works/doi:10.1093/applin/amu076"
+        },
+        {
+          "authors": "Munro, M. J. and Derwing, T. M.",
+          "year": 1995,
+          "title": "Foreign Accent, Comprehensibility, and Intelligibility in the Speech of Second Language Learners",
+          "venue": "Language Learning, 45(1), 73-97",
+          "url": "https://doi.org/10.1111/j.1467-1770.1995.tb00963.x",
+          "doi": "10.1111/j.1467-1770.1995.tb00963.x",
+          "kind": "observational",
+          "how_checked": "OpenAlex record by DOI in this check; abstract read. The original card's statement that heavily accented speech was 'often transcribed perfectly' is not in the abstract and has been reworded to what the abstract says.",
+          "quote": "a strong foreign accent does not necessarily reduce the comprehensibility or intelligibility of L2 speech",
+          "quote_url": "https://api.openalex.org/works/doi:10.1111/j.1467-1770.1995.tb00963.x"
+        },
+        {
+          "authors": "Derwing, T. M. and Munro, M. J.",
+          "year": 2005,
+          "title": "Second Language Accent and Pronunciation Teaching: A Research-Based Approach",
+          "venue": "TESOL Quarterly, 39(3), 379-397",
+          "url": "https://doi.org/10.2307/3588486",
+          "doi": "10.2307/3588486",
+          "kind": "review",
+          "how_checked": "OpenAlex and Crossref records by DOI in this check; abstract read. Both give only the first page; the end page was confirmed in the reference list of an open review at https://journals.library.columbia.edu/index.php/SALT/article/download/1275/340/3194. The companion article by Levis in the same issue was also confirmed (doi 10.2307/3588485).",
+          "quote": "a framework in which mutual intelligibility is the primary consideration, although social ramifications of accent must also be taken into account",
+          "quote_url": "https://api.openalex.org/works/doi:10.2307/3588486"
+        },
+        {
+          "authors": "Council of Europe",
+          "year": 2020,
+          "title": "Common European Framework of Reference for Languages: Learning, teaching, assessment. Companion volume",
+          "venue": "Council of Europe Publishing, Strasbourg (ISBN 978-92-871-8621-8)",
+          "url": "https://rm.coe.int/16809ea0d4",
+          "kind": "standard",
+          "how_checked": "Added by the checker because the card quotes its position. Official PDF downloaded from rm.coe.int in this check; the section on phonological control was read and the quote matched word for word.",
+          "quote": "The focus on accent and on accuracy instead of on intelligibility has been detrimental to the development of the teaching of pronunciation.",
+          "quote_url": "https://rm.coe.int/16809ea0d4"
+        }
+      ]
+    },
+    {
+      "id": "can-do-descriptors-map-progress-but-are-not-tests",
+      "title": "Can-do descriptors map progress but are not tests",
+      "claim": "The Common European Framework of Reference describes language ability through positively worded 'can do' statements arranged in six broad levels, which its own publishers present as a reference tool to be adapted rather than an assessment instrument, and critics point out that the levels were built by scaling available descriptors without a tested theory of language proficiency.",
+      "plain_english": "The A1 to C2 ladder describes what a learner can do at each stage, in plain positive sentences. It is a very useful shared map. It is not a test, the levels are wide bands rather than exact points, and one learner can be at different levels for different things.",
+      "mechanisms": [
+        "progression-mapping",
+        "goal-setting",
+        "interoperability"
+      ],
+      "origin_discipline": "standards (language education policy and assessment)",
+      "applies_to": [
+        "language curricula and examinations in Europe and beyond",
+        "self-assessment and learner portfolios",
+        "course and syllabus design"
+      ],
+      "effect_note": "This is a standard, not a measured effect. The 2020 Companion Volume, which I read in the Council of Europe's own PDF, replaces the 2001 descriptor set, adds a Pre-A1 level and fuller 'plus' levels (such as B1+), a replacement pronunciation scale, and new scales for mediation (helping others understand), online interaction and sign languages. It describes the can-do approach as a clear shared roadmap and a far more nuanced way to gauge progress than an exclusive focus on test and examination scores.",
+      "evidence_strength": "theoretical",
+      "boundary_conditions": "The Companion Volume itself says the six levels are not intended to be absolute, that they are very broad bands that are often subdivided, that the descriptor scales are reference tools and not assessment instruments, and that the framework is not a standardisation tool. Learners have uneven profiles. A can-do statement says nothing about how a skill was learned or how to teach it.",
+      "criticisms": "Hulstijn (2007) argues that the descriptors mix what a learner can do with how well they do it, that real learners may do many things at low quality or few things at high quality, and that a theory of language proficiency still needed to be developed and tested while the framework was being rolled out. Fulcher (2004) warns of the dangers of the framework becoming institutionalised by political mandate and argues it should be treated as one of a range of tools for reporting scores. That warning has some empirical backing: Deygers and colleagues (2018), from interviews with 30 informants covering university entrance rules in 28 European countries or regions, found that using the levels as fixed norms is very common and that in many places they are misused for marketing or to control admission.",
+      "use_in_test_teach_test": "In the taxonomy: have authors write milestones as can-do statements, and keep two things separate that the framework tends to blend: what the learner can do, and how well (accuracy, fluency, independence). Let a learner hold different levels on different milestones. Tie every milestone to at least one observable task so that it can be checked in Test 1 and Test 2; a ticked descriptor without a task is a self-report, and should be labelled as one. Offer a mapping to the European levels as optional metadata for language courses, which also helps different apps report against the same ladder in trials. Do not let the platform convert a score into a level automatically without evidence that the test supports it.",
+      "kitchen_table_experiment": "Write five can-do statements for a skill you are teaching, from easy to hard (for example \"Can order a meal without the waiter having to ask again\"). Before teaching, the learner rates themselves on each, then actually attempts each while someone else watches and rates. Compare the two sets of ratings. After teaching, repeat. You are measuring both the gain and how far self-rating can be trusted.",
+      "cross_pollination": "Hypothesis for AI familiarisation: a ladder of observable can-do statements (\"Can write a request that gets a usable first draft\", \"Can check an AI answer against a source and spot an error\") gives learners and teachers a clearer shared map than a quiz score, and learners' self-ratings on it will run ahead of what observers see.",
+      "sources": [
+        {
+          "authors": "Council of Europe",
+          "year": 2020,
+          "title": "Common European Framework of Reference for Languages: Learning, teaching, assessment. Companion volume",
+          "venue": "Council of Europe Publishing, Strasbourg (ISBN 978-92-871-8621-8)",
+          "url": "https://rm.coe.int/16809ea0d4",
+          "kind": "standard",
+          "how_checked": "Official PDF downloaded from rm.coe.int in this check and searched for every statement the card attributes to it (cover summary, key aspects, common reference levels, descriptor scales, phonological control). All were found.",
+          "quote": "The descriptor scales are thus reference tools. They are not intended to be used as assessment instruments, though they can be a source for the development of such instruments.",
+          "quote_url": "https://rm.coe.int/16809ea0d4"
+        },
+        {
+          "authors": "Council of Europe",
+          "year": 2001,
+          "title": "Common European Framework of Reference for Languages: Learning, teaching, assessment",
+          "venue": "Cambridge University Press, Cambridge",
+          "url": "https://rm.coe.int/1680459f97",
+          "kind": "standard",
+          "how_checked": "Official PDF downloaded from rm.coe.int in this check; title page and contents read. The PDF states that the English edition is published by Cambridge University Press; the year is taken from the reference list of the 2020 Companion Volume."
+        },
+        {
+          "authors": "Hulstijn, J. H.",
+          "year": 2007,
+          "title": "The Shaky Ground Beneath the CEFR: Quantitative and Qualitative Dimensions of Language Proficiency",
+          "venue": "The Modern Language Journal, 91(4), 663-667",
+          "url": "https://doi.org/10.1111/j.1540-4781.2007.00627_5.x",
+          "doi": "10.1111/j.1540-4781.2007.00627_5.x",
+          "kind": "theory",
+          "how_checked": "OpenAlex and Crossref records by DOI (both give pages 663-667; the repository cover sheet says 662-666). Author's manuscript downloaded from the University of Amsterdam repository and the first half read in this check; the quote was matched word for word.",
+          "quote": "The task to develop and test a theory of language proficiency, however, still remains on our agenda.",
+          "quote_url": "https://pure.uva.nl/ws/files/4398667/52837_258929.pdf"
+        },
+        {
+          "authors": "Fulcher, G.",
+          "year": 2004,
+          "title": "Deluded by Artifices? The Common European Framework and Harmonization",
+          "venue": "Language Assessment Quarterly, 1(4), 253-266",
+          "url": "https://doi.org/10.1207/s15434311laq0104_4",
+          "doi": "10.1207/s15434311laq0104_4",
+          "kind": "review",
+          "how_checked": "OpenAlex record by DOI in this check; abstract read and quote matched word for word.",
+          "quote": "It is argued that the CEF should be treated as just one of a range of tools for reporting test scores.",
+          "quote_url": "https://api.openalex.org/works/doi:10.1207/s15434311laq0104_4"
+        },
+        {
+          "authors": "Deygers, B., Zeidler, B., Vîlcu, D. and Carlsen, C. H.",
+          "year": 2018,
+          "title": "One Framework to Unite Them All? Use of the CEFR in European University Entrance Policies",
+          "venue": "Language Assessment Quarterly, 15(1), 3-15",
+          "url": "https://doi.org/10.1080/15434303.2016.1261350",
+          "doi": "10.1080/15434303.2016.1261350",
+          "kind": "observational",
+          "how_checked": "Added by the checker as empirical support for the misuse criticism. OpenAlex record by DOI in this check (published online 2017, volume 15 dated 2018); abstract read. An interview study, so it shows how the levels are used, not whether they are valid.",
+          "quote": "in many contexts CEFR levels are misused for marketing purposes or to control university admission",
+          "quote_url": "https://api.openalex.org/works/doi:10.1080/15434303.2016.1261350"
+        }
+      ]
+    },
+    {
+      "id": "washback-tests-change-content-more-than-method",
+      "title": "Tests change what is taught more than how",
+      "claim": "The common belief that tests strongly shape teaching (known as washback) was found in a 1993 review to rest on very little direct evidence, and a classroom observation study of a new national examination found that it changed the content of lessons but not the way teachers taught.",
+      "plain_english": "Everyone assumes that if you change the test, teaching will follow. When researchers actually sat in classrooms, they found the new exam changed which topics were covered, but teachers went on teaching in the same way as before. A better test does not, by itself, produce better teaching.",
+      "mechanisms": [
+        "assessment-alignment",
+        "goal-setting",
+        "independent-evaluation"
+      ],
+      "origin_discipline": "language testing",
+      "applies_to": [
+        "high-stakes language examinations",
+        "curriculum reform through assessment",
+        "any course where a final test is known in advance"
+      ],
+      "effect_note": "No effect size. Alderson and Wall (1993) reviewed the evidence and found that claims of washback, good or bad, were based mostly on what teachers said rather than on observation, and they set out a series of testable washback hypotheses. Wall and Alderson (1993) then observed classrooms after a new English examination was introduced in Sri Lanka: the content of teaching changed, but no evidence was found of any influence on how teachers taught. Alderson and Hamp-Lyons (1996) interviewed teachers and students and observed the same teachers both in classes preparing for the TOEFL (a widely used English proficiency test) and in ordinary language classes, and concluded that simple washback hypotheses are too naive. Messick (1996) placed washback within test validity and linked good washback to tests that sample the real skill directly and fully.",
+      "evidence_strength": "emerging",
+      "boundary_conditions": "The observational evidence here is two studies, both read in abstract only, and only one of them reports the content-versus-method split. Washback depends on teachers' understanding of the exam and their attitudes to it. Low-stakes tests chosen by the learner may behave differently from national examinations. Effects on learners' own study habits are a separate question. No later large-scale study or review was checked in this check, so the picture may have moved on since the 1990s.",
+      "criticisms": "The authors themselves conclude that the usual idea of washback is an oversimplified account of the relationship between tests and teaching, and the later study of preparation classes says the same: what happens in class is shaped by much more than the test. Messick cautions that a test's effects on teaching are only evidence of its quality if they flow from the test measuring the right thing, with nothing important left out and nothing irrelevant making it harder.",
+      "use_in_test_teach_test": "In designing Test 1 and Test 2: make the test a direct sample of the skill, so that preparing for the test is practising the skill; if authors and learners will teach and study to Test 2, that should be something the design welcomes. Check each test for what it leaves out. Use parallel versions so that Teach cannot simply rehearse the Test 2 items. In experiment records: log what was taught and how it was taught as separate fields, because the evidence suggests tests move the first but not the second. In app trials: an app's own in-app quiz often covers a narrow slice of the skill; the trial's Test 2 should be independent and cover the whole of it. For the platform's strategy: good tests will not spread good teaching on their own, so recipes need to travel with them.",
+      "kitchen_table_experiment": "For two weeks, learn two matched lists of vocabulary. In week one, the Friday test is multiple-choice recognition, announced in advance. In week two, the Friday test is writing a sentence with each word, also announced. Keep a short diary each day of how long was spent and what was done. Compare the diaries to see whether the announced test format changed what and how the learner studied, and at the end give both formats for both lists to compare results.",
+      "cross_pollination": "Hypothesis for sports coaching: replacing a fitness test (a timed run) with a match-play measure changes what athletes choose to train within weeks, but does not change how coaches run their sessions unless the new methods are taught to coaches directly.",
+      "sources": [
+        {
+          "authors": "Alderson, J. C. and Wall, D.",
+          "year": 1993,
+          "title": "Does Washback Exist?",
+          "venue": "Applied Linguistics, 14(2), 115-129",
+          "url": "https://doi.org/10.1093/applin/14.2.115",
+          "doi": "10.1093/applin/14.2.115",
+          "kind": "review",
+          "how_checked": "OpenAlex record by DOI in this check; abstract read and quote matched word for word.",
+          "quote": "very little evidence has been presented to support the argument that tests influence teaching",
+          "quote_url": "https://api.openalex.org/works/doi:10.1093/applin/14.2.115"
+        },
+        {
+          "authors": "Wall, D. and Alderson, J. C.",
+          "year": 1993,
+          "title": "Examining washback: the Sri Lankan Impact Study",
+          "venue": "Language Testing, 10(1), 41-69",
+          "url": "https://doi.org/10.1177/026553229301000103",
+          "doi": "10.1177/026553229301000103",
+          "kind": "observational",
+          "how_checked": "OpenAlex record by DOI in this check; abstract read and quote matched word for word.",
+          "quote": "Although impact is demonstrated on the content of teaching, no evidence was found for any influence of the test on how teachers taught.",
+          "quote_url": "https://api.openalex.org/works/doi:10.1177/026553229301000103"
+        },
+        {
+          "authors": "Alderson, J. C. and Hamp-Lyons, L.",
+          "year": 1996,
+          "title": "TOEFL preparation courses: a study of washback",
+          "venue": "Language Testing, 13(3), 280-297",
+          "url": "https://doi.org/10.1177/026553229601300304",
+          "doi": "10.1177/026553229601300304",
+          "kind": "observational",
+          "how_checked": "Added by the checker as a second observation study. OpenAlex record by DOI in this check; abstract read. The abstract does not report a content-versus-method split, so the card does not claim one for this study.",
+          "quote": "simple forms of washback hypotheses are too naive: influences on what happens in class are much more complex than unexamined beliefs about washback allow",
+          "quote_url": "https://api.openalex.org/works/doi:10.1177/026553229601300304"
+        },
+        {
+          "authors": "Messick, S.",
+          "year": 1996,
+          "title": "Validity and washback in language testing",
+          "venue": "Language Testing, 13(3), 241-256",
+          "url": "https://doi.org/10.1177/026553229601300302",
+          "doi": "10.1177/026553229601300302",
+          "kind": "theory",
+          "how_checked": "OpenAlex record by DOI in this check; abstract read and quote matched word for word.",
+          "quote": "linking positive washback to so-called authentic and direct assessments",
+          "quote_url": "https://api.openalex.org/works/doi:10.1177/026553229601300302"
+        }
+      ]
+    },
+    {
+      "id": "teachers-as-researchers-three-language-teaching-traditions",
+      "title": "Teachers as researchers: three language teaching traditions",
+      "claim": "Language teaching has three established traditions that treat the teacher as an investigator of their own classroom (the postmethod framework, exploratory practice and action research), which offer procedures for small local inquiries but are frameworks rather than tested effects, in a field whose published findings are themselves rarely replicated.",
+      "plain_english": "Language teachers have been running their own small classroom studies for decades and there are well worked out ways of doing it. One tradition says no single method fits every class, so teachers should build and test their own. Another says start from a puzzle and aim to understand it. A third gives a step-by-step cycle for trying a change and looking at the results. None of these proves anything works in general; they are ways of finding out what works here. In practice only a minority of teachers do it.",
+      "mechanisms": [
+        "debrief-review",
+        "baseline-measurement",
+        "motivation-autonomy",
+        "social-accountability"
+      ],
+      "origin_discipline": "language teacher education",
+      "applies_to": [
+        "classroom language teaching",
+        "teacher professional development",
+        "practitioner research in education more widely"
+      ],
+      "effect_note": "No effect size; these are frameworks. Kumaravadivelu (1994) proposed that teachers move beyond packaged methods and use ten broad strategies to design their own classroom techniques, theorising from their practice. Allwright (2003) introduced exploratory practice as a rethinking of practitioner research, refocused on understanding and on the quality of classroom life for teachers and learners. Burns (2010) is a practical guide to action research: finding a focus, collecting data, analysing it and deciding what to do next. On the state of the field's formal research, Marsden and colleagues (2018) coded 67 self-labelled replication studies, estimated about one replication per 400 published articles, and found no exact replications.",
+      "evidence_strength": "theoretical",
+      "boundary_conditions": "Findings from these inquiries are local and are not designed to support causal claims; there is usually no comparison group. Exploratory practice deliberately puts understanding ahead of measurable improvement, which fits uneasily with a before-and-after test. The frameworks say little about measurement quality. They were developed for trained teachers, not for parents or self-taught learners. Borg's (2010) review found that published evidence on what teachers actually gain from doing research was limited and scattered.",
+      "criticisms": "The traditions criticise each other: exploratory practice was presented as a response to a perceived need to rethink practitioner research as it then stood. A published comment on the postmethod paper (Liu 1995, TESOL Quarterly 29(1), from p. 174, doi 10.2307/3587813; record confirmed, text not read) asked in its title whether the proposal was an alternative to method or an addition to it. Borg (2010) reviewed the evidence on teachers doing research and concluded that it remains largely a minority activity in language teaching, which limits what any scheme built on teacher inquiry can expect. From the outside, the objection is that teacher inquiry without controls or replication cannot tell a real effect from enthusiasm, class differences or ordinary progress.",
+      "use_in_test_teach_test": "In experiment design: borrow the starting point from exploratory practice (begin with a puzzle about your own learners, stated in a sentence), the cycle from action research (focus, collect, analyse, decide), and the stance from the postmethod framework (a recipe is a starting point that the teacher adapts, and the adaptation is the declared twist). Then add what these traditions lack and the platform can supply: the same Test 1 and Test 2 for everyone running a recipe, a comparison where possible, and a one-click way for someone else to repeat the experiment. Label every result as local until it has been repeated. Keep the effort small, because the evidence is that most teachers do not do research when it is left to them. Given how rarely the formal literature replicates anything, a public record of small repeated experiments would be a real contribution.",
+      "kitchen_table_experiment": "Write down one puzzle about your learner or class (for example \"Why are irregular past forms forgotten by Friday?\"). For two weeks change nothing; just keep the Test 1 and Test 2 scores you already collect and one sentence from the learner after each session. Then change one thing, keep everything else the same for two more weeks, and collect the same data. Write 200 words on what you now understand and whether the scores moved, and give the write-up to someone else to try.",
+      "cross_pollination": "Hypothesis for sports coaching or nursing: practitioners who log one puzzle, one change and the same before-and-after measure in a shared template will produce locally useful findings, and a minority of those findings will hold up when a colleague elsewhere repeats them.",
+      "sources": [
+        {
+          "authors": "Allwright, D.",
+          "year": 2003,
+          "title": "Exploratory Practice: rethinking practitioner research in language teaching",
+          "venue": "Language Teaching Research, 7(2), 113-141",
+          "url": "https://doi.org/10.1191/1362168803lr118oa",
+          "doi": "10.1191/1362168803lr118oa",
+          "kind": "theory",
+          "how_checked": "OpenAlex record by DOI in this check; abstract read and quote matched word for word.",
+          "quote": "to be refocused on understanding, and ultimately on a concern for the quality of life in the language classroom, for both teachers and learners",
+          "quote_url": "https://api.openalex.org/works/doi:10.1191/1362168803lr118oa"
+        },
+        {
+          "authors": "Burns, A.",
+          "year": 2010,
+          "title": "Doing Action Research in English Language Teaching: A Guide for Practitioners",
+          "venue": "Routledge",
+          "url": "https://doi.org/10.4324/9780203863466",
+          "doi": "10.4324/9780203863466",
+          "kind": "book",
+          "how_checked": "OpenAlex and Crossref records by DOI in this check; publisher's description read. Both records date the e-book December 2009 and omit the subtitle; the subtitle was confirmed from the titles of three published reviews indexed in OpenAlex (System 2010, ELT Journal 2011, Journal of Mixed Methods Research 2014). The book is normally cited as 2010. The book itself was not read.",
+          "quote": "offers a step-by-step guide to going through an action research process",
+          "quote_url": "https://api.openalex.org/works/doi:10.4324/9780203863466"
+        },
+        {
+          "authors": "Kumaravadivelu, B.",
+          "year": 1994,
+          "title": "The Postmethod Condition: (E)merging Strategies for Second/Foreign Language Teaching",
+          "venue": "TESOL Quarterly, 28(1), 27-48",
+          "url": "https://doi.org/10.2307/3587197",
+          "doi": "10.2307/3587197",
+          "kind": "theory",
+          "how_checked": "OpenAlex and Crossref records by DOI in this check; abstract read. Both give only the first page; the end page was confirmed in the reference list of an open paper at https://files.eric.ed.gov/fulltext/EJ1311037.pdf.",
+          "quote": "enable teachers to theorize from practice and practice what they theorize",
+          "quote_url": "https://api.openalex.org/works/doi:10.2307/3587197"
+        },
+        {
+          "authors": "Borg, S.",
+          "year": 2010,
+          "title": "Language teacher research engagement",
+          "venue": "Language Teaching, 43(4), 391-429",
+          "url": "https://doi.org/10.1017/S0261444810000170",
+          "doi": "10.1017/S0261444810000170",
+          "kind": "review",
+          "how_checked": "Added by the checker as a criticism the card missed. OpenAlex record by DOI in this check; abstract read.",
+          "quote": "teacher research remains largely a minority activity in the field of language teaching",
+          "quote_url": "https://api.openalex.org/works/doi:10.1017/s0261444810000170"
+        },
+        {
+          "authors": "Marsden, E., Morgan-Short, K., Thompson, S. and Abugaber, D.",
+          "year": 2018,
+          "title": "Replication in Second Language Research: Narrative and Systematic Reviews and Recommendations for the Field",
+          "venue": "Language Learning, 68(2), 321-391",
+          "url": "https://doi.org/10.1111/lang.12286",
+          "doi": "10.1111/lang.12286",
+          "kind": "systematic-review",
+          "how_checked": "OpenAlex record by DOI in this check; abstract read, including the figures of 67 studies and one replication per 400 articles.",
+          "quote": "Our sample contained no direct (exact) replication attempts",
+          "quote_url": "https://api.openalex.org/works/doi:10.1111/lang.12286"
+        }
+      ]
+    }
+  ]
+}

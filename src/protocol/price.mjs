@@ -1,0 +1,58 @@
+// What AI help costs when it is bought through us.
+//
+// The rule is one line: what the model's maker charges, plus 90 per cent. Money is counted in
+// millionths of a US dollar, in whole numbers, so that nothing is lost to rounding.
+//
+// The list prices below are the makers' published prices per million tokens on the day shown.
+// They change. Check them against the makers' own pages before relying on them.
+
+export const MARKUP_PERCENT = 90;
+export const PRICES_CHECKED_ON = '2026-12-23';
+export const MICROS = 1_000_000;
+
+export const MODELS = [
+  { id: 'terra', name: 'Terra', maker: 'OpenAI', list_in: 1, list_out: 5, source: 'https://developers.openai.com/api/docs/pricing' },
+  { id: 'sonnet', name: 'Sonnet', maker: 'Anthropic', list_in: 2, list_out: 10, source: 'https://platform.claude.com/docs/en/about-claude/pricing' },
+  { id: 'opus', name: 'Opus', maker: 'Anthropic', list_in: 4, list_out: 20, source: 'https://platform.claude.com/docs/en/about-claude/pricing' },
+  { id: 'astra', name: 'Astra', maker: 'OpenAI', list_in: 8, list_out: 40, source: 'https://developers.openai.com/api/docs/pricing' },
+];
+
+export const modelOf = (id) => MODELS.find((model) => model.id === id) ?? null;
+
+// What the maker charges us for one piece of work, in millionths of a dollar. A price of one
+// dollar per million tokens is exactly one millionth of a dollar per token.
+export function listCost(model, tokensIn, tokensOut) {
+  for (const count of [tokensIn, tokensOut]) {
+    if (!Number.isSafeInteger(count) || count < 0) throw new RangeError('Token counts must be whole numbers, zero or more.');
+  }
+  return tokensIn * model.list_in + tokensOut * model.list_out;
+}
+
+// What we charge for it. Rounded up to the next millionth, never down.
+export const priceOf = (listMicros) => Math.ceil((listMicros * (100 + MARKUP_PERCENT)) / 100);
+
+// Prices per million tokens as they are shown to an educator: the maker's and ours.
+export const priceList = () =>
+  MODELS.map((model) => ({
+    id: model.id,
+    name: model.name,
+    maker: model.maker,
+    source: model.source,
+    list: { in: model.list_in, out: model.list_out },
+    ours: { in: priceOf(model.list_in * MICROS) / MICROS, out: priceOf(model.list_out * MICROS) / MICROS },
+  }));
+
+// A prepaid balance. Work is refused before it starts if the balance cannot cover the most it
+// could cost, and the real cost is taken afterwards. The balance never goes below zero.
+export function canStart(balanceMicros, model, maxTokensIn, maxTokensOut) {
+  return balanceMicros >= priceOf(listCost(model, maxTokensIn, maxTokensOut));
+}
+
+export function settle(balanceMicros, model, tokensIn, tokensOut) {
+  const list = listCost(model, tokensIn, tokensOut);
+  const price = priceOf(list);
+  if (price > balanceMicros) throw new RangeError('The balance does not cover this work.');
+  return { list, price, balance: balanceMicros - price };
+}
+
+export const dollars = (micros) => '$' + (micros / MICROS).toFixed(micros % 10_000 === 0 ? 2 : 4);
