@@ -8,6 +8,8 @@ import { localD1 } from './local-d1.mjs';
 export const ORIGIN = 'https://ktp.example';
 export const ADMIN_KEY = 'made-up-admin-key-for-tests-only-0000';
 export const examplePlan = () => JSON.parse(readFileSync(new URL('../examples/recipe-fractions/plan.json', import.meta.url), 'utf8'));
+// A second made-up plan, for a skill that cannot be tested on a screen: it uses a debrief.
+export const debriefPlan = () => JSON.parse(readFileSync(new URL('../examples/knitting-cast-on/plan.json', import.meta.url), 'utf8'));
 
 export function makeWorld({ open = true, startDay = '2026-12-23', judge = null } = {}) {
   const db = localD1();
@@ -51,6 +53,13 @@ export function makeWorld({ open = true, startDay = '2026-12-23', judge = null }
       return answer.data.learners;
     },
     list: (trial, decision = 'listed') => call(`/v1/admin/trials/${trial.trial_id}/listing`, { method: 'POST', admin: true, body: { decision } }),
+    // Code one debrief on the coding page, the way a person holding the trial key would.
+    // `shown` is given each prompt as the author wrote it, and returns the codes to tick.
+    code(plan, trial, learner, which, shown = () => [], extra = []) {
+      const form = [['key', trial.trial_key], ['learner', learner], ['which', String(which)], ['confirm', 'yes'], ...extra];
+      for (const prompt of plan.debrief.prompts) for (const code of shown(prompt)) form.push(['tick', `${prompt.id}.${code}`]);
+      return call(`/trials/${trial.trial_id}/debrief`, { method: 'POST', form });
+    },
     // Take a test on the page the way a learner would. `choose` is given each question as the
     // author wrote it, and returns the position of the answer to tick.
     async sit(plan, address, choose, seconds = 90) {

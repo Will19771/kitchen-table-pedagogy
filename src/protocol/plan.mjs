@@ -1,5 +1,5 @@
 // A trial's plan: what is checked before a trial is registered, how the plan is frozen, and
-// how answers to a test we serve become codes.
+// how answers to a test we serve, or a coder's ticks on a debrief, become codes.
 //
 // The check is strict on purpose. A plan may hold only the parts named here, so there is no
 // loose field where a learner's name or work could travel.
@@ -13,6 +13,10 @@ export const DEVICES = ['phone', 'computer', 'mixed'];
 export const CLOCKS = ['phone', 'app', 'estimate'];
 export const FORMS = ['A', 'B', 'C'];
 export const MAX_PRIMARY = 5;
+
+// A debrief is coded by hand, one learner at a time, so it has to stay short. Starting values.
+export const MAX_PROMPTS = 20;
+export const MAX_CODES_PER_PROMPT = 6;
 
 const isObject = (value) => value !== null && typeof value === 'object' && !Array.isArray(value);
 const isText = (value, min, max) => typeof value === 'string' && value.trim().length >= min && value.length <= max;
@@ -39,7 +43,7 @@ export function checkPlan(input) {
 
   if (!isObject(input)) return { errors: ['The plan must be a JSON object.'], warnings, plan: null, tests: null };
   known('The plan', input, [
-    'protocol', 'title', 'author', 'lesson', 'taxonomy', 'claim', 'table', 'design', 'marking', 'dose', 'teaching', 'tests', 'supersedes',
+    'protocol', 'title', 'author', 'lesson', 'taxonomy', 'claim', 'table', 'design', 'marking', 'dose', 'teaching', 'tests', 'debrief', 'supersedes',
   ]);
   need(input.protocol === PROTOCOL, `"protocol" must be "${PROTOCOL}".`);
   need(isText(input.title, 3, 140), '"title" must be 3 to 140 characters.');
@@ -105,15 +109,21 @@ export function checkPlan(input) {
   need(DEVICES.includes(table.device), `"table.device" must be one of: ${DEVICES.join(', ')}.`);
 
   const design = input.design === undefined ? {} : part('design', ['forms', 'retest_after_days', 'comparison']);
-  const forms = design.forms ?? 'crossed';
-  need(forms === 'crossed' || forms === 'fixed', '"design.forms" must be "crossed" (half the table takes each form first) or "fixed".');
+  // A debrief has no forms: the same prompts are asked each time.
+  const told = isObject(input.marking) && input.marking.method === 'debrief';
+  const forms = design.forms ?? (told ? 'same' : 'crossed');
+  if (told) need(forms === 'same', 'A debrief asks the same prompts each time, so "design.forms" must be left out, or be "same".');
+  else need(forms === 'crossed' || forms === 'fixed', '"design.forms" must be "crossed" (half the table takes each form first) or "fixed".');
   if (design.retest_after_days !== undefined) need(isWhole(design.retest_after_days, 1, 365), '"design.retest_after_days" must be a whole number of days from 1 to 365.');
   const comparison = design.comparison ?? 'none';
   need(comparison === 'none' || comparison === 'parent', '"design.comparison" must be "none" or "parent".');
   if (comparison === 'parent') need(lesson.parent !== undefined, 'A comparison with the parent needs "lesson.parent".');
 
   const marking = part('marking', ['method', 'second_marker_share']);
-  need(marking.method === 'self' || marking.method === 'external', '"marking.method" must be "self" (questions with a key, marked by the test page) or "external" (a marker or an app sends codes).');
+  need(
+    marking.method === 'self' || marking.method === 'external' || marking.method === 'debrief',
+    '"marking.method" must be "self" (questions with a key, marked by the test page), "external" (a marker or an app sends codes) or "debrief" (fixed prompts, answered aloud or in writing and coded by a person other than the learner).',
+  );
   if (marking.second_marker_share !== undefined) {
     need(marking.method === 'external', '"marking.second_marker_share" only applies to external marking.');
     need(typeof marking.second_marker_share === 'number' && marking.second_marker_share >= 0 && marking.second_marker_share <= 1, '"marking.second_marker_share" must be a share from 0 to 1.');
@@ -173,6 +183,29 @@ export function checkPlan(input) {
     need(input.tests === undefined, 'With external marking the tests stay with the marker or the app, so "tests" must be left out.');
   }
 
+  // A debrief in place of a test, for a skill that cannot be tested on a screen. Its prompts
+  // are fixed here, before anyone is taught, and are part of the public plan: every learner
+  // hears them before the teaching, so there is nothing to seal.
+  let debrief;
+  if (marking.method === 'debrief') {
+    need(input.tests === undefined, 'A debrief has prompts, not questions with a key, so "tests" must be left out.');
+    const given = part('debrief', ['prompts']);
+    debrief = isObject(input.debrief) ? checkPrompts(given.prompts, kinds, need, known) : null;
+    if (debrief) {
+      const chances = chancesOf(debrief.prompts);
+      for (const code of kinds.keys()) {
+        const count = chances[code] ?? 0;
+        if (primary.includes(code)) {
+          need(count >= 2, `For "${code}", ${count} ${count === 1 ? 'prompt gives' : 'prompts give'} a chance to show it. A code you make a claim about needs at least 2.`);
+        } else if (count === 0) {
+          warnings.push(`No prompt gives a chance to show "${code}", so the result will have nothing to say about it.`);
+        }
+      }
+    }
+  } else {
+    need(input.debrief === undefined, '"debrief" belongs only in a plan whose "marking.method" is "debrief".');
+  }
+
   if (errors.length > 0) return { errors, warnings, plan: null, tests: null };
 
   const plan = {
@@ -201,8 +234,55 @@ export function checkPlan(input) {
     marking: { method: marking.method, ...(marking.second_marker_share !== undefined ? { second_marker_share: marking.second_marker_share } : {}) },
     ...(dose ? { dose } : {}),
     ...(teaching ? { teaching } : {}),
+    ...(debrief ? { debrief } : {}),
   };
   return { errors, warnings, plan, tests };
+}
+
+function checkPrompts(input, kinds, need, known) {
+  if (!need(Array.isArray(input) && input.length >= 1 && input.length <= MAX_PROMPTS, `"debrief.prompts" must list 1 to ${MAX_PROMPTS} prompts.`)) return null;
+  const seen = new Set();
+  const prompts = [];
+  input.forEach((prompt, index) => {
+    const at = `Prompt ${index + 1}`;
+    if (!need(isObject(prompt), `${at} must be an object.`)) return;
+    known(at, prompt, ['id', 'prompt', 'codes']);
+    const codesFine =
+      Array.isArray(prompt.codes) && prompt.codes.length >= 1 && prompt.codes.length <= MAX_CODES_PER_PROMPT && new Set(prompt.codes).size === prompt.codes.length && prompt.codes.every((id) => kinds.has(id));
+    const fine = [
+      need(slug(prompt.id) && !seen.has(prompt.id), `${at}: "id" must be lower-case words joined by dashes, and different from the other prompts.`),
+      need(isText(prompt.prompt, 3, 300), `${at}: "prompt" must be 3 to 300 characters.`),
+      need(codesFine, `${at}: "codes" must name 1 to ${MAX_CODES_PER_PROMPT} codes from the taxonomy: the things an answer to this prompt could show.`),
+    ].every(Boolean);
+    if (!fine) return;
+    seen.add(prompt.id);
+    prompts.push({ id: prompt.id, prompt: tidy(prompt.prompt), codes: prompt.codes });
+  });
+  return prompts.length === input.length ? { prompts } : null;
+}
+
+// How many prompts give a chance to show each code.
+export function chancesOf(prompts) {
+  const chances = {};
+  for (const prompt of prompts) for (const code of prompt.codes) chances[code] = (chances[code] ?? 0) + 1;
+  return chances;
+}
+
+// Turn one coded debrief into counts. `shown` holds, for each prompt, the codes the coder
+// ticked. Each prompt gives one chance for each code it names, and a tick is one showing.
+// Nothing the learner said comes near this function: it is given ticks and returns counts.
+export function codeDebrief(prompts, shown) {
+  const tally = new Map();
+  for (const prompt of prompts) {
+    const ticked = new Set(shown[prompt.id] ?? []);
+    for (const code of prompt.codes) {
+      const entry = tally.get(code) ?? { code, opportunities: 0, count: 0 };
+      entry.opportunities += 1;
+      if (ticked.has(code)) entry.count += 1;
+      tally.set(code, entry);
+    }
+  }
+  return [...tally.values()];
 }
 
 function checkForm(input, where, kinds, need, known) {

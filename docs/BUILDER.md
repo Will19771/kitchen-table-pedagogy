@@ -132,8 +132,9 @@ use it too: `POST /v1/plans/check` checks a plan and registers nothing. It is de
   meant to be paid for.
 - **Reading a worksheet from a photo or a file.**
 - **Registering from the builder.** That waits for accounts.
-- **Plans marked from outside**, with three forms, or with a comparison between two
-  versions. The builder makes the common shape: two forms, crossed, marked here.
+- **Plans marked from outside**, plans that use a debrief in place of a test, plans with
+  three forms, or with a comparison between two versions. The builder makes the common
+  shape: two forms, crossed, marked here.
 
 ## Checks
 

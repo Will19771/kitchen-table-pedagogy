@@ -20,6 +20,10 @@ What is here:
   [docs/PROTOCOL.md](docs/PROTOCOL.md)
 - **The plug:** how any app, on a phone or on the web, runs a trial, with the test shown
   inside the app on a page served here. [docs/PLUG.md](docs/PLUG.md)
+- **A debrief in place of a test,** for a skill that cannot be tested on a screen, such as
+  knitting. Fixed prompts are answered aloud or in writing, a person other than the learner
+  ticks the codes, and the result is labelled "told, not tested".
+  [docs/PROTOCOL.md](docs/PROTOCOL.md)
 - **The first pages:** a registry of trials, a page for each result, the test page, a
   private report for the educator with up to three suggestions for what to try next, and
   the evidence cards.
@@ -71,7 +75,7 @@ To open the pages in a browser, run the service on your own computer. The last s
 | [`src/worker`](src/worker) | The service: the pages, the plug and the database. Written for Cloudflare Workers with a D1 database. |
 | [`migrations`](migrations) | The database tables. |
 | [`knowledge`](knowledge) | What the project knows about teaching and learning. For now, the evidence cards. |
-| [`examples`](examples) | A made-up plan and the demonstration. |
+| [`examples`](examples) | Two made-up plans and the demonstration. |
 | [`docs`](docs) | The protocol, the plug, approval, what is kept, and prices. |
 | [`test`](test), [`tools`](tools) | The tests, and the small tools they and the demonstration use. |
 

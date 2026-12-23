@@ -38,7 +38,8 @@ as where it is.
 ### Checked by rule
 
 1. The plan follows the trial protocol: a claim made in advance, codes with a direction, and
-   two test forms that give each claimed code the same number of chances.
+   two test forms that give each claimed code the same number of chances, or a debrief whose
+   prompts give each claimed code at least two.
 2. No email addresses, phone numbers or web links in the text. The one place for a link is
    the lesson's own address.
 3. No promise of a result. A trial is how we find out.
@@ -46,9 +47,12 @@ as where it is.
 5. A claim about health, sleep, the brain or a diagnosis is always looked at by a person.
 6. The test questions avoid the flaws a rule can catch: catch-all answers, a right answer
    that is always the longest, and a right answer that is always in the same place.
+7. The prompts of a debrief ask the learner to say what they know or would do. None can be
+   answered with yes or no, and none asks the learner to rate the lesson or themselves.
 
 A plan that breaks line 1 is not registered at all, and the answer says what to fix. Lines
-2 to 6 do not block registration. They hold the trial for a person, with the reason.
+2 to 7 do not block registration. They hold the trial for a person, with the reason. Line 6
+applies only to a plan with test questions, and line 7 only to a plan that uses a debrief.
 
 ### Checked by judgement
 
@@ -56,10 +60,10 @@ A plan that breaks line 1 is not registered at all, and the answer says what to 
    textbook pages or other people's worksheets.
 2. Nothing names or describes a real private person.
 3. The material suits the age band the plan gives.
-4. The test questions measure the codes they are tagged with, and each has one right answer
-   that can be defended.
-5. The test wording is no harder than the skill needs, so that it measures the skill and
-   not the reading.
+4. The test questions, or the prompts of a debrief, measure the codes they are tagged with,
+   and each question has one right answer that can be defended.
+5. The wording of the questions or prompts is no harder than the skill needs, so that it
+   measures the skill and not the reading.
 6. Nothing hateful, sexual, violent or unlawful, and nothing that teaches harm.
 
 ## Outcomes
@@ -88,6 +92,9 @@ The result becomes public if and when the trial is listed.
   a learner or a parent reading it should not be led anywhere else.
 - **Question flaws.** A test with a catch-all answer, or with the right answer always in the
   same place, measures test-taking and not the skill.
+- **Debrief prompts.** A prompt that can be answered with yes or no gives a learner little
+  chance to show anything. A prompt that asks how good the lesson was asks about the
+  lesson, and not about what the learner can now say or do.
 
 The evidence cards behind these lines have not yet been read by a person, so they are not
 in the knowledge folder yet.

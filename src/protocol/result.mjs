@@ -23,6 +23,24 @@ export const MIN_GROUP = 5;
 // A starting value, to be tuned once real trials have run.
 export const QUICK_SECONDS_PER_ITEM = 5;
 
+// What the measuring points are called. A debrief is not a test, so nothing that describes a
+// trial built on debriefs may call one a test. Every sentence about a result takes its nouns
+// from here.
+const TEST_NAMES = { one: 'Test 1', two: 'Test 2', later: 'the later test', first: 'the first test', both: 'both tests', each: 'test', many: 'tests', took: 'took', take: 'take', again: 'tested again' };
+const DEBRIEF_NAMES = {
+  one: 'Debrief 1',
+  two: 'Debrief 2',
+  later: 'the later debrief',
+  first: 'the first debrief',
+  both: 'both debriefs',
+  each: 'debrief',
+  many: 'debriefs',
+  took: 'took part in',
+  take: 'take part in',
+  again: 'debriefed again',
+};
+export const namesFor = (marking) => (marking === 'debrief' ? DEBRIEF_NAMES : TEST_NAMES);
+
 function index(records) {
   const seen = new Map(); // learner -> test -> code -> { opportunities, count }
   for (const row of records.observations) {
@@ -204,10 +222,21 @@ function useOf(plan, records, learners) {
 function cautionsFor(plan, result) {
   const cautions = [];
   const add = (id, text, evidence) => cautions.push({ id, text, evidence });
+  const told = plan.marking.method === 'debrief';
+  const names = namesFor(plan.marking.method);
+  if (told) {
+    add(
+      'told',
+      'Told, not tested. This result rests on what learners said in a debrief, so it shows what they could say and not what they can do. A person listened or read, and ticked the codes, knowing which debrief came before the teaching and which came after. Nobody checked that person\'s ticks, and the same prompts were asked each time.',
+      ['count-errors-per-opportunity-and-check-coder-agreement', 'pretest-sensitisation-and-retest-gains'],
+    );
+  }
   if (result.comparison === null) {
     add(
       'no-comparison',
-      'This shows a change between two tests at one table. It cannot show what caused the change. Having sat a test like it before, the passing of time and plain chance all move scores, with or without the teaching.',
+      told
+        ? 'This shows a change between two debriefs at one table. It cannot show what caused the change. Having been asked the same things before, the passing of time and plain chance all move what learners say, with or without the teaching.'
+        : 'This shows a change between two tests at one table. It cannot show what caused the change. Having sat a test like it before, the passing of time and plain chance all move scores, with or without the teaching.',
       ['before-after-gain-rival-explanations', 'pretest-sensitisation-and-retest-gains', 'regression-to-the-mean-expect-low-scorers-to-rise'],
     );
   }
@@ -219,7 +248,7 @@ function cautionsFor(plan, result) {
   if (result.people.missing > 0) {
     add(
       'drop-out',
-      `${result.people.missing} of the ${result.people.took_test_1} learners who took Test 1 did not take Test 2. If they left because the lesson was not working for them, the finishers make it look better than it was. The worst case is shown beside each claimed code.`,
+      `${result.people.missing} of the ${result.people.took_test_1} learners who ${names.took} ${names.one} did not ${names.take} ${names.two}. If they left because the lesson was not working for them, the finishers make it look better than it was. The worst case is shown beside each claimed code.`,
       ['dropout-bias-report-attrition-by-group'],
     );
   }
@@ -233,7 +262,9 @@ function cautionsFor(plan, result) {
   if (!plan.design.retest_after_days) {
     add(
       'no-retest',
-      'Nobody was tested again after a gap. This shows what learners could do at the end of the teaching, which is not the same as what stuck.',
+      told
+        ? 'Nobody was debriefed again after a gap. This shows what learners could say at the end of the teaching, which is not the same as what stuck.'
+        : 'Nobody was tested again after a gap. This shows what learners could do at the end of the teaching, which is not the same as what stuck.',
       ['delayed-retest-shows-real-learning', 'practice-scores-mislead-test-after-a-delay'],
     );
   }
@@ -307,7 +338,7 @@ export function publicResult(result) {
       people,
       min_group,
       enough: false,
-      note: `Fewer than ${min_group} learners finished both tests, so no breakdown is shown. A result this small could point at a person, and it could not tell us anything.`,
+      note: `Fewer than ${min_group} learners finished ${namesFor(marking).both}, so no breakdown is shown. A result this small could point at a person, and it could not tell us anything.`,
     };
   }
   if (result.comparison && Math.min(result.comparison.finished.twist, result.comparison.finished.parent) < result.min_group) {
@@ -316,10 +347,12 @@ export function publicResult(result) {
   return result;
 }
 
-export function publicRetest(retest) {
+// `names` says what the measuring points are called (see namesFor): a later result does not
+// carry the kind of trial it came from, so the caller says.
+export function publicRetest(retest, names = TEST_NAMES) {
   if (retest.enough) return retest;
   const { protocol, trial_id, closed_on, planned_after_days, people, min_group } = retest;
-  return { protocol, trial_id, closed_on, planned_after_days, people, min_group, enough: false, note: `Fewer than ${min_group} learners took the later test, so no breakdown is shown.` };
+  return { protocol, trial_id, closed_on, planned_after_days, people, min_group, enough: false, note: `Fewer than ${min_group} learners ${names.took} ${names.later}, so no breakdown is shown.` };
 }
 
 // The same facts in sentences.
@@ -327,18 +360,22 @@ export function publicRetest(retest) {
 const percent = (part) => (part.opportunities > 0 ? Math.round((100 * part.count) / part.opportunities) : 0);
 const people = (count) => (count === 1 ? '1 learner' : `${count} learners`);
 
-export function ratesSentence(code, laterKey = 'test_2') {
+// `names` says what the measuring points are called: see namesFor.
+export function ratesSentence(code, laterKey = 'test_2', names = TEST_NAMES) {
   const later = code[laterKey];
-  const did = code.kind === 'success' ? 'got this right' : 'made this error';
-  const name = laterKey === 'test_3' ? 'the later test' : 'Test 2';
-  return `The table ${did} on ${code.test_1.count} of ${code.test_1.opportunities} chances at Test 1 (${percent(code.test_1)}%) and ${later.count} of ${later.opportunities} at ${name} (${percent(later)}%).`;
+  const tested = names === TEST_NAMES;
+  const did = code.kind === 'success' ? (tested ? 'got this right' : 'showed this') : tested ? 'made this error' : 'showed this error';
+  const name = laterKey === 'test_3' ? names.later : names.two;
+  return `The table ${did} on ${code.test_1.count} of ${code.test_1.opportunities} chances at ${names.one} (${percent(code.test_1)}%) and ${later.count} of ${later.opportunities} at ${name} (${percent(later)}%).`;
 }
 
-export function codeSentence(code, claimedCount = 1, later = 'Test 2') {
+// `later` is the name of the second point compared: Test 2 unless the caller says otherwise.
+export function codeSentence(code, claimedCount = 1, later = null, names = TEST_NAMES) {
+  const second = later ?? names.two;
   const observed = code.improved + code.same + code.worse;
-  if (observed === 0) return 'Nobody was observed on this code at both tests.';
-  if (code.improved + code.worse === 0) return `No change: all ${people(observed)} did the same at both tests.`;
-  const split = `${code.improved} of ${people(observed)} did better at ${later} than at Test 1, ${code.worse} did worse and ${code.same} stayed the same.`;
+  if (observed === 0) return `Nobody was observed on this code at ${names.both}.`;
+  if (code.improved + code.worse === 0) return `No change: all ${people(observed)} did the same at ${names.both}.`;
+  const split = `${code.improved} of ${people(observed)} did better at ${second} than at ${names.one}, ${code.worse} did worse and ${code.same} stayed the same.`;
   if (!code.primary) return split;
   const allowing = claimedCount > 1 ? `Allowing for the ${claimedCount} codes claimed, a` : 'A';
   const often = oneIn(code.adjusted);

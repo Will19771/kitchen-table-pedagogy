@@ -6,7 +6,7 @@ import { test } from 'node:test';
 import { MARKUP_PERCENT } from '../src/protocol/price.mjs';
 import { ROUTE_PATTERNS } from '../src/worker/index.mjs';
 import { CARD_COUNT, CARDS } from '../src/worker/knowledge.mjs';
-import { examplePlan, makeWorld } from '../tools/world.mjs';
+import { debriefPlan, examplePlan, makeWorld } from '../tools/world.mjs';
 
 const PAGES = ['/', '/trials', '/evidence', '/protocol', '/plug', '/prices', '/privacy', '/approval'];
 const passAll = async ({ lines }) => Object.fromEntries(lines.map((line) => [line.id, { outcome: 'pass' }]));
@@ -42,13 +42,18 @@ test('pages load nothing from anywhere else and run no script of their own', asy
   const trial = await world.register(plan);
   const [learner] = await world.enrol(trial, 1);
   const testPage = `/t/${trial.trial_id}/${learner.code}/1`;
-  const pages = [...PAGES, `/trials/${trial.trial_id}`, `/trials/${trial.trial_id}/report`, '/evidence/retrieval-practice-beats-restudy', testPage, '/no-such-page'];
-  for (const path of pages) {
-    const { text } = await world.call(path);
+  // A second trial, which uses a debrief in place of a test, and its coding sheet.
+  const told = await world.register(debriefPlan());
+  await world.enrol(told, 2);
+  const sheet = await world.call(`/trials/${told.trial_id}/debrief`, { method: 'POST', form: { key: told.trial_key } });
+  assert.equal(sheet.status, 200);
+  const pages = [...PAGES, `/trials/${trial.trial_id}`, `/trials/${trial.trial_id}/report`, '/evidence/retrieval-practice-beats-restudy', testPage, `/trials/${told.trial_id}`, `/trials/${told.trial_id}/debrief`, `/d/${told.trial_id}`, '/no-such-page'];
+  for (const path of [...pages, 'the coding sheet']) {
+    const { text } = path === 'the coding sheet' ? sheet : await world.call(path);
     assert.doesNotMatch(text, /<style|\sstyle="|\son[a-z]+="|javascript:/i, `${path} has inline style or script`);
     assert.doesNotMatch(text, /<(img|iframe|object|embed|video|audio|font)\b/i, path);
     for (const [, tag, address] of text.matchAll(/<(link|script)\b[^>]*?(?:href|src)="([^"]*)"/g)) {
-      assert.match(address, /^\/assets\/(site\.css|test\.js)$/, `${path} loads ${address} with <${tag}>`);
+      assert.match(address, /^\/assets\/(site\.css|test\.js|debrief\.js)$/, `${path} loads ${address} with <${tag}>`);
     }
     assert.doesNotMatch(text, /<script(?![^>]*\ssrc=)/, `${path} has a script written into the page`);
   }
@@ -64,8 +69,9 @@ test('pages load nothing from anywhere else and run no script of their own', asy
 test('every link inside the site leads somewhere', async () => {
   const world = makeWorld({ judge: passAll });
   const trial = await world.register(adultPlan());
+  const told = await world.register(debriefPlan());
   const seen = new Set();
-  const queue = [...PAGES, `/trials/${trial.trial_id}`, '/llms.txt'];
+  const queue = [...PAGES, `/trials/${trial.trial_id}`, `/trials/${told.trial_id}`, `/trials/${told.trial_id}/debrief`, `/d/${told.trial_id}`, '/llms.txt'];
   let checked = 0;
   while (queue.length > 0) {
     const path = queue.shift();
@@ -107,6 +113,21 @@ test('text from a plan is shown as text, never as markup', async () => {
     assert.doesNotMatch(text, /onerror=alert\(1\)>"/);
   }
   assert.match((await world.call(`/trials/${trial.trial_id}`)).text, /Fractions &lt;img src=x onerror=alert\(1\)&gt;&quot;&#39;&amp;/);
+  // The same for a trial that uses a debrief: its prompts are shown to learners and to the coder.
+  const told = debriefPlan();
+  told.title = `Knitting ${attack}`;
+  told.taxonomy.codes[1].label = `Loose ${attack}`;
+  told.debrief.prompts[0].prompt = `Tell me ${attack}`;
+  const second = await world.register(told);
+  await world.enrol(second, 1);
+  const sheet = await world.call(`/trials/${second.trial_id}/debrief`, { method: 'POST', form: { key: second.trial_key } });
+  const prompts = await world.call(`/d/${second.trial_id}`);
+  for (const text of [sheet.text, prompts.text, (await world.call(`/trials/${second.trial_id}`)).text, (await world.call(`/trials/${second.trial_id}/debrief`)).text]) {
+    assert.doesNotMatch(text, /<img/);
+    assert.doesNotMatch(text, /onerror=alert\(1\)>"/);
+  }
+  assert.match(prompts.text, /Tell me &lt;img src=x onerror=alert\(1\)&gt;&quot;&#39;&amp;/);
+  assert.match(sheet.text, /Loose &lt;img src=x onerror=alert\(1\)&gt;&quot;&#39;&amp;/);
   const search = await world.call(`/evidence?q=${encodeURIComponent('"><script>alert(1)</script>')}`);
   assert.doesNotMatch(search.text, /<script>alert/);
   assert.match(search.text, /0 cards mention/);
@@ -158,6 +179,8 @@ test('the example plan fits the published schema for a plan', async () => {
     else if (schema.type === 'integer') assert.ok(Number.isInteger(value), at);
   };
   check(examplePlan(), schemas.Plan, 'plan');
+  check(debriefPlan(), schemas.Plan, 'debrief plan');
+  assert.deepEqual(schemas.Plan.properties.marking.properties.method.enum, ['self', 'external', 'debrief']);
 });
 
 test('the guide for AI assistants names every address it can use, and the rule about learner work', async () => {
@@ -170,6 +193,9 @@ test('the guide for AI assistants names every address it can use, and the rule a
     assert.ok(guide.text.includes(`https://ktp.example${path}`), `the guide does not mention ${path}`);
   }
   assert.match(guide.text, /Never send learner work here\. Turn it into codes first\./);
+  assert.match(guide.text, /- marking: \{ method: "self" \| "external" \| "debrief", second_marker_share\? \}/);
+  assert.match(guide.text, /- debrief: \{ prompts: \[\{ id, prompt, codes: \[code ids\] \}\] \}, only when marking is "debrief"/);
+  assert.match(guide.text, /Call them debriefs when you report them, never tests/);
   assert.match(guide.text, /\{ "part": "later-test" \}/, 'the guide says how to close the later test');
   const plug = await world.call('/plug');
   assert.match(plug.text, /later-test/);
@@ -178,6 +204,7 @@ test('the guide for AI assistants names every address it can use, and the rule a
   assert.doesNotMatch(guide.text, /\u2014|\u2013/);
   const robots = await world.call('/robots.txt');
   assert.match(robots.text, /Disallow: \/t\//);
+  assert.match(robots.text, /Disallow: \/d\//);
 });
 
 test('the evidence cards can be read as pages and as data, and searched', async () => {

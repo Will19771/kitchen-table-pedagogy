@@ -109,6 +109,35 @@ message. The script sends it in each of these ways that the app offers:
 Each route is covered by a test that uses a stand-in for the app. None has been tried on a
 real phone yet.
 
+## A debrief in place of a test
+
+For a skill that cannot be tested on a screen, register the plan with
+`"marking": { "method": "debrief" }`, a `debrief` part that lists the prompts, and no
+`tests`. [PROTOCOL.md](PROTOCOL.md) gives the rules, and a whole made-up example is in
+[`examples/knitting-cast-on/plan.json`](../examples/knitting-cast-on/plan.json).
+
+The answer to registration then carries two more addresses in `links`:
+
+| Name and address | Key | What it is |
+|---|---|---|
+| `debrief_prompts`: `/d/{id}` | None | The prompts, for a learner to read and answer. It is the same page for every learner and carries no code number. It sends nothing and saves nothing: the learner copies their answers and passes them on. |
+| `debrief_coding`: `/trials/{id}/debrief` | Trial key, typed into the page | The coding sheet. Choose the learner's code number and which debrief it was, tick the codes each answer showed, and confirm that you are not the learner. |
+
+The steps change in three places.
+
+- **In place of Test 1 and Test 2,** each learner answers the prompts, aloud or by typing,
+  and a person other than the learner codes the answers on the coding sheet. Each code
+  number comes back with a `debrief` address in place of its test addresses. There is no
+  message to listen for, because nothing is handed in.
+- **Nothing is sent as a statement.** A test record for a debrief trial is refused. Time
+  spent can still be sent.
+- **A later debrief** is recorded on the same coding sheet once the gap has passed, and that
+  part is closed with `{ "part": "later-test" }`, as a later test is.
+
+Whoever codes needs the trial key, so for now that is you or someone you trust with it. A
+separate key for a coder is planned and not built. The key is sent in the body of the
+form and is never part of an address.
+
 ## Statements
 
 Records follow the shape of [xAPI](https://github.com/adlnet/xAPI-Spec) statements, so that
@@ -186,6 +215,9 @@ Never send learner work here. Turn it into codes first.
 - `worst_case` is the verdict if every learner who left had got worse.
 - With fewer than 5 finishers there is no breakdown.
 - `cautions` says what this result cannot show. Pass them on with the result.
+- `marking` says how the codes were arrived at: `self`, `external` or `debrief`. A result
+  from debriefs keeps the field names `test_1`, `test_2` and `test_3`. Call them debriefs
+  when you show them, never tests, and pass on its first caution: told, not tested.
 
 ## Running it yourself
 

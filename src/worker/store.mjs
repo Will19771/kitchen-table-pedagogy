@@ -77,6 +77,12 @@ export async function sittingsOf(db, trialId, learner) {
   return new Map(results.map((row) => [row.test, row]));
 }
 
+// Every learner code of a trial, in the order of joining. For the page where debriefs are coded.
+export async function learnersOf(db, trialId) {
+  const { results } = await db.prepare('SELECT code FROM learners WHERE trial_id = ? ORDER BY position').bind(trialId).all();
+  return results.map((row) => row.code);
+}
+
 export async function learnerCodes(db, trialId) {
   const { results } = await db.prepare('SELECT code FROM learners WHERE trial_id = ?').bind(trialId).all();
   return new Set(results.map((row) => row.code));
@@ -112,6 +118,33 @@ export async function finishSitting(db, trialId, learner, test, observations, da
     return answers.at(-1).meta.changes === 1;
   } catch (error) {
     if (/UNIQUE|constraint/i.test(String(error?.message))) return false;
+    throw error;
+  }
+}
+
+// Store one coded debrief: the fact that it took place, and the counts, together or not at
+// all. It is kept as a finished sitting with no form and no time taken. Its source is 'page'
+// because the ticks were made on a page served here: the table allows 'page' and 'statement',
+// and a debrief did not arrive as a statement. Every row is written only while the trial
+// still takes that debrief, so one that arrives as the trial closes is not slipped in
+// behind a result that is already fixed. Returns 'stored', 'closed', or 'already' when that
+// debrief was coded before: a record is never replaced.
+export async function insertDebrief(db, trialId, learner, test, observations, day) {
+  const open = `SELECT 1 FROM trials WHERE id = ? AND status IN (${test === 3 ? "'open', 'main-closed'" : "'open'"})`;
+  try {
+    const answers = await db.batch([
+      db
+        .prepare(`INSERT INTO sittings (trial_id, learner, test, form, source, done, day, seconds) SELECT ?, ?, ?, NULL, 'page', 1, ?, NULL WHERE EXISTS (${open})`)
+        .bind(trialId, learner, test, day, trialId),
+      ...observations.map((row) =>
+        db
+          .prepare(`INSERT INTO observations (trial_id, learner, test, code, opportunities, count) SELECT ?, ?, ?, ?, ?, ? WHERE EXISTS (${open})`)
+          .bind(trialId, learner, test, row.code, row.opportunities, row.count, trialId),
+      ),
+    ]);
+    return answers[0].meta.changes === 1 ? 'stored' : 'closed';
+  } catch (error) {
+    if (/UNIQUE|constraint/i.test(String(error?.message))) return 'already';
     throw error;
   }
 }

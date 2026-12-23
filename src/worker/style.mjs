@@ -47,7 +47,7 @@ p, ul, ol, dl, table, blockquote { margin: 0 0 1rem; }
 .verdict.improved, .verdict.held, .verdict.twist-better { color: var(--good); }
 .verdict.worse, .verdict.went-the-wrong-way { color: var(--bad); }
 .verdict.cannot-tell, .verdict.not-shown, .verdict.partly-held, .verdict.parent-better { color: var(--unsure); }
-.tag { display: inline-block; border: 1px solid var(--line); border-radius: 999px; padding: 0.05rem 0.6rem; font-size: 0.82rem; color: var(--soft); margin: 0 0.25rem 0.25rem 0; }
+.tag { display: inline-block; border: 1px solid var(--line); border-radius: 0.9rem; padding: 0.05rem 0.6rem; font-size: 0.82rem; color: var(--soft); margin: 0 0.25rem 0.25rem 0; }
 table { border-collapse: collapse; width: 100%; font-size: 0.95rem; }
 th, td { text-align: left; padding: 0.45rem 0.6rem 0.45rem 0; border-bottom: 1px solid var(--line); vertical-align: top; }
 th { font-weight: 600; }
@@ -65,7 +65,9 @@ form.test legend { float: left; width: 100%; font-weight: 600; padding: 0; margi
 form.test legend + label { clear: both; }
 form.test label { display: flex; gap: 0.7rem; align-items: center; padding: 0.65rem 0.5rem; border-radius: 8px; cursor: pointer; min-height: 2.75rem; }
 form.test label:hover { background: var(--paper); }
-form.test input[type="radio"] { width: 1.25rem; height: 1.25rem; flex: none; accent-color: var(--accent); }
+form.test input[type="radio"], form.test input[type="checkbox"] { width: 1.25rem; height: 1.25rem; flex: none; accent-color: var(--accent); }
+.debrief label { font-weight: 600; }
+.debrief textarea { display: block; resize: vertical; margin-top: 0.3rem; }
 button, .button { font: inherit; font-weight: 600; background: var(--button); color: var(--button-ink); border: 0; border-radius: 8px; padding: 0.75rem 1.4rem; cursor: pointer; text-decoration: none; display: inline-block; }
 button:hover, .button:hover { filter: brightness(0.93); }
 a.button:hover { color: var(--button-ink); }
@@ -153,5 +155,50 @@ export const TEST_SCRIPT = `
   if (ios && ios.postMessage) ios.postMessage(message);
   // An Android web view whose app added a JavaScript interface called "ktp".
   if (window.ktp && window.ktp.postMessage) window.ktp.postMessage(text);
+})();
+`;
+
+// The page of prompts in a debrief. This copies what the learner typed to their own clipboard,
+// so that they can paste it into a message to the person running the trial. It sends nothing
+// and stores nothing, and a test reads it to hold it to that (test/debrief.test.mjs). The
+// rules sent with the page are a second line of defence: see `secure` in index.mjs.
+export const DEBRIEF_SCRIPT = `
+(function () {
+  var button = document.getElementById('copy');
+  var said = document.getElementById('copied');
+  var byHand = document.getElementById('by-hand');
+  var all = document.getElementById('all');
+  if (!button || !said || !byHand || !all) return;
+  function gather() {
+    var boxes = document.querySelectorAll('.debrief textarea[id^="p"]');
+    var parts = [];
+    for (var at = 0; at < boxes.length; at += 1) {
+      var label = document.querySelector('label[for="' + boxes[at].id + '"]');
+      parts.push((label ? label.textContent : String(at + 1) + '.') + '\\n' + (boxes[at].value.trim() || '(no answer)'));
+    }
+    return parts.join('\\n\\n');
+  }
+  // If the device will not let a page copy, show everything in one box to copy by hand.
+  function showByHand(text) {
+    said.textContent = '';
+    all.value = text;
+    byHand.hidden = false;
+    all.focus();
+    all.select();
+  }
+  button.hidden = false;
+  button.addEventListener('click', function () {
+    var text = gather();
+    if (!navigator.clipboard || !navigator.clipboard.writeText) return showByHand(text);
+    navigator.clipboard.writeText(text).then(
+      function () {
+        byHand.hidden = true;
+        said.textContent = 'Copied. Now paste it into a message to the person running this.';
+      },
+      function () {
+        showByHand(text);
+      }
+    );
+  });
 })();
 `;
