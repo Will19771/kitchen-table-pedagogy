@@ -7,12 +7,13 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { DEBRIEF_EXAMPLE, EXAMPLE } from '../src/builder/example.mjs';
-import { CITED, FEWEST_PROMPTS, FEWEST_QUESTIONS, MAX_SKILLS, PARTS, WAY_WORDS, askFor, canReopen, claimChances, emptyDraft, planOf, stepOf, tidyDraft, tooFew, turn, uneven } from '../src/builder/script.mjs';
+import { CITED, FEWEST_PROMPTS, FEWEST_QUESTIONS, MAX_SKILLS, PARTS, WAY_WORDS, askFor, canReopen, claimChances, emptyDraft, isCarried, planOf, seedFrom, seedProblem, stepOf, tidyDraft, tooFew, turn, uneven } from '../src/builder/script.mjs';
 import { promptFlaw } from '../src/protocol/approval.mjs';
-import { MAX_CODES_PER_PROMPT, MAX_PRIMARY, MAX_PROMPTS, checkPlan } from '../src/protocol/plan.mjs';
+import { MAX_CODES_PER_PROMPT, MAX_PRIMARY, MAX_PROMPTS, checkPlan, madeFromProblems } from '../src/protocol/plan.mjs';
 import { FEWEST_WHO_CAN_TELL } from '../src/protocol/report.mjs';
 import { MIN_GROUP } from '../src/protocol/result.mjs';
 import { CARDS } from '../src/worker/knowledge.mjs';
+import { debriefPlan, examplePlan } from '../tools/world.mjs';
 
 const DOUBLES = 'doubles-a-fraction-correctly';
 const HALVES = 'halves-a-fraction-correctly';
@@ -818,4 +819,362 @@ test('a prompt can be removed or added from the page, and the way can be changed
   assert.deepEqual([told.step, told.draft.forms.A.length, told.draft.forms.B.length], ['prompts', 4, 4]);
   assert.match(told.draft.statement, /^After the lesson, more learners' answers show these: /);
   assert.deepEqual(turn({ draft: told.draft, step: 'way', say: 'yes' }).plan, recipe.plan);
+});
+
+// --- Starting from a lesson that has been tried ---------------------------------------------
+
+// What the service hands to the script: the id of a listed trial and its frozen plan. The
+// questions of a tested lesson are sealed apart from its plan, so the script never sees them.
+const listed = (plan, trial) => {
+  const checked = checkPlan(plan);
+  assert.deepEqual(checked.errors, []);
+  return { trial, plan: checked.plan };
+};
+const KNITTING = listed(debriefPlan(), 'KN1TT1NG01');
+const RECIPE = listed(examplePlan(), 'REC1PE0001');
+const OWN_TABLE = ['Adults', 'At home', '6', 'A phone', 'English'];
+const THE_REST = ['After 7 days', 'Yes, with credit to me (CC BY 4.0)', 'A made-up second teacher'];
+const ONE_CHANGE = 'I changed the order of the two steps because I expect the explanation to land better after the cups.';
+const say = (source, state, words) => turn({ draft: state.draft, step: state.step, say: words, source });
+
+// Start from a listed lesson, then give a list of answers, each to the step the script is on.
+function playFrom(source, answers) {
+  let out = turn({ start: true, source });
+  const turns = [out];
+  for (const words of answers) {
+    out = say(source, out, words);
+    turns.push(out);
+  }
+  return { out, turns };
+}
+
+test('a listed lesson can be started from only if its author allows copying and it fits in the builder', () => {
+  const knitting = seedFrom(KNITTING);
+  assert.equal(seedProblem(KNITTING), null);
+  assert.deepEqual([knitting.trial, knitting.way, knitting.title, knitting.author], ['KN1TT1NG01', 'debrief', 'Casting on: a first twenty minutes with the needles', 'A made-up example']);
+  assert.deepEqual(knitting.lesson, { id: 'casting-on-in-twenty-minutes', version: '1' });
+  assert.deepEqual(knitting.taxonomy, { id: 'first-knitting', version: '1' });
+  assert.deepEqual(knitting.prompts, KNITTING.plan.debrief.prompts, 'the prompts of a debrief are carried over word for word, with their ids');
+  assert.deepEqual(knitting.claimed, ['keeps-stitches-loose', 'pulls-every-stitch-tight']);
+  assert.equal(knitting.statement, KNITTING.plan.claim.statement);
+  assert.deepEqual(knitting.teaching, [{ text: 'worked example', move: 'worked-example', minutes: 10, codes: ['keeps-stitches-loose', 'pulls-every-stitch-tight'] }]);
+  assert.equal(knitting.retest, 7);
+
+  const recipe = seedFrom(RECIPE);
+  assert.deepEqual([recipe.way, recipe.prompts, recipe.lesson.version], ['tests', [], '2']);
+  assert.ok(!('tests' in RECIPE.plan), 'the plan of a listed trial carries no test questions, so none can be carried over');
+  assert.equal(recipe.mistakes[0].description, 'Doubles the bottom number when doubling, or halves it when halving, so the amount goes the wrong way.');
+
+  const cannot = (change, base = examplePlan) => {
+    const plan = base();
+    change(plan);
+    const source = listed(plan, 'ABCDEFGH12');
+    assert.equal(seedFrom(source), null);
+    return seedProblem(source);
+  };
+  assert.equal(cannot((plan) => delete plan.lesson.licence), 'licence');
+  assert.equal(
+    cannot((plan) => {
+      plan.marking = { method: 'external', second_marker_share: 0.2 };
+      delete plan.tests;
+    }),
+    'marking',
+  );
+  assert.equal(
+    cannot((plan) => {
+      delete plan.lesson.parent;
+      delete plan.lesson.twist;
+      plan.lesson.made_from = 'REC1PE0001';
+    }),
+    'rerun',
+  );
+  // More things to be able to do than the builder holds.
+  assert.equal(cannot((plan) => { for (let n = 0; n < MAX_SKILLS; n += 1) plan.taxonomy.codes.push({ id: `extra-skill-${n}`, label: `An extra skill, number ${n}`, kind: 'success' }); }), 'shape');
+  // A teaching step that the builder could not show as words and read back as the same step.
+  assert.equal(
+    cannot((plan) => {
+      plan.teaching[0].move = 'practice-round-2';
+      delete plan.teaching[0].minutes;
+    }),
+    'shape',
+  );
+  for (const junk of [undefined, null, 5, 'x', [], {}, { trial: 'KN1TT1NG01' }, { trial: 'short', plan: KNITTING.plan }, { trial: 'KN1TT1NG01', plan: null }, { trial: 'KN1TT1NG01', plan: {} }]) {
+    assert.equal(seedFrom(junk), null);
+    assert.equal(seedProblem(junk), 'shape');
+  }
+});
+
+test('a debrief lesson run again as it was ends in the same plan for another table', () => {
+  const { out, turns } = playFrom(KNITTING, [...OWN_TABLE, 'Run it as it was', ...THE_REST]);
+  for (const [at, each] of turns.entries()) assert.equal(each.ok, true, `answer ${at} was refused: ${each.reply.join(' ')}`);
+  assert.deepEqual(turns.map((each) => each.step), ['age', 'setting', 'size', 'device', 'language', 'version', 'retest', 'licence', 'author', 'done'], 'only the author\'s own table and choices are asked about');
+  assert.deepEqual(out.check, { ok: true, problems: [], warnings: [] });
+  assert.deepEqual(out.progress, { done: 12, of: 12 });
+
+  const first = turns[0];
+  assert.equal(first.touched, 'lesson');
+  assert.match(first.reply[0], /^You are starting from "Casting on: a first twenty minutes with the needles", by A made-up example\.$/);
+  assert.match(first.reply.join(' '), /the claim and the prompts of the debrief\. They stay the same so that your result can be set beside the earlier one\./);
+  assert.match(first.reply.join(' '), /Your plan will name the trial you started from\. That is the credit to its author\./);
+  assert.deepEqual(first.progress, { done: 5, of: 12 });
+  assert.deepEqual(first.draft.from.lesson, { id: 'casting-on-in-twenty-minutes', version: '1' });
+
+  // The question about the version offers the two ways to go on, and cites its evidence.
+  const asked = turns[5].ask;
+  assert.deepEqual(asked.chips, [{ value: 'same', label: 'Run it as it was' }, { value: 'changed', label: 'Change one thing' }]);
+  assert.deepEqual(asked.evidence, ['replication-rare-recipe-plus-one-twist']);
+  assert.match(asked.say[0], /^Will you run "Casting on: a first twenty minutes with the needles" as it was, or change one thing\?$/);
+  assert.match(turns[6].ask.say.join(' '), /The lesson you started from debriefed again after 7 days\./);
+
+  const plan = out.plan;
+  const source = KNITTING.plan;
+  assert.deepEqual(plan.lesson, { id: 'casting-on-in-twenty-minutes', version: '1', made_from: 'KN1TT1NG01', licence: 'CC-BY-4.0' });
+  assert.deepEqual(plan.taxonomy, source.taxonomy);
+  assert.deepEqual(plan.claim, source.claim);
+  assert.deepEqual(plan.debrief, source.debrief);
+  assert.deepEqual(plan.teaching, source.teaching);
+  assert.deepEqual(plan.marking, source.marking);
+  assert.deepEqual(plan.table, { age_band: 'adult', setting: 'home', language_of_teaching: 'en', planned_size: 6, device: 'phone' });
+  assert.equal(plan.author, 'A made-up second teacher');
+  assert.equal(plan.title, source.title);
+  const checked = checkPlan(plan);
+  assert.deepEqual([checked.errors, checked.warnings], [[], []]);
+  assert.deepEqual(madeFromProblems(checked.plan, source), [], 'registration would take it as the same lesson, run again');
+
+  // The draft is the whole state here too, given the lesson it was started from.
+  const seed = seedFrom(KNITTING);
+  for (const each of turns) {
+    const kept = copy(each.draft);
+    assert.equal(stepOf(tidyDraft(kept, seed)), each.step);
+    assert.deepEqual(tidyDraft(kept, seed), each.draft);
+  }
+  assert.deepEqual(turn({ draft: copy(out.draft), source: KNITTING }).plan, plan);
+});
+
+test('a tested lesson started from another gets two tests of its author\'s own, and with one change a new version', () => {
+  const answers = [...OWN_TABLE.with(0, 'Children under 13'), 'Change one thing', ONE_CHANGE, ...EXAMPLE.slice(14, 24)];
+  const { out: atTeaching, turns } = playFrom(RECIPE, answers);
+  for (const [at, each] of turns.entries()) assert.equal(each.ok, true, `answer ${at} was refused: ${each.reply.join(' ')}`);
+  assert.match(turns[0].reply.join(' '), /Its test questions are sealed and are not copied\. You will write two short tests of your own on the same things, so the two results can be compared only roughly\./);
+  assert.match(turns[6].ask.say.join(' '), /The lists and the claim stay as they were\. Your change is in how you teach it\./);
+  assert.match(turns[7].ask.say.join(' '), /The questions of the lesson you started from are sealed, so these are yours to write\./);
+
+  // The teaching is asked for with the earlier steps filled in, ready to be changed.
+  assert.equal(atTeaching.step, 'teaching');
+  assert.equal(atTeaching.ask.value, 'worked example, 15\nexplanation, 5');
+  assert.match(atTeaching.ask.say.join(' '), /Rewrite the step your change touches, and leave the others as they are\./);
+
+  const { out } = playFrom(RECIPE, [...answers, 'explanation, 5\nworked example, 15\nA game with real measuring cups, 10', ...THE_REST]);
+  assert.equal(out.step, 'done');
+  assert.deepEqual(out.check, { ok: true, problems: [], warnings: [] });
+  const plan = out.plan;
+  const source = RECIPE.plan;
+  assert.deepEqual(plan.lesson, { id: 'halving-and-doubling-a-recipe', version: '3', parent: '2', twist: ONE_CHANGE, made_from: 'REC1PE0001', licence: 'CC-BY-4.0' });
+  assert.deepEqual(plan.taxonomy, source.taxonomy, 'the same list of codes, with its descriptions');
+  assert.deepEqual(plan.claim, source.claim);
+  assert.deepEqual(plan.teaching, [
+    { codes: ['treats-bottom-like-top'], move: 'explanation', minutes: 5 },
+    { codes: ['doubles-a-fraction', 'halves-a-fraction'], move: 'worked-example', minutes: 15 },
+    { codes: ['doubles-a-fraction', 'halves-a-fraction', 'treats-bottom-like-top'], move: 'a-game-with-real-measuring-cups', minutes: 10 },
+  ]);
+  assert.deepEqual([plan.tests.A.items.length, plan.tests.B.items.length], [4, 4]);
+  assert.ok(plan.tests.A.items.every((item) => source.taxonomy.codes.some((code) => code.id === item.codes[0])), 'the new questions are marked against the codes of the first lesson');
+  const checked = checkPlan(plan);
+  assert.deepEqual(checked.errors, []);
+  assert.deepEqual(madeFromProblems(checked.plan, source), [], 'registration would take it as a new version of the same lesson');
+});
+
+test('what was carried over from a tried lesson cannot be changed', () => {
+  const { out } = playFrom(KNITTING, [...OWN_TABLE, 'Run it as it was', ...THE_REST]);
+  const draft = out.draft;
+
+  // Whatever a browser puts in its place, the next turn puts back what the listed lesson says.
+  const altered = copy(draft);
+  altered.way = 'tests';
+  altered.skills = [{ label: 'Something else altogether' }];
+  altered.mistakes = [];
+  altered.claimed = ['makes-a-slip-knot'];
+  altered.statement = 'A different claim, typed into the browser and never registered.';
+  altered.prompts = [{ prompt: 'A prompt the first lesson never asked.', codes: ['makes-a-slip-knot'] }];
+  altered.teaching = [{ text: 'Something else', minutes: 99 }];
+  altered.from = { ...altered.from, title: 'Not its title', author: 'Not its author', lesson: { id: 'another', version: '9' }, taxonomy: { id: 'another', version: '9' } };
+  const back = turn({ draft: altered, source: KNITTING });
+  assert.deepEqual(back.draft, draft);
+  assert.deepEqual(back.plan, out.plan);
+  // A browser cannot hand the script a lesson of its own making either: the service reads it
+  // from the list of trials. Here, a draft that names another trial loses what it carried.
+  const other = turn({ draft: { ...copy(draft), from: { ...draft.from, trial: 'ANOTHER123' } }, source: KNITTING });
+  assert.equal(other.draft.from, null);
+  assert.equal(other.draft.skills, null);
+
+  for (const name of ['way', 'skills', 'mistakes', 'claim', 'statement', 'prompts', 'teaching']) {
+    assert.equal(isCarried(draft, name), true, name);
+    assert.equal(canReopen(draft, name), false, name);
+    const tried = turn({ draft, step: name, say: 'Something else altogether', source: KNITTING });
+    assert.deepEqual([tried.step, tried.reopened], ['done', false], `"${name}" cannot be opened again`);
+    assert.deepEqual(tried.draft, draft);
+  }
+  for (const name of ['topic', 'age', 'setting', 'size', 'device', 'language', 'version', 'retest', 'licence', 'author']) {
+    assert.equal(isCarried(draft, name), false, name);
+    assert.equal(canReopen(draft, name), true, name);
+  }
+  const removed = turn({ draft, remove: { prompt: 0 }, source: KNITTING });
+  assert.deepEqual(removed.reply, ['The prompts were carried over from the lesson you started from, and stay as they are.']);
+  assert.deepEqual(removed.draft, draft);
+
+  // The trial can be given a title of its own. The lesson keeps its id, so the two stay linked.
+  const renamed = turn({ draft, step: 'topic', say: 'Casting on at the kitchen table', source: KNITTING });
+  assert.equal(renamed.plan.title, 'Casting on at the kitchen table');
+  assert.equal(renamed.plan.lesson.id, 'casting-on-in-twenty-minutes');
+
+  // With one thing changed, the teaching is the author's own again, and asked for afresh.
+  const changed = turn({ draft, step: 'version', say: 'Change one thing', source: KNITTING });
+  assert.equal(changed.step, 'twist');
+  assert.equal(changed.draft.teaching, null);
+  assert.equal(isCarried(changed.draft, 'teaching'), false);
+  assert.equal(changed.draft.parent, '1');
+  assert.equal(isCarried(changed.draft, 'parent'), true, 'the earlier version is the one started from, and is not asked for');
+  // Back to running it as it was: the one change is dropped and the earlier teaching returns.
+  const twisted = say(KNITTING, changed, ONE_CHANGE);
+  const again = turn({ draft: twisted.draft, step: 'version', say: 'Run it as it was', source: KNITTING });
+  assert.deepEqual([again.draft.kind, again.draft.twist, again.draft.parent], ['same', null, null]);
+  assert.deepEqual(again.draft.teaching, draft.teaching);
+
+  // An ordinary draft carries nothing over, so nothing in it is locked.
+  const ordinary = play(DEBRIEF_EXAMPLE).out.draft;
+  assert.equal(ordinary.from, null);
+  for (const name of ['way', 'skills', 'prompts', 'teaching']) assert.equal(isCarried(ordinary, name), false);
+});
+
+test('a claim that was carried over is never set aside to make two uneven tests fit', () => {
+  const upToSecondTest = [...OWN_TABLE.with(0, 'Children under 13'), 'Run it as it was', ...EXAMPLE.slice(14, 20)];
+  let { out } = playFrom(RECIPE, upToSecondTest);
+  assert.equal(out.step, 'second-test/doubles-a-fraction');
+  for (const question of UNMARKED) out = say(RECIPE, out, question);
+  assert.equal(out.step, 'balance');
+  assert.deepEqual(out.ask.chips.map((chip) => chip.value), ['second', 'both'], 'watching the mistake without a claim is not offered');
+  const refused = say(RECIPE, out, 'Watch it without a claim');
+  assert.equal(refused.ok, false);
+  assert.match(refused.reply.join(' '), /The claim was carried over from the lesson you started from, and stays as it is\./);
+  assert.deepEqual(refused.draft.claimed, ['doubles-a-fraction', 'halves-a-fraction', 'treats-bottom-like-top']);
+  assert.equal(say(RECIPE, out, 'Write the second test again').step, 'second-test/doubles-a-fraction');
+});
+
+test('a draft whose lesson can no longer be read goes on without what it carried over', () => {
+  const { out } = playFrom(RECIPE, [...OWN_TABLE, 'Change one thing', ONE_CHANGE, ...EXAMPLE.slice(14, 24)]);
+  assert.equal(out.draft.forms.A.length, 4);
+  for (const source of [undefined, null, { trial: 'REC1PE0001', plan: null }, KNITTING]) {
+    const lost = turn({ draft: copy(out.draft), source });
+    assert.equal(lost.ok, true);
+    assert.match(lost.reply.join(' '), /could not be read from the list of trials\. Its lists, its claim and its prompts have been taken out of the draft, with any test questions written for them, and the draft no longer names it\. Your answers about your own table are kept\./);
+    const draft = lost.draft;
+    assert.deepEqual([draft.from, draft.skills, draft.mistakes, draft.claimed, draft.statement, draft.kind, draft.parent, draft.twist, draft.teaching], [null, null, null, null, null, null, null, null, null]);
+    assert.deepEqual([draft.forms.A.length, draft.forms.B.length, draft.prompts.length], [0, 0, 0]);
+    assert.deepEqual([draft.title, draft.way, draft.age_band, draft.setting, draft.size, draft.device, draft.language], ['Halving and doubling a recipe', 'tests', 'adult', 'home', 6, 'phone', 'en']);
+    assert.equal(lost.step, 'skills', 'the script asks for the lists, as it would of anyone');
+    assert.ok(!('made_from' in planOf(draft).lesson));
+    // Said once: the draft that comes back is an ordinary one.
+    assert.deepEqual(turn({ draft: copy(draft), source }).reply, []);
+  }
+});
+
+test('starting needs a listed lesson the script can read, and reads nothing else in that turn', () => {
+  const ordinary = before('claim').draft;
+  for (const source of [undefined, null, {}, { trial: 'ABCDEFGH12', plan: {} }]) {
+    const out = turn({ start: true, source, draft: copy(ordinary), say: 'Adults' });
+    assert.equal(out.ok, false);
+    assert.deepEqual(out.reply, ['That lesson cannot be started from here.']);
+    assert.deepEqual(out.draft, ordinary, 'the draft in hand is left alone');
+  }
+  // Anything but true is not a request to start.
+  for (const start of [false, null, 'yes', 1, 'KN1TT1NG01', {}]) {
+    const out = turn({ start, source: KNITTING, draft: copy(ordinary) });
+    assert.deepEqual([out.ok, out.draft.from], [true, null]);
+    assert.deepEqual(out.draft, ordinary);
+  }
+  // A start takes the place of the draft in hand, and says so. The answer sent with it is not read.
+  const out = turn({ start: true, source: KNITTING, draft: copy(ordinary), say: 'Adults', step: 'age' });
+  assert.equal(out.ok, true);
+  assert.equal(out.draft.from.trial, 'KN1TT1NG01');
+  assert.equal(out.draft.age_band, null);
+  assert.equal(out.reply.at(-1), 'The draft you had before is set aside. Undo brings it back.');
+  assert.ok(!turn({ start: true, source: KNITTING }).reply.includes('The draft you had before is set aside. Undo brings it back.'));
+});
+
+test('nothing in a listed lesson, or in a draft started from one, makes a turn fail', () => {
+  const junk = [undefined, null, 0, 1, -1, 1e9, 0.5, NaN, '', 'x', true, false, [], [null], [{}], {}, { A: 1 }, '__proto__', 'x'.repeat(5000)];
+  const wholeFrom = (out, source, what) => {
+    assert.equal(typeof out.step, 'string', what);
+    assert.ok(Array.isArray(out.reply) && Array.isArray(out.ask.say) && out.ask.say.length > 0, what);
+    assert.ok(out.reopened || out.step === stepOf(out.draft), what);
+    assert.deepEqual(tidyDraft(copy(out.draft), seedFrom(source)), out.draft, what);
+    assert.doesNotThrow(() => checkPlan(planOf(out.draft)), what);
+  };
+  for (const [source, answers] of [[KNITTING, [...OWN_TABLE, 'Run it as it was', ...THE_REST]], [RECIPE, [...OWN_TABLE, 'Change one thing', ONE_CHANGE, ...EXAMPLE.slice(14, 24), 'skip', ...THE_REST]]]) {
+    const states = playFrom(source, answers).turns;
+    const made = states.at(-1).draft;
+    assert.equal(states.at(-1).step, 'done');
+    for (const key of Object.keys(made)) {
+      for (const value of junk) wholeFrom(turn({ draft: { ...copy(made), [key]: value }, source }), source, `a started draft whose "${key}" is ${JSON.stringify(value) ?? String(value)}`);
+    }
+    for (const key of Object.keys(made.from)) {
+      for (const value of junk) wholeFrom(turn({ draft: { ...copy(made), from: { ...copy(made.from), [key]: value } }, source }), source, `a started draft whose "from.${key}" is ${JSON.stringify(value) ?? String(value)}`);
+    }
+    for (const value of junk) {
+      wholeFrom(turn({ draft: copy(made), source: value }), value, 'a junk source');
+      wholeFrom(turn({ draft: copy(made), source: { trial: value, plan: value } }), null, 'a source with junk parts');
+      wholeFrom(turn({ draft: copy(made), source, start: value, say: value, step: value, remove: value, question: value, prompt: value }), source, 'junk in every field at once');
+    }
+    // Junk anywhere in the plan of the lesson itself. It either cannot be started from, or it
+    // gives a draft that is whole.
+    for (const key of Object.keys(source.plan)) {
+      for (const value of junk) {
+        const broken = { trial: source.trial, plan: { ...copy(source.plan), [key]: value } };
+        wholeFrom(turn({ start: true, source: broken }), broken, `a source whose "${key}" is ${JSON.stringify(value) ?? String(value)}`);
+        wholeFrom(turn({ draft: copy(made), source: broken }), broken, `a draft whose source has a junk "${key}"`);
+      }
+    }
+    const deeper = [
+      (plan, value) => (plan.taxonomy.codes = value),
+      (plan, value) => (plan.taxonomy.codes[0] = value),
+      (plan, value) => (plan.taxonomy.codes[0].id = value),
+      (plan, value) => (plan.taxonomy.codes[0].label = value),
+      (plan, value) => (plan.taxonomy.codes[0].kind = value),
+      (plan, value) => (plan.taxonomy.codes.at(-1).description = value),
+      (plan, value) => (plan.taxonomy.id = value),
+      (plan, value) => (plan.taxonomy.version = value),
+      (plan, value) => (plan.claim.primary_codes = value),
+      (plan, value) => (plan.claim.primary_codes[0] = value),
+      (plan, value) => (plan.claim.statement = value),
+      (plan, value) => (plan.teaching[0] = value),
+      (plan, value) => (plan.teaching[0].move = value),
+      (plan, value) => (plan.teaching[0].minutes = value),
+      (plan, value) => (plan.teaching[0].codes = value),
+      (plan, value) => (plan.lesson.id = value),
+      (plan, value) => (plan.lesson.version = value),
+      (plan, value) => (plan.lesson.licence = value),
+      (plan, value) => (plan.lesson.made_from = value),
+      (plan, value) => (plan.design.retest_after_days = value),
+      (plan, value) => (plan.table.language_of_teaching = value),
+      (plan, value) => (plan.marking.method = value),
+      (plan, value) => (plan.debrief = { prompts: value }),
+      (plan, value) => (plan.debrief = { prompts: [value, value] }),
+      (plan, value) => (plan.debrief = { prompts: [{ id: value, prompt: value, codes: value }] }),
+    ];
+    for (const change of deeper) {
+      for (const value of junk) {
+        const broken = { trial: source.trial, plan: copy(source.plan) };
+        change(broken.plan, value);
+        wholeFrom(turn({ start: true, source: broken }), broken, `a source changed by ${change}, with ${JSON.stringify(value) ?? String(value)}`);
+      }
+    }
+    const sayings = ['', ' ', '\n\n', '*', '>>', 'x', '0', '-1', '999999', 'null', 'all', 'keep', 'skip', 'enough', 'same', 'changed', 'watch', '<script>alert(1)</script>', '1\n2\n3', 'x'.repeat(30_000), 'Q?\n* a\nb'];
+    for (const state of states) {
+      for (const words of sayings) {
+        const out = say(source, state, words);
+        wholeFrom(out, source, `"${words.slice(0, 20)}" at ${state.step}`);
+        if (!out.ok) assert.deepEqual(out.draft, state.draft, `a refused answer changed the draft at ${state.step}`);
+      }
+    }
+  }
 });

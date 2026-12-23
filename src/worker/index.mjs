@@ -1,7 +1,7 @@
 // The Worker: every address the site and the plug answer.
 
 import * as api from './api.mjs';
-import { buildPage, checkHandler, debriefExampleHandler, exampleHandler, turnHandler } from './build.mjs';
+import { buildPage, checkHandler, debriefExampleHandler, exampleHandler, triedHandler, turnHandler } from './build.mjs';
 import { BUILD_SCRIPT } from './build-script.mjs';
 import { approvalPage, plugPage, pricesPage, privacyPage, protocolPage } from './guides.mjs';
 import { html } from './html.mjs';
@@ -18,9 +18,21 @@ const MAX_DEBRIEF_FORM_BYTES = 20_000;
 const page = (markup, status = 200, cache = 'no-store') => new Response(markup, { status, headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': cache } });
 const staticPage = (markup) => page(markup, 200, 'public, max-age=300');
 
+// A listed trial is shown with its family: the trial its lesson was started from, the listed
+// trials that were started from it, and the trial the builder would start from. That last one
+// is the trial itself, or, for a lesson that was run again as it was, the one it came from.
+// One more is asked for than the page shows, so that it can say when there are more.
+async function familyOf(db, found) {
+  const made = found.plan.lesson.made_from;
+  const [source, later] = await Promise.all([made ? api.listedTrial(db, made) : null, store.startedFrom(db, found.id, pages.LATER_SHOWN + 1)]);
+  return { source: source ? api.summary(source) : null, later: later.slice(0, pages.LATER_SHOWN).map(api.summary), more: later.length > pages.LATER_SHOWN, start: api.startOf(found, source) };
+}
+
 async function trialPage(ctx) {
   const found = await pageTrial(ctx);
-  return found ? page(pages.trialPage(found, api.shownResult(found))) : page(pages.notFound(), 404);
+  if (!found) return page(pages.notFound(), 404);
+  const family = found.listing === 'listed' ? await familyOf(ctx.db, found) : null;
+  return page(pages.trialPage(found, api.shownResult(found), family));
 }
 
 async function pageTrial(ctx) {
@@ -108,6 +120,7 @@ const ROUTES = [
   ['GET', '/build', () => staticPage(buildPage())],
   ['GET', '/build/example', exampleHandler],
   ['GET', '/build/example/debrief', debriefExampleHandler],
+  ['GET', '/build/tried', triedHandler],
   ['POST', '/build/turn', turnHandler],
   ['GET', '/trials', async (ctx) => page(pages.registry(await api.registryRows(ctx.db)))],
   ['GET', '/trials/:id', trialPage],

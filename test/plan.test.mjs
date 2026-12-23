@@ -1,8 +1,8 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { hashOf } from '../src/protocol/canonical.mjs';
-import { checkPlan, freeze, kindsOf, mark, summarise } from '../src/protocol/plan.mjs';
-import { examplePlan } from '../tools/world.mjs';
+import { COPYING_LICENCES, checkPlan, freeze, isRerun, kindsOf, madeFromProblems, mark, sameMeasure, summarise } from '../src/protocol/plan.mjs';
+import { debriefPlan, examplePlan } from '../tools/world.mjs';
 
 const problems = (change) => {
   const plan = examplePlan();
@@ -143,4 +143,140 @@ test('an error code with no tagged answers counts every wrong answer', () => {
   const checked = checkPlan(plan);
   const marked = mark(checked.tests.A, { a1: 0, a2: 0 }, kindsOf(checked.plan));
   assert.equal(marked.observations.find((row) => row.code === 'changes-both-parts').count, 7);
+});
+
+// --- A plan that names the trial its lesson was started from ---------------------------------
+
+const SOURCE_ID = 'ABCDEFGH12';
+const accepted = (input) => {
+  const { errors, plan } = checkPlan(input);
+  assert.deepEqual(errors, []);
+  return plan;
+};
+// The made-up recipe lesson is version 2. Run again as it was, it stays version 2.
+const runAgain = (change = () => {}) => {
+  const plan = examplePlan();
+  delete plan.lesson.parent;
+  delete plan.lesson.twist;
+  plan.lesson.made_from = SOURCE_ID;
+  change(plan);
+  return plan;
+};
+// With one thing changed, it becomes version 3 and names version 2 as its parent.
+const oneChange = (change = () => {}) => {
+  const plan = examplePlan();
+  plan.lesson.version = '3';
+  plan.lesson.parent = '2';
+  plan.lesson.twist = 'I changed the order of the two steps because I expect the explanation to land better after the worked example.';
+  plan.lesson.made_from = SOURCE_ID;
+  change(plan);
+  return plan;
+};
+
+test('a plan may name the trial its lesson was started from', () => {
+  assert.equal(accepted(runAgain()).lesson.made_from, SOURCE_ID);
+  assert.equal(accepted(oneChange()).lesson.made_from, SOURCE_ID);
+  assert.equal(accepted(runAgain((plan) => (plan.lesson.made_from = 'abcd-efgh-12'))).lesson.made_from, SOURCE_ID, 'the id is kept the way trial ids are written');
+  assert.equal(accepted(examplePlan()).lesson.made_from, undefined, 'a plan that names no trial gets no such part');
+
+  for (const bad of ['', 'ABC', 'ABCDEFGH123', 'ABCDEFGH1!', 12, null, ['ABCDEFGH12'], 'A'.repeat(41)]) {
+    assert.match(checkPlan(runAgain((plan) => (plan.lesson.made_from = bad))).errors.join('\n'), /"lesson.made_from" must be the id of the listed trial/, `refused: ${JSON.stringify(bad)}`);
+  }
+  // A lesson run again as it was has changed nothing, so it cannot say what it changed.
+  assert.match(checkPlan(runAgain((plan) => (plan.lesson.twist = 'I changed the cups to spoons because I expect it to be clearer.'))).errors.join('\n'), /run again as it was, so "lesson.twist" must be left out/);
+  assert.equal(isRerun(accepted(runAgain())), true);
+  assert.equal(isRerun(accepted(oneChange())), false);
+  assert.equal(isRerun(accepted(examplePlan())), false);
+});
+
+test('a plan started from a trial has to be the same lesson, run again or with one change', () => {
+  const source = accepted(examplePlan());
+  assert.deepEqual(madeFromProblems(accepted(runAgain()), source), []);
+  assert.deepEqual(madeFromProblems(accepted(oneChange()), source), []);
+
+  const told = (input, against = source) => madeFromProblems(accepted(input), against).join('\n');
+  assert.match(told(runAgain(), null), /must name a trial that is listed in public/);
+  assert.match(told(runAgain((plan) => (plan.lesson.id = 'another-lesson'))), /"lesson.id" must be "halving-and-doubling-a-recipe"/);
+  assert.match(told(runAgain((plan) => (plan.lesson.version = '5'))), /run again as it was keeps its version, so "lesson.version" must be "2"/);
+  assert.match(told(oneChange((plan) => (plan.lesson.parent = '1'))), /"lesson.parent" must be "2"/);
+  assert.match(told(oneChange((plan) => (plan.lesson.version = '2'))), /A changed version needs a "lesson.version" of its own/);
+
+  // The author of the lesson has to have said that it may be copied.
+  const unshared = accepted({ ...examplePlan(), lesson: { id: 'halving-and-doubling-a-recipe', version: '2', parent: '1', twist: examplePlan().lesson.twist } });
+  assert.match(told(runAgain(), unshared), /has not said that the lesson may be copied/);
+  assert.deepEqual(COPYING_LICENCES, ['CC-BY-4.0']);
+});
+
+test('a list of codes with the same id and version has to be the same list', () => {
+  const source = accepted(examplePlan());
+  const told = (input) => madeFromProblems(accepted(input), source).join('\n');
+  const same = /it must list the same codes, with the same labels, kinds and descriptions/;
+
+  assert.match(told(runAgain((plan) => (plan.taxonomy.codes[0].label = 'Doubles any fraction'))), same);
+  assert.match(told(runAgain((plan) => (plan.taxonomy.codes[2].description = 'Another meaning altogether.'))), same);
+  assert.match(told(runAgain((plan) => plan.taxonomy.codes.push({ id: 'a-new-code', label: 'A code the first lesson never had', kind: 'success' }))), same);
+  // The order of the list does not matter, and a list with a version of its own may differ.
+  assert.equal(told(runAgain((plan) => plan.taxonomy.codes.reverse())), '');
+  assert.equal(
+    told(
+      runAgain((plan) => {
+        plan.taxonomy.version = '2';
+        plan.taxonomy.codes.push({ id: 'a-new-code', label: 'A code the first lesson never had', kind: 'success' });
+      }),
+    ),
+    '',
+  );
+});
+
+test('a lesson that was itself run again cannot be started from: the plan names the first trial', () => {
+  const again = accepted(runAgain((plan) => (plan.lesson.made_from = 'FIRSTTRIAL')));
+  assert.deepEqual(madeFromProblems(accepted(runAgain()), again), [
+    'The trial named in "lesson.made_from" was itself a lesson run again as it was. Name the trial it was started from instead: "F1RSTTR1A1".',
+  ]);
+  // A changed version is a lesson in its own right, so it can be started from.
+  const version3 = accepted(oneChange());
+  const next = accepted(
+    oneChange((plan) => {
+      plan.lesson.version = '4';
+      plan.lesson.parent = '3';
+    }),
+  );
+  assert.deepEqual(madeFromProblems(next, version3), []);
+});
+
+test('two plans are said to measure the same way only when their questions or their prompts are the same', async () => {
+  const frozen = async (input) => {
+    const { errors, plan, tests } = checkPlan(input);
+    assert.deepEqual(errors, []);
+    return (await freeze(plan, tests, '2026-12-23')).plan;
+  };
+  const changed = async (base, change) => {
+    const input = base();
+    change(input);
+    return frozen(input);
+  };
+  const outside = (input) => {
+    input.marking = { method: 'external', second_marker_share: 0.2 };
+    delete input.tests;
+  };
+
+  const recipe = await frozen(examplePlan());
+  assert.equal(sameMeasure(recipe, await frozen(examplePlan())), 'same');
+  assert.equal(sameMeasure(recipe, await changed(examplePlan, (input) => (input.table.planned_size = 30))), 'same', 'another table, the same two tests');
+  assert.equal(sameMeasure(recipe, await changed(examplePlan, (input) => (input.tests.B.items[0].prompt = 'A different question on the same thing: what is double 1/8 cup?'))), 'different');
+  // Tests that are marked outside this site are not held here, so they cannot be compared.
+  assert.equal(sameMeasure(await changed(examplePlan, outside), await changed(examplePlan, outside)), 'unknown');
+  assert.equal(sameMeasure(recipe, await changed(examplePlan, outside)), 'different', 'one marked here and one marked elsewhere');
+
+  const knitting = await frozen(debriefPlan());
+  assert.equal(sameMeasure(knitting, await frozen(debriefPlan())), 'same');
+  // The same prompts in another order, under other ids, are the same prompts.
+  const shuffled = await changed(debriefPlan, (input) => {
+    input.debrief.prompts.reverse();
+    input.debrief.prompts.forEach((prompt, at) => (prompt.id = `p${at + 1}`));
+  });
+  assert.equal(sameMeasure(knitting, shuffled), 'same');
+  assert.equal(sameMeasure(knitting, await changed(debriefPlan, (input) => (input.debrief.prompts[0].prompt = 'Tell me about your first stitch, from the very start.'))), 'different');
+  assert.equal(sameMeasure(knitting, await changed(debriefPlan, (input) => input.debrief.prompts.pop())), 'different');
+  assert.equal(sameMeasure(knitting, recipe), 'different');
 });

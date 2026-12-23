@@ -64,6 +64,11 @@ read `ok`:
   that a rule can check, each with the outcome `pass` or `doubt`. The lines that need
   judgement are not run here.
 
+A plan that names a trial in `lesson.made_from` is checked against that trial here, as it
+is at registration: the trial has to be listed, its author has to have said that the lesson
+may be copied, and the plan has to be the same lesson, run again as it was or with one
+change. [PROTOCOL.md](PROTOCOL.md) has the rules.
+
 A body that is not JSON gets `400`, and one that is too large gets `413`.
 
 [The builder](BUILDER.md) runs the same check when its last question has been answered.

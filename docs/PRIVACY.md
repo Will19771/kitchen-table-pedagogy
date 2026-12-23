@@ -17,7 +17,10 @@ and may be in ours. That is why a lawyer checks before launch.
 ## Every column that concerns a learner
 
 These are all the tables in [`migrations/0001_init.sql`](../migrations/0001_init.sql) that
-hold anything about a learner. There is no other place.
+hold anything about a learner. There is no other place. A second file,
+[`migrations/0002_made_from.sql`](../migrations/0002_made_from.sql), adds one column to the
+table of trials: the id of the trial a lesson was started from. It adds nothing about a
+learner.
 
 ### `learners`
 

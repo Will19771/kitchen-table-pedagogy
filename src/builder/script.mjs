@@ -9,7 +9,8 @@
 // can make a turn throw.
 
 import { promptFlaw } from '../protocol/approval.mjs';
-import { AGE_BANDS, checkPlan, DEVICES, MAX_CODES_PER_PROMPT, MAX_PRIMARY, MAX_PROMPTS, PROTOCOL, SETTINGS } from '../protocol/plan.mjs';
+import { isCode, slug } from '../protocol/canonical.mjs';
+import { AGE_BANDS, checkPlan, COPYING_LICENCES, DEVICES, isRerun, MAX_CODES_PER_PROMPT, MAX_PRIMARY, MAX_PROMPTS, PROTOCOL, SETTINGS, TRIAL_ID_LENGTH } from '../protocol/plan.mjs';
 import { FEWEST_WHO_CAN_TELL } from '../protocol/report.mjs';
 import { MIN_GROUP } from '../protocol/result.mjs';
 
@@ -21,7 +22,8 @@ export const MAX_TEACHING_STEPS = 12;
 export const FEWEST_QUESTIONS = 2;
 // In a debrief, a code with a claim on it needs this many prompts that could show it.
 export const FEWEST_PROMPTS = 2;
-export const LICENCES = ['CC-BY-4.0'];
+// The licences the builder offers. Each lets another person copy and change the lesson, with credit.
+export const LICENCES = COPYING_LICENCES;
 // The most one answer may hold, and the most one line of it. Longer text is cut before it is read.
 const MAX_SAY = 20_000;
 const MAX_LINE = 700;
@@ -35,6 +37,8 @@ export const DEVICE_WORDS = { phone: 'A phone', computer: 'A computer', mixed: '
 // How a lesson is checked: two tests on a screen or, for a skill no screen can test, a debrief.
 export const WAY_WORDS = { tests: 'Yes, with questions on a screen', debrief: 'No, it is done by hand or aloud' };
 const VERSION_WORDS = { new: 'A new lesson', changed: 'A changed version of an earlier lesson' };
+// For a lesson started from one that has been tried, the two ways to go on.
+const FROM_VERSION_WORDS = { same: 'Run it as it was', changed: 'Change one thing' };
 const LICENCE_WORDS = { 'CC-BY-4.0': 'Yes, with credit to me (CC BY 4.0)', undecided: 'Not decided yet' };
 
 // The parts of the page that shows the plan. Each step fills in one of them. A plan has two
@@ -123,6 +127,7 @@ const linesOf = (say) =>
     .filter((line) => line !== '');
 
 export const emptyDraft = () => ({
+  from: null, // the tried lesson this one was started from, filled in by the service: see seedFrom
   title: null,
   way: null, // "tests", or "debrief" for a skill that cannot be tested on a screen
   age_band: null,
@@ -135,14 +140,14 @@ export const emptyDraft = () => ({
   claimed: null, // the ids the lesson is expected to change
   statement: null,
   statement_auto: false, // true while the sentence is the one the script wrote
-  kind: null, // "new" or "changed"
+  kind: null, // "new" or "changed"; for a lesson started from another, "same" or "changed"
   parent: null,
   twist: null,
   forms: { A: [], B: [] }, // each question: { prompt, options, key, skill, wrong }
   enough: [], // skills whose first-test questions the author has called enough
   prompts: [], // for a debrief, each prompt: { prompt, codes }
   prompts_done: false, // true once the author has called the prompts enough
-  teaching: null, // [{ text, move, minutes }]: an empty list means "not said"
+  teaching: null, // [{ text, move, minutes }]: an empty list means "not said"; a step kept from another lesson has its codes too
   retest: null, // days, or 0 for no later test
   licence: null, // a licence, or "" for not decided
   author: null, // a name, or "" for left out
@@ -193,32 +198,174 @@ function tidyPrompt(entry, order) {
   return codes.length > 0 ? { prompt, codes } : null;
 }
 
+// --- Starting from a lesson that has been tried ---------------------------------------------
+//
+// A listed lesson whose author has said it may be copied can be started from. What a learner
+// should be able to do, the mistakes, the claim and, for a debrief, the prompts are carried
+// over as they are, so that the new result can be set beside the earlier one. Test questions
+// are sealed and are never carried over.
+
+const copyCode = (code) => ({ id: code.id, label: code.label, ...(code.description ? { description: code.description } : {}) });
+const copyStep = (step) => ({ text: step.text, move: step.move, minutes: step.minutes, codes: [...step.codes] });
+const copyPrompt = (prompt) => ({ id: prompt.id, prompt: prompt.prompt, codes: [...prompt.codes] });
+// Text that is already as the plan check leaves it: trimmed, single-spaced and of a fitting length.
+const isTidy = (value, min, max) => typeof value === 'string' && text(value, min, max) === value;
+// A teaching step as one line, the way it is typed: "worked example, 15".
+const lineOf = (step) => (step.minutes ? `${step.text}, ${step.minutes}` : step.text);
+
+// Read from the plan of a listed trial what the builder carries over. `source` is { trial,
+// plan }. Gives { seed } or, when the builder cannot make a plan from that lesson, { problem }:
+// "rerun", "licence", "marking" or "shape". The plan passed the registration check when it was
+// registered. It is still read with care, because a turn must never throw.
+function readSource(source) {
+  const shape = { problem: 'shape' };
+  if (!isObject(source) || !isCode(source.trial, TRIAL_ID_LENGTH) || !isObject(source.plan)) return shape;
+  const { lesson, taxonomy, claim, table, design, marking, debrief, teaching } = source.plan;
+  if (![lesson, taxonomy, claim, table, design, marking].every(isObject)) return shape;
+  if (isRerun(source.plan)) return { problem: 'rerun' };
+  if (!COPYING_LICENCES.includes(lesson.licence)) return { problem: 'licence' };
+  if (marking.method !== 'self' && marking.method !== 'debrief') return { problem: 'marking' };
+
+  const title = text(source.plan.title, 3, 140);
+  const statement = text(claim.statement, 10, 400);
+  const codes = Array.isArray(taxonomy.codes) ? taxonomy.codes : [];
+  const sound = codes.every(
+    (code) => isObject(code) && slug(code.id) && isTidy(code.label, 3, 120) && (code.kind === 'success' || code.kind === 'error') && (code.description === undefined || isTidy(code.description, 1, 400)),
+  );
+  if (!title || !statement || !sound) return shape;
+  const ids = new Set(codes.map((code) => code.id));
+  const skills = codes.filter((code) => code.kind === 'success');
+  const mistakes = codes.filter((code) => code.kind === 'error');
+  const claimed = Array.isArray(claim.primary_codes) ? claim.primary_codes : [];
+  if (ids.size !== codes.length || skills.length < 1 || skills.length > MAX_SKILLS || mistakes.length > MAX_MISTAKES) return shape;
+  if (claimed.length < 1 || claimed.length > MAX_PRIMARY || new Set(claimed).size !== claimed.length || !claimed.every((id) => ids.has(id))) return shape;
+  const isVersion = (value) => typeof value === 'string' && value.trim() !== '' && value.length <= 40;
+  if (!slug(lesson.id) || !slug(taxonomy.id) || !isVersion(lesson.version) || !isVersion(taxonomy.version) || !isVersion(nextVersion(lesson.version))) return shape;
+
+  const way = marking.method === 'debrief' ? 'debrief' : 'tests';
+  let prompts = [];
+  if (way === 'debrief') {
+    const given = isObject(debrief) && Array.isArray(debrief.prompts) ? debrief.prompts : [];
+    const fine = given.every(
+      (prompt) =>
+        isObject(prompt) &&
+        slug(prompt.id) &&
+        isTidy(prompt.prompt, 3, 300) &&
+        Array.isArray(prompt.codes) &&
+        prompt.codes.length >= 1 &&
+        prompt.codes.length <= MAX_CODES_PER_PROMPT &&
+        new Set(prompt.codes).size === prompt.codes.length &&
+        prompt.codes.every((id) => ids.has(id)),
+    );
+    if (given.length < 1 || given.length > MAX_PROMPTS || !fine || new Set(given.map((prompt) => prompt.id)).size !== given.length) return shape;
+    prompts = given.map(copyPrompt);
+    if (claimed.some((id) => prompts.filter((prompt) => prompt.codes.includes(id)).length < FEWEST_PROMPTS)) return shape;
+  }
+
+  // A plan records each teaching step as a named move. The builder shows a move as words, and
+  // a step is kept only if those words lead back to the same move when they are typed again.
+  const steps = [];
+  const taught = teaching === undefined ? [] : teaching;
+  if (!Array.isArray(taught) || taught.length > MAX_TEACHING_STEPS) return shape;
+  for (const step of taught) {
+    if (!isObject(step) || !slug(step.move) || !Array.isArray(step.codes) || step.codes.length < 1 || step.codes.length > 10 || !step.codes.every((id) => ids.has(id))) return shape;
+    const made = { text: step.move.replaceAll('-', ' '), move: step.move, minutes: step.minutes ?? null, codes: step.codes };
+    const back = readStep(lineOf(made));
+    if (!back || back.move !== made.move || back.minutes !== made.minutes) return shape;
+    steps.push(copyStep(made));
+  }
+  const gap = design.retest_after_days;
+  if (gap !== undefined && !(Number.isInteger(gap) && gap >= 1 && gap <= 365)) return shape;
+
+  return {
+    seed: {
+      trial: source.trial,
+      title,
+      author: text(source.plan.author, 1, 80),
+      way,
+      language: typeof table.language_of_teaching === 'string' && table.language_of_teaching.length <= 12 && LANGUAGE_TAG.test(table.language_of_teaching) ? table.language_of_teaching : null,
+      lesson: { id: lesson.id, version: lesson.version },
+      taxonomy: { id: taxonomy.id, version: taxonomy.version },
+      skills: skills.map(copyCode),
+      mistakes: mistakes.map(copyCode),
+      claimed: codes.filter((code) => claimed.includes(code.id)).map((code) => code.id),
+      statement,
+      prompts,
+      teaching: steps,
+      retest: gap ?? 0,
+    },
+  };
+}
+
+// What the builder carries over from a listed lesson, or null if it cannot start from it.
+export const seedFrom = (source) => readSource(source).seed ?? null;
+// Why the builder cannot start from a listed lesson, or null if it can.
+export const seedProblem = (source) => readSource(source).problem ?? null;
+
+// The steps a lesson started from another cannot open again. They were carried over, and stay
+// as they were so that the two results can be set side by side.
+const CARRIED = ['way', 'skills', 'mistakes', 'claim', 'statement', 'parent', 'prompts'];
+export const isCarried = (draft, name) => draft.from !== null && (CARRIED.includes(name) || (name === 'teaching' && draft.kind === 'same'));
+
+// The answers that belong to the author's own table. They are kept when the lesson a draft
+// was started from can no longer be read.
+const OWN = ['title', 'way', 'age_band', 'setting', 'size', 'device', 'language', 'retest', 'licence', 'author'];
+
 // Make a sound draft out of anything at all. Whatever does not fit is dropped: a claim on a
 // code that is gone, a question for a skill that is gone, a number out of range.
-export function tidyDraft(input) {
-  const from = isObject(input) ? input : {};
+//
+// `seed` is what was read from the lesson the draft says it was started from, or null. What
+// was carried over is filled in from the seed every time and never taken from the draft, so a
+// browser cannot change it. If the draft names a lesson and there is no seed for it, the parts
+// that were carried over are dropped and the draft goes on as an ordinary one.
+export function tidyDraft(input, seed = null) {
+  const sent = isObject(input) ? input : {};
+  const start = seed !== null && isObject(sent.from) && sent.from.trial === seed.trial ? seed : null;
+  const lost = start === null && isObject(sent.from);
+  const from = lost ? Object.fromEntries(OWN.filter((name) => Object.hasOwn(sent, name)).map((name) => [name, sent[name]])) : sent;
   const draft = emptyDraft();
-  draft.title = text(from.title, 3, 140);
-  draft.way = from.way === 'tests' || from.way === 'debrief' ? from.way : null;
+  if (start) {
+    draft.from = {
+      trial: start.trial,
+      title: start.title,
+      author: start.author,
+      way: start.way,
+      language: start.language,
+      lesson: { ...start.lesson },
+      taxonomy: { ...start.taxonomy },
+      retest: start.retest,
+      teaching: start.teaching.map(copyStep),
+    };
+  }
+  draft.title = text(from.title, 3, 140) ?? (start ? start.title : null);
+  draft.way = start ? start.way : from.way === 'tests' || from.way === 'debrief' ? from.way : null;
   draft.age_band = AGE_BANDS.includes(from.age_band) ? from.age_band : null;
   draft.setting = SETTINGS.includes(from.setting) ? from.setting : null;
   draft.size = Number.isInteger(from.size) && from.size >= 1 && from.size <= 2000 ? from.size : null;
   draft.device = DEVICES.includes(from.device) ? from.device : null;
   draft.language = typeof from.language === 'string' && from.language.length <= 12 && LANGUAGE_TAG.test(from.language) ? from.language : null;
 
-  const taken = new Set();
-  const skills = codeList(from.skills, MAX_SKILLS, taken, 'skill');
-  draft.skills = skills && skills.length > 0 ? skills : null;
-  draft.mistakes = codeList(from.mistakes, MAX_MISTAKES, taken, 'mistake');
+  if (start) {
+    draft.skills = start.skills.map(copyCode);
+    draft.mistakes = start.mistakes.map(copyCode);
+    draft.claimed = [...start.claimed];
+    draft.statement = start.statement;
+    draft.kind = from.kind === 'same' || from.kind === 'changed' ? from.kind : null;
+    draft.parent = draft.kind === 'changed' ? start.lesson.version : null;
+  } else {
+    const taken = new Set();
+    const skills = codeList(from.skills, MAX_SKILLS, taken, 'skill');
+    draft.skills = skills && skills.length > 0 ? skills : null;
+    draft.mistakes = codeList(from.mistakes, MAX_MISTAKES, taken, 'mistake');
+    const claimed = Array.isArray(from.claimed) ? codesOf(draft).filter((code) => from.claimed.includes(code.id)).map((code) => code.id) : [];
+    draft.claimed = claimed.length > 0 ? claimed.slice(0, MAX_PRIMARY) : null;
+    draft.statement_auto = from.statement_auto === true;
+    draft.statement = draft.statement_auto ? suggestedStatement(draft) : text(from.statement, 10, 400);
+    draft.kind = from.kind === 'new' || from.kind === 'changed' ? from.kind : null;
+    draft.parent = draft.kind === 'changed' ? text(from.parent, 1, 36) : null;
+  }
   const skillIds = new Set((draft.skills ?? []).map((code) => code.id));
   const mistakeIds = new Set((draft.mistakes ?? []).map((code) => code.id));
-
-  const claimed = Array.isArray(from.claimed) ? codesOf(draft).filter((code) => from.claimed.includes(code.id)).map((code) => code.id) : [];
-  draft.claimed = claimed.length > 0 ? claimed.slice(0, MAX_PRIMARY) : null;
-  draft.statement_auto = from.statement_auto === true;
-  draft.statement = draft.statement_auto ? suggestedStatement(draft) : text(from.statement, 10, 400);
-  draft.kind = from.kind === 'new' || from.kind === 'changed' ? from.kind : null;
-  draft.parent = draft.kind === 'changed' ? text(from.parent, 1, 36) : null;
   draft.twist = draft.kind === 'changed' ? text(from.twist, 10, 400) : null;
 
   const prompts = new Set();
@@ -233,17 +380,32 @@ export function tidyDraft(input) {
     }
   }
   draft.enough = Array.isArray(from.enough) ? [...skillIds].filter((id) => from.enough.includes(id)) : [];
-  const order = codesOf(draft).map((code) => code.id);
-  const asked = new Set();
-  for (const entry of (Array.isArray(from.prompts) ? from.prompts : []).slice(0, 100)) {
-    if (draft.prompts.length >= MAX_PROMPTS) break;
-    const prompt = tidyPrompt(entry, order);
-    if (!prompt || asked.has(prompt.prompt.toLowerCase())) continue;
-    asked.add(prompt.prompt.toLowerCase());
-    draft.prompts.push(prompt);
+  if (start) {
+    // The prompts of a debrief are carried over whole. A tested lesson has none.
+    draft.prompts = start.prompts.map(copyPrompt);
+    draft.prompts_done = draft.prompts.length > 0;
+  } else {
+    const order = codesOf(draft).map((code) => code.id);
+    const asked = new Set();
+    for (const entry of (Array.isArray(from.prompts) ? from.prompts : []).slice(0, 100)) {
+      if (draft.prompts.length >= MAX_PROMPTS) break;
+      const prompt = tidyPrompt(entry, order);
+      if (!prompt || asked.has(prompt.prompt.toLowerCase())) continue;
+      asked.add(prompt.prompt.toLowerCase());
+      draft.prompts.push(prompt);
+    }
+    draft.prompts_done = from.prompts_done === true && draft.prompts.length > 0;
   }
-  draft.prompts_done = from.prompts_done === true && draft.prompts.length > 0;
   draft.teaching = Array.isArray(from.teaching) ? from.teaching.slice(0, MAX_TEACHING_STEPS).map(tidyStep).filter(Boolean) : null;
+  if (start) {
+    // Run as it was, the teaching is the earlier lesson's. With one thing changed it is the
+    // author's own, and a step that is still the earlier lesson's keeps the codes it taught.
+    // Until that choice is made there is no teaching to show.
+    const kept = new Map(start.teaching.map((step) => [step.move, step.codes]));
+    if (draft.kind === 'same') draft.teaching = start.teaching.map(copyStep);
+    else if (draft.kind === null) draft.teaching = null;
+    else if (draft.teaching) draft.teaching = draft.teaching.map((step) => (kept.has(step.move) ? { ...step, codes: [...kept.get(step.move)] } : step));
+  }
   draft.retest = Number.isInteger(from.retest) && from.retest >= 0 && from.retest <= 365 ? from.retest : null;
   draft.licence = from.licence === '' || LICENCES.includes(from.licence) ? from.licence : null;
   draft.author = from.author === '' ? '' : text(from.author, 1, 80);
@@ -368,7 +530,7 @@ const nameOf = (step) => step.split('/')[0];
 export function canReopen(draft, step) {
   if (typeof step !== 'string' || step.length > 80) return false;
   const [name, id, more] = step.split('/');
-  if (more !== undefined) return false;
+  if (more !== undefined || isCarried(draft, name)) return false;
   const reached = (first) => ORDER.indexOf(nameOf(stepOf(draft))) >= ORDER.indexOf(first);
   if (name === 'first-test') return !told(draft) && reached('first-test') && testedSkills(draft).some((code) => code.id === id);
   if (name === 'prompts') return id === undefined && told(draft) && reached('prompts');
@@ -730,7 +892,9 @@ const HANDLERS = {
     const tag = languageTag(say);
     if (!tag) return no('That name is not on the list this page knows. Send the language\'s short tag, such as "en" for English or "pt-BR" for Brazilian Portuguese.');
     draft.language = tag;
-    return yes();
+    const earlier = draft.from?.language ?? null;
+    const other = earlier !== null && earlier.split('-')[0].toLowerCase() !== tag.split('-')[0].toLowerCase();
+    return yes(other ? `The lesson you started from was taught in ${languageWord(earlier)}. Its lists${told(draft) ? ' and prompts' : ''} stay in the words they were registered in.` : null);
   },
   skills(draft, { say }) {
     const { codes, notes } = readCodes(say, MAX_SKILLS, new Set(), 'skill', 'skill');
@@ -776,6 +940,16 @@ const HANDLERS = {
     return yes();
   },
   version(draft, { say }) {
+    if (draft.from) {
+      const way = choose(say, FROM_VERSION_WORDS, { same: [/as it (was|is)/, /\bsame\b/, /unchanged/, /again/, /no change/], changed: [/chang/, /twist/, /adapt/, /one thing/] });
+      if (!way) return no('Pick one of the two.');
+      // The teaching goes with the choice: the earlier lesson's when run as it was, the
+      // author's own when one thing is changed. So a new choice asks for it again.
+      if (way !== draft.kind) draft.teaching = null;
+      draft.kind = way;
+      if (way === 'same') draft.twist = null;
+      return yes(way === 'same' ? 'Run as it was, then. It keeps its version, so your result can be set beside the earlier one.' : 'One change, then. Your lesson becomes a new version that names the one it came from.');
+    }
     const kind = choose(say, VERSION_WORDS, { changed: [/chang/, /version/, /earlier/, /twist/, /adapt/], new: [/new/, /first/] });
     if (!kind) return no('Pick one of the two.');
     draft.kind = kind;
@@ -801,6 +975,7 @@ const HANDLERS = {
     const [first] = uneven(draft);
     const choice = choose(say, BALANCE_WORDS, { watch: [/watch/, /stop claim/], second: [/second/], both: [/both/] });
     if (choice === 'watch') {
+      if (draft.from) return no('The claim was carried over from the lesson you started from, and stays as it is. Write the tests again instead.');
       if (draft.claimed.length <= 1) return no('It is the only thing with a claim on it, so it has to stay. Write the tests again instead.');
       draft.claimed = draft.claimed.filter((id) => id !== first.id);
       return yes(`"${first.label}" is still counted on every test, and shown with the result without a verdict.`);
@@ -869,6 +1044,9 @@ export function askFor(step, draft) {
   const skill = (draft.skills ?? []).find((code) => code.id === id);
   switch (name) {
     case 'topic':
+      if (draft.from) {
+        return { part, kind: 'text', say: ['What should your trial be called?', 'The lesson keeps its own id, so your trial stays linked to the one you started from whatever you call it.'], label: 'The title', value: draft.title ?? '' };
+      }
       return { part, kind: 'text', say: ['What do you want to teach? A few words will do.'], label: 'The topic', hint: 'For example: Halving and doubling a recipe', value: draft.title ?? '' };
     case 'way':
       return {
@@ -894,7 +1072,15 @@ export function askFor(step, draft) {
         chips: chipsOf(DEVICE_WORDS),
       };
     case 'language':
-      return { part, kind: 'text', say: ['Which language do you teach in?'], label: 'The language', hint: 'A name or a short tag, such as English or pt-BR', chips: [{ value: 'en', label: 'English' }], value: '' };
+      return {
+        part,
+        kind: 'text',
+        say: ['Which language do you teach in?'],
+        label: 'The language',
+        hint: 'A name or a short tag, such as English or pt-BR',
+        chips: [...(draft.from?.language && draft.from.language !== 'en' ? [{ value: draft.from.language, label: languageWord(draft.from.language) }] : []), { value: 'en', label: 'English' }],
+        value: '',
+      };
     case 'skills':
       return {
         part,
@@ -943,6 +1129,18 @@ export function askFor(step, draft) {
         chips: [{ value: 'keep', label: 'Keep it' }],
       };
     case 'version':
+      if (draft.from) {
+        return {
+          part,
+          kind: 'choice',
+          say: [
+            `Will you run "${draft.from.title}" as it was, or change one thing?`,
+            'Run as it was, it keeps its version, and your result can be set straight beside the earlier one. With one thing changed, it becomes a new version that names the one it came from.',
+          ],
+          chips: chipsOf(FROM_VERSION_WORDS),
+          evidence: whyFor(name, draft),
+        };
+      }
       return { part, kind: 'choice', say: ['Is this a new lesson, or a changed version of one that has been tried before?'], chips: chipsOf(VERSION_WORDS), evidence: whyFor(name, draft) };
     case 'parent':
       return { part, kind: 'text', say: ['What was the earlier version called? A number or a short name.'], label: 'The earlier version', hint: 'Such as 1', value: draft.parent ?? '' };
@@ -950,7 +1148,11 @@ export function askFor(step, draft) {
       return {
         part,
         kind: 'lines',
-        say: ['What is the one thing you changed, and what do you expect it to do?', 'Write it as: I changed X because I expect Y. One change at a time, so that the result can be read.'],
+        say: [
+          'What is the one thing you changed, and what do you expect it to do?',
+          'Write it as: I changed X because I expect Y. One change at a time, so that the result can be read.',
+          ...(draft.from ? [`The lists and the claim stay as they were${told(draft) ? ', and so do the prompts' : ''}. Your change is in how you teach it.`] : []),
+        ],
         label: 'The one change',
         value: draft.twist ?? '',
         evidence: whyFor(name, draft),
@@ -963,7 +1165,7 @@ export function askFor(step, draft) {
       const say = [];
       if (form === 'A' && a < b) say.push(`The second test has more questions for "${skill.label}" than the first. Add ${b - a} to the first test, or remove ${b - a} from the second.`);
       else if (form === 'A' && draft.forms.A.length === 0) {
-        say.push('Now the first test.', `Write at least ${FEWEST_QUESTIONS} questions that show whether a learner can do this: "${skill.label}".`, 'Give each question one right answer and one to five wrong ones. If a wrong answer shows one of your mistakes, say which.', 'Use questions you wrote yourself. A question from an exam paper, a textbook or someone else\'s worksheet cannot be published here.');
+        say.push(draft.from ? 'Now the first test. The questions of the lesson you started from are sealed, so these are yours to write.' : 'Now the first test.', `Write at least ${FEWEST_QUESTIONS} questions that show whether a learner can do this: "${skill.label}".`, 'Give each question one right answer and one to five wrong ones. If a wrong answer shows one of your mistakes, say which.', 'Use questions you wrote yourself. A question from an exam paper, a textbook or someone else\'s worksheet cannot be published here.');
       } else if (form === 'A') say.push(a === 0 ? `Still the first test. Now at least ${FEWEST_QUESTIONS} questions for this skill: "${skill.label}".` : `Another question for the first test, on this skill: "${skill.label}".`);
       else if (draft.forms.B.length === 0) {
         say.push('Now the second test. It needs different questions on the same things, so that nobody can pass it by remembering the first.', `The first test has ${count(a, 'question')} for "${skill.label}". Write ${a} different ${a === 1 ? 'one' : 'ones'}.`, 'Half the table takes this test first and the other one second. That way an easier test helps both sides equally.');
@@ -981,7 +1183,8 @@ export function askFor(step, draft) {
     case 'balance': {
       const [first] = uneven(draft);
       const choices = { ...BALANCE_WORDS };
-      if ((draft.claimed ?? []).length <= 1) delete choices.watch;
+      // A claim that was carried over stays whole, so a mistake in it cannot be set aside.
+      if ((draft.claimed ?? []).length <= 1 || draft.from) delete choices.watch;
       if (first.a < FEWEST_QUESTIONS) delete choices.second;
       return {
         part,
@@ -1022,35 +1225,73 @@ export function askFor(step, draft) {
       return {
         part,
         kind: 'lines',
-        say: [`Now the teaching, which comes between the two ${roundsOf(draft)}. What will you do, and for how long? One step on each line, with its minutes after a comma.`, 'Skip this if you would rather not say yet.'],
+        say: [
+          `Now the teaching, which comes between the two ${roundsOf(draft)}. What will you do, and for how long? One step on each line, with its minutes after a comma.`,
+          ...(draft.from ? [draft.from.teaching.length > 0 ? 'The steps of the lesson you started from are filled in. Rewrite the step your change touches, and leave the others as they are.' : 'The lesson you started from did not say how it was taught.'] : []),
+          'Skip this if you would rather not say yet.',
+        ],
         label: 'One step on each line',
         hint: 'worked example, 15',
-        value: (draft.teaching ?? []).map((step) => (step.minutes ? `${step.text}, ${step.minutes}` : step.text)).join('\n'),
+        value: (draft.teaching ?? draft.from?.teaching ?? []).map(lineOf).join('\n'),
         chips: [{ value: 'skip', label: 'Skip this' }],
         evidence: whyFor(name, draft),
       };
-    case 'retest':
+    case 'retest': {
+      const earlier = draft.from ? draft.from.retest : null;
+      const gaps = [...new Set([...(earlier ? [earlier] : []), 7, 14, 28])];
       return {
         part,
         kind: 'text',
-        say: [told(draft) ? 'Do you want to debrief once more after a gap? What a learner can say at the end of a lesson is not always what stuck.' : 'Do you want to test once more after a gap? What a learner can do at the end of a lesson is not always what stuck.'],
+        say: [
+          told(draft) ? 'Do you want to debrief once more after a gap? What a learner can say at the end of a lesson is not always what stuck.' : 'Do you want to test once more after a gap? What a learner can do at the end of a lesson is not always what stuck.',
+          ...(earlier === null
+            ? []
+            : [earlier > 0 ? `The lesson you started from ${told(draft) ? 'debriefed' : 'tested'} again after ${count(earlier, 'day')}. With the same gap, the later results can be set side by side too.` : `The lesson you started from had no later ${told(draft) ? 'debrief' : 'test'}.`]),
+        ],
         label: told(draft) ? 'Days before the later debrief' : 'Days before the later test',
         hint: 'Or type a number of days',
         value: '',
-        chips: [{ value: '7', label: 'After 7 days' }, { value: '14', label: 'After 14 days' }, { value: '28', label: 'After 28 days' }, { value: 'none', label: told(draft) ? 'No later debrief' : 'No later test' }],
+        chips: [...gaps.map((days) => ({ value: String(days), label: `After ${days} days` })), { value: 'none', label: told(draft) ? 'No later debrief' : 'No later test' }],
         evidence: whyFor(name, draft),
       };
+    }
     case 'licence':
       return {
         part,
         kind: 'choice',
-        say: ['May other people copy and change your lesson, as long as they credit you? That is how a lesson gets tried at another table.', told(draft) ? 'Your prompts are public either way: they are part of the plan.' : 'Your test questions stay sealed either way.'],
+        say: [
+          'May other people copy and change your lesson, as long as they credit you? That is how a lesson gets tried at another table.',
+          told(draft) ? 'Your prompts are public either way: they are part of the plan.' : 'Your test questions stay sealed either way.',
+          ...(draft.from ? ['The lesson you started from is credited either way: your plan names its trial.'] : []),
+        ],
         chips: chipsOf(LICENCE_WORDS),
       };
     case 'author':
       return { part, kind: 'text', say: ['Last one. What name should be shown as the author? A pen name is fine.'], label: 'The author', hint: 'A name, or leave it out', value: draft.author ?? '', chips: [{ value: 'skip', label: 'Leave it out' }] };
     default:
       return { part, kind: 'done', say: ['That is every question answered.'] };
+  }
+}
+
+// What the script says when a draft is begun from a lesson that has been tried.
+function welcome(seed) {
+  const debrief = seed.way === 'debrief';
+  return [
+    `You are starting from "${seed.title}"${seed.author ? `, by ${seed.author}` : ''}.`,
+    `Carried over as they are: what a learner should be able to do, the mistakes to look for${debrief ? ', the claim and the prompts of the debrief' : ' and the claim'}. They stay the same so that your result can be set beside the earlier one.`,
+    debrief
+      ? 'The same prompts will be asked at your table.'
+      : 'Its test questions are sealed and are not copied. You will write two short tests of your own on the same things, so the two results can be compared only roughly.',
+    'Your plan will name the trial you started from. That is the credit to its author.',
+  ];
+}
+
+// The name of a language in English, or its tag where the runtime has no name for it.
+function languageWord(tag) {
+  try {
+    return new Intl.DisplayNames(['en-GB'], { type: 'language' }).of(tag) ?? tag;
+  } catch {
+    return tag;
   }
 }
 
@@ -1062,7 +1303,11 @@ const nextVersion = (parent) => {
 // The plan a draft stands for, in the shape that registration takes. A draft that is not
 // finished gives a plan with holes in it, which the checker will name.
 export function planOf(draft) {
-  const lessonId = slugOf(draft.title ?? '', 'lesson');
+  // A lesson started from another keeps that lesson's id and its list of codes, and names the
+  // trial it was started from. Run as it was, it keeps the version too.
+  const source = draft.from;
+  const lessonId = source ? source.lesson.id : slugOf(draft.title ?? '', 'lesson');
+  const version = source ? (draft.kind === 'changed' ? nextVersion(source.lesson.version) : source.lesson.version) : draft.kind === 'changed' && draft.parent ? nextVersion(draft.parent) : '1';
   const itemsOf = (form) =>
     draft.forms[form].map((question, at) => {
       const shown = [...new Set(question.wrong.filter(Boolean))];
@@ -1074,19 +1319,24 @@ export function planOf(draft) {
     ...(draft.author ? { author: draft.author } : {}),
     lesson: {
       id: lessonId,
-      version: draft.kind === 'changed' && draft.parent ? nextVersion(draft.parent) : '1',
+      version,
       ...(draft.kind === 'changed' ? { parent: draft.parent, twist: draft.twist } : {}),
+      ...(source ? { made_from: source.trial } : {}),
       ...(draft.licence ? { licence: draft.licence } : {}),
     },
-    taxonomy: { id: lessonId, version: '1', codes: codesOf(draft).map((code) => ({ id: code.id, label: code.label, kind: code.kind })) },
+    taxonomy: {
+      id: source ? source.taxonomy.id : lessonId,
+      version: source ? source.taxonomy.version : '1',
+      codes: codesOf(draft).map((code) => ({ id: code.id, label: code.label, kind: code.kind, ...(code.description ? { description: code.description } : {}) })),
+    },
     claim: { statement: draft.statement, primary_codes: draft.claimed ?? [] },
     table: { age_band: draft.age_band, setting: draft.setting, language_of_teaching: draft.language, planned_size: draft.size, device: draft.device },
     design: { forms: told(draft) ? 'same' : 'crossed', comparison: 'none', ...(draft.retest ? { retest_after_days: draft.retest } : {}) },
     marking: { method: told(draft) ? 'debrief' : 'self' },
-    ...(draft.teaching && draft.teaching.length > 0 ? { teaching: draft.teaching.map((step) => ({ codes: draft.claimed ?? [], move: step.move, ...(step.minutes ? { minutes: step.minutes } : {}) })) } : {}),
+    ...(draft.teaching && draft.teaching.length > 0 ? { teaching: draft.teaching.map((step) => ({ codes: step.codes ?? draft.claimed ?? [], move: step.move, ...(step.minutes ? { minutes: step.minutes } : {}) })) } : {}),
     // A debrief has prompts where a tested plan has two forms of questions.
     ...(told(draft)
-      ? { debrief: { prompts: draft.prompts.map((prompt, at) => ({ id: `p${at + 1}`, prompt: prompt.prompt, codes: prompt.codes })) } }
+      ? { debrief: { prompts: draft.prompts.map((prompt, at) => ({ id: prompt.id ?? `p${at + 1}`, prompt: prompt.prompt, codes: prompt.codes })) } }
       : { tests: { A: { items: itemsOf('A') }, B: { items: itemsOf('B') } } }),
   };
 }
@@ -1097,7 +1347,7 @@ const MILESTONES = [
   (draft) => draft.skills !== null,
   (draft) => draft.mistakes !== null,
   (draft) => draft.claimed !== null && draft.statement !== null,
-  (draft) => draft.kind === 'new' || (draft.kind === 'changed' && draft.parent !== null && draft.twist !== null),
+  (draft) => draft.kind === 'new' || draft.kind === 'same' || (draft.kind === 'changed' && draft.parent !== null && draft.twist !== null),
   // The first test is whole or, in a debrief, every claim has the prompts it needs.
   (draft, step) => (told(draft) ? draft.prompts.length > 0 && tooFew(draft).length === 0 : ORDER.indexOf(nameOf(step)) > ORDER.indexOf('first-test')),
   // Both tests are whole and even or, in a debrief, the author has called the prompts enough.
@@ -1116,27 +1366,51 @@ const MILESTONES = [
 //   step      a step to open again, or the step being answered
 //   remove    { form: "A" or "B", at: position }, to take one question out, or
 //             { prompt: position }, to take one prompt out
+//   start     true, to begin a new draft from the tried lesson in `source`
+//   source    { trial, plan }: the listed lesson the draft was started from, or is to be
+//             started from. The service reads it from the list of trials on every turn and
+//             puts it here itself. Whatever a browser sends in its place is thrown away.
 export function turn(input) {
   const from = isObject(input) ? { ...input } : {};
   if (typeof from.say === 'string') from.say = from.say.slice(0, MAX_SAY);
-  const draft = tidyDraft(from.draft);
+  const seed = seedFrom(from.source);
+  // A turn that asks to start from a lesson does that and nothing else, whether or not it can.
+  const beginning = from.start === true;
+  const starting = beginning && seed !== null;
+  const draft = starting ? tidyDraft({ from: { trial: seed.trial } }, seed) : tidyDraft(from.draft, seed);
   const reply = [];
   let ok = true;
   let touched = null;
 
-  if (isObject(from.remove) && FORM_NAMES.includes(from.remove.form) && Number.isInteger(from.remove.at) && draft.forms[from.remove.form][from.remove.at]) {
+  if (starting) {
+    // A new draft, begun from a lesson that has been tried. Nothing else in this turn is read.
+    reply.push(...welcome(seed));
+    if (isObject(from.draft) && text(from.draft.title, 3, 140) !== null) reply.push('The draft you had before is set aside. Undo brings it back.');
+    touched = 'lesson';
+  } else if (beginning) {
+    ok = false;
+    reply.push('That lesson cannot be started from here.');
+  } else if (draft.from === null && isObject(from.draft) && isObject(from.draft.from)) {
+    reply.push(
+      'The lesson this draft was started from could not be read from the list of trials. Its lists, its claim and its prompts have been taken out of the draft, with any test questions written for them, and the draft no longer names it.',
+      'Your answers about your own table are kept.',
+    );
+  } else if (isObject(from.remove) && FORM_NAMES.includes(from.remove.form) && Number.isInteger(from.remove.at) && draft.forms[from.remove.form][from.remove.at]) {
     draft.forms[from.remove.form].splice(from.remove.at, 1);
     reply.push('That question was removed.');
     touched = from.remove.form === 'A' ? 'first-test' : 'second-test';
   } else if (isObject(from.remove) && Number.isInteger(from.remove.prompt) && draft.prompts[from.remove.prompt]) {
-    draft.prompts.splice(from.remove.prompt, 1);
-    if (draft.prompts.length === 0) draft.prompts_done = false;
-    reply.push('That prompt was removed.');
-    touched = 'prompts';
+    if (draft.from) reply.push('The prompts were carried over from the lesson you started from, and stay as they are.');
+    else {
+      draft.prompts.splice(from.remove.prompt, 1);
+      if (draft.prompts.length === 0) draft.prompts_done = false;
+      reply.push('That prompt was removed.');
+      touched = 'prompts';
+    }
   }
 
-  let step = canReopen(draft, from.step) ? from.step : stepOf(draft);
-  const answered = typeof from.say === 'string' || isObject(from.question) || isObject(from.prompt);
+  let step = !beginning && canReopen(draft, from.step) ? from.step : stepOf(draft);
+  const answered = !beginning && (typeof from.say === 'string' || isObject(from.question) || isObject(from.prompt));
   if (answered && step !== 'done') {
     const [name, id] = step.split('/');
     const claimedBefore = (draft.claimed ?? []).join(' ');
@@ -1155,7 +1429,7 @@ export function turn(input) {
       // An answer can leave things behind that no longer fit. Tidy them away, and say so.
       const grew = name === 'first-test' || name === 'second-test' ? draft.forms.A.length + draft.forms.B.length - questionsBefore : 0;
       const more = name === 'prompts' ? draft.prompts.length - promptsBefore : 0;
-      Object.assign(draft, tidyDraft(draft));
+      Object.assign(draft, tidyDraft(draft, seed));
       const lost = questionsBefore + grew - (draft.forms.A.length + draft.forms.B.length);
       if (lost > 0 && !told(draft)) reply.push(`${count(lost, 'question')} belonged to a skill that is no longer on the list, so ${lost === 1 ? 'it was' : 'they were'} removed.`);
       const fewer = promptsBefore + more - draft.prompts.length;
@@ -1184,7 +1458,10 @@ export function turn(input) {
       // The last answer is in, so the part of the page to look at is the check.
       out.touched = 'check';
       out.ask.say = errors.length === 0
-        ? ['That is a whole plan, and it passes the same check that registration uses.', 'Nothing has been registered: registration is not open to everyone yet. You can download the plan, or change any part of it on the page.']
+        ? [
+            'That is a whole plan, and it passes the same check that registration uses.',
+            `Nothing has been registered: registration is not open to everyone yet. You can download the plan, or change ${draft.from ? 'your own answers' : 'any part of it'} on the page.`,
+          ]
         : ['That is every question answered, but the plan does not pass the check yet. The page lists what to put right.'];
     }
   }

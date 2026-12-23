@@ -30,6 +30,7 @@ You are probably an AI assistant helping someone design a lesson, test an app or
 3. Help them write two test forms, A and B, with different questions. Each claimed code needs the same number of chances on both forms, and at least 2. For a wrong answer that shows a particular mistake, tag it in "wrong_codes".
    If the skill cannot be tested on a screen, such as knitting or first aid, use a debrief in place of the tests: 1 to ${MAX_PROMPTS} fixed prompts, each tagged with the codes an answer could show, and every claimed code named by at least 2 prompts. A prompt asks the learner to say what they know or would do. It must not be answerable with yes or no, and it must not ask the learner to rate the lesson or themselves. Tell the person that a debrief shows what a learner can say, not what they can do, and that the result will say so.
 4. If the lesson was made from an earlier version, record the parent and the one change, written as "I changed X because I expect Y." Change one thing per trial.
+   If it was started from someone else's listed trial, put that trial's id in "lesson.made_from". Use the same "lesson.id". Either run it as it was (the same version, no parent, no twist) or make a changed version (a new version, the earlier version as the parent, and the one change). The trial has to be listed and its lesson has to carry the licence "CC-BY-4.0". Never copy its test questions: they are sealed, so write your own on the same codes.
 5. Read the evidence cards before suggesting how to teach. Say which card you are leaning on, and say when a card is labelled contested.
 6. Check the plan before anyone registers it: POST ${origin}/v1/plans/check with the plan as JSON. It needs no key, and it registers and stores nothing. The answer has "ok", and "problems" that say in plain words what to put right.
 
@@ -42,7 +43,7 @@ POST ${origin}/v1/trials with a JSON object. Unknown fields are refused.
 - protocol: "${PROTOCOL}"
 - title: text
 - author: text, optional, shown in public (a pen name is fine)
-- lesson: { id, version, parent?, twist?, licence?, url? }
+- lesson: { id, version, parent?, twist?, made_from?, licence?, url? }. "made_from" is the id of the listed trial the lesson was started from
 - taxonomy: { id, version, codes: [{ id, label, kind: "success" | "error", description? }] }
 - claim: { statement, primary_codes: [code ids] }
 - table: { age_band: ${AGE_BANDS.join(' | ')}, setting: ${SETTINGS.join(' | ')}, language_of_teaching: "en", planned_size: number, device: ${DEVICES.join(' | ')} }
@@ -64,7 +65,7 @@ The answer gives trial_id, registration_hash and trial_key. The key is shown onc
 - POST ${origin}/v1/trials/{id}/close  -> works out the result and fixes it. Nobody can see the result before this, the maker included.
 - If the plan has a later test (design.retest_after_days), the first close fixes the main result and leaves the later test open. Once the gap has passed and the later tests are in, POST ${origin}/v1/trials/{id}/close  { "part": "later-test" }  to fix that part too.
 - A debrief trial has no test addresses. The answer to registration gives links.debrief_prompts, a page of the prompts for learners which sends and saves nothing, and links.debrief_coding, a page where a person other than the learner, holding the trial key, ticks the codes each answer showed. No address here records a debrief, and a test statement for a debrief trial is refused. Close the trial in the same way.
-- GET ${origin}/v1/trials/{id}/report  -> the educator's private report: what moved, what did not, and up to three ranked changes to try next, each with its evidence cards.
+- GET ${origin}/v1/trials/{id}/report  -> the educator's private report: what moved, what did not, and up to three ranked changes to try next, each with its evidence cards. For a lesson started from a listed trial, "started_from" sets the two results side by side for each claimed code and says whether the two trials asked the same questions.
 
 ## Statements
 
@@ -256,7 +257,15 @@ export const openapi = (origin) => ({
             type: 'object',
             required: ['id', 'version'],
             additionalProperties: false,
-            properties: { id: { type: 'string' }, version: { type: 'string' }, parent: { type: 'string' }, twist: { type: 'string' }, licence: { type: 'string' }, url: { type: 'string' } },
+            properties: {
+              id: { type: 'string' },
+              version: { type: 'string' },
+              parent: { type: 'string' },
+              twist: { type: 'string' },
+              made_from: { type: 'string', description: 'The id of the listed trial this lesson was started from. The plan is then checked against that trial.' },
+              licence: { type: 'string' },
+              url: { type: 'string' },
+            },
           },
           taxonomy: {
             type: 'object',

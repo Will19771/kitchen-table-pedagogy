@@ -14,8 +14,8 @@ export async function trialOf(db, id) {
 export async function insertTrial(db, trial) {
   await db
     .prepare(
-      `INSERT INTO trials (id, registered_on, registration_hash, plan, tests, key_hash, secret, lesson_id, lesson_version, taxonomy_id, taxonomy_version, listing, review)
-       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+      `INSERT INTO trials (id, registered_on, registration_hash, plan, tests, key_hash, secret, lesson_id, lesson_version, taxonomy_id, taxonomy_version, listing, review, made_from)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
     )
     .bind(
       trial.id,
@@ -31,8 +31,40 @@ export async function insertTrial(db, trial) {
       trial.plan.taxonomy.version,
       trial.listing,
       JSON.stringify(trial.review),
+      trial.plan.lesson.made_from ?? null,
     )
     .run();
+}
+
+// The listed trials whose plans name this trial as the one they were started from, oldest first.
+export async function startedFrom(db, id, limit = 100) {
+  const { results } = await db
+    .prepare(
+      `SELECT id, registered_on, registration_hash, plan, status, closed_on, result FROM trials
+       WHERE made_from = ? AND listing = 'listed' ORDER BY registered_on, id LIMIT ?`,
+    )
+    .bind(id, limit)
+    .all();
+  return results.map((row) => ({ ...row, plan: parse(row.plan), result: parse(row.result) }));
+}
+
+// The listed lessons a draft might be started from, newest first. A trial that ran a lesson
+// again as it was (it names the trial it was started from, and no earlier version) is not a
+// line of its own: it is counted, as `run_again`, on the trial it names. Counting it there,
+// and not in the newest few hundred rows, keeps a lesson that many tables repeat on the list.
+export async function lessonsTried(db, limit) {
+  const { results } = await db
+    .prepare(
+      `SELECT t.id, t.registered_on, t.registration_hash, t.plan, t.status, t.closed_on, t.result,
+         (SELECT COUNT(*) FROM trials AS again
+           WHERE again.made_from = t.id AND again.listing = 'listed' AND json_extract(again.plan, '$.lesson.parent') IS NULL) AS run_again
+       FROM trials AS t
+       WHERE t.listing = 'listed' AND (t.made_from IS NULL OR json_extract(t.plan, '$.lesson.parent') IS NOT NULL)
+       ORDER BY t.registered_on DESC, t.id LIMIT ?`,
+    )
+    .bind(limit)
+    .all();
+  return results.map((row) => ({ ...row, plan: parse(row.plan), result: parse(row.result) }));
 }
 
 export async function listed(db, limit = 200) {

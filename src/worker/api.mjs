@@ -1,9 +1,10 @@
 // The plug: the API an app, a marker or an AI assistant uses to run a trial.
 
+import { seedProblem } from '../builder/script.mjs';
 import { review } from '../protocol/approval.mjs';
 import { formFor, placeOf } from '../protocol/assign.mjs';
 import { hashOf, isCode, randomCode, readCode, sha256Hex, showCode } from '../protocol/canonical.mjs';
-import { checkPlan, codeDebrief, freeze, kindsOf, mark } from '../protocol/plan.mjs';
+import { TRIAL_ID_LENGTH, checkPlan, codeDebrief, freeze, isRerun, kindsOf, madeFromProblems, mark, sameMeasure } from '../protocol/plan.mjs';
 import { MARKUP_PERCENT, PLANS, PRICES_CHECKED_ON, TRIAL_KINDS, planPrice, priceList } from '../protocol/price.mjs';
 import { reportOf } from '../protocol/report.mjs';
 import { analyse, namesFor, publicResult, publicRetest, retestOf } from '../protocol/result.mjs';
@@ -11,7 +12,6 @@ import { LEARNER_CODE_LENGTH, readStatement, Refused } from '../protocol/stateme
 import { bearer, dayOf, json, Problem, readJson, readText, sameText } from './http.mjs';
 import * as store from './store.mjs';
 
-export const TRIAL_ID_LENGTH = 10;
 const KEY_PREFIX = 'ktp_';
 const MAX_PLAN_BYTES = 300_000;
 const MAX_STATEMENT_BYTES = 500_000;
@@ -47,6 +47,23 @@ export async function holdsKey(trial, key) {
   return typeof key === 'string' && key.length > 0 && sameText(await sha256Hex(key), trial.key_hash);
 }
 
+// A trial that is listed in public, or null. Only a listed trial can be started from: one that
+// is held or refused is not shown, so nothing of it may be carried into another plan.
+export async function listedTrial(db, id) {
+  const code = typeof id === 'string' && id.length <= 40 ? readCode(id) : '';
+  const found = isCode(code, TRIAL_ID_LENGTH) ? await store.trialOf(db, code) : null;
+  return found?.listing === 'listed' ? found : null;
+}
+
+// The id of the trial the builder would start from, for someone who asks to start from this
+// one, or null if it cannot. That is the trial itself or, for a lesson that was run again as
+// it was, the trial it came from. `source` is the listed trial this one names, or null.
+export function startOf(found, source) {
+  if (found.listing !== 'listed') return null;
+  const root = isRerun(found.plan) ? source : found;
+  return root && seedProblem({ trial: root.id, plan: root.plan }) === null ? root.id : null;
+}
+
 async function ownedTrial(ctx) {
   const trial = await trialFor(ctx);
   if (!(await holdsKey(trial, bearer(ctx.request)))) {
@@ -73,6 +90,11 @@ export async function register(ctx) {
   }
   const { errors, warnings, plan, tests } = checkPlan(await readJson(ctx.request, MAX_PLAN_BYTES));
   if (errors.length > 0) throw new Problem(422, 'The plan was not accepted. Nothing was registered.', { problems: errors });
+  if (plan.lesson.made_from) {
+    const source = await listedTrial(ctx.db, plan.lesson.made_from);
+    const problems = madeFromProblems(plan, source?.plan ?? null);
+    if (problems.length > 0) throw new Problem(422, 'The plan was not accepted. Nothing was registered.', { problems });
+  }
   if (plan.supersedes) {
     plan.supersedes = readCode(plan.supersedes);
     if (!isCode(plan.supersedes, TRIAL_ID_LENGTH) || !(await store.trialOf(ctx.db, plan.supersedes))) {
@@ -126,7 +148,8 @@ export async function trial(ctx) {
   return json(publicTrial(ctx, found));
 }
 
-function summary(row) {
+// What the list of trials says about one trial. Nothing here is private.
+export function summary(row) {
   const shown = row.result ? publicResult(row.result) : null;
   return {
     trial_id: row.id,
@@ -328,7 +351,13 @@ export async function buildReport(db, found) {
   const records = await store.recordsOf(db, found.id);
   const analysis = analyse(found.plan, records, { trialId: found.id, registrationHash: found.registration_hash, closedOn: found.closed_on });
   const others = (await store.siblings(db, found)).map(publicResult);
-  return reportOf(found.plan, analysis, { retest: found.retest, others });
+  // Only what the page of that trial already shows in public is set beside this one.
+  const made = found.plan.lesson.made_from ?? null;
+  const source = made ? await listedTrial(db, made) : null;
+  const startedFrom = made
+    ? { trial_id: made, result: source?.result ? publicResult(source.result) : null, measure: source ? sameMeasure(found.plan, source.plan) : 'unknown' }
+    : null;
+  return reportOf(found.plan, analysis, { retest: found.retest, others, startedFrom, startable: startOf(found, source) !== null });
 }
 
 // GET /v1/trials/:id/report: the educator's private report.

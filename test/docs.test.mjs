@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { CHECKLIST, JUDGEMENT, RULES, SPOT_CHECK_ONE_IN } from '../src/protocol/approval.mjs';
-import { MAX_CODES_PER_PROMPT, MAX_PRIMARY, MAX_PROMPTS, PROTOCOL } from '../src/protocol/plan.mjs';
+import { COPYING_LICENCES, MAX_CODES_PER_PROMPT, MAX_PRIMARY, MAX_PROMPTS, PROTOCOL } from '../src/protocol/plan.mjs';
 import { MARKUP_PERCENT, PLANS, planPrice, priceList, TRIAL_KINDS } from '../src/protocol/price.mjs';
 import { FEWEST_WHO_CAN_TELL } from '../src/protocol/report.mjs';
 import { MIN_GROUP, QUICK_SECONDS_PER_ITEM } from '../src/protocol/result.mjs';
@@ -13,9 +13,11 @@ import { LEARNER_CODE_LENGTH, VERB_COMPLETED, VERB_EXPERIENCED, X_CLOCK, X_FORM,
 import { THRESHOLD } from '../src/protocol/stats.mjs';
 import { CITED, FEWEST_PROMPTS, FEWEST_QUESTIONS } from '../src/builder/script.mjs';
 import { LIMITS } from '../src/worker/api.mjs';
+import { MOST_TRIED } from '../src/worker/build.mjs';
 import { BUILD_SCRIPT } from '../src/worker/build-script.mjs';
 import { ROUTE_PATTERNS } from '../src/worker/index.mjs';
 import { CARDS } from '../src/worker/knowledge.mjs';
+import { LATER_SHOWN } from '../src/worker/pages.mjs';
 
 const ROOT = new URL('../', import.meta.url);
 const read = (path) => readFileSync(new URL(path, ROOT), 'utf8');
@@ -165,11 +167,11 @@ test('the builder document gives the numbers, addresses and cards the code uses'
   assert.ok(flat('docs/PROTOCOL.md').includes('can also be made in [the builder](BUILDER.md)'));
 
   const served = ROUTE_PATTERNS.filter((route) => /^[A-Z]+ \/build(\/|$)/.test(route));
-  assert.deepEqual(served.toSorted(), ['GET /build', 'GET /build/example', 'GET /build/example/debrief', 'POST /build/turn']);
+  assert.deepEqual(served.toSorted(), ['GET /build', 'GET /build/example', 'GET /build/example/debrief', 'GET /build/tried', 'POST /build/turn']);
   for (const route of served) assert.ok(text.includes(`| \`${route}\` |`), `the document does not list ${route}`);
   assert.ok(ROUTE_PATTERNS.includes('POST /v1/plans/check'));
   assert.ok(text.includes('`POST /v1/plans/check` checks a plan and registers nothing'));
-  for (const field of ['draft', 'say', 'question', 'prompt', 'step', 'remove']) {
+  for (const field of ['draft', 'say', 'question', 'prompt', 'step', 'remove', 'start']) {
     assert.ok(text.includes(`\`${field}\``), `the document does not name the field "${field}"`);
     assert.ok(read('src/builder/script.mjs').includes(`from.${field}`), `the script does not read "${field}"`);
   }
@@ -185,6 +187,36 @@ test('the builder document gives the numbers, addresses and cards the code uses'
   assert.match(text, /\*\*Nothing is registered from the builder\.\*\*/);
   assert.ok(flat('docs/PRIVACY.md').includes('No table holds drafts, and the builder writes nothing to a log.'));
   assert.ok(text.includes('No table holds drafts, and the builder writes nothing to a log.'));
+});
+
+test('the documents describe starting from a tried lesson with the words, fields and limits the code uses', () => {
+  const builder = flat('docs/BUILDER.md');
+  const protocol = flat('docs/PROTOCOL.md');
+  // The two buttons are named as the pages show them.
+  assert.ok(builder.includes('The button "Start from a tried lesson" in the builder'));
+  assert.ok(read('src/worker/build.mjs').includes('>Start from a tried lesson</button>'));
+  assert.ok(builder.includes('has a button, "Start from this lesson", that opens the builder on it'));
+  assert.ok(read('src/worker/pages.mjs').includes('>Start from this lesson</a>'));
+  assert.match(builder, /\*\*Test questions are never carried over\.\*\*/);
+  assert.ok(builder.includes('The plan names the trial it was started from, in `lesson.made_from`.'));
+  // The same limits in the documents and in the code that reads the lists.
+  assert.ok(builder.includes(`The list looks at the newest ${MOST_TRIED} lessons, and says so when there are more.`));
+  assert.ok(protocol.includes(`A trial's page lists up to ${LATER_SHOWN} of the trials started from it, one step down, says so when there are more, and goes no further.`));
+  // The field, and the one licence that allows a lesson to be started from.
+  for (const path of ['docs/PROTOCOL.md', 'docs/PLUG.md']) assert.ok(flat(path).includes('`lesson.made_from`'), `${path} does not name the field`);
+  assert.deepEqual(COPYING_LICENCES, ['CC-BY-4.0']);
+  assert.ok(protocol.includes('The one licence that says so here is `CC-BY-4.0`.'));
+  assert.ok(protocol.includes('### Starting from a listed trial'));
+  // What is not built is said, not left to be assumed.
+  assert.ok(protocol.includes('nobody can tell whether a second run was done by someone else or by the same person'));
+  assert.ok(read('src/worker/pages.mjs').includes('this page cannot tell whether a later trial was run by someone else or by the same person'));
+  assert.ok(!protocol.includes("- A page that draws a lesson's family tree from its versions."), 'the list of what is not built was brought up to date');
+  // The database column is added by a migration of its own, which adds nothing about a learner
+  // and which the privacy document names.
+  const added = read('migrations/0002_made_from.sql').split('\n').filter((line) => line.trim() !== '' && !line.startsWith('--'));
+  assert.deepEqual(added, ['ALTER TABLE trials ADD COLUMN made_from TEXT;', 'CREATE INDEX trials_by_made_from ON trials (made_from);']);
+  assert.ok(flat('docs/PRIVACY.md').includes('adds one column to the table of trials: the id of the trial a lesson was started from. It adds nothing about a learner.'));
+  assert.deepEqual(readdirSync(new URL('migrations/', ROOT)).toSorted(), ['0001_init.sql', '0002_made_from.sql'], 'a new migration needs a line in the privacy document and in this test');
 });
 
 test('the privacy document lists every column that concerns a learner', () => {

@@ -3,9 +3,12 @@
 
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { hashOf } from '../src/protocol/canonical.mjs';
+import { hashOf, showCode } from '../src/protocol/canonical.mjs';
 import { testStatement, useStatement } from '../src/protocol/statements.mjs';
-import { ADMIN_KEY, examplePlan, makeWorld, ORIGIN, right, wrongWith } from '../tools/world.mjs';
+import { MOST_TRIED } from '../src/worker/build.mjs';
+import * as entry from '../src/worker/index.mjs';
+import { LATER_SHOWN } from '../src/worker/pages.mjs';
+import { ADMIN_KEY, debriefPlan, examplePlan, makeWorld, ORIGIN, right, wrongWith } from '../tools/world.mjs';
 
 const MISTAKE = wrongWith('treats-bottom-like-top');
 const rows = async (world, sql) => (await world.db.prepare(sql).all()).results;
@@ -423,4 +426,214 @@ test('with fewer than five finishers the public sees counts of people and nothin
   // The educator still gets a report, which says there were too few to tell.
   const report = await world.call(`/v1/trials/${trial.trial_id}/report`, { key: trial.trial_key });
   assert.equal(report.data.suggestions[0].id, 'too-few');
+});
+
+// --- A lesson started from a listed trial ---------------------------------------------------
+
+// Run a whole made-up trial: everyone makes the same mistake at Test 1, and at Test 2 the
+// first `learned` learners get everything right. The trial is listed, and closed at the end.
+async function runTrial(world, plan, { size = 8, learned = size } = {}) {
+  const trial = await world.register(plan);
+  await world.list(trial);
+  const learners = await world.enrol(trial, size);
+  for (const learner of learners) await world.sit(plan, learner.tests[1], MISTAKE);
+  for (const [at, learner] of learners.entries()) await world.sit(plan, learner.tests[2], at < learned ? right : MISTAKE);
+  const closed = await world.call(`/v1/trials/${trial.trial_id}/close`, { method: 'POST', key: trial.trial_key });
+  assert.equal(closed.status, 200);
+  return trial;
+}
+
+test('a lesson started from a listed trial is checked at registration, credited on both pages, and set beside it in the report', async () => {
+  const world = makeWorld();
+  const TITLE = 'Halving and doubling a recipe';
+  const source = await runTrial(world, examplePlan());
+
+  // By hand, a plan names the trial it was started from.
+  const again = (change = () => {}) => {
+    const plan = examplePlan();
+    plan.author = 'A made-up second teacher';
+    plan.lesson = { id: plan.lesson.id, version: plan.lesson.version, made_from: source.trial_id, licence: 'CC-BY-4.0' };
+    change(plan);
+    return plan;
+  };
+  const refused = async (plan, expected) => {
+    const answer = await world.call('/v1/trials', { method: 'POST', body: plan });
+    assert.equal(answer.status, 422);
+    assert.equal(answer.data.error, 'The plan was not accepted. Nothing was registered.');
+    assert.match(answer.data.problems.join(' '), expected);
+    // The plug's dry run says the same, so that a plan can be put right before it is sent.
+    const dry = await world.call('/v1/plans/check', { method: 'POST', body: plan });
+    assert.deepEqual([dry.data.ok, dry.data.problems], [false, answer.data.problems]);
+  };
+
+  // The trial has to be listed, and the plan has to be about the same lesson.
+  const held = await world.register(examplePlan());
+  const before = await count(world, 'trials');
+  await refused(again((plan) => (plan.lesson.made_from = 'ABCDEFGH12')), /^"lesson\.made_from" must name a trial that is listed in public\.$/);
+  await refused(again((plan) => (plan.lesson.made_from = held.trial_id)), /^"lesson\.made_from" must name a trial that is listed in public\.$/);
+  await refused(again((plan) => (plan.lesson.made_from = 'not an id')), /"lesson\.made_from" must be the id of the listed trial this lesson was started from: 10 letters and digits\./);
+  await refused(again((plan) => (plan.lesson.id = 'another-lesson')), /"lesson\.id" must be "halving-and-doubling-a-recipe", the lesson of the trial named in "lesson\.made_from"\./);
+  await refused(again((plan) => (plan.lesson.version = '5')), /A lesson run again as it was keeps its version, so "lesson\.version" must be "2"\./);
+  await refused(again((plan) => (plan.lesson.twist = 'I changed the cups because I expect more learners to halve correctly.')), /is a lesson run again as it was, so "lesson\.twist" must be left out\./);
+  await refused(again((plan) => Object.assign(plan.lesson, { parent: '1', version: '3', twist: 'I changed the cups because I expect more learners to halve correctly.' })), /"lesson\.parent" must be "2", the version of the trial named in "lesson\.made_from"\./);
+  await refused(again((plan) => (plan.taxonomy.codes[0].label = 'Doubles any fraction')), /it must list the same codes, with the same labels, kinds and descriptions\. A changed list needs a "taxonomy\.version" of its own\./);
+  assert.equal(await count(world, 'trials'), before, 'a refused plan registers nothing');
+
+  // Run again as it was, at another table. The id can be typed the way a page shows it.
+  const rerunPlan = again((plan) => (plan.lesson.made_from = showCode(source.trial_id).toLowerCase()));
+  const rerun = await runTrial(world, rerunPlan, { learned: 5 });
+  assert.equal((await world.call(`/v1/trials/${rerun.trial_id}`)).data.plan.lesson.made_from, source.trial_id, 'kept in one form, however it was typed');
+  // A plan is never made from a lesson that was itself run again: it names the first trial.
+  await refused(again((plan) => (plan.lesson.made_from = rerun.trial_id)), new RegExp(`was itself a lesson run again as it was\\. Name the trial it was started from instead: "${source.trial_id}"\\.`));
+
+  // With one change: a new version that names the one it came from.
+  const twist = 'I changed the order of the two steps because I expect the explanation to land better after the cups.';
+  const changed = await world.register(again((plan) => Object.assign(plan.lesson, { version: '3', parent: '2', twist })));
+  await world.list(changed);
+  // A listed lesson whose author has not said that it may be copied.
+  const closedPlan = adultPlan((plan) => (plan.lesson = { id: 'a-lesson-that-may-not-be-copied', version: '1' }));
+  const unlicensed = await world.register(closedPlan);
+  await world.list(unlicensed);
+  await refused(
+    adultPlan((plan) => (plan.lesson = { id: 'a-lesson-that-may-not-be-copied', version: '1', made_from: unlicensed.trial_id })),
+    /The author of the trial named in "lesson\.made_from" has not said that the lesson may be copied, so a plan cannot be made from it\./,
+  );
+
+  // The list of trials, as data, says where each lesson came from.
+  const listedRows = (await world.call('/v1/registry')).data.trials;
+  const rowOf = (trial) => listedRows.find((row) => row.trial_id === trial.trial_id);
+  assert.deepEqual([rowOf(source).lesson.made_from, rowOf(rerun).lesson.made_from, rowOf(changed).lesson.made_from], [undefined, source.trial_id, source.trial_id]);
+  assert.deepEqual(
+    (await rows(world, 'SELECT made_from, COUNT(*) AS n FROM trials GROUP BY made_from ORDER BY n')).map((row) => [row.made_from, row.n]).toSorted((a, b) => a[1] - b[1]),
+    [[source.trial_id, 2], [null, 3]],
+  );
+
+  // The page of the first trial offers the lesson, and lists the trials started from it.
+  const sourcePage = (await world.call(`/trials/${source.trial_id}`)).text;
+  assert.ok(sourcePage.includes(`<p><a class="button" href="/build?from=${source.trial_id}">Start from this lesson</a></p>`));
+  assert.match(sourcePage, /Run it as it was at your own table, or change one thing and say why\. Your plan will name this lesson's trial as the one it was started from\./);
+  assert.match(sourcePage, /<h2>Trials started from this one<\/h2>/);
+  assert.match(sourcePage, /Trials are run without accounts, so this page cannot tell whether a later trial was run by someone else or by the same person\./);
+  assert.ok(sourcePage.includes(`<li><a href="/trials/${rerun.trial_id}">${TITLE}</a> by A made-up second teacher: run again as it was. `));
+  assert.ok(sourcePage.includes(`<li><a href="/trials/${changed.trial_id}">${TITLE}</a> by A made-up second teacher: version 3, with one change. Its trial is still running, so there is no result yet.</li>`));
+  assert.ok(!sourcePage.includes('<dt>Started from</dt>'));
+  assert.match(sourcePage, /<dt>Made from<\/dt><dd>version 1<\/dd>/, 'a lesson that names an earlier version and no trial is shown as before');
+
+  // The page of each later trial gives the credit, with a link.
+  const rerunPage = (await world.call(`/trials/${rerun.trial_id}`)).text;
+  assert.ok(rerunPage.includes(`<dt>Started from</dt><dd>Run again as it was. <a href="/trials/${source.trial_id}">${TITLE}</a> by A made-up example</dd>`));
+  assert.ok(rerunPage.includes(`href="/build?from=${source.trial_id}"`), 'starting from a lesson that was run again leads to the trial that first set it out');
+  assert.ok(!rerunPage.includes('<h2>Trials started from this one</h2>') && !rerunPage.includes('<dt>Made from</dt>') && !rerunPage.includes('<dt>The one change</dt>'));
+  const changedPage = (await world.call(`/trials/${changed.trial_id}`)).text;
+  assert.ok(changedPage.includes(`<dt>Started from</dt><dd>Version 2, with one change. <a href="/trials/${source.trial_id}">${TITLE}</a> by A made-up example</dd>`));
+  assert.ok(changedPage.includes(`<dt>The one change</dt><dd>${twist}</dd>`));
+  assert.ok(changedPage.includes(`href="/build?from=${changed.trial_id}"`), 'a changed version is a lesson of its own to start from');
+  // No button where the author has not allowed copying, and none on a trial that is not listed.
+  assert.ok(!(await world.call(`/trials/${unlicensed.trial_id}`)).text.includes('Start from this lesson'));
+  assert.ok(!(await world.call(`/trials/${held.trial_id}`)).text.includes('Start from this lesson'));
+  for (const page of [sourcePage, rerunPage, changedPage]) assert.ok(!page.includes('How much oil'), 'the questions stay sealed');
+
+  // The second teacher's report sets their table beside the first one, code by code.
+  const report = (await world.call(`/v1/trials/${rerun.trial_id}/report`, { key: rerun.trial_key })).data;
+  assert.equal(report.started_from.trial_id, source.trial_id);
+  assert.deepEqual(report.started_from.codes.map((row) => [row.code, row.here, row.there]), [
+    ['doubles-a-fraction', { improved: 5, same: 3, worse: 0 }, { improved: 8, same: 0, worse: 0 }],
+    ['halves-a-fraction', { improved: 5, same: 3, worse: 0 }, { improved: 8, same: 0, worse: 0 }],
+    ['treats-bottom-like-top', { improved: 5, same: 3, worse: 0 }, { improved: 8, same: 0, worse: 0 }],
+  ]);
+  assert.match(report.started_from.note, /The same test questions were used in both\./, 'this made-up second table was sent the same two tests');
+  assert.equal(report.comparison, null, 'one other trial, and it has a table of its own');
+  const reportPage = await world.call(`/trials/${rerun.trial_id}/report`, { method: 'POST', form: { key: rerun.trial_key } });
+  assert.equal(reportPage.status, 200);
+  assert.match(reportPage.text, /<h2>Beside the trial you started from<\/h2>/);
+  assert.ok(reportPage.text.includes(`<a href="/trials/${source.trial_id}">See that trial</a>.`));
+  assert.match(reportPage.text, /<tr><td>Doubles a fraction correctly<\/td><td>5, 3, 0<\/td><td>8, 0, 0<\/td><\/tr>/);
+  assert.ok(!reportPage.text.includes('How other trials of this lesson came out'));
+
+  // The first teacher's report has nothing beside it, counts the later trial among the others,
+  // and says how another table can start from the lesson.
+  const first = (await world.call(`/v1/trials/${source.trial_id}/report`, { key: source.trial_key })).data;
+  assert.equal(first.started_from, null);
+  assert.equal(first.comparison.trials, 1);
+  assert.match(first.suggestions.find((entry) => entry.id === 'repeat-it').try, /The page of this trial has a button, "Start from this lesson", which sets the same lesson up for another table\./);
+
+  // Two different sets of questions on the same codes: the report says so.
+  const other = again((plan) => (plan.tests.A.items[0].prompt = 'A recipe needs 1/3 cup of oil and you are making twice as much. How much oil is that?'));
+  const fresh = await runTrial(world, other, { learned: 6 });
+  const freshReport = (await world.call(`/v1/trials/${fresh.trial_id}/report`, { key: fresh.trial_key })).data;
+  assert.match(freshReport.started_from.note, /The two trials used different test questions, so compare the counts only roughly\./);
+  assert.equal(freshReport.comparison.trials, 2, 'with two other trials, the count across trials is shown as well');
+});
+
+test('a lesson that many tables run again stays on the list to start from, and a list that holds more than it shows says so', async () => {
+  const world = makeWorld();
+  const first = await world.register(debriefPlan());
+  await world.list(first);
+  const runAgain = () => {
+    const plan = debriefPlan();
+    plan.author = 'A made-up second teacher';
+    plan.lesson = { id: plan.lesson.id, version: plan.lesson.version, made_from: first.trial_id, licence: 'CC-BY-4.0' };
+    return plan;
+  };
+  const later = [];
+  const startOne = async () => {
+    const made = await world.register(runAgain());
+    await world.list(made);
+    later.push(made);
+  };
+  const laterOn = (page) => [...page.matchAll(/<li><a href="\/trials\/([0-9A-Z]{10})">[^<]+<\/a> by A made-up second teacher: run again as it was\./g)].map((match) => match[1]);
+
+  // As many trials are started from the first as its page shows: all are there, oldest first.
+  for (let at = 0; at < LATER_SHOWN; at += 1) await startOne();
+  // A trial that is registered and not listed is counted nowhere.
+  await world.register(runAgain());
+  const exact = (await world.call(`/trials/${first.trial_id}`)).text;
+  assert.equal(laterOn(exact).length, LATER_SHOWN);
+  assert.deepEqual(laterOn(exact).toSorted(), later.map((trial) => trial.trial_id).toSorted());
+  assert.ok(!exact.includes('There are more.'));
+
+  // The list to start from: one line for the lesson, with its repeats counted on it, although
+  // every one of them is newer than it is.
+  const offered = (await world.call('/build/tried')).data;
+  assert.deepEqual([offered.count, offered.not_offered, offered.more], [1, 0, false]);
+  assert.equal(offered.lessons[0].trial_id, first.trial_id);
+  assert.equal(offered.lessons[0].run_again, LATER_SHOWN);
+  assert.match(offered.lessons[0].about, new RegExp(`Run again as it was in ${LATER_SHOWN} other trials\\.$`));
+  assert.ok(!offered.say.join(' ').includes('newest'));
+
+  // One more than the page shows: it shows the first of them and says that there are more.
+  await startOne();
+  const page = (await world.call(`/trials/${first.trial_id}`)).text;
+  assert.equal(laterOn(page).length, LATER_SHOWN);
+  assert.ok(laterOn(page).every((id) => later.some((trial) => trial.trial_id === id)));
+  assert.ok(page.includes(`<p class="small">These are the first ${LATER_SHOWN} of them. There are more.</p>`));
+  assert.equal((await world.call('/build/tried')).data.lessons[0].run_again, LATER_SHOWN + 1);
+
+  // More lessons than the list looks at, all of them newer: it says so, and where an older
+  // one can be started from.
+  world.advance(1);
+  for (let at = 0; at < MOST_TRIED; at += 1) {
+    const plan = debriefPlan();
+    plan.title = `A made-up lesson, number ${at + 1}`;
+    plan.lesson = { id: `a-made-up-lesson-${at + 1}`, version: '1', licence: 'CC-BY-4.0' };
+    await world.list(await world.register(plan));
+  }
+  const full = (await world.call('/build/tried')).data;
+  assert.deepEqual([full.count, full.more], [MOST_TRIED, true]);
+  assert.equal(full.say.at(-1), `This list looks at the newest ${MOST_TRIED} lessons only. An older one can be started from the page of its trial.`);
+  // The oldest lesson fell off the end of the list. It can still be started from its own page.
+  assert.ok(!full.lessons.some((lesson) => lesson.trial_id === first.trial_id));
+  assert.ok((await world.call(`/trials/${first.trial_id}`)).text.includes(`href="/build?from=${first.trial_id}"`));
+  const started = await world.call('/build/turn', { method: 'POST', body: { start: first.trial_id } });
+  assert.equal(started.status, 200);
+  assert.equal(started.data.draft.from.trial, first.trial_id);
+});
+
+test('the module the service starts from exports nothing the Workers runtime would refuse', () => {
+  // The runtime reads every export of that one module as a handler, and will not start if one
+  // is a number or a piece of text. A constant that tests need belongs in another module.
+  assert.equal(typeof entry.default.fetch, 'function');
+  for (const [name, value] of Object.entries(entry)) {
+    assert.ok(typeof value === 'function' || (typeof value === 'object' && value !== null), `"${name}" is exported from src/worker/index.mjs as a ${typeof value}, which stops the service from starting`);
+  }
 });

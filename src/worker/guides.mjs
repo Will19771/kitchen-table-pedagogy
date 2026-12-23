@@ -23,7 +23,7 @@ export const protocolPage = () =>
 <h2>1. The plan comes first</h2>
 <p>Before anyone is tested, the author writes a plan. It holds:</p>
 <ul>
-<li><strong>The lesson</strong> and its family: which version this is, which version it was made from, and the one change that separates them, written as "I changed X because I expect Y."</li>
+<li><strong>The lesson</strong> and its family: which version this is, which version it was made from, and the one change that separates them, written as "I changed X because I expect Y." A lesson started from someone else's listed trial names that trial, which is the credit to its author.</li>
 <li><strong>The codes</strong>: the author's own map of what a test can show. Each code is one thing a learner gets right (more is better) or one kind of mistake (fewer is better).</li>
 <li><strong>The claim</strong>: one sentence, and up to ${MAX_PRIMARY} codes the author expects to move. Only these get a verdict.</li>
 <li><strong>The table</strong>: age band, setting, language of teaching, device and planned size. Facts about the group, never about a person.</li>

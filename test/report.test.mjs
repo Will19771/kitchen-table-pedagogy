@@ -4,7 +4,7 @@ import { checkPlan, freeze } from '../src/protocol/plan.mjs';
 import { CITED, MAX_SUGGESTIONS, REPORT, reportOf } from '../src/protocol/report.mjs';
 import { analyse, publicResult, resultOf, retestOf } from '../src/protocol/result.mjs';
 import { CARDS } from '../src/worker/knowledge.mjs';
-import { examplePlan, repeat, tableOf } from '../tools/world.mjs';
+import { debriefPlan, examplePlan, repeat, tableOf } from '../tools/world.mjs';
 
 async function frozenPlan(change = () => {}) {
   const input = examplePlan();
@@ -220,4 +220,90 @@ test('every evidence card a suggestion can cite exists', async () => {
     }
   }
   assert.ok(seen.size >= 5, `only ${[...seen].join(', ')} were exercised`);
+});
+
+test('a trial started from another is set beside it, and the report says how far the two can be compared', async () => {
+  const plan = await frozenPlan(onlyDoubling);
+  const here = analyse(plan, tableOf(repeat(8, LEARNED_DOUBLING)), { trialId: 'TRIALHERE0' });
+  const there = publicResult(resultOf(plan, tableOf([...repeat(5, LEARNED_DOUBLING), ...repeat(4, NO_CHANGE)]), { trialId: 'TRIALFIRST' }));
+  const tooSmall = publicResult(resultOf(plan, tableOf(repeat(3, LEARNED_DOUBLING)), { trialId: 'TRIALFIRST' }));
+  const from = (result, measure) => ({ trial_id: 'TRIALFIRST', result, ...(measure ? { measure } : {}) });
+  const LAST = 'Two tables differ in more than the lesson, so read a difference as a pointer and not as a finding.';
+
+  assert.equal(reportOf(plan, here).started_from, null, 'a lesson that was not started from another has nothing beside it');
+
+  const report = reportOf(plan, here, { startedFrom: from(there, 'different'), others: [there] });
+  assert.deepEqual(report.started_from, {
+    trial_id: 'TRIALFIRST',
+    codes: [{ code: 'doubles-a-fraction', label: 'Doubles a fraction correctly', here: { improved: 8, same: 0, worse: 0 }, there: { improved: 5, same: 4, worse: 0 } }],
+    note: `The same codes, counted in two trials. The two trials used different test questions, so compare the counts only roughly. ${LAST}`,
+  });
+  assert.equal(report.comparison, null, 'the one other trial has a table of its own, so it is not shown twice');
+
+  // With a second other trial, the count across trials is shown as well.
+  const third = publicResult(resultOf(plan, tableOf(repeat(6, NO_CHANGE)), { trialId: 'TRIALTHIRD' }));
+  const wider = reportOf(plan, here, { startedFrom: from(there, 'same'), others: [there, third] });
+  assert.equal(wider.comparison.trials, 2);
+  assert.deepEqual(wider.comparison.codes[0].elsewhere, { improved: 5, same: 10, worse: 0 });
+  assert.equal(wider.started_from.note, `The same codes, counted in two trials. The same test questions were used in both. ${LAST}`);
+  // The trial it was started from is not among the others, so the count across trials stands.
+  assert.equal(reportOf(plan, here, { startedFrom: from(there, 'same'), others: [third] }).comparison.trials, 1);
+
+  // Whether the questions were the same is said only when it is known.
+  for (const measure of ['unknown', undefined, 'something else']) {
+    assert.equal(reportOf(plan, here, { startedFrom: from(there, measure) }).started_from.note, `The same codes, counted in two trials. Whether the two trials asked the same questions is not known here, so compare the counts only roughly. ${LAST}`);
+  }
+
+  // Nothing to show yet: the trial is still running, or too few finished it.
+  for (const result of [null, tooSmall]) {
+    const waiting = reportOf(plan, here, { startedFrom: from(result, 'same'), others: result ? [result] : [] });
+    assert.deepEqual(waiting.started_from, {
+      trial_id: 'TRIALFIRST',
+      codes: null,
+      note: 'The trial this lesson was started from has no published result with enough finishers to show, so there is nothing to set beside yours yet.',
+    });
+    assert.equal(waiting.comparison, null);
+  }
+
+  // A code that the earlier trial did not count is shown as not counted there.
+  const without = { ...there, codes: there.codes.filter((code) => code.code !== 'doubles-a-fraction') };
+  assert.deepEqual(reportOf(plan, here, { startedFrom: from(without, 'different') }).started_from.codes, [
+    { code: 'doubles-a-fraction', label: 'Doubles a fraction correctly', here: { improved: 8, same: 0, worse: 0 }, there: null },
+  ]);
+  // Only the codes in the claim are set side by side.
+  const whole = await frozenPlan();
+  const three = reportOf(whole, analyse(whole, tableOf(repeat(8, LEARNED_DOUBLING))), { startedFrom: from(there, 'different') });
+  assert.deepEqual(three.started_from.codes.map((row) => row.code), ['doubles-a-fraction', 'halves-a-fraction', 'treats-bottom-like-top']);
+});
+
+test('a lesson with a debrief that was started from another is never described as tested', async () => {
+  const { errors, plan: checked } = checkPlan(debriefPlan());
+  assert.deepEqual(errors, []);
+  const plan = (await freeze(checked, null, '2026-12-23')).plan;
+  const row = {
+    t1: { 'makes-a-slip-knot': [1, 1], 'keeps-stitches-loose': [0, 2], 'tells-working-yarn-from-tail': [1, 1], 'picks-up-a-dropped-stitch': [0, 2], 'pulls-every-stitch-tight': [2, 2] },
+    t2: { 'makes-a-slip-knot': [1, 1], 'keeps-stitches-loose': [2, 2], 'tells-working-yarn-from-tail': [1, 1], 'picks-up-a-dropped-stitch': [1, 2], 'pulls-every-stitch-tight': [0, 2] },
+  };
+  const here = analyse(plan, tableOf(repeat(8, row)), { trialId: 'TRIALHERE0' });
+  const there = publicResult(resultOf(plan, tableOf(repeat(6, row)), { trialId: 'TRIALFIRST' }));
+  const noteFor = (measure) => reportOf(plan, here, { startedFrom: { trial_id: 'TRIALFIRST', result: there, measure } }).started_from.note;
+  assert.match(noteFor('same'), /^The same codes, counted in two trials\. The same prompts were asked in both\. Two tables differ/);
+  assert.match(noteFor('different'), /The two trials did not ask the same prompts, so compare the counts only roughly\./);
+  for (const measure of ['same', 'different', 'unknown']) assert.doesNotMatch(noteFor(measure), /\btest/);
+  const beside = reportOf(plan, here, { startedFrom: { trial_id: 'TRIALFIRST', result: there, measure: 'same' } }).started_from;
+  assert.deepEqual(beside.codes.map((entry) => [entry.code, entry.here.improved, entry.there.improved]), [['keeps-stitches-loose', 8, 6], ['pulls-every-stitch-tight', 8, 6]]);
+});
+
+test('a claim that held points to the button that lets another table start from the lesson, when there is one', async () => {
+  const plan = await frozenPlan((input) => {
+    onlyDoubling(input);
+    input.design.comparison = 'parent';
+  });
+  const analysis = analyse(plan, tableOf([...repeat(6, { ...LEARNED_DOUBLING, arm: 'twist' }), ...repeat(6, { ...NO_CHANGE, arm: 'parent' })]));
+  const said = (options) => suggestion(reportOf(plan, analysis, options), 'repeat-it').try;
+  assert.equal(said(), 'Publish the lesson so that another table can run it as it is. A result becomes dependable when someone unconnected gets the same thing.');
+  assert.equal(
+    said({ startable: true }),
+    'Publish the lesson so that another table can run it as it is. The page of this trial has a button, "Start from this lesson", which sets the same lesson up for another table. A result becomes dependable when someone unconnected gets the same thing.',
+  );
 });

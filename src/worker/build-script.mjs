@@ -1,8 +1,9 @@
 // The script that runs on the builder page, in the educator's browser.
 //
 // It keeps the draft in the browser's own storage, sends each answer to /build/turn and shows
-// what comes back: the reply, the next question and the plan as it now stands. It decides
-// nothing itself. The plan's markup is made and escaped on the server, and is the only thing
+// what comes back: the reply, the next question and the plan as it now stands. It can also
+// show the list of lessons a draft can be started from, which it reads from /build/tried. It
+// decides nothing itself. The plan's markup is made and escaped on the server, and is the only thing
 // put on the page as markup. Everything else is put there as plain text.
 //
 // It is written as one string because the Worker serves it as a file. It uses no backticks.
@@ -25,6 +26,7 @@ export const BUILD_SCRIPT = String.raw`
   var exampleButton = byId('example');
   var debriefButton = byId('example-debrief');
   var againButton = byId('again');
+  var triedButton = byId('tried');
   var closeButton = byId('close');
   if (!preview || !bubble || !chat || !log || !form || !window.fetch) return;
 
@@ -122,6 +124,7 @@ export const BUILD_SCRIPT = String.raw`
     if (extra.question) body.question = extra.question;
     if (extra.prompt) body.prompt = extra.prompt;
     if (extra.remove) body.remove = extra.remove;
+    if (typeof extra.start === 'string') body.start = extra.start;
     return post(body).then(function (out) {
       apply(out, before);
       return true;
@@ -154,6 +157,7 @@ export const BUILD_SCRIPT = String.raw`
     var started = !!(state.draft && state.draft.title !== null && state.draft.title !== undefined);
     undoButton.hidden = !!playing || state.history.length === 0;
     againButton.hidden = !!playing || !started;
+    if (triedButton) triedButton.hidden = !!playing || started;
     exampleButton.hidden = (started && !playing) || playing === 'debrief';
     exampleButton.textContent = playing === 'tests' ? 'Stop the example' : 'Play the recipe example';
     if (debriefButton) {
@@ -313,6 +317,55 @@ export const BUILD_SCRIPT = String.raw`
     return String(words).split('\n');
   }
 
+  // The listed lessons a draft can be started from. They are shown in place of the question,
+  // with a way back to it.
+  function pickTried() {
+    if (busy || playing) return;
+    busy = true;
+    form.setAttribute('aria-busy', 'true');
+    lock(true);
+    window.fetch('/build/tried').then(function (response) { return response.json(); }).then(function (data) {
+      var lessons = data && Array.isArray(data.lessons) ? data.lessons : [];
+      show(tell('script', data && Array.isArray(data.say) ? data.say : ['The list of lessons could not be read.']));
+      form.textContent = '';
+      var list = make('div', { class: 'tried', role: 'group', 'aria-label': 'Lessons to start from' });
+      var offered = 0;
+      lessons.forEach(function (lesson) {
+        if (!lesson || !/^[0-9A-Z]{10}$/.test(lesson.trial_id)) return;
+        offered += 1;
+        list.appendChild(make('div', {}, [
+          make('button', { type: 'button', class: 'quiet', 'data-start': lesson.trial_id, text: lesson.label }),
+          make('p', { class: 'small' }, [
+            document.createTextNode(lesson.about + ' '),
+            make('a', { href: '/trials/' + lesson.trial_id, target: '_blank', rel: 'noopener', text: 'See its trial' }),
+            document.createTextNode(' (opens in a new tab)')
+          ])
+        ]));
+      });
+      if (offered > 0) add(list);
+      if (current) add(make('p', {}, [make('button', { type: 'button', class: 'quiet mini', id: 'tried-back', text: 'Back to the question' })]));
+    }, function () {
+      show(tell('script', ['The list of lessons could not be loaded. Try again in a moment.']));
+    }).then(function () {
+      busy = false;
+      form.removeAttribute('aria-busy');
+      lock(false);
+      focusField();
+    });
+  }
+
+  // An address can name the lesson to start from: /build?from= and the id of its trial.
+  function wanted() {
+    try {
+      var found = /[?&]from=([0-9A-Za-z-]{1,40})(?:&|$)/.exec(window.location.search || '');
+      if (!found) return null;
+      if (window.history && window.history.replaceState) window.history.replaceState(null, '', window.location.pathname);
+      return found[1];
+    } catch (error) {
+      return null;
+    }
+  }
+
   form.addEventListener('submit', function (event) {
     event.preventDefault();
     if (!current || busy) return;
@@ -372,6 +425,11 @@ export const BUILD_SCRIPT = String.raw`
     } else if (target.id === 'send-paste') {
       var pasted = byId('q-paste') || byId('p-paste');
       if (pasted && pasted.value.trim() !== '') send({ say: pasted.value }, linesOf(pasted.value)).then(focusField);
+    } else if (target.getAttribute('data-start') !== null) {
+      send({ step: null, start: target.getAttribute('data-start') }, ['Start from: ' + target.textContent]).then(focusField);
+    } else if (target.id === 'tried-back' && current) {
+      buildForm(current.ask, current.plan);
+      focusField();
     }
   });
 
@@ -475,9 +533,17 @@ export const BUILD_SCRIPT = String.raw`
     });
   }
 
+  if (triedButton) triedButton.addEventListener('click', pickTried);
+
   load();
   bubble.hidden = false;
-  if (window.matchMedia && window.matchMedia('(min-width: 60rem)').matches) openChat();
-  send({ step: null, keepHistory: true }, null);
+  var from = wanted();
+  if (from || (window.matchMedia && window.matchMedia('(min-width: 60rem)').matches)) openChat();
+  if (from) {
+    send({ step: null, start: from }, ['Start from a tried lesson']).then(function (worked) {
+      if (worked) focusField();
+      else send({ step: null, keepHistory: true }, null);
+    });
+  } else send({ step: null, keepHistory: true }, null);
 })();
 `;

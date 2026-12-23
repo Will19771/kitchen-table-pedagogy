@@ -116,6 +116,8 @@ body[data-page="build"] footer.site { padding-bottom: 5.5rem; }
 .answer p { margin: 0.3rem 0 0; }
 .chips { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0.5rem 0 0; }
 .chips .chip { padding: 0.5rem 0.9rem; border-radius: 999px; }
+.tried { display: grid; gap: 0.7rem; margin: 0.5rem 0 0; }
+.tried button { text-align: left; }
 .pick, .wrong { border: 1px solid var(--line); border-radius: 8px; padding: 0.3rem 0.7rem 0.6rem; margin: 0.5rem 0 0; }
 .pick legend, .wrong legend { font-weight: 600; font-size: 0.92rem; padding: 0 0.3rem; }
 .pick label { display: flex; gap: 0.5rem; align-items: baseline; font-weight: 400; }
