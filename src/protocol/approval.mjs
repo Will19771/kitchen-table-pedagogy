@@ -54,13 +54,21 @@ function publicTexts(plan) {
   ].filter(Boolean);
 }
 
-// A debrief is only as good as its prompts. Two flaws can be caught by rule.
+// A debrief is only as good as its prompts. Two flaws can be caught by rule. The builder asks
+// the same rule about each prompt as it is written, while it can still be reworded.
+export function promptFlaw(prompt) {
+  if (RATES.test(prompt)) return 'rates';
+  // One sentence, opening with a word such as "did" or "is" and ending in a question mark.
+  if (YES_OR_NO.test(prompt.trim())) return 'yes-or-no';
+  return null;
+}
+
 function promptFlaws(prompts) {
   const flaws = [];
   prompts.forEach((prompt, at) => {
-    if (RATES.test(prompt.prompt)) flaws.push(`Prompt ${at + 1} asks the learner to rate the lesson or themselves. That says how the lesson felt, not what the learner can now say or do.`);
-    // One sentence, opening with a word such as "did" or "is" and ending in a question mark.
-    else if (YES_OR_NO.test(prompt.prompt.trim())) flaws.push(`Prompt ${at + 1} can be answered with yes or no, which gives a learner little chance to show anything.`);
+    const flaw = promptFlaw(prompt.prompt);
+    if (flaw === 'rates') flaws.push(`Prompt ${at + 1} asks the learner to rate the lesson or themselves. That says how the lesson felt, not what the learner can now say or do.`);
+    else if (flaw === 'yes-or-no') flaws.push(`Prompt ${at + 1} can be answered with yes or no, which gives a learner little chance to show anything.`);
   });
   return flaws;
 }

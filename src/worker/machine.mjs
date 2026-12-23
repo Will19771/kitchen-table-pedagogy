@@ -33,7 +33,7 @@ You are probably an AI assistant helping someone design a lesson, test an app or
 5. Read the evidence cards before suggesting how to teach. Say which card you are leaning on, and say when a card is labelled contested.
 6. Check the plan before anyone registers it: POST ${origin}/v1/plans/check with the plan as JSON. It needs no key, and it registers and stores nothing. The answer has "ok", and "problems" that say in plain words what to put right.
 
-A person who would rather answer questions than write JSON can use ${origin}/build. It asks one question at a time and gives a plan to download. It is a script, not an AI.
+A person who would rather answer questions than write JSON can use ${origin}/build. It asks one question at a time and gives a plan to download, with two tests or with a debrief in place of them. It is a script, not an AI.
 
 ## The plan
 

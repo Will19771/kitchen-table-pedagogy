@@ -28,8 +28,9 @@ What is here:
   private report for the educator with up to three suggestions for what to try next, and
   the evidence cards.
 - **The builder:** a page where an educator answers one question at a time and watches a
-  trial plan take shape, with the two tests kept even and the plan checked at the end. It
-  is a script, with no AI behind it. [docs/BUILDER.md](docs/BUILDER.md)
+  trial plan take shape, with the two tests kept even and the plan checked at the end. For
+  a skill that cannot be tested on a screen it asks for the prompts of a debrief in place
+  of the tests. It is a script, with no AI behind it. [docs/BUILDER.md](docs/BUILDER.md)
 - **27 evidence cards** about teaching and learning, each with its sources. They are the
   cards the software leans on. Another 113 are drafted and wait for a person to read them:
   [issue 7](https://github.com/Will19771/kitchen-table-pedagogy/issues/7).

@@ -5,7 +5,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import vm from 'node:vm';
-import { EXAMPLE } from '../src/builder/example.mjs';
+import { DEBRIEF_EXAMPLE, EXAMPLE } from '../src/builder/example.mjs';
 import { stepOf, tidyDraft, turn } from '../src/builder/script.mjs';
 import { CHECKLIST } from '../src/protocol/approval.mjs';
 import { checkPlan } from '../src/protocol/plan.mjs';
@@ -20,6 +20,12 @@ const SHOWN = '&lt;img src=x onerror=alert(1)&gt;&quot;&#39;&amp;';
 const KEY = 'ktp-builder-v1';
 const DOUBLES = 'doubles-a-fraction-correctly';
 const BOTTOM = 'treats-the-bottom-number-like-the-top-number';
+// The codes of the made-up knitting lesson, which has a debrief in place of each test.
+const SLIP = 'says-how-to-make-a-slip-knot';
+const LOOSE = 'says-the-stitches-must-be-loose-enough-to-slide';
+const YARN = 'tells-the-working-yarn-from-the-tail';
+const DROPPED = 'says-how-to-pick-up-a-dropped-stitch';
+const TIGHT = 'says-to-pull-each-stitch-as-tight-as-it-will-go';
 
 // The made-up lesson, played through the script: the finished draft, and the draft as it
 // stands when the first test is about to be written.
@@ -31,6 +37,18 @@ function drafts() {
     out = turn({ draft: out.draft, say, step: out.step });
   }
   return { finished: out.draft, firstTest, plan: out.plan };
+}
+
+// The made-up knitting lesson, played through the script: the finished draft, and the draft
+// as it stands when the prompts are about to be written.
+function toldDrafts() {
+  let out = turn({});
+  let atPrompts = null;
+  for (const say of DEBRIEF_EXAMPLE) {
+    if (atPrompts === null && out.step === 'prompts') atPrompts = out.draft;
+    out = turn({ draft: out.draft, say, step: out.step });
+  }
+  return { finished: out.draft, atPrompts, plan: out.plan };
 }
 
 async function rowsKept(world) {
@@ -81,6 +99,8 @@ test('the builder page may run its own script and talk to its own site, and noth
   assert.match(text, /It is not stored here and not written to a log\. Nothing is registered from this page\./);
   assert.match(text, /<noscript>.*The builder needs JavaScript\./s);
   for (const part of ['lesson', 'aims', 'first-test', 'second-test', 'teaching', 'check']) assert.ok(text.includes(`data-part="${part}"`), part);
+  assert.ok(!text.includes('data-part="prompts"'), 'the prompts of a debrief are shown once a debrief is chosen');
+  assert.match(text, /If what you teach cannot be tested on a screen, the script asks for a debrief in place of the tests\./);
   assert.match(text, /<button type="button" id="bubble" class="bubble" aria-expanded="false" aria-controls="chat" hidden>/, 'the bubble is shown only once the script runs');
 
   for (const path of ['/', '/plug', '/trials']) {
@@ -97,7 +117,8 @@ test('the builder page may run its own script and talk to its own site, and noth
   assert.equal(BUILD_SCRIPT.match(/innerHTML/g).length, 1, 'markup reaches the page in one place only');
   assert.match(BUILD_SCRIPT, /preview\.innerHTML = out\.preview;/);
   assert.doesNotMatch(BUILD_SCRIPT, /\beval\(|new Function|document\.write|insertAdjacentHTML|outerHTML|document\.cookie|sessionStorage/);
-  assert.deepEqual([...new Set([...BUILD_SCRIPT.matchAll(/fetch\('([^']+)'/g)].map((found) => found[1]))].toSorted(), ['/build/example', '/build/turn'], 'the script talks to two addresses, both on this site');
+  assert.deepEqual([...new Set([...BUILD_SCRIPT.matchAll(/fetch\('([^']+)'/g)].map((found) => found[1]))].toSorted(), ['/build/example', '/build/example/debrief', '/build/turn'], 'the script talks to three addresses, all on this site');
+  assert.equal(BUILD_SCRIPT.match(/fetch\(/g).length, 3, 'and every one of them is written out in full');
 });
 
 test('one answer in, the next question and the plan so far out, and nothing kept or logged', async () => {
@@ -143,6 +164,76 @@ test('one answer in, the next question and the plan so far out, and nothing kept
   const example = await world.call('/build/example');
   assert.deepEqual(example.data.answers, EXAMPLE);
   assert.match(example.data.about, /made-up/);
+  const knitting = await world.call('/build/example/debrief');
+  assert.deepEqual([knitting.status, knitting.data.answers], [200, DEBRIEF_EXAMPLE]);
+  assert.match(knitting.data.about, /made-up/);
+  assert.equal(knitting.headers.get('cache-control'), example.headers.get('cache-control'));
+  assert.equal((await world.call('/build/example/debrief', { method: 'POST', body: {} })).status, 405);
+});
+
+test('a lesson with a debrief: the page shows its prompts in place of the two tests, and nothing is kept or logged', async () => {
+  const world = makeWorld({ open: false });
+  const written = await listening(async () => {
+    let out = (await world.call('/build/turn', { method: 'POST', body: {} })).data;
+    assert.match(out.preview, /<dt>Checked by<\/dt><dd><span class="not-yet">Not yet<\/span><\/dd>/);
+    for (const say of DEBRIEF_EXAMPLE) {
+      const answer = await world.call('/build/turn', { method: 'POST', body: { draft: out.draft, say, step: out.step } });
+      assert.equal(answer.status, 200);
+      assert.equal(answer.data.ok, true, say);
+      out = answer.data;
+      for (const card of out.ask.cards) assert.deepEqual([card.title, card.strength], [CARDS.get(card.id).title, CARDS.get(card.id).evidence_strength]);
+      assert.ok(!('evidence' in out.ask));
+      if (out.step === 'prompts') {
+        assert.deepEqual([out.ask.kind, out.ask.part, out.ask.cards.length], ['prompt', 'prompts', 2]);
+        assert.equal(out.done, false);
+      }
+      if (out.draft.way === 'debrief') {
+        assert.match(out.preview, /data-part="prompts"/);
+        assert.doesNotMatch(out.preview, /data-part="(first|second)-test"|The first test|The second test|A later test|Tests taken on|between the tests/, 'the page of a debrief does not speak of tests');
+      }
+    }
+    assert.deepEqual([out.step, out.done, out.progress.done], ['done', true, 12]);
+    assert.deepEqual(checkPlan(out.plan).errors, []);
+    assert.deepEqual([out.plan.marking.method, 'tests' in out.plan, out.plan.debrief.prompts.length], ['debrief', false, 6]);
+    assert.match(out.preview, /<dt>Checked by<\/dt><dd>A debrief: the same prompts before the teaching and after it <button type="button" class="link" data-step="way" aria-label="Change how the lesson is checked">Change<\/button><\/dd>/);
+    assert.match(out.preview, /<dt>Prompts read on<\/dt><dd>A phone <button type="button" class="link" data-step="device" aria-label="Change what the prompts are read on">/);
+    assert.match(out.preview, /<h3>The prompts of the debrief<\/h3>\n<p class="small">Every learner is asked these, in these words, before the teaching and again after it\. A person other than the learner ticks what each answer showed\. The result will be labelled "Told, not tested"\.<\/p>/);
+    assert.match(out.preview, /<p><strong>Talk me through casting on ten stitches\.<\/strong><\/p>\n<p class="small">An answer could show: Says how to make a slip knot; Says the stitches must be loose enough to slide; Tells the working yarn from the tail; Says to pull each stitch as tight as it will go <button type="button" class="link" data-remove-prompt="1" aria-label="Remove prompt 2">Remove<\/button><\/p>/);
+    assert.equal(out.preview.match(/data-remove-prompt="/g).length, 6);
+    assert.match(out.preview, /<p class="small">Chances to show each thing in your claim:<\/p>\n<ul class="small"><li>Says the stitches must be loose enough to slide: 3 prompts<\/li><li>Says to pull each stitch as tight as it will go: 3 prompts<\/li><\/ul>/);
+    assert.match(out.preview, /<button type="button" class="quiet mini" data-step="prompts">Add a prompt<\/button>/);
+    assert.match(out.preview, /<h3>The teaching, between the debriefs<\/h3>/);
+    assert.match(out.preview, /<h3>A later debrief<\/h3>\n<p>After 7 days\. <button type="button" class="link" data-step="retest" aria-label="Change the later debrief">/);
+    assert.match(out.preview, /class="part fresh" data-part="check"/);
+    assert.match(out.preview, /<p class="passes">The plan passes the same check that registration uses\.<\/p>/);
+    assert.match(out.preview, /<li><strong>Passes\.<\/strong> The prompts of a debrief ask the learner to say what they know or would do\./);
+    assert.match(out.preview, /<a class="button download-plan" id="download" download="trial-plan\.json" href="#plan-json">Download the plan<\/a>/);
+    assert.doesNotMatch(out.preview, /<script|\son[a-z]+=|javascript:/i);
+
+    const checked = await world.call('/v1/plans/check', { method: 'POST', body: out.plan });
+    assert.equal(checked.data.ok, true, 'the debrief plan the builder makes passes the plug\'s own check');
+    assert.deepEqual(checked.data.warnings, []);
+    assert.equal(checked.data.review.checks.find((check) => check.id === 'debrief-prompts').outcome, 'pass');
+
+    // One prompt fewer and each thing in the claim still has two. One more, and it does not.
+    const send = async (body) => (await world.call('/build/turn', { method: 'POST', body })).data;
+    const fewer = await send({ draft: out.draft, remove: { prompt: 2 } });
+    assert.deepEqual([fewer.done, fewer.plan.debrief.prompts.length], [true, 5]);
+    const short = await send({ draft: fewer.draft, remove: { prompt: 1 } });
+    assert.deepEqual([short.done, short.plan, short.step, short.ask.kind], [false, null, 'prompts', 'prompt']);
+    assert.match(short.preview, /<li>Says the stitches must be loose enough to slide: 1 prompt <span class="tag">needs at least 2<\/span><\/li>/);
+    assert.doesNotMatch(short.preview, /download-plan/, 'a debrief with a claim that is a prompt short cannot be downloaded');
+    assert.match(short.preview, /class="part fresh" data-part="prompts"/);
+
+    // A prompt that can be answered with yes or no is kept, and the check says who would look.
+    const weak = await send({ draft: out.draft, step: 'prompts', prompt: { prompt: 'Is a tight stitch a good stitch?', codes: [LOOSE, TIGHT] } });
+    assert.deepEqual([weak.ok, weak.done, weak.plan.debrief.prompts.length], [true, true, 7]);
+    assert.match(weak.reply[0], /can be answered with yes or no/);
+    assert.match(weak.preview, /<li><strong>A person would look at this\.<\/strong> The prompts of a debrief ask the learner to say what they know or would do\.[^<]* <span class="small">Prompt 7 can be answered with yes or no, which gives a learner little chance to show anything\.<\/span><\/li>/);
+  });
+  assert.deepEqual(written, [], 'the builder writes nothing to a log');
+  assert.equal(await rowsKept(world), 0, 'the builder writes nothing to the database');
+  assert.deepEqual((await world.call('/v1/registry')).data.trials, []);
 });
 
 test('a plan made in the builder registers, and its trial can be run', async () => {
@@ -156,11 +247,35 @@ test('a plan made in the builder registers, and its trial can be run', async () 
   assert.match((await world.call(`/v1/trials/${trial.trial_id}`, { key: trial.trial_key })).text, /Halving and doubling a recipe/);
 });
 
+test('a debrief plan made in the builder registers, and its debriefs can be coded', async () => {
+  const world = makeWorld();
+  const { plan } = toldDrafts();
+  const trial = await world.register(plan);
+  assert.match(trial.trial_id, /^[0-9A-Z]{10}$/);
+  const [learner] = await world.enrol(trial, 1);
+
+  const asked = await world.call(`/d/${trial.trial_id}`);
+  assert.equal(asked.status, 200);
+  for (const prompt of plan.debrief.prompts) assert.ok(asked.text.includes(prompt.prompt), `the page of prompts does not ask "${prompt.prompt}"`);
+  const sheet = await world.call(`/trials/${trial.trial_id}/debrief`, { method: 'POST', form: { key: trial.trial_key } });
+  assert.equal(sheet.status, 200);
+  const boxes = [...sheet.text.matchAll(/name="tick" value="([^"]+)"/g)].map((match) => match[1]);
+  assert.deepEqual(boxes, plan.debrief.prompts.flatMap((prompt) => prompt.codes.map((code) => `${prompt.id}.${code}`)), 'the coding sheet offers the things each prompt could show, as the author ticked them');
+
+  // Before the teaching every answer shows the mistake. After it, everything but the mistake.
+  const first = await world.code(plan, trial, learner.code, 1, (prompt) => prompt.codes.filter((code) => code === TIGHT));
+  assert.equal(first.status, 200);
+  assert.ok(first.text.includes(`Debrief 1 is recorded for ${learner.shown_as}.`));
+  const second = await world.code(plan, trial, learner.code, 2, (prompt) => prompt.codes.filter((code) => code !== TIGHT));
+  assert.ok(second.text.includes(`Debrief 2 is recorded for ${learner.shown_as}.`));
+  assert.match((await world.call(`/v1/trials/${trial.trial_id}`, { key: trial.trial_key })).text, /Casting on: twenty minutes with the needles/);
+});
+
 test('what is typed into the builder is shown as text, never as markup', async () => {
   const world = makeWorld();
   const send = async (body) => (await world.call('/build/turn', { method: 'POST', body })).data;
   let out = await send({});
-  const answers = [`Fractions ${ATTACK}`, 'Adults', 'Online', '12', 'A computer', 'en', `Doubles ${ATTACK}`, `Halves ${ATTACK}`, 'all', `Learners improve ${ATTACK}`, 'A changed version of an earlier lesson', `1 ${ATTACK}`, `I changed the cups ${ATTACK} because I expect a change.`];
+  const answers = [`Fractions ${ATTACK}`, 'Yes, with questions on a screen', 'Adults', 'Online', '12', 'A computer', 'en', `Doubles ${ATTACK}`, `Halves ${ATTACK}`, 'all', `Learners improve ${ATTACK}`, 'A changed version of an earlier lesson', `1 ${ATTACK}`, `I changed the cups ${ATTACK} because I expect a change.`];
   for (const say of answers) {
     out = await send({ draft: out.draft, say, step: out.step });
     assert.equal(out.ok, true, say);
@@ -176,6 +291,25 @@ test('what is typed into the builder is shown as text, never as markup', async (
   assert.ok(out.preview.includes(`1 ${SHOWN}`));
   assert.ok(out.preview.includes(`shows: Halves ${SHOWN}`));
   assert.ok(out.preview.includes(`aria-label="Change the topic"`));
+
+  // The same for a debrief: a prompt, and the things it could show, are text too.
+  let told = await send({});
+  for (const say of [`Knots ${ATTACK}`, 'No, it is done by hand or aloud', 'Adults', 'Online', '12', 'A computer', 'en', `Ties ${ATTACK}`, `Pulls ${ATTACK}`, 'all', 'Keep it', 'A new lesson']) {
+    told = await send({ draft: told.draft, say, step: told.step });
+    assert.equal(told.ok, true, say);
+    assert.doesNotMatch(told.preview, /<img/);
+  }
+  assert.equal(told.step, 'prompts');
+  assert.ok(told.ask.codes.every((code) => code.label.endsWith(ATTACK)), 'the labels go to the page as plain words, for it to place as text');
+  told = await send({ draft: told.draft, step: told.step, prompt: { prompt: `Tell me ${ATTACK}`, codes: told.ask.codes.map((code) => code.value) } });
+  assert.equal(told.ok, true);
+  told = await send({ draft: told.draft, step: told.step, say: `Show me ${ATTACK}\n1\n2` });
+  assert.equal(told.ok, true);
+  assert.doesNotMatch(told.preview, /<img|onerror=alert\(1\)>"/);
+  for (const words of ['Knots', 'Ties', 'Pulls', 'Tell me', 'Show me']) assert.ok(told.preview.includes(`${words} ${SHOWN}`), `the preview does not show "${words}" with its markup made safe`);
+  assert.ok(told.preview.includes(`An answer could show: Ties ${SHOWN}; Pulls ${SHOWN} <button`));
+  assert.ok(told.preview.includes(`<li>Ties ${SHOWN}: 2 prompts</li>`));
+  assert.ok(told.reply.every((line) => !line.includes('&lt;')), 'the reply is plain words too, not markup');
 });
 
 test('the turn address refuses what it cannot read, in JSON', async () => {
@@ -235,7 +369,7 @@ test('the plug checks a plan without registering it', async () => {
 
 // --- A stand-in for the browser -------------------------------------------------------------
 
-const IDS = ['preview', 'bubble', 'chat', 'progress', 'close', 'scroll', 'log', 'answer', 'undo', 'example', 'again'];
+const IDS = ['preview', 'bubble', 'chat', 'progress', 'close', 'scroll', 'log', 'answer', 'undo', 'example', 'example-debrief', 'again'];
 const matches = (node, selector) =>
   selector
     .split(',')
@@ -315,6 +449,7 @@ function makePage({ wide = true, kept, respond, fetchMissing = false } = {}) {
   put(scroll, 'form', 'answer');
   put(chat, 'button', 'undo', true);
   put(chat, 'button', 'example', true);
+  put(chat, 'button', 'example-debrief', true);
   put(chat, 'button', 'again', true);
 
   const document = {
@@ -392,7 +527,8 @@ test('the stand-in page has the parts the real page has', async () => {
   for (const id of IDS) assert.match(text, new RegExp(`\\sid="${id}"`), `the real page has no element with the id "${id}"`);
   assert.match(text, /<section id="chat" class="chat" role="dialog" aria-labelledby="chat-title" hidden>/);
   assert.match(text, /<div id="log" class="log" role="log" aria-live="polite"><\/div>/);
-  for (const id of ['undo', 'example', 'again']) assert.match(text, new RegExp(`id="${id}" class="quiet mini" hidden>`));
+  for (const id of ['undo', 'example', 'example-debrief', 'again']) assert.match(text, new RegExp(`id="${id}" class="quiet mini" hidden>`));
+  assert.match(text, /hidden>Play the recipe example<\/button>\n<button type="button" id="example-debrief" class="quiet mini" hidden>Play the knitting example<\/button>/);
 });
 
 test('in the browser: the page opens with the first question, and markup reaches it in one place only', async () => {
@@ -410,7 +546,8 @@ test('in the browser: the page opens with the first question, and markup reaches
   const field = page.get('field');
   assert.equal(field.tag, 'input');
   assert.equal(page.get('answer').children[0].getAttribute('for'), 'field', 'the field has a label');
-  assert.deepEqual([page.get('undo').hidden, page.get('again').hidden, page.get('example').hidden], [true, true, false]);
+  assert.deepEqual([page.get('undo').hidden, page.get('again').hidden, page.get('example').hidden, page.get('example-debrief').hidden], [true, true, false, false]);
+  assert.deepEqual([page.get('example').textContent, page.get('example-debrief').textContent], ['Play the recipe example', 'Play the knitting example']);
   assert.equal(page.kept().draft.title, null);
 
   page.fire(page.get('answer'), 'submit');
@@ -425,27 +562,36 @@ test('in the browser: the page opens with the first question, and markup reaches
   assert.equal(page.calls[1].body.step, 'topic');
   assert.equal(page.calls[1].body.draft.title, null);
   assert.deepEqual(page.said().at(-2), ['you', `Fractions ${ATTACK}`], 'what was typed is put on the page as text');
-  assert.equal(page.said().at(-1)[1], `Who is at your table for "Fractions ${ATTACK}"?`);
+  assert.equal(page.said().at(-1)[1], 'Can a learner show what they have learned by answering questions on a screen?');
   assert.ok(page.get('preview').innerHTML.includes(`Fractions ${SHOWN}`));
   assert.doesNotMatch(page.get('preview').innerHTML, /<img/);
   assert.deepEqual([...new Set(page.markupSetOn)], ['preview'], 'only the plan, made and escaped by the service, is put on the page as markup');
   assert.equal(page.kept().draft.title, `Fractions ${ATTACK}`);
   assert.equal(page.kept().history.length, 1);
-  assert.deepEqual([page.get('undo').hidden, page.get('again').hidden, page.get('example').hidden], [false, false, true]);
+  assert.deepEqual([page.get('undo').hidden, page.get('again').hidden, page.get('example').hidden, page.get('example-debrief').hidden], [false, false, true, true]);
+
+  const ways = page.get('answer').querySelectorAll('.chip');
+  assert.deepEqual(ways.map((node) => [node.getAttribute('data-say'), node.textContent]), [['tests', 'Yes, with questions on a screen'], ['debrief', 'No, it is done by hand or aloud']]);
+  page.fire(page.get('chat'), 'click', { target: ways[0] });
+  await page.turns(3, 'the answer about tests or a debrief');
+  assert.equal(page.calls[2].body.say, 'tests');
+  assert.deepEqual(page.said().at(-2), ['you', 'Yes, with questions on a screen']);
+  assert.equal(page.said().at(-1)[1], `Who is at your table for "Fractions ${ATTACK}"?`);
+  assert.equal(page.kept().draft.way, 'tests');
 
   const chip = page.get('answer').querySelectorAll('.chip').find((node) => node.getAttribute('data-say') === 'under-13');
   assert.equal(chip.textContent, 'Children under 13');
   page.fire(page.get('chat'), 'click', { target: chip });
-  await page.turns(3, 'the answer about age');
-  assert.equal(page.calls[2].body.say, 'under-13');
+  await page.turns(4, 'the answer about age');
+  assert.equal(page.calls[3].body.say, 'under-13');
   assert.deepEqual(page.said().at(-3), ['you', 'Children under 13']);
   assert.match(page.said().at(-2)[1], /always looked at by a person/);
   assert.equal(page.kept().draft.age_band, 'under-13');
 
   page.fire(page.get('undo'), 'click');
-  await page.turns(4, 'undo');
-  assert.deepEqual([page.calls[3].body.draft.age_band, page.calls[3].body.step, 'say' in page.calls[3].body], [null, null, false]);
-  assert.deepEqual([page.kept().draft.age_band, page.kept().history.length], [null, 1]);
+  await page.turns(5, 'undo');
+  assert.deepEqual([page.calls[4].body.draft.age_band, page.calls[4].body.step, 'say' in page.calls[4].body], [null, null, false]);
+  assert.deepEqual([page.kept().draft.age_band, page.kept().draft.way, page.kept().history.length], [null, 'tests', 2]);
 
   page.key({ key: 'Escape', target: field });
   assert.equal(page.get('chat').hidden, true);
@@ -479,8 +625,10 @@ test('in the browser: the example plays to the end and gives a plan to download'
   const page = await open({ world });
   page.fire(page.get('example'), 'click');
   assert.equal(page.get('example').textContent, 'Stop the example');
-  await until(() => page.get('progress').textContent === '12 of 12 parts done' && page.get('example').textContent === 'Play the example' && page.idle(), 'the example reaching its end');
+  assert.deepEqual([page.get('example').hidden, page.get('example-debrief').hidden, page.get('undo').hidden, page.get('again').hidden], [false, true, true, true], 'one example plays at a time');
+  await until(() => page.get('progress').textContent === '12 of 12 parts done' && page.get('example').textContent === 'Play the recipe example' && page.idle(), 'the example reaching its end');
   assert.equal(page.calls.filter((call) => call.path === '/build/example').length, 1);
+  assert.equal(page.calls.filter((call) => call.path === '/build/example/debrief').length, 0);
   assert.equal(page.calls.filter((call) => call.path === '/build/turn').length, 1 + EXAMPLE.length);
   assert.match(page.get('preview').innerHTML, /The plan passes the same check that registration uses\./);
   assert.deepEqual(page.said().at(-1).slice(0, 2), ['script', 'That is a whole plan, and it passes the same check that registration uses.']);
@@ -513,11 +661,124 @@ test('in the browser: the example plays to the end and gives a plan to download'
   await page.turns(turnsSoFar + 3, 'starting again');
   assert.deepEqual(page.said(), [['script', 'What do you want to teach? A few words will do.']]);
   assert.equal(page.kept().draft.title, null);
-  assert.deepEqual([page.get('again').hidden, page.get('example').hidden, page.get('undo').hidden], [true, false, false]);
+  assert.deepEqual([page.get('again').hidden, page.get('example').hidden, page.get('example-debrief').hidden, page.get('undo').hidden], [true, false, false, false]);
   assert.ok(page.kept().history.length <= 30, 'the list of earlier versions has an end');
   page.fire(page.get('undo'), 'click');
   await page.turns(turnsSoFar + 4, 'undo after starting again');
   assert.equal(page.get('progress').textContent, '12 of 12 parts done');
+});
+
+test('in the browser: the knitting example plays to the end and gives a debrief plan to download', async () => {
+  const world = makeWorld();
+  const page = await open({ world });
+  page.fire(page.get('example-debrief'), 'click');
+  assert.equal(page.get('example-debrief').textContent, 'Stop the example');
+  assert.deepEqual([page.get('example-debrief').hidden, page.get('example').hidden], [false, true], 'one example plays at a time');
+  await until(() => page.get('progress').textContent === '12 of 12 parts done' && page.get('example-debrief').textContent === 'Play the knitting example' && page.idle(), 'the knitting example reaching its end');
+  assert.equal(page.calls.filter((call) => call.path === '/build/example/debrief').length, 1);
+  assert.equal(page.calls.filter((call) => call.path === '/build/example').length, 0);
+  assert.equal(page.calls.filter((call) => call.path === '/build/turn').length, 1 + DEBRIEF_EXAMPLE.length);
+  assert.match(page.get('preview').innerHTML, /<h3>The prompts of the debrief<\/h3>/);
+  assert.match(page.get('preview').innerHTML, /The plan passes the same check that registration uses\./);
+  assert.deepEqual(page.said().at(-1).slice(0, 2), ['script', 'That is a whole plan, and it passes the same check that registration uses.']);
+  assert.equal(stepOf(tidyDraft(page.kept().draft)), 'done');
+  assert.deepEqual([page.get('example').hidden, page.get('example-debrief').hidden, page.get('again').hidden], [true, true, false]);
+
+  const [link] = page.get('answer').querySelectorAll('.download-plan');
+  assert.deepEqual([link.tag, link.getAttribute('download'), link.getAttribute('href')], ['a', 'trial-plan.json', `blob:made-up-${page.blobs.length}`]);
+  const plan = JSON.parse(await page.blobs.at(-1).text());
+  assert.deepEqual(checkPlan(plan).errors, []);
+  assert.deepEqual([plan.title, plan.marking.method, 'tests' in plan], ['Casting on: twenty minutes with the needles', 'debrief', false]);
+  assert.deepEqual(plan, toldDrafts().plan, 'the page gives the same plan as the script');
+  assert.deepEqual([...new Set(page.markupSetOn)], ['preview']);
+  assert.equal(await rowsKept(world), 0);
+
+  // A prompt removed from the plan. Each thing in the claim still has two, so the plan stays whole.
+  const turnsSoFar = page.calls.filter((call) => call.path === '/build/turn').length;
+  page.fire(page.get('preview'), 'click', { target: page.target({ 'data-remove-prompt': '2', 'aria-label': 'Remove prompt 3' }) });
+  await page.turns(turnsSoFar + 1, 'a prompt removed');
+  assert.deepEqual(page.calls.at(-1).body.remove, { prompt: 2 });
+  assert.equal(page.calls.at(-1).body.step, null);
+  assert.deepEqual(page.said().at(-3), ['you', 'Remove prompt 3']);
+  assert.equal(page.get('progress').textContent, '12 of 12 parts done');
+  assert.equal(page.kept().draft.prompts.length, 5);
+
+  // One more, and the claim is a prompt short: the download goes and the form for a prompt comes back.
+  page.fire(page.get('preview'), 'click', { target: page.target({ 'data-remove-prompt': '1', 'aria-label': 'Remove prompt 2' }) });
+  await page.turns(turnsSoFar + 2, 'a second prompt removed');
+  assert.deepEqual(page.get('answer').querySelectorAll('.download-plan'), []);
+  assert.equal(page.get('progress').textContent, '10 of 12 parts done');
+  assert.match(page.said().at(-1).join(' '), /is in your claim and needs 1 more prompt that could show it\./);
+  assert.equal(page.get('p-prompt').tag, 'textarea');
+  assert.deepEqual(page.get('answer').querySelectorAll('.chip'), [], 'the prompts cannot be called enough while the claim is short');
+  page.fire(page.get('undo'), 'click');
+  await page.turns(turnsSoFar + 3, 'undo');
+  assert.equal(page.get('progress').textContent, '12 of 12 parts done');
+
+  // "Add a prompt" on the page opens the form again.
+  page.fire(page.get('preview'), 'click', { target: page.target({ 'data-step': 'prompts', 'aria-label': 'Add a prompt' }) });
+  await page.turns(turnsSoFar + 4, 'the prompts opened from the plan');
+  assert.equal(page.calls.at(-1).body.step, 'prompts');
+  assert.equal(page.get('p-prompt').tag, 'textarea');
+  assert.equal(page.get('chat').hidden, false);
+});
+
+test('in the browser: a prompt is written in a form with a label on every field, or pasted', async () => {
+  const { atPrompts } = toldDrafts();
+  const page = await open({ kept: { draft: atPrompts, history: [] } });
+  const form = page.get('answer');
+  assert.match(page.said().at(-1).join(' '), /Use prompts you wrote yourself\./);
+  const labelled = new Set(form.querySelectorAll('label').map((label) => label.getAttribute('for')));
+  for (const field of form.querySelectorAll('input, textarea, select')) {
+    assert.ok(labelled.has(field.id) || field.getAttribute('aria-label'), `the field "${field.id}" has no label`);
+  }
+  assert.deepEqual(form.querySelectorAll('input').map((field) => [field.id, field.getAttribute('type'), field.value]), [['p-code-0', 'checkbox', SLIP], ['p-code-1', 'checkbox', LOOSE], ['p-code-2', 'checkbox', YARN], ['p-code-3', 'checkbox', DROPPED], ['p-code-4', 'checkbox', TIGHT]]);
+  assert.deepEqual(form.querySelectorAll('label').filter((label) => label.getAttribute('for').startsWith('p-code-')).map((label) => label.textContent), [
+    'Says how to make a slip knot',
+    'Says the stitches must be loose enough to slide(in your claim)',
+    'Tells the working yarn from the tail',
+    'Says how to pick up a dropped stitch',
+    'Says to pull each stitch as tight as it will go(in your claim)',
+  ]);
+  assert.deepEqual(form.querySelectorAll('.chip'), [], 'with no prompt there is nothing to call enough');
+  assert.equal(page.get('progress').textContent, '6 of 12 parts done');
+
+  // Nothing ticked: the prompt is refused, and what was typed stays in the form.
+  page.get('p-prompt').value = 'Talk me through casting on ten stitches.';
+  page.fire(form, 'submit');
+  await page.turns(2, 'a prompt with nothing ticked');
+  assert.deepEqual(page.calls[1].body.prompt, { prompt: 'Talk me through casting on ten stitches.', codes: [] });
+  assert.deepEqual(page.said().at(-2), ['you', 'Talk me through casting on ten stitches.', 'An answer could show: nothing ticked']);
+  assert.deepEqual(page.said().at(-1), ['script', 'Say what an answer could show: pick at least one thing from your lists.']);
+  assert.equal(page.get('p-prompt').value, 'Talk me through casting on ten stitches.', 'a refused prompt is still in the form');
+  assert.equal(page.kept().draft.prompts.length, 0);
+
+  page.get('p-code-4').checked = true;
+  page.get('p-code-1').checked = true;
+  page.fire(form, 'submit');
+  await page.turns(3, 'a prompt sent from the form');
+  assert.deepEqual(page.calls[2].body.prompt, { prompt: 'Talk me through casting on ten stitches.', codes: [LOOSE, TIGHT] });
+  assert.equal(page.calls[2].body.step, 'prompts');
+  assert.deepEqual(page.kept().draft.prompts, [{ prompt: 'Talk me through casting on ten stitches.', codes: [LOOSE, TIGHT] }]);
+  assert.equal(page.get('p-prompt').value, '', 'the form is empty again for the next prompt');
+  assert.equal(page.get('p-code-1').checked, false);
+  assert.deepEqual(page.said().at(-3), ['you', 'Talk me through casting on ten stitches.', 'An answer could show: Says the stitches must be loose enough to slide; Says to pull each stitch as tight as it will go']);
+  assert.deepEqual(page.said().at(-2), ['script', 'That is 1 prompt.']);
+  assert.match(page.get('preview').innerHTML, /<li>Says the stitches must be loose enough to slide: 1 prompt <span class="tag">needs at least 2<\/span><\/li>/);
+
+  page.get('p-paste').value = 'How can you tell that a stitch is the right tightness?\n2\n5';
+  page.fire(page.get('chat'), 'click', { target: page.get('send-paste') });
+  await page.turns(4, 'a pasted prompt');
+  assert.equal(page.calls[3].body.say, 'How can you tell that a stitch is the right tightness?\n2\n5');
+  assert.equal(page.kept().draft.prompts.length, 2);
+  assert.equal(page.get('progress').textContent, '7 of 12 parts done', 'each thing in the claim now has its two prompts');
+  const enough = form.querySelectorAll('.chip').find((chip) => chip.getAttribute('data-say') === 'enough');
+  assert.equal(enough.textContent, 'That is all my prompts');
+  page.fire(page.get('chat'), 'click', { target: enough });
+  await page.turns(5, 'the prompts called enough');
+  assert.equal(page.kept().draft.prompts_done, true);
+  assert.equal(page.said().at(-1)[1], 'Now the teaching, which comes between the two debriefs. What will you do, and for how long? One step on each line, with its minutes after a comma.');
+  assert.equal(page.get('progress').textContent, '8 of 12 parts done');
 });
 
 test('in the browser: a draft kept from an earlier visit is picked up, and a spoiled one is not a problem', async () => {

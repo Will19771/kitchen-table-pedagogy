@@ -11,7 +11,7 @@ import { FEWEST_WHO_CAN_TELL } from '../src/protocol/report.mjs';
 import { MIN_GROUP, QUICK_SECONDS_PER_ITEM } from '../src/protocol/result.mjs';
 import { LEARNER_CODE_LENGTH, VERB_COMPLETED, VERB_EXPERIENCED, X_CLOCK, X_FORM, X_OBSERVATIONS } from '../src/protocol/statements.mjs';
 import { THRESHOLD } from '../src/protocol/stats.mjs';
-import { CITED, FEWEST_QUESTIONS } from '../src/builder/script.mjs';
+import { CITED, FEWEST_PROMPTS, FEWEST_QUESTIONS } from '../src/builder/script.mjs';
 import { LIMITS } from '../src/worker/api.mjs';
 import { BUILD_SCRIPT } from '../src/worker/build-script.mjs';
 import { ROUTE_PATTERNS } from '../src/worker/index.mjs';
@@ -155,12 +155,21 @@ test('the builder document gives the numbers, addresses and cards the code uses'
   assert.ok(text.includes(`the last ${inBrowser('MOST_UNDO')} changes can be undone`));
   assert.ok(text.includes(`one right answer and one to ${words(inBrowser('MOST_WRONG'))} wrong ones`));
 
+  // The debrief path, with the numbers the protocol sets.
+  assert.ok(text.includes(`1 to ${MAX_CODES_PER_PROMPT} for each prompt`));
+  assert.ok(text.includes(`A debrief can have up to ${MAX_PROMPTS} prompts.`));
+  assert.ok(text.includes(`Each thing in the claim needs at least ${FEWEST_PROMPTS} prompts that could show it.`));
+  assert.ok(text.includes('The page says that the result will be labelled "Told, not tested".'));
+  assert.ok(read('src/worker/build.mjs').includes('The result will be labelled "Told, not tested".'), 'the page says what the document says it says');
+  assert.ok(!flat('docs/PROTOCOL.md').includes('debrief plan is written as JSON'), 'the protocol no longer lists a debrief plan in the builder as not built');
+  assert.ok(flat('docs/PROTOCOL.md').includes('can also be made in [the builder](BUILDER.md)'));
+
   const served = ROUTE_PATTERNS.filter((route) => /^[A-Z]+ \/build(\/|$)/.test(route));
-  assert.deepEqual(served.toSorted(), ['GET /build', 'GET /build/example', 'POST /build/turn']);
+  assert.deepEqual(served.toSorted(), ['GET /build', 'GET /build/example', 'GET /build/example/debrief', 'POST /build/turn']);
   for (const route of served) assert.ok(text.includes(`| \`${route}\` |`), `the document does not list ${route}`);
   assert.ok(ROUTE_PATTERNS.includes('POST /v1/plans/check'));
   assert.ok(text.includes('`POST /v1/plans/check` checks a plan and registers nothing'));
-  for (const field of ['draft', 'say', 'question', 'step', 'remove']) {
+  for (const field of ['draft', 'say', 'question', 'prompt', 'step', 'remove']) {
     assert.ok(text.includes(`\`${field}\``), `the document does not name the field "${field}"`);
     assert.ok(read('src/builder/script.mjs').includes(`from.${field}`), `the script does not read "${field}"`);
   }

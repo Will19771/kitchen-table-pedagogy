@@ -262,7 +262,8 @@ Evidence cards: `count-errors-per-opportunity-and-check-coder-agreement`.
 Some skills cannot be tested on a screen: casting on a row of knitting, tying a bandage,
 holding a conversation. For those, a plan can put a debrief in the place of each test, with
 `"marking": { "method": "debrief" }`. A whole made-up example is in
-[`examples/knitting-cast-on/plan.json`](../examples/knitting-cast-on/plan.json).
+[`examples/knitting-cast-on/plan.json`](../examples/knitting-cast-on/plan.json). A plan like
+it can also be made in [the builder](BUILDER.md), which asks for the prompts one at a time.
 
 A debrief is a short list of prompts, fixed in the plan before anyone is taught. Each prompt
 names the codes an answer to it could show. Every learner is asked the same prompts, in the
@@ -335,7 +336,6 @@ Evidence cards: `count-errors-per-opportunity-and-check-coder-agreement`,
 - A second marker's check on a sample of externally marked work.
 - A second person's check on a sample of coded debriefs, with a figure for how often the
   two agree, and a key for the person who codes that is separate from the trial key.
-- A debrief plan made in the builder. For now a debrief plan is written as JSON.
 - Accounts. For now a trial is controlled by its key and nothing else.
 - Rehearsals, and trials held back until a date. Both belong to the paid plans in
   [PRICING.md](PRICING.md) and need accounts first. Every trial today is open.

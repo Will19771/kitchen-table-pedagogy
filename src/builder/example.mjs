@@ -1,6 +1,7 @@
-// A whole conversation with the builder, as a person might type it. The lesson is made up.
-// The page can play it, and the tests use it to show that the script ends in a plan the
-// checker accepts.
+// Two whole conversations with the builder, as a person might type them. Both lessons are
+// made up. The page can play them, and the tests use them to show that the script ends in a
+// plan the checker accepts. The first has two tests. The second is a skill that no screen
+// can test, so it has a debrief in place of each test.
 
 const BOTTOM = 'Treats the bottom number like the top number';
 const BOTH = 'Changes the top and the bottom together';
@@ -9,6 +10,7 @@ const question = (prompt, right, bottom, both, other) => [prompt, `* ${right}`, 
 
 export const EXAMPLE = [
   'Halving and doubling a recipe',
+  'Yes, with questions on a screen',
   'Children under 13',
   'At home',
   '12',
@@ -37,6 +39,44 @@ export const EXAMPLE = [
   question('A recipe needs 3/10 of a bag of oats. You are making half. How much do you need?', '3/20 of a bag', '3/5 of a bag', '6/20 of a bag', '2/10 of a bag'),
 
   'Worked example with real measuring cups, 15\nSay why the bottom number grows when the amount is halved, 5',
+  'After 7 days',
+  'Yes, with credit to me (CC BY 4.0)',
+  'A made-up example',
+];
+
+const SLIP = 'Says how to make a slip knot';
+const LOOSE = 'Says the stitches must be loose enough to slide';
+const YARN = 'Tells the working yarn from the tail';
+const DROPPED = 'Says how to pick up a dropped stitch';
+const TIGHT = 'Says to pull each stitch as tight as it will go';
+
+// A prompt, and under it what an answer could show.
+const prompt = (words, ...shows) => [words, ...shows].join('\n');
+
+export const DEBRIEF_EXAMPLE = [
+  'Casting on: twenty minutes with the needles',
+  'No, it is done by hand or aloud',
+  'Adults',
+  'In a community group',
+  '8',
+  'A phone',
+  'English',
+  [SLIP, LOOSE, YARN, DROPPED].join('\n'),
+  TIGHT,
+  `${LOOSE}\n${TIGHT}`,
+  'Keep it',
+  'A new lesson',
+
+  // The prompts: what every learner is asked, before the teaching and again after it.
+  prompt('Tell me how you would get the first stitch onto the needle.', SLIP),
+  prompt('Talk me through casting on ten stitches.', SLIP, LOOSE, YARN, TIGHT),
+  prompt('How can you tell that a stitch is the right tightness?', LOOSE, TIGHT),
+  prompt('Two strands hang from the needle. Which one do you knit with, and how can you tell?', YARN),
+  prompt('The needle will not go into the next stitch. What has happened, and what would you do?', LOOSE, TIGHT),
+  prompt('A stitch has slipped off the needle. What would you do?', DROPPED),
+  'That is all my prompts',
+
+  'Worked example with thick yarn and large needles, 10',
   'After 7 days',
   'Yes, with credit to me (CC BY 4.0)',
   'A made-up example',
