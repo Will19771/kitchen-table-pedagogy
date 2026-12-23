@@ -1,7 +1,7 @@
 # Names and logos
 
-The name "Kitchen Table Pedagogy" and the project's logos identify this project. The
-licences in this repository do not cover them.
+This project is called "Kitchen Table Pedagogy". The licences in this repository do not
+cover that name or the project's logos.
 
 What the licences say:
 
@@ -21,10 +21,12 @@ In practice:
 
 - You may say, truthfully, where the code or the material came from, for example that your
   course was adapted from Kitchen Table Pedagogy material or that your service runs on the
-  Kitchen Table Pedagogy code. The licences ask you to give that credit.
-- Without written permission, do not use the name or the logos as the name of your own
-  product, service, organisation, app or web address, and do not use them in a way that
-  suggests the project runs, approves or certifies what you offer.
+  Kitchen Table Pedagogy code. When you share the material, CC BY 4.0 requires that
+  credit. When you pass the code on, the Apache License 2.0 requires you to keep the
+  notices in the code and in the NOTICE file, and it allows the name to be used to say
+  where the code came from.
+- Do not use the project's logos as your own logo. Do not use the name or the logos in a
+  way that suggests that your product, service, organisation, app or web address belongs
+  to this project, or that the project runs, approves or certifies what you offer.
 
-This is an interim statement. A fuller policy will be published before the project invites
-other hosts and partners.
+This is an interim statement and may change.

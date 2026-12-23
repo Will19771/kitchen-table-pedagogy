@@ -7,17 +7,17 @@ test, teach, test: test first, teach to what the test showed, then test again on
 material and compare. Every course doubles as a small experiment, so that what works can
 be found, shared and built on.
 
-This repository is at its start. It holds the licences and the ground rules. The code and
-the first content follow.
+This repository is at its start. For now it holds only the licences and the ground rules.
+The code and the first content will be added later.
 
 ## Licences
 
 | Part | Licence |
 |---|---|
 | Everything outside `knowledge/`: code, schemas and documentation | [Apache License 2.0](LICENSE) |
-| Everything inside [`knowledge/`](knowledge/): lessons, recipes, taxonomies, evidence cards and results | [Creative Commons Attribution 4.0 International](knowledge/LICENSE) |
+| Everything inside [`knowledge/`](knowledge/), except marked quotations: lessons, recipes, taxonomies, evidence cards and results | [Creative Commons Attribution 4.0 International](knowledge/LICENSE) |
 | The project's name and logos | Not licensed. See [TRADEMARKS.md](TRADEMARKS.md) |
-| Anything about a learner: their work, recordings, video or results | Never licensed, and never stored in this repository |
+| Anything a person produces or reveals as a learner while being taught or tested: their work, recordings, video, name or scores | Never offered under an open licence, and never stored in this repository |
 
 [LICENSING.md](LICENSING.md) explains each line. [CONTRIBUTING.md](CONTRIBUTING.md) says
 what may be added here and what may not.
