@@ -14,6 +14,8 @@ to ask anyone's permission for. It does not make the law go away: a code number 
 teacher can link to a child is still information about that child in the teacher's hands,
 and may be in ours. That is why a lawyer checks before launch.
 
+Evidence cards: `learner-data-research-needs-minimisation-and-consent`.
+
 ## Every column that concerns a learner
 
 These are all the tables in [`migrations/0001_init.sql`](../migrations/0001_init.sql) that

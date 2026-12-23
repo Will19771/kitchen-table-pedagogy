@@ -471,6 +471,303 @@
       ]
     },
     {
+      "id": "deliberate-practice-matters-less-than-claimed",
+      "title": "Deliberate practice matters, but less than its reputation",
+      "claim": "Accumulated hours of structured, effortful practice are positively related to skill, but a meta-analysis finds they explain a minority of the differences between performers, and a double-blind replication of the classic violinist study found a considerably smaller effect than the original, well short of the popular claim that practice hours largely account for expertise.",
+      "plain_english": "Focused practice on your weak points is important, and nobody gets good without it. But counting hours does not predict who ends up best nearly as well as the famous story suggests, and in school and work settings the link is weak. What you do in the hours seems to matter more than how many there are.",
+      "mechanisms": [
+        "deliberate-practice",
+        "feedback",
+        "goal-setting"
+      ],
+      "origin_discipline": "psychology of expertise",
+      "applies_to": [
+        "music",
+        "games such as chess",
+        "sports",
+        "education",
+        "professions"
+      ],
+      "effect_note": "The Macnamara, Hambrick and Oswald 2014 abstract reports that deliberate practice explained 26 percent of the differences in performance in games, 21 percent in music, 18 percent in sports, 4 percent in education and under 1 percent in professions. A correction to that paper was published in 2018, and the same authors now give the figures as 14 percent overall, 24 percent for games, 23 percent for music, 20 percent for sports, 5 percent for education and 1 percent for professions (read in Hambrick, Macnamara and Oswald 2020; the correction notice itself could not be opened in this check). A 2019 replication of the original violinist study, run double-blind, did not reproduce the core finding that practice hours lined up with each skill level, and found a substantial but considerably smaller effect. Ericsson and Harwell (2019 abstract) reply that the meta-analysis used too loose a definition; after excluding studies that did not meet their criteria they estimate 29 percent, or 61 percent after a statistical correction for measurement error. Hambrick and colleagues answer that the 61 percent rests on assuming a low reliability of 0.60 for the practice measure, and that with reliabilities of 0.80 the same data give 49 percent.",
+      "evidence_strength": "contested",
+      "boundary_conditions": "All of this is correlational and based on people's recollection of how much they practised, so it describes differences between people, not what happens when one learner practises more or better. The two camps define deliberate practice differently (any structured practice, or solitary practice designed with a teacher). The weak link in education and professions may reflect poor measurement of practice in those settings as much as a real absence of effect.",
+      "criticisms": "This is a live dispute. Critics say the original claim was overstated and the classic study does not replicate at its original strength; defenders say the critics measured the wrong thing; the critics reply that the definition of deliberate practice has shifted over the years in ways that make the claim hard to test. The headline percentages from the 2014 abstract are still widely quoted although the paper was later corrected. Neither side claims that practice is unimportant.",
+      "use_in_test_teach_test": "In the taxonomy: do not let authors use hours or sessions logged as a milestone of success; milestones must be things the learner can do. In Teach: practice should target the specific stumble that Test 1 found, with a clear goal and quick feedback, which is the part of the idea both camps accept. In experiments: record practice time as background information, not as the outcome. In app trials: time on the app, streaks and session counts are not evidence of learning and should not be accepted in place of the delayed retest.",
+      "kitchen_table_experiment": "For four weeks, keep total daily practice minutes the same. In weeks one and three, practise generally (play pieces through, do mixed exercises). In weeks two and four, spend the same minutes on one named weakness with immediate checking against a model or answer. At the end of every week take the same short test of that weakness and a short general test. Compare the weekly gains under each kind of practice. Honest limit: one person and a possible order effect, so swap the order for a second person if you can.",
+      "cross_pollination": "Untested prediction. AI familiarisation: twenty minutes of revising prompts against a rubric with feedback on a named weakness will improve output quality more than sixty minutes of unstructured use.",
+      "sources": [
+        {
+          "authors": "Macnamara, B. N., Hambrick, D. Z., & Oswald, F. L.",
+          "year": 2014,
+          "title": "Deliberate Practice and Performance in Music, Games, Sports, Education, and Professions: A Meta-Analysis",
+          "venue": "Psychological Science, 25(8), 1608-1618 (corrigendum: Psychological Science, 2018, 29(7), 1202-1204)",
+          "url": "https://doi.org/10.1177/0956797614535810",
+          "doi": "10.1177/0956797614535810",
+          "kind": "meta-analysis",
+          "how_checked": "Rechecked independently: OpenAlex record fetched by DOI; title, authors, year, journal, volume and pages match; abstract read there and the quote found word for word. The PubMed record for this paper lists an erratum (doi 10.1177/0956797618769891), which OpenAlex also holds; the publisher's site refused access, so the corrected figures were taken from the 2020 review by the same authors.",
+          "quote": "We conclude that deliberate practice is important, but not as important as has been argued.",
+          "quote_url": "https://api.openalex.org/works/doi:10.1177/0956797614535810"
+        },
+        {
+          "authors": "Hambrick, D. Z., Macnamara, B. N., & Oswald, F. L.",
+          "year": 2020,
+          "title": "Is the Deliberate Practice View Defensible? A Review of Evidence and Discussion of Issues",
+          "venue": "Frontiers in Psychology, 11, 1134",
+          "url": "https://doi.org/10.3389/fpsyg.2020.01134",
+          "doi": "10.3389/fpsyg.2020.01134",
+          "kind": "review",
+          "how_checked": "Added by the checker. OpenAlex record fetched by DOI (title, authors, year, journal, volume and article number; abstract read) and the open-access full text read through the Europe PMC service (PMC7461852), where the corrected figures, the reference to the 2018 corrigendum and the reliability argument were found.",
+          "quote": "we found that deliberate practice explained 14% of the variance in performance overall, and 24% for games, 23% for music, 20% for sports, 5% for education, and 1% for professions",
+          "quote_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC7461852/fullTextXML"
+        },
+        {
+          "authors": "Macnamara, B. N., & Maitra, M.",
+          "year": 2019,
+          "title": "The role of deliberate practice in expert performance: revisiting Ericsson, Krampe & Tesch-Römer (1993)",
+          "venue": "Royal Society Open Science, 6(8), 190327",
+          "url": "https://doi.org/10.1098/rsos.190327",
+          "doi": "10.1098/rsos.190327",
+          "kind": "observational",
+          "how_checked": "Rechecked independently: OpenAlex record fetched by DOI; title, authors, year, journal, volume and article number match; abstract read there and the quote found word for word. Replication study, open access.",
+          "quote": "We did not replicate the core finding that accumulated amounts of deliberate practice corresponded to each skill level.",
+          "quote_url": "https://api.openalex.org/works/doi:10.1098/rsos.190327"
+        },
+        {
+          "authors": "Ericsson, K. A., Krampe, R. T., & Tesch-Römer, C.",
+          "year": 1993,
+          "title": "The role of deliberate practice in the acquisition of expert performance",
+          "venue": "Psychological Review, 100(3), 363-406",
+          "url": "https://doi.org/10.1037/0033-295X.100.3.363",
+          "doi": "10.1037/0033-295X.100.3.363",
+          "kind": "observational",
+          "how_checked": "Rechecked independently: OpenAlex record fetched by DOI; title, authors, year, journal, volume and pages match; abstract read there and the quote found word for word.",
+          "quote": "Many characteristics once believed to reflect innate talent are actually the result of intense practice extended for a minimum of 10 years.",
+          "quote_url": "https://api.openalex.org/works/doi:10.1037/0033-295X.100.3.363"
+        },
+        {
+          "authors": "Ericsson, K. A., & Harwell, K. W.",
+          "year": 2019,
+          "title": "Deliberate Practice and Proposed Limits on the Effects of Practice on the Acquisition of Expert Performance: Why the Original Definition Matters and Recommendations for Future Research",
+          "venue": "Frontiers in Psychology, 10, 2396",
+          "url": "https://doi.org/10.3389/fpsyg.2019.02396",
+          "doi": "10.3389/fpsyg.2019.02396",
+          "kind": "review",
+          "how_checked": "Rechecked independently: OpenAlex record fetched by DOI; title, authors, year, journal, volume and article number match; abstract read there and the quote found word for word. Reply and reanalysis, open access.",
+          "quote": "A reanalysis of the remaining effects estimated that accumulated duration of practice explained considerably more variance in performance (29 and 61% after attenuation correction).",
+          "quote_url": "https://api.openalex.org/works/doi:10.3389/fpsyg.2019.02396"
+        }
+      ]
+    },
+    {
+      "id": "random-practice-order-strong-in-lab-weak-in-field",
+      "title": "Random practice order: strong in labs, weak on fields",
+      "claim": "Practising several movement tasks in random rather than blocked order (high contextual interference) lowers performance during practice but improves retention and transfer in laboratory studies with adults, while in applied sport and physical education settings and in children the benefit is small, unreliable or absent.",
+      "plain_english": "In the laboratory, adults who practise three movements in a jumbled order remember them better later than adults who practise one at a time, even though they look worse during practice. On real pitches and in school PE the advantage mostly disappears, and it does not show up reliably in children. This is a good example of a famous laboratory finding that shrinks in the field.",
+      "mechanisms": [
+        "interleaving",
+        "variability",
+        "desirable-difficulty"
+      ],
+      "origin_discipline": "motor learning and sports science",
+      "applies_to": [
+        "laboratory motor tasks",
+        "sport skills",
+        "physical education",
+        "rehabilitation"
+      ],
+      "effect_note": "Brady's 2004 meta-analysis (139 effect sizes, 61 studies) reports an overall effect of .38, with .57 for basic research against .19 for applied research, and .50 for adults against .10 for younger learners. A 2024 meta-analysis of retention (54 studies) reports a pooled standardised mean difference (SMD, a common effect size) of 0.63 overall, falling to 0.43 once outlying results are removed, with 0.92 in laboratory settings, a non-significant 0.23 in applied settings and 0.02 in young participants (read in the full text). The same team's meta-analysis of transfer to new tasks (34 studies pooled) reports 0.55 overall, 0.75 in laboratory studies, a non-significant 0.34 in applied studies and 0.12 in young participants (abstract). A second 2024 meta-analysis limited to PE and sport (36 studies) found that only 37 of 183 outcomes (20 percent) fitted the expected pattern and found no significant difference in long-term gain between low and high interference (ES = -0.13, p = 0.18).",
+      "evidence_strength": "contested",
+      "boundary_conditions": "Supported for adults learning fairly simple tasks under controlled conditions. Not reliably shown for children, for complex whole-sport skills or in ordinary coaching settings. The same laboratory-versus-applied gap appears for transfer as for retention. In the retention meta-analysis all but one of the studies with young participants were run in applied settings and every study with older adults was run in a laboratory, so its authors say it is hard to tell the effect of age from the effect of setting.",
+      "criticisms": "Two research teams publishing between 2023 and 2025 reach different headline conclusions from overlapping studies and have criticised each other's methods. One writes that the other's earlier review 'cannot be considered reliable and valid'; the reply, first posted as a preprint and followed by a journal response in 2025, says the conclusion that the effect is 'a robust phenomenon in motor learning' is not supported by the first team's own statistics. Brady's 2004 review put the average statistical power of the studies at only .43, so many were too small to detect the effect reliably. Both teams' numbers agree that the applied effect is small.",
+      "use_in_test_teach_test": "In experiment design: any trial of a practice schedule must report the end-of-practice score and the delayed retest separately, and must record the setting (controlled or everyday) and the age of the learners, because those two factors decide the result here. In the repository: tag every evidence card with whether its support is laboratory or applied, and expect applied effects to be smaller. In Teach for physical skills such as sport technique, handwriting or pronunciation drills: offer random ordering as a twist to test with adults, not as a promise, and not as a default for children.",
+      "kitchen_table_experiment": "Choose three versions of a physical task, for example putting or throwing at a target from three distances. Baseline: 15 attempts from each distance, count the hits. Then practise 45 attempts a day for four days, either in blocks (15, 15, 15) or in a shuffled order where no distance comes twice running; use two people, or two different tasks for one person, assigned by coin flip. Count hits at the end of the last practice and again one week later with no warm-up. Compare the change from baseline at both points.",
+      "cross_pollination": "Untested prediction. Language pronunciation: adult learners who drill three difficult sound contrasts in random order will be more accurate one week later than those who drill each contrast in a block, even though they will sound worse during the drill.",
+      "sources": [
+        {
+          "authors": "Czyż, S. H., Wójcik, A. M., Solarská, P., & Kiper, P.",
+          "year": 2024,
+          "title": "High contextual interference improves retention in motor learning: systematic review and meta-analysis",
+          "venue": "Scientific Reports, 14, 15974",
+          "url": "https://doi.org/10.1038/s41598-024-65753-3",
+          "doi": "10.1038/s41598-024-65753-3",
+          "kind": "meta-analysis",
+          "how_checked": "Rechecked independently: OpenAlex record fetched by DOI (title, authors, year, journal, volume and article number; abstract read, quote found word for word). The pooled effect sizes, the outlier analysis, the mix of ages across settings and the criticism of the other team's review were read in the open-access full text on the publisher's site.",
+          "quote": "in the applied setting, the beneficial effect of random practice on the retention was almost negligible",
+          "quote_url": "https://api.openalex.org/works/doi:10.1038/s41598-024-65753-3"
+        },
+        {
+          "authors": "Czyż, S. H., Wójcik, A. M., & Solarská, P.",
+          "year": 2024,
+          "title": "The effect of contextual interference on transfer in motor learning - a systematic review and meta-analysis",
+          "venue": "Frontiers in Psychology, 15, 1377122",
+          "url": "https://doi.org/10.3389/fpsyg.2024.1377122",
+          "doi": "10.3389/fpsyg.2024.1377122",
+          "kind": "meta-analysis",
+          "how_checked": "Added by the checker to support the card's statement about transfer. Found by OpenAlex search and re-fetched by DOI (title, authors, year, journal, volume and article number); abstract read there. Open access.",
+          "quote": "in laboratory studies, the medium effect size was statistically significant (SMD = 0.75), whereas, in applied studies, the effect size was small and statistically non-significant (SMD = 0.34)",
+          "quote_url": "https://api.openalex.org/works/doi:10.3389/fpsyg.2024.1377122"
+        },
+        {
+          "authors": "Ammar, A., Trabelsi, K., Boujelbane, M. A., Salem, A., Boukhris, O., Glenn, J. M., Żmijewski, P., Jahrami, H. A., Chtourou, H., & Schöllhorn, W. I.",
+          "year": 2024,
+          "title": "The Effects of Contextual Interference Learning on the Acquisition and Relatively Permanent Gains in Skilled Performance: A Critical Systematic Review with Multilevel Meta-Analysis",
+          "venue": "Educational Psychology Review, 36(2), article 57",
+          "url": "https://doi.org/10.1007/s10648-024-09892-z",
+          "doi": "10.1007/s10648-024-09892-z",
+          "kind": "meta-analysis",
+          "how_checked": "Rechecked independently: OpenAlex record fetched by DOI (title, year, journal, volume; abstract read, quote found word for word). The full list of ten authors was confirmed from the publisher page, and the 37 of 183 figure was also found in the open-access full text there.",
+          "quote": "These findings found very limited evidence supporting the recommendation to employ high CI practices to gain a longer-term performance advantage",
+          "quote_url": "https://api.openalex.org/works/doi:10.1007/s10648-024-09892-z"
+        },
+        {
+          "authors": "Ammar, A., & Schöllhorn, W. I.",
+          "year": 2024,
+          "title": "Comment on Czyż et al. (2024) on Contextual Interference in Motor Learning",
+          "venue": "SportRxiv (preprint, not peer reviewed)",
+          "url": "https://doi.org/10.51224/srxiv.435",
+          "doi": "10.51224/srxiv.435",
+          "kind": "report",
+          "how_checked": "Added by the checker to support the card's account of the dispute. Found by OpenAlex search and re-fetched by DOI (title, authors, year, preprint server); abstract read there.",
+          "quote": "the definitive conclusion that “the CI effect is a robust phenomenon in motor learning,” which is not supported by the statistical findings of the paper",
+          "quote_url": "https://api.openalex.org/works/doi:10.51224/srxiv.435"
+        },
+        {
+          "authors": "Ammar, A., Trabelsi, K., Salem, A., Jahrami, H. A., & Schöllhorn, W. I.",
+          "year": 2025,
+          "title": "Advancing Contextual Interference: Addressing Methodological Debates, Reflecting on Meta-Analytic Practices and Generalizability, and Guiding Future Directions in Motor Learning",
+          "venue": "Educational Psychology Review, 37(3), article 73",
+          "url": "https://doi.org/10.1007/s10648-025-10043-1",
+          "doi": "10.1007/s10648-025-10043-1",
+          "kind": "review",
+          "how_checked": "Added by the checker to confirm that the exchange continued in a journal. Found by OpenAlex search and re-fetched by DOI (title, authors, year, journal, volume and article number); abstract read there. A response to a published commentary, with a comparison of recent meta-analyses.",
+          "quote": "This article responds comprehensively to the commentary by Czyż (2025) on our recent meta-analytic work evaluating CI effects across acquisition, retention, and transfer phases in sports related movements.",
+          "quote_url": "https://api.openalex.org/works/doi:10.1007/s10648-025-10043-1"
+        },
+        {
+          "authors": "Brady, F.",
+          "year": 2004,
+          "title": "Contextual interference: a meta-analytic study",
+          "venue": "Perceptual and Motor Skills, 99(1), 116-126",
+          "url": "https://doi.org/10.2466/pms.99.1.116-126",
+          "doi": "10.2466/pms.99.1.116-126",
+          "kind": "meta-analysis",
+          "how_checked": "Rechecked independently: OpenAlex record fetched by DOI; title, author, year, journal, volume and pages match; abstract read there (all figures confirmed, including mean power of .43) and the quote found word for word.",
+          "quote": "The effect size for basic research (.57) was significantly different from applied research (.19).",
+          "quote_url": "https://api.openalex.org/works/doi:10.2466/pms.99.1.116-126"
+        },
+        {
+          "authors": "Shea, J. B., & Morgan, R. L.",
+          "year": 1979,
+          "title": "Contextual interference effects on the acquisition, retention, and transfer of a motor skill",
+          "venue": "Journal of Experimental Psychology: Human Learning and Memory, 5(2), 179-187",
+          "url": "https://doi.org/10.1037/0278-7393.5.2.179",
+          "doi": "10.1037/0278-7393.5.2.179",
+          "kind": "randomised-trial",
+          "how_checked": "Rechecked independently: OpenAlex record fetched by DOI; title, authors, year, journal, volume and pages match; abstract read there and the quote found word for word. Laboratory experiment; the abstract does not describe the allocation method.",
+          "quote": "Results showed that retention was greater following high interference (random) acquisition than after low interference (blocked) acquisition when retention was measured under changed contextual interference conditions.",
+          "quote_url": "https://api.openalex.org/works/doi:10.1037/0278-7393.5.2.179"
+        }
+      ]
+    },
+    {
+      "id": "varied-practice-builds-transfer",
+      "title": "Varied practice transfers better than repeating one version",
+      "claim": "Practising a skill across varied examples, conditions or contexts often makes early learning harder but leads to performance that carries over better to new cases, provided the task is not already overloading the learner; the benefit is clearest in laboratory studies with adults.",
+      "plain_english": "If you only ever practise something one way, in one place, on one kind of question, you get good at that version and may be thrown by a small change. Mixing up the examples and the settings is slower at first and gives a skill that travels. For something very hard and new, though, keep it simple until the basics are in place, and do not assume that more variety is always better.",
+      "mechanisms": [
+        "variability",
+        "desirable-difficulty",
+        "analogy-transfer"
+      ],
+      "origin_discipline": "motor learning and cognitive science",
+      "applies_to": [
+        "motor skills",
+        "category and concept learning",
+        "language learning",
+        "perceptual learning"
+      ],
+      "effect_note": "No pooled effect size for variation in general was read in this check. The support is two broad reviews covering motor and verbal learning (Schmidt and Bjork 1992; Raviv, Lupyan and Green 2022), which describe the same pattern being found repeatedly under different names in different fields. The nearest pooled figure is for one kind of variation, practising movement tasks in random order instead of in blocks: a 2024 meta-analysis of transfer reports a standardised mean difference (a common effect size) of 0.55 overall, 0.75 in laboratory studies, a non-significant 0.34 in applied settings and 0.12 in young participants (Czyż, Wójcik and Solarská 2024 abstract).",
+      "evidence_strength": "moderate",
+      "boundary_conditions": "For complex skills that already place a heavy load on the learner, adding variation can hurt, and reducing the load helps instead (Wulf and Shea 2002). It matters what is varied (features that are relevant to the task or irrelevant to it) and when in training the variation is introduced; the 2022 review treats these as open questions. More variation is not always better: in one throwing study with 65 participants that compared constant practice with three doses of variation, the low-variation group showed the largest reduction in error (Caballero and colleagues 2024). Variation overlaps with interleaving and contextual interference, so see those cards for the applied-setting caveats.",
+      "criticisms": "The principle is stated broadly and the reviews do not give a rule for how much variation is enough or too much. Much of the classic evidence uses simple laboratory tasks, the same weakness that affects contextual interference, and the pooled transfer benefit of random practice order is not statistically reliable in applied settings or in young learners.",
+      "use_in_test_teach_test": "In Test 2 and the delayed retest: use parallel items in a new context, never the Test 1 items again, so the score reflects a skill that transfers and not memory for particular questions (a new essay topic, a new speaking prompt, new numbers). In Teach: once the first example is understood, vary the surface features of the examples. In the taxonomy: let authors require that a milestone is shown in at least two different contexts before it counts as reached. The teach-back is itself a change of context and so a test of transfer.",
+      "kitchen_table_experiment": "Teach one rule, for example working out a percentage increase or using one grammar pattern, with 12 practice items. Version A: all 12 in the same format and setting. Version B: three items in each of four formats or settings. Use two comparable rules, one per version, chosen by coin flip. Baseline quiz first. The next day and a week later, test each rule with items in a format the learner has never seen. Measure the score on those new-format items and note how practice itself felt.",
+      "cross_pollination": "Untested prediction. AI familiarisation: people who practise checking AI output in three different subject areas will catch more errors in a fourth, unfamiliar area than people who did the same amount of checking in one area only.",
+      "sources": [
+        {
+          "authors": "Raviv, L., Lupyan, G., & Green, S. C.",
+          "year": 2022,
+          "title": "How variability shapes learning and generalization",
+          "venue": "Trends in Cognitive Sciences, 26(6), 462-483",
+          "url": "https://doi.org/10.1016/j.tics.2022.03.007",
+          "doi": "10.1016/j.tics.2022.03.007",
+          "kind": "review",
+          "how_checked": "Rechecked independently: OpenAlex record by DOI (title, authors, year, journal, volume and pages) plus the abstract read through the Europe PMC service, where the quote was found word for word.",
+          "quote": "More variability tends to make initial learning more challenging, but eventually leads to more general and robust performance.",
+          "quote_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI:10.1016/j.tics.2022.03.007&format=json&resultType=core"
+        },
+        {
+          "authors": "Schmidt, R. A., & Bjork, R. A.",
+          "year": 1992,
+          "title": "New Conceptualizations of Practice: Common Principles in Three Paradigms Suggest New Concepts for Training",
+          "venue": "Psychological Science, 3(4), 207-218",
+          "url": "https://doi.org/10.1111/j.1467-9280.1992.tb00029.x",
+          "doi": "10.1111/j.1467-9280.1992.tb00029.x",
+          "kind": "review",
+          "how_checked": "Rechecked independently: OpenAlex record fetched by DOI; title, authors, year, journal, volume and pages match; abstract read there and the quote found word for word.",
+          "quote": "Manipulations that maximize performance during training can be detrimental in the long term; conversely, manipulations that degrade the speed of acquisition can support the long-term goals of training.",
+          "quote_url": "https://api.openalex.org/works/doi:10.1111/j.1467-9280.1992.tb00029.x"
+        },
+        {
+          "authors": "Wulf, G., & Shea, C. H.",
+          "year": 2002,
+          "title": "Principles derived from the study of simple skills do not generalize to complex skill learning",
+          "venue": "Psychonomic Bulletin & Review, 9(2), 185-211",
+          "url": "https://doi.org/10.3758/BF03196276",
+          "doi": "10.3758/BF03196276",
+          "kind": "review",
+          "how_checked": "Rechecked independently: OpenAlex record by DOI (title, authors, year, journal, volume and pages) plus the abstract read on the publisher page, where the quote was found word for word.",
+          "quote": "practice conditions that result in extremely high load should benefit from conditions that reduce the load to more manageable levels",
+          "quote_url": "https://link.springer.com/article/10.3758/BF03196276"
+        },
+        {
+          "authors": "Bjork, E. L., & Bjork, R. A.",
+          "year": 2011,
+          "title": "Making things hard on yourself, but in a good way: Creating desirable difficulties to enhance learning",
+          "venue": "Chapter 5 in M. A. Gernsbacher and others (Eds.), Psychology and the Real World: Essays Illustrating Fundamental Contributions to Society (pp. 56-64). Worth Publishers",
+          "url": "https://bjorklab.psych.ucla.edu/wp-content/uploads/sites/13/2016/04/EBjork_RBjork_2011.pdf",
+          "kind": "book",
+          "how_checked": "Rechecked independently: the chapter PDF was downloaded from the authors' laboratory site and the section on varying the conditions of practice read; the quote was found word for word, allowing for a line-break hyphen. Publisher taken from the Open Library catalogue, which dates the book 2009.",
+          "quote": "When instruction occurs under conditions that are constrained and predictable, learning tends to become contextualized.",
+          "quote_url": "https://bjorklab.psych.ucla.edu/wp-content/uploads/sites/13/2016/04/EBjork_RBjork_2011.pdf"
+        },
+        {
+          "authors": "Czyż, S. H., Wójcik, A. M., & Solarská, P.",
+          "year": 2024,
+          "title": "The effect of contextual interference on transfer in motor learning - a systematic review and meta-analysis",
+          "venue": "Frontiers in Psychology, 15, 1377122",
+          "url": "https://doi.org/10.3389/fpsyg.2024.1377122",
+          "doi": "10.3389/fpsyg.2024.1377122",
+          "kind": "meta-analysis",
+          "how_checked": "Added by the checker as the nearest pooled evidence on transfer. Found by OpenAlex search and re-fetched by DOI (title, authors, year, journal, volume and article number); abstract read there. Open access.",
+          "quote": "The overall CI effect on transfer in motor learning was medium (SMD = 0.55), favoring random practice.",
+          "quote_url": "https://api.openalex.org/works/doi:10.3389/fpsyg.2024.1377122"
+        },
+        {
+          "authors": "Caballero, C., Barbado, D., Peláez, M., & Moreno, F. J.",
+          "year": 2024,
+          "title": "Applying different levels of practice variability for motor learning: More is not better",
+          "venue": "PeerJ, 12, e17575",
+          "url": "https://doi.org/10.7717/peerj.17575",
+          "doi": "10.7717/peerj.17575",
+          "kind": "quasi-experiment",
+          "how_checked": "Added by the checker as a boundary condition. Found by OpenAlex search and re-fetched by DOI (title, authors, year, journal, volume and article number); abstract read there. One study of 65 participants in four groups; the abstract does not describe how people were allocated.",
+          "quote": "Pairwise comparisons and effect sizes showed larger error reduction in the low variability group.",
+          "quote_url": "https://api.openalex.org/works/doi:10.7717/peerj.17575"
+        }
+      ]
+    },
+    {
       "id": "overlearning-fades-successive-relearning-lasts",
       "title": "Relearn on later days instead of over-drilling today",
       "claim": "Carrying on drilling in the same session after an item is already correct gives a retention advantage that shrinks sharply within weeks, whereas bringing items back to correct recall in several later, spaced sessions (successive relearning) gives durable retention for relatively little extra practice.",
@@ -551,6 +848,167 @@
           "doi": "10.1037/edu0000693",
           "kind": "quasi-experiment",
           "how_checked": "Rechecked independently: OpenAlex record fetched by DOI; title, authors, year, journal, volume and pages match; abstract read there. Classroom study in which students alternated weekly between relearning and restudying, with exposure time controlled."
+        }
+      ]
+    },
+    {
+      "id": "rereading-and-highlighting-are-low-utility",
+      "title": "Rereading and highlighting are weak; spacing and self-testing strong",
+      "claim": "A major review of ten common study techniques rated practice testing and distributed practice as high utility and rated rereading, highlighting, summarisation, the keyword mnemonic and imagery for text as low utility, although a later meta-analysis found positive average effects even for the low-rated techniques.",
+      "plain_english": "The things most students do, reading it again and colouring it in, are among the least dependable ways to study. Testing yourself and spreading study out are the most dependable. The weak methods are not useless; they just work in fewer situations and there are better uses of the same time.",
+      "mechanisms": [
+        "retrieval",
+        "spacing",
+        "self-explanation",
+        "interleaving"
+      ],
+      "origin_discipline": "cognitive and educational psychology",
+      "applies_to": [
+        "independent study by school and university students",
+        "learning from text",
+        "course design"
+      ],
+      "effect_note": "The 2013 review gives ratings, not effect sizes: high for practice testing and distributed practice; moderate for elaborative interrogation, self-explanation and interleaved practice; low for the other five. A 2021 meta-analysis of the same ten techniques (242 studies, 1,619 effects, 169,179 participants) reports an overall mean effect of 0.56, with distributed practice and practice testing the most effective and underlining and summarisation the least effective but still positive (Donoghue and Hattie abstract). Its summary table gives average effects (d, a standardised effect size) of 0.85 for distributed practice, 0.74 for practice testing, 0.47 for rereading, 0.44 for underlining and 0.44 for summarisation (read in the full text).",
+      "evidence_strength": "moderate",
+      "boundary_conditions": "'Low utility' in the review means the benefit holds under limited conditions or the evidence is thin, not that the technique does harm. The meta-analysis warns that most studies measured surface or factual outcomes (93 percent, according to its full text), so the ranking is less certain for deeper understanding. It also found effects were much greater for lower-ability students and depended on whether feedback was given.",
+      "criticisms": "The two sources disagree in tone: the review tells students to replace rereading and highlighting, while the meta-analysis finds that even these have fairly high average effects. Two features of the meta-analysis weaken that reassurance. Most of its comparisons (91 percent) set a technique against a control group, and the passages read in this check do not say what the control groups did, so the figures do not show how a weak technique compares with the same time spent on a stronger one, which is the comparison that matters to a learner. And 74 percent of its tests were taken within a day of studying, which is exactly when weak techniques look best (see the card on practice scores); only a few percent were taken more than a week later.",
+      "use_in_test_teach_test": "In experiment design: rereading or highlighting for the same number of minutes is the natural 'what people normally do' comparison arm for kitchen-table experiments, which answers the criticism above. In Teach: default recipes should be built from spaced practice and self-testing. In the repository: borrow the review's four checks as the standard layout for the boundary conditions on every card (does it hold across learning conditions, kinds of learner, kinds of material and kinds of test), and record how long after study each test was taken.",
+      "kitchen_table_experiment": "Choose two texts of similar length and difficulty and take a short baseline quiz on each. Text A: read it and highlight, then reread, for 20 minutes. Text B: read it once, close it, write down everything you can remember, check and repeat, for 20 minutes. One week later answer ten short questions on each, written in advance by someone else if possible. Measure the scores and also the learner's guess, made straight after studying, of how well they would do.",
+      "cross_pollination": "Untested prediction. Workplace training: staff who answer a short spaced quiz on a safety procedure will follow it more accurately a month later than staff who spend the same time rereading the procedure document.",
+      "sources": [
+        {
+          "authors": "Dunlosky, J., Rawson, K. A., Marsh, E. J., Nathan, M. J., & Willingham, D. T.",
+          "year": 2013,
+          "title": "Improving Students' Learning With Effective Learning Techniques: Promising Directions From Cognitive and Educational Psychology",
+          "venue": "Psychological Science in the Public Interest, 14(1), 4-58",
+          "url": "https://doi.org/10.1177/1529100612453266",
+          "doi": "10.1177/1529100612453266",
+          "kind": "review",
+          "how_checked": "Rechecked independently: OpenAlex record by DOI (title, authors, year, volume and pages; abstract read and the quote found word for word; OpenAlex shows a wrong journal name) and the Europe PMC record, which confirms the journal, volume and pages.",
+          "quote": "Practice testing and distributed practice received high utility assessments because they benefit learners of different ages and abilities",
+          "quote_url": "https://api.openalex.org/works/doi:10.1177/1529100612453266"
+        },
+        {
+          "authors": "Donoghue, G. M., & Hattie, J. A. C.",
+          "year": 2021,
+          "title": "A Meta-Analysis of Ten Learning Techniques",
+          "venue": "Frontiers in Education, 6, 581216",
+          "url": "https://doi.org/10.3389/feduc.2021.581216",
+          "doi": "10.3389/feduc.2021.581216",
+          "kind": "meta-analysis",
+          "how_checked": "Rechecked independently: OpenAlex record fetched by DOI (title, authors, year, journal, volume and article number; abstract read). The open-access full text was read on the publisher's site for the per-technique table, the share of surface outcomes, the study designs and the timing of the tests.",
+          "quote": "The post-tests were predominantly completed very soon after the intervention - 74% completed in 1 day or less",
+          "quote_url": "https://www.frontiersin.org/journals/education/articles/10.3389/feduc.2021.581216/full"
+        }
+      ]
+    },
+    {
+      "id": "learning-styles-matching-not-supported",
+      "title": "Matching teaching to learning styles is not supported",
+      "claim": "Reviews find no adequate evidence that teaching people in their self-reported preferred mode, such as visual or auditory, improves their learning compared with teaching them in another mode.",
+      "plain_english": "People do have preferences about how they like to be taught, and they differ in what they are good at. But when researchers test whether 'visual learners' actually learn more from pictures and 'auditory learners' from listening, the pattern rarely appears. What a learner already knows is a far better guide to what to teach next than their preferred style.",
+      "mechanisms": [
+        "diagnosis-first",
+        "randomisation"
+      ],
+      "origin_discipline": "educational psychology",
+      "applies_to": [
+        "school and university teaching",
+        "teacher training",
+        "claims of personalisation in learning products"
+      ],
+      "effect_note": "The 2008 review found virtually no evidence of the required pattern and several well-designed studies that contradicted it. A 2024 meta-analysis (21 studies, 101 effect sizes, 1,712 participants) found a small overall benefit of matching (g = 0.31, a standardised effect size, with a 95 percent confidence interval from 0.05 to 0.57), but only 26 percent of outcome measures showed the crossover pattern the theory needs, study quality was low, and the authors judged the benefit too small and too rare to act on. A 2025 synthesis of 17 meta-analyses reports an effect of d = .04 for studies that actually tested matching.",
+      "evidence_strength": "moderate",
+      "boundary_conditions": "This is about matching instruction to a learner's style label. It is not a claim that all learners are the same, that presentation format never matters (some content is simply better shown as a picture), or that accessibility needs can be ignored. The 2008 review also notes that many versions of learning styles have never been properly tested, so absence of evidence is not proof that none could work.",
+      "criticisms": "The strongest point against the 'myth' label is the 2024 meta-analysis, which did find a small positive average effect of matching. Its own authors do not consider that enough to recommend the practice, because the evidence is of low quality and the decisive crossover pattern is uncommon.",
+      "use_in_test_teach_test": "In Test 1: diagnose what the learner can and cannot yet do, not a style; the platform should not offer a learning-styles quiz or route lessons by one. In the taxonomy: no style labels as learner attributes. In app trials: if a product claims to personalise by style or by any other learner type, require the design the 2008 review sets out: classify learners first, assign them at random to the different methods, give everyone the same final test, and look for a crossover, where the best method for one group is not the best method for the other. That design is a reusable template for testing any personalisation claim.",
+      "kitchen_table_experiment": "Ask each learner whether they prefer to learn by reading or by listening. Prepare two short, comparable topics, each in a written version and a recorded version, with a quiz for each. By coin flip, each learner gets one topic in their preferred format and the other in the non-preferred format. Take a baseline quiz first and the same quiz the next day. Compare gains in matched and mismatched conditions across everyone. With a handful of learners you will only see large effects, so report the numbers honestly and do not over-read them.",
+      "cross_pollination": "Untested prediction. Sports coaching: choosing demonstrations or verbal cues according to an athlete's self-declared style will not improve skill learning compared with choosing the type of cue that suits the skill being taught.",
+      "sources": [
+        {
+          "authors": "Pashler, H., McDaniel, M., Rohrer, D., & Bjork, R.",
+          "year": 2008,
+          "title": "Learning Styles: Concepts and Evidence",
+          "venue": "Psychological Science in the Public Interest, 9(3), 105-119",
+          "url": "https://doi.org/10.1111/j.1539-6053.2009.01038.x",
+          "doi": "10.1111/j.1539-6053.2009.01038.x",
+          "kind": "review",
+          "how_checked": "Rechecked independently: OpenAlex record by DOI (title, authors, 2008, volume and pages; abstract read and the quote found word for word; OpenAlex shows a wrong journal name) and the Europe PMC record, which confirms the journal, volume 9 issue 3, pages 105-119 and the year 2008. The DOI itself carries the year 2009.",
+          "quote": "at present, there is no adequate evidence base to justify incorporating learning-styles assessments into general educational practice",
+          "quote_url": "https://api.openalex.org/works/doi:10.1111/j.1539-6053.2009.01038.x"
+        },
+        {
+          "authors": "Clinton-Lisell, V., & Litzinger, C.",
+          "year": 2024,
+          "title": "Is it really a neuromyth? A meta-analysis of the learning styles matching hypothesis",
+          "venue": "Frontiers in Psychology, 15, 1428732",
+          "url": "https://doi.org/10.3389/fpsyg.2024.1428732",
+          "doi": "10.3389/fpsyg.2024.1428732",
+          "kind": "meta-analysis",
+          "how_checked": "Rechecked independently: OpenAlex record fetched by DOI; title, authors, year, journal, volume and article number match; abstract read there (all figures confirmed) and the quote found word for word. Open access.",
+          "quote": "the benefits of matching instruction to learning styles are interpreted as too small and too infrequent to warrant widespread adoption",
+          "quote_url": "https://api.openalex.org/works/doi:10.3389/fpsyg.2024.1428732"
+        },
+        {
+          "authors": "Hattie, J., & O'Leary, T.",
+          "year": 2025,
+          "title": "Learning Styles, Preferences, or Strategies? An Explanation for the Resurgence of Styles Across Many Meta-analyses",
+          "venue": "Educational Psychology Review, 37(2), article 31",
+          "url": "https://doi.org/10.1007/s10648-025-10002-w",
+          "doi": "10.1007/s10648-025-10002-w",
+          "kind": "review",
+          "how_checked": "Rechecked independently: OpenAlex record fetched by DOI; title, authors, year, journal, volume and article number match; abstract read there and the quote found word for word.",
+          "quote": "we distinguish between studies testing the matching hypothesis (effect size d = .04) and correlational studies (average correlation r = .24)",
+          "quote_url": "https://api.openalex.org/works/doi:10.1007/s10648-025-10002-w"
+        }
+      ]
+    },
+    {
+      "id": "eighty-five-percent-rule-is-a-model-result",
+      "title": "The 85 percent rule is theory, not classroom evidence",
+      "claim": "A mathematical analysis shows that, for learners modelled as error-driven algorithms on two-choice classification tasks, learning is fastest when training accuracy is held near 85 percent, but this target has not been established for human learning of school subjects.",
+      "plain_english": "The idea that you learn best when you get about one answer in seven wrong comes from a calculation about simple learning machines, tested on computer models. It fits the common-sense view that practice should be neither too easy nor too hard. It is not a proven target for a child doing fractions or an adult learning a language, and the one human study found in this check pointed to a different number.",
+      "mechanisms": [
+        "desirable-difficulty",
+        "load-management"
+      ],
+      "origin_discipline": "computational neuroscience and machine learning",
+      "applies_to": [
+        "artificial neural networks",
+        "computer models of perceptual learning in animals",
+        "human motor learning (one preprint)"
+      ],
+      "effect_note": "The paper derives an optimal training error rate of about 15.87 percent, that is about 85 percent accuracy, under one assumption about the shape of random noise; under two other assumptions the optimum moves to 82 percent and 75 percent (read in the full text). It was demonstrated in simulated networks, not in people. A preprint first posted in 2023, applying the same reasoning to a human motor task (192 participants), reports the fastest learning at around a 30 percent error rate, that is about 70 percent success, which its authors say matches their own extension of the theory to movement.",
+      "evidence_strength": "theoretical",
+      "boundary_conditions": "The authors state the limits themselves: the result is for two-choice tasks and for learners that improve by small error-driven adjustments, and it still has to be extended to tasks with more than two options and to other kinds of learner. They also point out that a different kind of idealised learner, one with perfect memory that updates on all the evidence it has seen (a Bayesian learner), would learn equally well whether hard or easy examples came first, so it has no sweet spot. Nothing here covers open-ended skills such as writing, where 'percent correct' is not even well defined.",
+      "criticisms": "The popular reading, that everyone should aim to get 85 percent right in whatever they practise, goes far beyond the paper. No classroom test of the figure was found in this check, and the one human experiment found is a preprint on a movement task that gives a different optimum; it was still without a journal version when checked in this check, more than three years after first posting.",
+      "use_in_test_teach_test": "Do not build an 85 percent target into the platform. Use the idea as a hypothesis to test: log the success rate during every practice session, so the repository can later ask which band of success rate goes with the best delayed retest for each skill and each kind of learner. In experiments: 'practice pitched so the learner gets nearly everything right' against 'practice pitched so they miss roughly one in seven' is a clear single twist. In app trials: ask the app to report in-practice success rates alongside outcomes.",
+      "kitchen_table_experiment": "Pick a skill with right-or-wrong answers and adjustable difficulty, such as mental arithmetic or recognising words by ear. Take a fixed baseline test. For one week practise ten minutes a day at a level where the learner gets about 19 in 20 right; for another week, at a level where they get about 17 in 20 right, adjusting the level each day to hold that rate. Repeat the fixed test after each week and ask for an enjoyment rating out of 10. Use two learners who take the weeks in opposite orders if possible, because the second week benefits from the first.",
+      "cross_pollination": "Untested prediction. Language listening: learners given recordings on which they answer about 85 percent of comprehension questions correctly will improve faster over a month than learners given recordings on which they answer nearly all or only about 60 percent correctly.",
+      "sources": [
+        {
+          "authors": "Wilson, R. C., Shenhav, A., Straccia, M., & Cohen, J. D.",
+          "year": 2019,
+          "title": "The Eighty Five Percent Rule for optimal learning",
+          "venue": "Nature Communications, 10, 4646",
+          "url": "https://doi.org/10.1038/s41467-019-12552-4",
+          "doi": "10.1038/s41467-019-12552-4",
+          "kind": "theory",
+          "how_checked": "Rechecked independently: OpenAlex record by DOI (title, authors, year, journal, volume and article number; abstract read) and the open-access full text read on the publisher's site, where the quote, the 82 and 75 percent figures and the passage about a learner with perfect memory were found.",
+          "quote": "our work offers a way of deriving the desired difficulty and the region of proximal learning in the special case of binary classification tasks for which stochastic gradient-descent learning rules apply",
+          "quote_url": "https://www.nature.com/articles/s41467-019-12552-4"
+        },
+        {
+          "authors": "Al-Fawakhiri, N., Kayani, S., & McDougle, S. D.",
+          "year": 2023,
+          "title": "Evidence of an optimal error rate for motor skill learning",
+          "venue": "bioRxiv (preprint, not peer reviewed; first posted July 2023, fifth version July 2026)",
+          "url": "https://doi.org/10.1101/2023.07.19.549705",
+          "doi": "10.1101/2023.07.19.549705",
+          "kind": "report",
+          "how_checked": "Rechecked independently: OpenAlex record fetched by DOI (title, authors, year, preprint server; abstract read and the quote found word for word). The preprint server's own records list five versions, the latest dated 2 July 2026, with the same abstract and no published journal version.",
+          "quote": "we observed evidence that learning is greatest at around a ∼30% error rate, matching our theoretical predictions",
+          "quote_url": "https://api.openalex.org/works/doi:10.1101/2023.07.19.549705"
         }
       ]
     }

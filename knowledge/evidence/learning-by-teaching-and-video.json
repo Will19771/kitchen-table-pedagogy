@@ -1,0 +1,930 @@
+{
+  "strand": "learning-by-teaching-and-video",
+  "title": "Learning by teaching, and video",
+  "author": "Kitchen Table Pedagogy",
+  "licence": "CC-BY-4.0",
+  "own_work": "The cards are the project's own writing. The quotations are the words of the sources named beside them and stay the property of their authors or publishers.",
+  "how_made": "Drafted by an AI research assistant from the sources listed, then checked by a second pass that opened each source again. Not yet read in full by a person. See README.md in this folder.",
+  "checked_on": "2026-12-23",
+  "cards": [
+    {
+      "id": "protege-effect-teaching-an-agent",
+      "title": "Learners work harder for a pupil they teach",
+      "claim": "In two studies with one teachable-agent program, school students who believed they were teaching a computer character spent more time on learning activities than students who believed they were learning for themselves, and in the first study they also learned more. Later studies of teachable agents by other teams report mixed effects on learning.",
+      "plain_english": "When children think someone else depends on what they know, they put in more effort than when they study only for themselves. In these studies the 'someone else' was a computer character that could only reason with what the child had taught it. The children treated the character socially and were more likely to acknowledge its errors. The authors suggest, as a possibility and not a tested finding, that a mistake hurts less when it belongs to the pupil and can be fixed.",
+      "mechanisms": [
+        "teaching-others",
+        "social-accountability",
+        "motivation-autonomy",
+        "error-correction"
+      ],
+      "origin_discipline": "learning sciences and educational technology",
+      "applies_to": [
+        "school biology with 13 to 14 year olds (8th grade)",
+        "10 to 11 year olds (5th grade) using the same program",
+        "river ecosystems taught through a teachable agent",
+        "algebra equations in grades 6 to 8 (no advantage over a tutoring program)",
+        "university programming with a chatbot as the pupil"
+      ],
+      "effect_note": "Direction is positive for effort. The 2009 abstract gives no effect size; it says students in the teaching condition spent more time on learning activities and also learned more in study 1, and that the benefit was 'most pronounced for lower achieving children'. For learning outcomes the picture is mixed: in two school studies (444 pupils enrolled, 208 analysed, four days of use) teaching a synthetic peer improved equation solving no more than being tutored by the software (Matsuda and colleagues, abstract). A 2025 study in which university students taught a chatbot reports better knowledge gains and programming ability but limited gains in error correction (abstract); its preprint version describes 41 students in a single session, with the comparison group working alone without the chatbot. Reliability is modest.",
+      "evidence_strength": "emerging",
+      "boundary_conditions": "The effort effect was tested with children using one program (Betty's Brain) over short periods. Not tested here for adult language learners, sleep or maths at home. With a large language model as the pupil, the pupil tends to be right already, which removes the errors the learner is supposed to find and fix (stated in the 2025 abstract). Whether the extra effort lasts once the novelty wears off is not known from these sources.",
+      "criticisms": "The core evidence for the effort effect is two studies run by the group that built the software, and this check found no independent replication of the 2009 comparison. An independent team writes that the reported effects of learning by teaching a teachable agent 'have been mixed', with some positive and some null results, and its own two school studies found no advantage over ordinary computer tutoring (Matsuda and colleagues 2020). In the chatbot study the comparison group had no chatbot at all, so its gains cannot be attributed to the teaching role alone, and the preprint does not say allocation was random. Novelty is a further untested explanation for effort gains from an unusual task.",
+      "use_in_test_teach_test": "In Teach, offer a 'teach your pupil' mode: the learner teaches an AI pupil that starts with the learner's own stumbles from Test 1, then the pupil sits a short quiz and the learner sees the pupil's score and corrects it. Make the pupil deliberately wrong in the ways the taxonomy lists, so there is something to fix. In an experiment design, compare the same material framed as 'learn this for yourself' against 'learn this to teach your pupil', with minutes spent and Test 2 as outcomes. If an AI pupil is used, give the comparison group the same AI as a helper, so that the teaching role is the only difference.",
+      "kitchen_table_experiment": "Pick two sets of ten facts of similar difficulty. Give a quiz on both first (baseline). For set A, tell the child there will be a quiz on Friday. For set B, tell the child they will teach it to a younger sibling or a soft toy on Friday, and let them do it. Each day note how many minutes they choose to spend on each set. Give the same style of quiz on both sets on Friday and again a week later. Swap which set gets which treatment with a second child or a second fortnight, so that an easy set does not decide the result.",
+      "cross_pollination": "Hypothesis for sleep: adults asked to coach a partner or an imagined 'sleep pupil' through a bedtime routine will keep their own routine on more nights over two weeks than adults who only track their own sleep.",
+      "sources": [
+        {
+          "authors": "Chase, C. C., Chin, D. B., Oppezzo, M. A., Schwartz, D. L.",
+          "year": 2009,
+          "title": "Teachable Agents and the Protégé Effect: Increasing the Effort Towards Learning",
+          "venue": "Journal of Science Education and Technology, 18(4), 334-352",
+          "url": "https://doi.org/10.1007/s10956-009-9180-4",
+          "doi": "10.1007/s10956-009-9180-4",
+          "kind": "quasi-experiment",
+          "how_checked": "Independent check: publisher page fetched; title, authors, volume, pages and full abstract read. Matched in OpenAlex (volume 18, issue 4, pages 334-352). The abstract does not say how pupils were allocated to conditions, so the kind label is a cautious reading.",
+          "quote": "Two studies demonstrate the protégé effect: students make greater effort to learn for their TAs than they do for themselves.",
+          "quote_url": "https://link.springer.com/article/10.1007/s10956-009-9180-4"
+        },
+        {
+          "authors": "Biswas, G., Leelawong, K., Schwartz, D., Vye, N., The Teachable Agents Group at Vanderbilt",
+          "year": 2005,
+          "title": "Learning by Teaching: A New Agent Paradigm for Educational Software",
+          "venue": "Applied Artificial Intelligence, 19(3-4), 363-392",
+          "url": "https://doi.org/10.1080/08839510590910200",
+          "doi": "10.1080/08839510590910200",
+          "kind": "quasi-experiment",
+          "how_checked": "Independent check: OpenAlex record and abstract read (title, authors, year, volume and pages match). The abstract describes two studies of Betty's Brain on river ecosystems but not how pupils were allocated."
+        },
+        {
+          "authors": "Chen, A., Wei, Y., Le, H., Zhang, Y.",
+          "year": 2025,
+          "title": "Learning by teaching with ChatGPT: The effect of teachable ChatGPT agent on programming education",
+          "venue": "British Journal of Educational Technology, 57(1), 163-184 (online August 2025, print issue January 2026)",
+          "url": "https://doi.org/10.1111/bjet.70001",
+          "doi": "10.1111/bjet.70001",
+          "kind": "quasi-experiment",
+          "how_checked": "Independent check: DOI registration record and OpenAlex abstract read. Design details (41 students, one session, comparison group without the chatbot) were read in the arXiv preprint 2412.15226, version 1, which may differ from the published article. The preprint does not say allocation was random.",
+          "quote": "Findings indicate that teaching ChatGPT improved students' knowledge gains and programming abilities, particularly in writing readable and logically sound code.",
+          "quote_url": "https://api.openalex.org/works/doi:10.1111/bjet.70001"
+        },
+        {
+          "authors": "Matsuda, N., Weng, W., Wall, N.",
+          "year": 2020,
+          "title": "The Effect of Metacognitive Scaffolding for Learning by Teaching a Teachable Agent",
+          "venue": "International Journal of Artificial Intelligence in Education, 30, 1-37",
+          "url": "https://doi.org/10.1007/s40593-019-00190-2",
+          "doi": "10.1007/s40593-019-00190-2",
+          "kind": "quasi-experiment",
+          "how_checked": "Added by the checker as independent counter-evidence. Open-access publisher page fetched; title, authors, volume, pages, abstract and introduction read. How pupils were allocated was not read, so the kind label is cautious.",
+          "quote": "students’ proficiency in solving equations increased after using our interventions for 4 days, but there was no difference in the effectiveness across three interventions",
+          "quote_url": "https://link.springer.com/article/10.1007/s40593-019-00190-2"
+        }
+      ]
+    },
+    {
+      "id": "preparing-to-teach-versus-actually-teaching",
+      "title": "Expecting to teach helps; actually teaching helps more",
+      "claim": "A meta-analysis of 28 studies found that studying in order to teach improved learning modestly compared with ordinary study, and that going on to teach improved it more, with the largest gains when the teaching was interactive.",
+      "plain_english": "If you tell a learner 'you will have to teach this', they tend to study it a bit better. If they then really do teach it, they learn more again, especially when a live person can interact with them. Part of the gain seems to come from having to pull the material out of memory: in one experiment, people who taught from memory did about as well as people who simply practised recalling, and both did better than people who taught by reading a script aloud.",
+      "mechanisms": [
+        "teaching-others",
+        "retrieval",
+        "self-explanation",
+        "social-accountability"
+      ],
+      "origin_discipline": "educational psychology",
+      "applies_to": [
+        "university students learning science explanations",
+        "text and multimedia lessons",
+        "worked examples in probability"
+      ],
+      "effect_note": "Kobayashi's abstract reports Hedges' g (the gap between groups measured in standard deviations) of 0.35 for preparing to teach and 0.56 for preparing and then teaching, across 28 studies, on deep as well as surface learning and after a delay. Single studies vary. Fiorella and Mayer (2013), as summarised in Table 1 of the 2022 review by Lachner and colleagues, found that on an immediate test both expecting to teach (d = 0.59) and teaching on video (d = 0.82) beat a control, while on a delayed test only actual teaching did (d = 0.79). Koh and colleagues (2018) found that, one week later, people who taught without notes and people who only practised retrieval both outperformed people who taught from a script and a control group (abstract); the review's table puts teaching from memory ahead of scripted teaching by d = 0.58.",
+      "evidence_strength": "moderate",
+      "boundary_conditions": "Mostly university students, short lessons and laboratory settings. Teaching from a script removed the advantage in the one study that tested it. Expecting to teach can lower enjoyment: Renkl (1995, 36 students randomly assigned) found no learning gain from expecting to teach, lower intrinsic motivation (d = -.69, full text) and somewhat higher anxiety (d = .48, which did not reach the usual 5% significance level). The 2022 review adds that learners with very little prior knowledge have little to explain.",
+      "criticisms": "The retrieval hypothesis (Koh and colleagues 2018) says the benefit of teaching is mostly ordinary retrieval practice (pulling material from memory), in which case a quiz would do the same job more cheaply. Lachner and colleagues (2022) reply that the no-retrieval group in that study merely read a script aloud, so the comparison is not clean, and that other studies show teaching beating plain recall. Kobayashi's 2022 review of the question concludes that the available evidence is inadequate to assess the hypothesis, so the matter is open. The meta-analysis was checked from its abstract only: whether it tested for publication bias (positive results being published more often) still needs checking in the full text.",
+      "use_in_test_teach_test": "At Test 1, tell the learner that a teach-back is coming, so that they study to teach. In the teach-back, require teaching from memory, with notes put away, and record in the protocol whether notes were used. Schedule the teach-back after Test 2, when the learner knows enough to explain, and before the delayed retest. In an experiment design, the honest comparison group for a teach-back is a retrieval quiz of the same length, not 'no activity'.",
+      "kitchen_table_experiment": "Choose three short topics of similar difficulty and quiz the learner on all three first. Topic 1: reread for ten minutes. Topic 2: put the page away and write down everything remembered for ten minutes. Topic 3: put the page away and teach it aloud to someone for ten minutes. A week later, give a fresh quiz on all three and compare the gains. Repeat with new topics and a different order, because one round with one person proves little.",
+      "cross_pollination": "Hypothesis for sports coaching: athletes told they will coach a junior through a technique next week, and who then do so without a crib sheet, will score higher on a checklist-rated performance of that technique than athletes told only that they will be assessed. Caution: two studies of teaching a motor skill on video listed in the 2022 review (basketball free throws and golf putting) found no benefit.",
+      "sources": [
+        {
+          "authors": "Kobayashi, K.",
+          "year": 2019,
+          "title": "Learning by Preparing-to-Teach and Teaching: A Meta-Analysis",
+          "venue": "Japanese Psychological Research, 61(3), 192-203",
+          "url": "https://doi.org/10.1111/jpr.12221",
+          "doi": "10.1111/jpr.12221",
+          "kind": "meta-analysis",
+          "how_checked": "Independent check: OpenAlex record and abstract read, and the same abstract read in the DOI registration record (online August 2018, print issue July 2019). The publisher's full-text PDF was not reachable, so only the abstract was read.",
+          "quote": "The synthesis of 28 studies indicated that the estimated effect sizes (Hedges' gs) were 0.35 for preparing‐to‐teach and 0.56 for teaching with preparing‐to‐teach.",
+          "quote_url": "https://api.openalex.org/works/doi:10.1111/jpr.12221"
+        },
+        {
+          "authors": "Koh, A. W. L., Lee, S. C., Lim, S. W. H.",
+          "year": 2018,
+          "title": "The learning benefits of teaching: A retrieval practice hypothesis",
+          "venue": "Applied Cognitive Psychology, 32(3), 401-410",
+          "url": "https://doi.org/10.1002/acp.3410",
+          "doi": "10.1002/acp.3410",
+          "kind": "randomised-trial",
+          "how_checked": "Independent check: OpenAlex record and abstract read. Effect sizes for this study were read in Table 1 of Lachner et al. (2022), not in the paper itself. The abstract does not state how learners were allocated to the four groups.",
+          "quote": "In a final comprehension test 1 week later, learners in the teaching group, as did those in the retrieval practice group, outperformed learners in the TnRP and control groups.",
+          "quote_url": "https://api.openalex.org/works/doi:10.1002/acp.3410"
+        },
+        {
+          "authors": "Fiorella, L., Mayer, R. E.",
+          "year": 2013,
+          "title": "The relative benefits of learning by teaching and teaching expectancy",
+          "venue": "Contemporary Educational Psychology, 38(4), 281-288",
+          "url": "https://doi.org/10.1016/j.cedpsych.2013.06.001",
+          "doi": "10.1016/j.cedpsych.2013.06.001",
+          "kind": "randomised-trial",
+          "how_checked": "Independent check: bibliographic record confirmed in OpenAlex (authors, year, title, volume, pages); no abstract is available there. Results taken from Table 1 of Lachner et al. (2022), read on the publisher's table page and in the PDF. The paper itself was not read."
+        },
+        {
+          "authors": "Renkl, A.",
+          "year": 1995,
+          "title": "Learning for later teaching: An exploration of mediational links between teaching expectancy and learning results",
+          "venue": "Learning and Instruction, 5(1), 21-36",
+          "url": "https://freidok.uni-freiburg.de/dnb/download/4414",
+          "doi": "10.1016/0959-4752(94)00015-h",
+          "kind": "randomised-trial",
+          "how_checked": "Independent check: open-access PDF from the University of Freiburg repository downloaded and read (method, Table 1 and results). Sample of 36 students, random assignment, and the effect sizes quoted in this card were all read there.",
+          "quote": "With regard to the learning results (post-test), the experimental group did not differ from the control group",
+          "quote_url": "https://freidok.uni-freiburg.de/dnb/download/4414"
+        },
+        {
+          "authors": "Lachner, A., Hoogerheide, V., van Gog, T., Renkl, A.",
+          "year": 2022,
+          "title": "Learning-by-Teaching Without Audience Presence or Interaction: When and Why Does it Work?",
+          "venue": "Educational Psychology Review, 34(2), 575-607",
+          "url": "https://doi.org/10.1007/s10648-021-09643-4",
+          "doi": "10.1007/s10648-021-09643-4",
+          "kind": "review",
+          "how_checked": "Added to this card by the checker because the card takes numbers from its Table 1. Open-access article page, table page and PDF fetched and read (Table 1 and the section weighing the retrieval, generative and social presence views). Narrative review, published online November 2021.",
+          "quote": "the available empirical evidence suggests that non-interactive teaching is more than just a specific case of retrieval practice",
+          "quote_url": "https://link.springer.com/article/10.1007/s10648-021-09643-4"
+        },
+        {
+          "authors": "Kobayashi, K.",
+          "year": 2022,
+          "title": "The Retrieval Practice Hypothesis in Research on Learning by Teaching: Current Status and Challenges",
+          "venue": "Frontiers in Psychology, 13, 842668",
+          "url": "https://doi.org/10.3389/fpsyg.2022.842668",
+          "doi": "10.3389/fpsyg.2022.842668",
+          "kind": "review",
+          "how_checked": "Added by the checker. OpenAlex record and abstract read; open-access article page fetched and the conclusion read. A short review, not a new experiment.",
+          "quote": "The currently available evidence is inadequate to assess the hypothesis.",
+          "quote_url": "https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2022.842668/full"
+        }
+      ]
+    },
+    {
+      "id": "teach-back-on-video-to-imagined-learner",
+      "title": "Teaching to a camera can work without an audience",
+      "claim": "In several laboratory experiments, explaining studied material aloud on video to an imagined learner improved learning compared with restudying, but other studies found no benefit, a classroom study across 20 teaching units found no overall advantage over silent recall, and the effect is weaker or absent when the explanation is written.",
+      "plain_english": "A learner does not need a real pupil to gain from teaching. Recording a short spoken explanation for an imagined classmate has helped in a number of studies, and children enjoyed it more than rereading or summarising. It is not a sure thing: some studies found nothing, a study in ordinary school lessons found it no better overall than quietly recalling the lesson, writing the explanation helps less than saying it, and explaining to a real stranger who only listens has made results worse.",
+      "mechanisms": [
+        "teaching-others",
+        "self-explanation",
+        "retrieval",
+        "motivation-autonomy"
+      ],
+      "origin_discipline": "educational psychology",
+      "applies_to": [
+        "secondary and university students learning reasoning rules",
+        "primary pupils doing homework on a science text",
+        "university students studying worked examples in physics",
+        "school pupils in ordinary lessons across subjects (no overall effect)"
+      ],
+      "effect_note": "From Table 1 of the 2022 review (read in full): teaching on video beat restudy on recall in Hoogerheide and colleagues 2016 (d = 0.43, transfer not significant) while written teaching did not beat restudy; in the 2014 study teaching on video beat studying for a test on transfer (d = 0.79 with secondary students, d = 0.70 with university students). In the 2019 homework study with 131 primary pupils, video teaching beat restudy (d = 0.71 in the review's table) but was not more effective than summarising (abstract). The same table lists studies with no effect, and one then-unpublished study in which restudying beat teaching on video (d = 0.62 to 0.65). In a later classroom study (191 pupils, 20 teaching units, each pupil trying both activities) there was 'no main effect' of teaching to an imagined peer compared with recalling the lesson silently; subject and school type changed the result (abstract).",
+      "evidence_strength": "contested",
+      "boundary_conditions": "The review suggests learners need enough prior knowledge to have something to explain, so teaching suits later phases of learning, though it notes the evidence on prior knowledge is thin and mixed. Spoken explaining beat written explaining for complex material. Explaining by webcam to a real person who only listened impaired problem solving in two experiments, and explaining to four people cost more mental effort for the same result; both were unpublished when the review was written. Two studies of motor skills (basketball free throws, golf putting) found no benefit. Most studies were laboratory studies with science material and an immediate test; language and arts subjects are largely untested.",
+      "criticisms": "The review's own abstract says 'several recent studies did not replicate this effect', and its authors chose a theoretical review over a pooled estimate. They note that a large proportion of the included studies were unpublished and that novelty may explain the enjoyment and learning gains of video tasks. Roscoe and Chi (2008), as described in the review, found teaching without an audience was worse than self-explaining. The 2024 classroom study, run by some of the same researchers, found no overall benefit over silent recall, which is consistent with the view that much of the gain is retrieval practice.",
+      "use_in_test_teach_test": "This is the evidence base for the teach-back step, and it is mixed, so treat the step as something to test and not as a guaranteed gain. Place it after Test 2, when the learner has something to explain. Ask for a short spoken recording to one imagined beginner, from memory. Do not make a live or public audience the default; let the learner choose who sees it. Score the recording against the author's taxonomy (milestones reached, stumbles shown) and give feedback on the explanation, which one study of written explanations in the review found improved their quality. Then compare the delayed retest for learners who taught back with learners who did a recall quiz of the same length.",
+      "kitchen_table_experiment": "Take two short topics of similar difficulty and quiz the learner on both first. After studying topic A, the learner rereads it for five minutes. After studying topic B, the learner records a five-minute phone video explaining it to an imagined classmate, with the page closed. Quiz both topics two days later and compare the gains from baseline. Next week swap which kind of topic gets the video. Also ask which activity they enjoyed, since enjoyment was part of the effect in the homework study.",
+      "cross_pollination": "Hypothesis for AI familiarisation: adults who record a two-minute explanation for an imagined colleague of why a chatbot gave a wrong answer will later spot more faulty outputs in a test set than adults who reread the same guidance.",
+      "sources": [
+        {
+          "authors": "Lachner, A., Hoogerheide, V., van Gog, T., Renkl, A.",
+          "year": 2022,
+          "title": "Learning-by-Teaching Without Audience Presence or Interaction: When and Why Does it Work?",
+          "venue": "Educational Psychology Review, 34(2), 575-607",
+          "url": "https://doi.org/10.1007/s10648-021-09643-4",
+          "doi": "10.1007/s10648-021-09643-4",
+          "kind": "review",
+          "how_checked": "Independent check: open-access article page, table page and PDF fetched and read (abstract, Table 1, sections on mechanisms, social presence, prior knowledge, limitations and conclusions). It is a narrative review, not a meta-analysis; published online November 2021, in print 2022.",
+          "quote": "the available empirical evidence suggests that non-interactive teaching is more than just a specific case of retrieval practice",
+          "quote_url": "https://link.springer.com/content/pdf/10.1007/s10648-021-09643-4.pdf"
+        },
+        {
+          "authors": "Hoogerheide, V., Visee, J., Lachner, A., van Gog, T.",
+          "year": 2019,
+          "title": "Generating an instructional video as homework activity is both effective and enjoyable",
+          "venue": "Learning and Instruction, 64, 101226",
+          "url": "https://doi.org/10.1016/j.learninstruc.2019.101226",
+          "doi": "10.1016/j.learninstruc.2019.101226",
+          "kind": "randomised-trial",
+          "how_checked": "Independent check: abstract read through the Semantic Scholar API (sample of 131 primary pupils and the comparison with summarising are stated there); record matched in OpenAlex. The abstract does not say how pupils were allocated to the three conditions.",
+          "quote": "Teaching on video was perceived as more enjoyable than restudying or summarizing, and improved test performance compared to restudying.",
+          "quote_url": "https://api.semanticscholar.org/graph/v1/paper/DOI:10.1016/j.learninstruc.2019.101226?fields=title,abstract,year,venue"
+        },
+        {
+          "authors": "Hoogerheide, V., Deijkers, L., Loyens, S. M. M., Heijltjes, A., van Gog, T.",
+          "year": 2016,
+          "title": "Gaining from explaining: Learning improves from explaining to fictitious others on video, not from writing to them",
+          "venue": "Contemporary Educational Psychology, 44-45, 95-106",
+          "url": "https://doi.org/10.1016/j.cedpsych.2016.02.005",
+          "doi": "10.1016/j.cedpsych.2016.02.005",
+          "kind": "randomised-trial",
+          "how_checked": "Independent check: bibliographic record confirmed in OpenAlex and Semantic Scholar; the abstract is withheld by the publisher and the repository copy was not reachable. Results taken from Table 1 of Lachner et al. (2022), read in this check. The paper itself was not read."
+        },
+        {
+          "authors": "Hoogerheide, V., Loyens, S. M. M., van Gog, T.",
+          "year": 2014,
+          "title": "Effects of creating video-based modeling examples on learning and transfer",
+          "venue": "Learning and Instruction, 33, 108-119",
+          "url": "https://doi.org/10.1016/j.learninstruc.2014.04.005",
+          "doi": "10.1016/j.learninstruc.2014.04.005",
+          "kind": "randomised-trial",
+          "how_checked": "Independent check: bibliographic record confirmed in OpenAlex and Semantic Scholar; the abstract is withheld by the publisher. Results taken from Table 1 of Lachner et al. (2022), read in this check. The paper itself was not read."
+        },
+        {
+          "authors": "Sibley, L., Russ, H., Ahmad, G., Baumgärtner, B., and 36 further authors, with Lachner, A. as last author",
+          "year": 2024,
+          "title": "Does technology-based non-interactive teaching enhance students' learning in the classroom?",
+          "venue": "Computers and Education Open, 7, 100233",
+          "url": "https://doi.org/10.1016/j.caeo.2024.100233",
+          "doi": "10.1016/j.caeo.2024.100233",
+          "kind": "quasi-experiment",
+          "how_checked": "Added by the checker as counter-evidence from real classrooms. OpenAlex record and abstract read (open-access journal; 41 authors listed). Each pupil did both activities (a within-participants design); how the order was set was not read, so the kind label is cautious.",
+          "quote": "Results showed no main effect of non-interactive teaching; but domain and school type moderated the learning activity.",
+          "quote_url": "https://api.openalex.org/works/doi:10.1016/j.caeo.2024.100233"
+        }
+      ]
+    },
+    {
+      "id": "self-explanation-prompts",
+      "title": "Prompting learners to explain each step to themselves",
+      "claim": "A meta-analysis of 64 research reports found a moderate average benefit for learners who were prompted to explain material to themselves while studying or solving problems, although prompts that point at the wrong thing can draw effort away from other content and the technique has not helped in every domain.",
+      "plain_english": "Good learners stop and ask themselves 'why is this step right?' and weaker learners mostly do not. Asking learners to do this, with a short prompt after a line of text or a step in a worked example, usually improves understanding. The prompt has to aim at what you actually want learned, because learners will attend to whatever the prompt asks about and neglect the rest. It also takes extra time, and in some older studies the extra time may explain part of the gain.",
+      "mechanisms": [
+        "self-explanation",
+        "worked-example",
+        "attention-focus"
+      ],
+      "origin_discipline": "cognitive psychology",
+      "applies_to": [
+        "physics worked examples",
+        "school biology texts",
+        "mathematics problem solving",
+        "studying text and worked problems across school and university levels"
+      ],
+      "effect_note": "Bisra and colleagues report an overall weighted mean effect of g = .55 (the gap between groups in standard deviations) from 69 effect sizes in 64 reports (abstract). In Chi and colleagues' 1994 study, 14 prompted 13 to 14 year olds gained more from pre-test to post-test than 10 pupils who read the text twice (abstract); Rittle-Johnson and Loehr point out that the prompted group in that study spent almost twice as long on the text (2 hours 5 minutes against 1 hour 6 minutes). They add that in studies which held time equal, prompts still improved comprehension and transfer. Fairly reliable across subjects and ages, with real exceptions.",
+      "evidence_strength": "moderate",
+      "boundary_conditions": "Rittle-Johnson and Loehr set out four limits: it suits domains governed by general principles; explaining your own (possibly wrong) solution can reduce learning; prompts pull effort away from unprompted material; and other techniques sometimes do better. Explaining gives extra attention to whatever is explained, which backfires when that content is wrong and the learner does not notice. Important for language teaching: they describe studies in which adult second-language learners who self-explained English grammar examples could state the rule better but could not apply it better, despite spending much more time. They also report that explaining why a wrong answer is wrong, alongside why the right one is right, helped in every study that compared the two.",
+      "criticisms": "Rittle-Johnson and Loehr write that in most past research the explaining group spent considerably more time on task than the comparison group. Where time was held equal, the comparison group usually just studied in its own way, and they add that other teaching techniques may beat self-explanation under some conditions. They note 'a growing number of studies' in which prompting improved some outcomes and reduced others. The meta-analysis was checked from its abstract only, so how it handled time on task and publication bias still needs checking.",
+      "use_in_test_teach_test": "In Teach, attach one 'why is this right?' and one 'why was the first version wrong?' prompt to each worked example or corrected mistake, tied to the specific stumble the lesson targets. Keep the prompt aligned with what Test 2 measures. Store the learner's explanation: a wrong explanation is itself a diagnosed stumble for the taxonomy. For language rules, do not assume that being able to state the rule means being able to use it; Test 2 must ask for use. In an experiment design, give the comparison group the same time on the material.",
+      "kitchen_table_experiment": "Take twelve worked maths examples (or twelve corrected sentences) on one skill. Give a short test on the skill first. For six of them the learner just reads the solution; for the other six the learner says aloud why each step is right, and you allow the same total time for both halves. Test again the next day with new questions of both kinds and compare the improvement on each half.",
+      "cross_pollination": "Hypothesis for language writing: learners who write one sentence explaining why each teacher correction is right, and why their own version was wrong, will repeat fewer mistakes of the same code in their next piece of writing than learners who only copy out the corrected sentence. This is a real test and not a safe bet, because the grammar studies described above found better rule-stating without better rule use.",
+      "sources": [
+        {
+          "authors": "Bisra, K., Liu, Q., Nesbit, J. C., Salimi, F., Winne, P. H.",
+          "year": 2018,
+          "title": "Inducing Self-Explanation: a Meta-Analysis",
+          "venue": "Educational Psychology Review, 30(3), 703-725",
+          "url": "https://doi.org/10.1007/s10648-018-9434-x",
+          "doi": "10.1007/s10648-018-9434-x",
+          "kind": "meta-analysis",
+          "how_checked": "Independent check: publisher page fetched; title, authors, volume, pages and abstract read. Matched in OpenAlex. Full text is behind a paywall and was not read.",
+          "quote": "The overall weighted mean effect size using a random effects model was g = .55.",
+          "quote_url": "https://link.springer.com/article/10.1007/s10648-018-9434-x"
+        },
+        {
+          "authors": "Chi, M. T. H., De Leeuw, N., Chiu, M.-H., LaVancher, C.",
+          "year": 1994,
+          "title": "Eliciting Self-Explanations Improves Understanding",
+          "venue": "Cognitive Science, 18(3), 439-477",
+          "url": "https://doi.org/10.1207/s15516709cog1803_3",
+          "doi": "10.1207/s15516709cog1803_3",
+          "kind": "quasi-experiment",
+          "how_checked": "Independent check: OpenAlex record and abstract read. The abstract does not state how pupils were allocated to groups. The time-on-task figures were read in Rittle-Johnson and Loehr's full text.",
+          "quote": "The prompted group had a greater gain from the pretest to the posttest.",
+          "quote_url": "https://api.openalex.org/works/doi:10.1207/s15516709cog1803_3"
+        },
+        {
+          "authors": "Chi, M. T. H., Bassok, M., Lewis, M. W., Reimann, P., Glaser, R.",
+          "year": 1989,
+          "title": "Self-explanations: How students study and use examples in learning to solve problems",
+          "venue": "Cognitive Science, 13(2), 145-182",
+          "url": "https://doi.org/10.1207/s15516709cog1302_1",
+          "doi": "10.1207/s15516709cog1302_1",
+          "kind": "observational",
+          "how_checked": "Independent check: OpenAlex record and abstract read.",
+          "quote": "“Poor” students do not generate sufficient self‐explanations, monitor their learning inaccurately, and subsequently rely heavily on examples.",
+          "quote_url": "https://api.openalex.org/works/doi:10.1207/s15516709cog1302_1"
+        },
+        {
+          "authors": "Rittle-Johnson, B., Loehr, A. M.",
+          "year": 2017,
+          "title": "Eliciting explanations: Constraints on when self-explanation aids learning",
+          "venue": "Psychonomic Bulletin & Review, 24(5), 1501-1510",
+          "url": "https://doi.org/10.3758/s13423-016-1079-5",
+          "doi": "10.3758/s13423-016-1079-5",
+          "kind": "review",
+          "how_checked": "Independent check: open-access publisher page fetched; metadata, abstract and full text read, including the passages on time on task, second-language grammar and explaining incorrect information (online July 2016, print 2017).",
+          "quote": "Explanation prompts must be carefully designed to align with target learning outcomes.",
+          "quote_url": "https://link.springer.com/article/10.3758/s13423-016-1079-5"
+        }
+      ]
+    },
+    {
+      "id": "peer-instruction-answer-discuss-answer-again",
+      "title": "Answer alone, discuss with a peer, answer again",
+      "claim": "In university courses, students answer concept questions more accurately after discussing them with a neighbour, and a study that followed the discussion with a fresh question on the same concept indicated that the gain reflects better understanding and not only copying the stronger student.",
+      "plain_english": "Ask a thinking question, let everyone commit to an answer alone, let them argue it out in pairs, then ask again. More people get it right the second time. A follow-up study showed this was not just the confident student telling the other what to put: groups in which nobody started with the right answer still did better on a new, similar question.",
+      "mechanisms": [
+        "retrieval",
+        "self-explanation",
+        "teaching-others",
+        "feedback"
+      ],
+      "origin_discipline": "physics education research",
+      "applies_to": [
+        "introductory university physics",
+        "undergraduate genetics",
+        "six university psychology and educational psychology classes",
+        "reported by others in chemistry and computer science"
+      ],
+      "effect_note": "Direction is consistently positive for answers given straight after discussion. Tullis and Goldstone (208 undergraduates, 86 questions, six classes) found accuracy rose after discussion but ended at a mean of 0.72 when 0.80 was possible had pairs always adopted a correct partner's answer (full text). Their introduction reports Crouch and Mazur's physics figures as 59% of wrong answers switching to right and 13% of right answers switching to wrong. Crouch and Mazur's own abstract reports gains in conceptual reasoning and problem solving over ten years, without numbers. A meta-analysis of Peer Instruction exists (Balta and colleagues 2017, International Journal of Educational Research) but its abstract and results could not be read in this check, so no pooled figure is given.",
+      "evidence_strength": "moderate",
+      "boundary_conditions": "Evidence is mainly from university lectures with well-crafted concept questions. The studies read here measure answers minutes later in the same class, not weeks later. It needs at least two learners and a question that divides opinion; it has not been shown here for solitary online study, young children or skill learning such as pronunciation. A review of implementation research warns that instructors often adapt the method instead of adopting it, which can weaken it.",
+      "criticisms": "The course-level evidence is before-and-after comparison in the authors' own courses, not random assignment. Tullis and Goldstone show students are hesitant to switch and follow confidence as well as reasons, so a confident wrong partner can win. In one physics experiment that compared retrieval practice with small-group discussion of video lectures (a looser activity than the answer, discuss, answer again routine), retrieval practice showed a retention advantage on tasks like those practised, though not on transfer tasks, and discussion inflated students' own judgement of how much they had learned (Zu and colleagues 2019, abstract). No direct failed replication of the fresh-question study was found in this check.",
+      "use_in_test_teach_test": "In a class or paired Teach step: show a Test 1 style item, record each learner's solo answer and confidence, allow two minutes of paired discussion, record the second answer, then give a parallel item to be answered alone. The parallel item is a miniature Test 2 and is the only one of the three answers that counts as evidence of learning. The platform should store all three so authors can see which items discussion helps.",
+      "kitchen_table_experiment": "With two or more learners, prepare ten paired questions (each pair tests the same idea in different words). For five ideas: everyone answers question one alone, discusses in pairs, then answers question two alone. For the other five ideas: everyone answers question one alone, thinks quietly for the same time, then answers question two alone. Compare how often question two is right after discussion and after quiet thinking, starting from who was right on question one.",
+      "cross_pollination": "Hypothesis for sports officiating: trainee referees who judge a video clip alone, discuss it in pairs and judge again will then judge a new, similar clip more accurately than trainees who simply watch each clip twice.",
+      "sources": [
+        {
+          "authors": "Smith, M. K., Wood, W. B., Adams, W. K., Wieman, C., Knight, J. K., Guild, N., Su, T. T.",
+          "year": 2009,
+          "title": "Why Peer Discussion Improves Student Performance on In-Class Concept Questions",
+          "venue": "Science, 323(5910), 122-124",
+          "url": "https://doi.org/10.1126/science.1165919",
+          "doi": "10.1126/science.1165919",
+          "kind": "quasi-experiment",
+          "how_checked": "Independent check: OpenAlex record and abstract read (authors, year, volume and pages match). Full text not read.",
+          "quote": "Our results indicate that peer discussion enhances understanding, even when none of the students in a discussion group originally knows the correct answer.",
+          "quote_url": "https://api.openalex.org/works/doi:10.1126/science.1165919"
+        },
+        {
+          "authors": "Crouch, C. H., Mazur, E.",
+          "year": 2001,
+          "title": "Peer Instruction: Ten years of experience and results",
+          "venue": "American Journal of Physics, 69(9), 970-977",
+          "url": "https://doi.org/10.1119/1.1374249",
+          "doi": "10.1119/1.1374249",
+          "kind": "observational",
+          "how_checked": "Independent check: OpenAlex record and abstract read. The switching percentages were read second-hand in the introduction of Tullis and Goldstone (2020), not in this paper.",
+          "quote": "our results indicate increased student mastery of both conceptual reasoning and quantitative problem solving upon implementing PI",
+          "quote_url": "https://api.openalex.org/works/doi:10.1119/1.1374249"
+        },
+        {
+          "authors": "Tullis, J. G., Goldstone, R. L.",
+          "year": 2020,
+          "title": "Why does peer instruction benefit student learning?",
+          "venue": "Cognitive Research: Principles and Implications, 5, article 15",
+          "url": "https://doi.org/10.1186/s41235-020-00218-5",
+          "doi": "10.1186/s41235-020-00218-5",
+          "kind": "observational",
+          "how_checked": "Independent check: open-access article page fetched and read (abstract, introduction, method, results on switching, discussion). The accuracy figures and the 59% and 13% figures were read there.",
+          "quote": "While accuracy improved through discussion, final accuracy was worse than if students had optimally switched their answers during discussion.",
+          "quote_url": "https://link.springer.com/article/10.1186/s41235-020-00218-5"
+        },
+        {
+          "authors": "Zu, T., Munsell, J., Rebello, N. S.",
+          "year": 2019,
+          "title": "Comparing retrieval-based practice and peer instruction in physics learning",
+          "venue": "Physical Review Physics Education Research, 15(1), 010105",
+          "url": "https://doi.org/10.1103/physrevphyseducres.15.010105",
+          "doi": "10.1103/physrevphyseducres.15.010105",
+          "kind": "quasi-experiment",
+          "how_checked": "Added by the checker as counter-evidence. OpenAlex record and abstract read (open-access journal). The abstract does not state how participants were allocated or how many there were.",
+          "quote": "We found a retention advantage of the retrieval practice for the initial tasks, but not for the near and far transfer tasks.",
+          "quote_url": "https://api.openalex.org/works/doi:10.1103/physrevphyseducres.15.010105"
+        },
+        {
+          "authors": "Vickrey, T., Rosploch, K., Rahmanian, R., Pilarz, M., Stains, M.",
+          "year": 2015,
+          "title": "Research-Based Implementation of Peer Instruction: A Literature Review",
+          "venue": "CBE-Life Sciences Education, 14(1), es3",
+          "url": "https://doi.org/10.1187/cbe.14-11-0198",
+          "doi": "10.1187/cbe.14-11-0198",
+          "kind": "review",
+          "how_checked": "Added by the checker. OpenAlex record and abstract read (open-access journal). It supports the statement that the method has been studied in chemistry and computer science and the warning about adapted versions.",
+          "quote": "research indicates that instructors often adapt rather than adopt practices, unknowingly compromising their effectiveness",
+          "quote_url": "https://api.openalex.org/works/doi:10.1187/cbe.14-11-0198"
+        }
+      ]
+    },
+    {
+      "id": "peer-tutoring-structured-and-intensive",
+      "title": "Structured peer tutoring: good average, mixed large trials",
+      "claim": "Evidence reviews find that structured peer tutoring raises attainment on average for tutees and tutors, especially when used to consolidate what has been taught, but two large randomised trials of once-a-week cross-age tutoring in English schools, one in primary maths and one in secondary reading, found no effect on attainment.",
+      "plain_english": "Pupils teaching pupils, with clear roles, training and question prompts, usually helps both sides, and it is cheap. It seems to work best for going over material already taught, in frequent short sessions over a few weeks. It is not automatic: two big, independently evaluated trials of once-a-week programmes found nothing, and tutors often just tell answers instead of thinking the material through.",
+      "mechanisms": [
+        "teaching-others",
+        "feedback",
+        "deliberate-practice",
+        "social-accountability"
+      ],
+      "origin_discipline": "education research and special education",
+      "applies_to": [
+        "primary and secondary schools",
+        "maths and literacy",
+        "pupils with special educational needs or disabilities",
+        "low-attaining pupils as tutees"
+      ],
+      "effect_note": "The Education Endowment Foundation toolkit (review last updated May 2025, 145 studies) gives an average of about six additional months' progress, with five months for primary and seven for secondary pupils, and says sessions four to five times a week for up to ten weeks appear more effective than less intensive or longer programmes. Bowman-Perrott and colleagues report a TauU of 0.75 across 26 single-case experiments with 938 pupils (abstract); TauU measures how consistently results during tutoring exceeded results before it. A randomised study of 295 pupils aged 11 to 13 in three English secondary schools found larger reading comprehension gains with 12 weeks of paired tutoring, and larger gains for tutors than tutees (Thurston and colleagues 2021, abstract). Against this, the Shared Maths trial (6,472 pupils in 82 schools, 20 minutes a week for two 16-week blocks) found effect sizes of 0.01 and 0.02, and the Paired Reading trial (2,736 pupils in 120 classes in ten schools, 20 minutes a week for 16 weeks) found effect sizes of -0.02 and -0.06 (official project pages).",
+      "evidence_strength": "moderate",
+      "boundary_conditions": "Most effective for review and consolidation, not for introducing new material. Needs training for staff and tutors and structured prompts. Both null trials used a low dose (20 minutes once a week), which fits the toolkit's view that frequent sessions work better, although the single-case meta-analysis reported benefits 'regardless of dosage, grade level, or disability status', so the role of dose is not settled. In the Shared Maths trial teachers reported that pupils with English as an additional language, special needs or lower attainment struggled with the format. Evidence is from schools; home and adult settings are less tested.",
+      "criticisms": "The toolkit itself says its rating was reduced 'because a large percentage of the studies were not independently evaluated' and that evaluations by organisations connected with an approach typically show larger impacts. The two large independent trials found nothing, which fits that warning. Roscoe and Chi's review finds tutor gains are 'often underwhelming' because tutors drift into telling knowledge instead of building it. Single-case studies (a few pupils tracked closely over time) involve few pupils each, and a TauU figure cannot be compared directly with months of progress.",
+      "use_in_test_teach_test": "In Teach, pair learners only on material both have already met, using Test 1 to choose pairs and topics. Give the tutor a prompt card built from the taxonomy: questions to ask, the stumbles to look for and what a correct answer shows. Schedule short, frequent sessions over a fixed block. Require the tutor to ask 'why?' before giving an answer, to push against knowledge-telling. Run Test 2 and the delayed retest for both tutor and tutee and report them separately.",
+      "kitchen_table_experiment": "An older child tutors a younger one in times tables or spelling for ten minutes, four days a week, for three weeks, using a card of questions to ask. Before starting, test both children on the tutored material and on a similar untutored set. Test both sets again at the end and two weeks later. Compare gains on tutored and untutored sets for the tutee and, separately, for the tutor.",
+      "cross_pollination": "Hypothesis for workplace AI familiarisation: staff who take turns coaching a colleague through a prompt-writing task with a question card will complete a later unseen task with fewer errors than staff who each practise alone for the same time.",
+      "sources": [
+        {
+          "authors": "Education Endowment Foundation",
+          "year": 2025,
+          "title": "Peer tutoring (Teaching and Learning Toolkit strand)",
+          "venue": "Education Endowment Foundation Teaching and Learning Toolkit",
+          "url": "https://educationendowmentfoundation.org.uk/education-evidence/teaching-learning-toolkit/peer-tutoring",
+          "kind": "systematic-review",
+          "how_checked": "Independent check: official page fetched and read (headline impact, key findings, 'Behind the average', 'How secure is the evidence?', 145 studies, 'Review last updated May 2025').",
+          "quote": "Peer tutoring seems most effective when used to review or consolidate learning, rather than introducing new material.",
+          "quote_url": "https://educationendowmentfoundation.org.uk/education-evidence/teaching-learning-toolkit/peer-tutoring"
+        },
+        {
+          "authors": "Lloyd, C., Edovald, T., Morris, S., Kiss, Z., Skipp, A., Haywood, S. (NatCen Social Research)",
+          "year": 2015,
+          "title": "Durham Shared Maths Project: Evaluation report and Executive summary",
+          "venue": "Education Endowment Foundation",
+          "url": "https://educationendowmentfoundation.org.uk/projects-and-evaluation/projects/shared-maths",
+          "kind": "randomised-trial",
+          "how_checked": "Independent check: official project page fetched and read (design, sample, dose, effect sizes, key conclusions). The evaluation report PDF linked from that page was downloaded and its title page read: authors and the date July 2015. The project page lists the project as completed January 2014.",
+          "quote": "This evaluation does not provide any evidence that the Durham Shared Maths programme had an impact on attainment in maths, when used with Year 5 and 3 pupils.",
+          "quote_url": "https://educationendowmentfoundation.org.uk/projects-and-evaluation/projects/shared-maths"
+        },
+        {
+          "authors": "Lloyd, C., Edovald, T., Kiss, Z., Morris, S., Skipp, A., Ahmed, H. (NatCen Social Research)",
+          "year": 2015,
+          "title": "Paired Reading: Evaluation report and Executive summary",
+          "venue": "Education Endowment Foundation",
+          "url": "https://educationendowmentfoundation.org.uk/projects-and-evaluation/projects/paired-reading",
+          "kind": "randomised-trial",
+          "how_checked": "Added by the checker as a second null trial. Official project page fetched and read (design, sample, dose, effect sizes, key conclusions). The evaluation report PDF linked from that page was downloaded and its title page read: authors and the date July 2015.",
+          "quote": "This evaluation does not provide any evidence that the Paired Reading programme had an impact on overall reading ability, sentence completion and passage comprehension of participating pupils.",
+          "quote_url": "https://educationendowmentfoundation.org.uk/projects-and-evaluation/projects/paired-reading"
+        },
+        {
+          "authors": "Bowman-Perrott, L., Davis, H., Vannest, K., Williams, L., Greenwood, C., Parker, R.",
+          "year": 2013,
+          "title": "Academic Benefits of Peer Tutoring: A Meta-Analytic Review of Single-Case Research",
+          "venue": "School Psychology Review, 42(1), 39-55",
+          "url": "https://doi.org/10.1080/02796015.2013.12087490",
+          "doi": "10.1080/02796015.2013.12087490",
+          "kind": "meta-analysis",
+          "how_checked": "Independent check: OpenAlex record and abstract read (authors, year, volume and pages match).",
+          "quote": "The TauU effect size for 195 phase contrasts was 0.75 with a confidence interval of CI95 = 0.71 to 0.78, indicating that moderate to large academic benefits can be attributed to peer tutoring.",
+          "quote_url": "https://api.openalex.org/works/doi:10.1080/02796015.2013.12087490"
+        },
+        {
+          "authors": "Roscoe, R. D., Chi, M. T. H.",
+          "year": 2007,
+          "title": "Understanding Tutor Learning: Knowledge-Building and Knowledge-Telling in Peer Tutors' Explanations and Questions",
+          "venue": "Review of Educational Research, 77(4), 534-574",
+          "url": "https://doi.org/10.3102/0034654307309920",
+          "doi": "10.3102/0034654307309920",
+          "kind": "review",
+          "how_checked": "Independent check: OpenAlex record and abstract read (authors, year, volume and pages match).",
+          "quote": "Peer tutors, even when trained, focus more on delivering knowledge rather than developing it.",
+          "quote_url": "https://api.openalex.org/works/doi:10.3102/0034654307309920"
+        },
+        {
+          "authors": "Thurston, A., Cockerill, M., Chiang, T.-H.",
+          "year": 2021,
+          "title": "Assessing the Differential Effects of Peer Tutoring for Tutors and Tutees",
+          "venue": "Education Sciences, 11(3), 97",
+          "url": "https://doi.org/10.3390/educsci11030097",
+          "doi": "10.3390/educsci11030097",
+          "kind": "randomised-trial",
+          "how_checked": "Added by the checker for balance, as a positive controlled study. OpenAlex record and abstract read (open-access journal). The abstract calls it a randomised controlled experimental study with 12 classrooms; the unit of randomisation was not read.",
+          "quote": "Gains were significantly greater on independent standardised reading comprehension tests for those engaged in cooperative learning than those in comparison classes, and greater for tutors than tutees.",
+          "quote_url": "https://api.openalex.org/works/doi:10.3390/educsci11030097"
+        }
+      ]
+    },
+    {
+      "id": "video-self-modelling-best-performance",
+      "title": "Watching edited video of your own best performance",
+      "claim": "A meta-analysis of 23 single-case studies concluded that video modelling and video self-modelling improve social communication, everyday skills and behaviour in children and adolescents with autism, while a later quality-filtered meta-analysis of video self-modelling found strong effects for younger children with autism and limited evidence for older learners or other disabilities.",
+      "plain_english": "Video self-modelling means editing recordings of a person so that they see themselves doing the skill well, then letting them watch it. For children with autism this has a good record in small, closely tracked studies of social and everyday skills. Outside that group the evidence is thin, though one study with competitive gymnasts found higher beam scores when they had viewed their own edited video than when they had not.",
+      "mechanisms": [
+        "observation-modelling",
+        "motivation-autonomy",
+        "attention-focus"
+      ],
+      "origin_discipline": "special education and applied psychology",
+      "applies_to": [
+        "children and adolescents with autism: social communication, functional skills, behaviour",
+        "competitive gymnastics (one study)"
+      ],
+      "effect_note": "Direction is positive. Bellini and Akullian judged the approach an evidence-based practice on the basis of 23 single-case studies, using the percentage of non-overlapping data points (how many results during treatment beat the best result before it), and report that skills were maintained and transferred. Mason and colleagues found strong effects for pre-school and primary-age children with autism, and significantly larger effects for 'positive self-review' than for 'feed forward'. Feedforward means video edited to show a level the person cannot yet perform (defined in the gymnastics abstract, which describes its own videos as this kind); positive self-review is the usual term for clips of the person's real best performance, a definition not stated in the abstracts read. No pooled number was read in this check.",
+      "evidence_strength": "moderate",
+      "boundary_conditions": "Mason and colleagues report limited evidence for older participants and for disabilities other than autism. Almost all studies are single-case designs (a few individuals tracked closely over time, each acting as their own comparison). It has not been tested here for language speaking, maths or study skills in typical learners. In Mason's analysis it worked better alone than combined with programmed rewards or as part of a package. In the gymnastics study a questionnaire measure of confidence showed no difference.",
+      "criticisms": "The evidence rests on single-case designs summarised by overlap measures, which say how consistent an improvement was but not how big. The 2016 meta-analysis kept only studies meeting quality criteria and found clear gaps. The gymnastics result is one small study in one sport. No failed replication was found in this check, and no synthesis for learners without disabilities was found.",
+      "use_in_test_teach_test": "In Teach for speaking and other performed skills: from the learner's own recordings, cut together the moments where the targeted pattern is produced correctly (positive self-review) and have the learner watch this short reel before the next attempt. Tag clips with the taxonomy milestone they show. In an experiment design, alternate periods with and without the reel, as the gymnastics study alternated viewing and not viewing, and compare Test 2 scores between the two. Treat this as untested for ordinary language learners.",
+      "kitchen_table_experiment": "Record a learner giving a one-minute talk or reading aloud five times in one week. Count a chosen slip (for example a missed word ending) in each recording as the baseline. Edit a 30-second reel of only the sentences where they got it right. In week two they watch the reel before each new recording; in week three they do not; in week four they do again. Count the slip in every recording and compare the reel weeks with the others.",
+      "cross_pollination": "Hypothesis for language speaking: adult learners who watch a short reel of their own correctly pronounced target sounds before each practice will make fewer errors on those sounds in new sentences than learners who listen to a native-speaker model for the same time.",
+      "sources": [
+        {
+          "authors": "Bellini, S., Akullian, J.",
+          "year": 2007,
+          "title": "A Meta-Analysis of Video Modeling and Video Self-Modeling Interventions for Children and Adolescents with Autism Spectrum Disorders",
+          "venue": "Exceptional Children, 73(3), 264-287",
+          "url": "https://doi.org/10.1177/001440290707300301",
+          "doi": "10.1177/001440290707300301",
+          "kind": "meta-analysis",
+          "how_checked": "Independent check: OpenAlex record and abstract read (authors, year, volume and pages match). Full text not read.",
+          "quote": "Twenty-three single-subject design studies were included in the meta-analysis.",
+          "quote_url": "https://api.openalex.org/works/doi:10.1177/001440290707300301"
+        },
+        {
+          "authors": "Mason, R. A., Davis, H. S., Ayres, K. M., Davis, J. L., Mason, B. A.",
+          "year": 2016,
+          "title": "Video Self-Modeling for Individuals with Disabilities: A Best-Evidence, Single Case Meta-Analysis",
+          "venue": "Journal of Developmental and Physical Disabilities, 28(4), 623-642",
+          "url": "https://doi.org/10.1007/s10882-016-9484-2",
+          "doi": "10.1007/s10882-016-9484-2",
+          "kind": "meta-analysis",
+          "how_checked": "Independent check: publisher page fetched; metadata and abstract read. Matched in OpenAlex. Full text is behind a paywall and was not read.",
+          "quote": "significantly larger effect sizes were obtained when positive self-review was implemented as compared to feed forward",
+          "quote_url": "https://link.springer.com/article/10.1007/s10882-016-9484-2"
+        },
+        {
+          "authors": "Ste-Marie, D. M., Rymal, A. M., Vertes, K., Martini, R.",
+          "year": 2011,
+          "title": "Self-Modeling and Competitive Beam Performance Enhancement Examined Within a Self-Regulation Perspective",
+          "venue": "Journal of Applied Sport Psychology, 23(3), 292-307",
+          "url": "https://doi.org/10.1080/10413200.2011.558049",
+          "doi": "10.1080/10413200.2011.558049",
+          "kind": "single-case",
+          "how_checked": "Independent check: OpenAlex record and abstract read. Gymnasts alternated between viewing and not viewing their video during a competitive season; the abstract gives no sample size, and the kind label is a best reading of that design.",
+          "quote": "Results showed that gymnasts attained significantly higher beam scores when they viewed the video versus when they did not.",
+          "quote_url": "https://api.openalex.org/works/doi:10.1080/10413200.2011.558049"
+        },
+        {
+          "authors": "Dowrick, P. W.",
+          "year": 1999,
+          "title": "A review of self modeling and related interventions",
+          "venue": "Applied and Preventive Psychology, 8(1), 23-39",
+          "url": "https://doi.org/10.1016/s0962-1849(99)80009-2",
+          "doi": "10.1016/s0962-1849(99)80009-2",
+          "kind": "review",
+          "how_checked": "Independent check: existence, author, year, title, volume and pages confirmed in OpenAlex and in the DOI registration record. No abstract could be retrieved, so nothing in this card relies on its content beyond the fact that the gymnastics abstract cites it for the idea of feedforward."
+        }
+      ]
+    },
+    {
+      "id": "video-feedback-with-standard-observation-form",
+      "title": "Video review works better with a fixed checklist",
+      "claim": "A meta-analysis of 33 experimental studies found that video feedback, in which people are filmed at work and the recording is reviewed with them, improved professionals' interaction skills by a moderate amount, with larger effects when the programme used a standard observation form listing the target skills.",
+      "plain_english": "Teachers, carers, doctors, nurses and other people whose job is talking with others get better at it when they are filmed and the recording is reviewed with them. The gain is bigger when the review follows a fixed list of the specific skills being trained. Results were also stronger on measures of positive skills (things to do more of) than on measures of negative behaviour (things to do less of).",
+      "mechanisms": [
+        "feedback",
+        "observation-modelling",
+        "checklist",
+        "debrief-review"
+      ],
+      "origin_discipline": "professional education and training",
+      "applies_to": [
+        "interaction skills of professionals in contact professions such as teaching, care and health"
+      ],
+      "effect_note": "The abstract reports an aggregate effect of 0.40 standard deviations (SE = 0.07) from 217 comparisons in 33 experimental studies with 1,058 people. Effects were larger with a standard observation form, for outcomes measuring positive skills, and for overall rating scales compared with counts of specific behaviours.",
+      "evidence_strength": "moderate",
+      "boundary_conditions": "The outcome is interaction skill in adults at work, not subject knowledge and not pupils' attainment. The total sample across all studies is about a thousand people. It has not been tested here for learners reviewing their own teach-back recordings. Effects were smaller when measured by counting specific behaviours, so part of the gain may depend on how it is rated.",
+      "criticisms": "Larger effects on overall rating scales than on counted behaviours leave open that raters are picking up a general impression. The meta-analysis dates from 2011 and is the only synthesis checked for this card; a quick search in this check found no later peer-reviewed meta-analysis to set beside it. No failed replication was found. Microteaching, a related method, is mentioned in the paper's introduction as the origin of video feedback, but no sound quantitative synthesis of it was confirmed.",
+      "use_in_test_teach_test": "Use the author's taxonomy of success as the standard observation form whenever video is reviewed: teacher video, tutor sessions and learner teach-backs. Have reviewers mark where each milestone is shown before listing stumbles; this is a design choice suggested by the stronger results on positive-skill measures, not something the meta-analysis tested directly. In the taxonomy itself, require observable wording so the form can be used on video. In an experiment design or app trial, have the before and after recordings rated blind to which is which.",
+      "kitchen_table_experiment": "A tutor or parent records two ten-minute teaching sessions (baseline) and a friend counts three agreed behaviours from a written list, for example 'waits three seconds after a question', 'asks the learner to explain', 'names the specific thing done well'. They then watch one recording together using the list, and record two more sessions. The friend counts again without being told which recordings came first. Compare the counts.",
+      "cross_pollination": "Hypothesis for customer-facing AI use: support staff who review screen recordings of their own chatbot-assisted conversations against a fixed checklist will show more of the checklist behaviours in later conversations than staff who receive written feedback only.",
+      "sources": [
+        {
+          "authors": "Fukkink, R. G., Trienekens, N., Kramer, L. J. C.",
+          "year": 2011,
+          "title": "Video Feedback in Education and Training: Putting Learning in the Picture",
+          "venue": "Educational Psychology Review, 23(1), 45-63",
+          "url": "https://doi.org/10.1007/s10648-010-9144-5",
+          "doi": "10.1007/s10648-010-9144-5",
+          "kind": "meta-analysis",
+          "how_checked": "Independent check: open-access publisher page fetched; metadata, abstract and introduction read (online October 2010, print March 2011). Matched in OpenAlex.",
+          "quote": "The effects of training were greater for programs working with a standard observation form of target skills that were central to the program.",
+          "quote_url": "https://link.springer.com/article/10.1007/s10648-010-9144-5"
+        }
+      ]
+    },
+    {
+      "id": "instructional-video-short-segmented-active",
+      "title": "Short, segmented videos paired with an activity",
+      "claim": "A systematic review of 113 papers found that instructional videos which are shorter, segmented, free of extraneous material and paired with learning activities are more likely to improve learning, whereas the well-known six-minute rule comes from watch-time logs in online courses and not from measured learning.",
+      "plain_english": "Teaching videos work better when they are cut into short parts, stick to the point and ask the viewer to do something, such as summarise or explain. The famous advice to keep videos under six minutes comes from a study of how long people kept watching, which is not the same as how much they learned. Length matters less than whether each part has one job and is followed by an activity.",
+      "mechanisms": [
+        "load-management",
+        "attention-focus",
+        "self-explanation",
+        "observation-modelling"
+      ],
+      "origin_discipline": "educational psychology and learning analytics",
+      "applies_to": [
+        "university and online courses",
+        "maths and science online courses (watch-time data)",
+        "second-language viewers (subtitles)",
+        "demonstrations of hands-on tasks"
+      ],
+      "effect_note": "Fyfield and colleagues reviewed 113 papers covering 28 principles and found support for coherence, segmenting and learner control, but not for the redundancy and modality principles when applied to video (abstract). Guo and colleagues analysed 6.9 million viewing sessions in four courses and found median watching time was at most six minutes whatever the video's length (full text). Mayer and colleagues list five supported practices: drawing while talking, shifting gaze between audience and board, prompts to summarise or explain, first-person filming of demonstrations, and subtitles for second-language viewers. In two enrolled computer science courses with lectures of about 50 and 75 minutes, Lagerstrom and colleagues found median viewing of 12 to 13 minutes per sitting, with most students watching 90 to 100 percent of most videos over several sittings (full text).",
+      "evidence_strength": "moderate",
+      "boundary_conditions": "The six-minute finding is about engagement among early, self-motivated online learners in maths and science courses. Enrolled students watching for a course behave differently, returning to long lectures in several sittings. Neither watch-time study measured learning. Several multimedia principles were established with slides and animations and did not hold up for video in the 2022 review.",
+      "criticisms": "Guo and colleagues state: 'This paper presents a retrospective study, not a controlled experiment', and that their engagement measures 'might not be representative of true engagement'. Lagerstrom and colleagues do not say the six-minute finding is false for open online courses; they call it a myth in the sense of a useful idea that misleads once it hardens into a universal rule, and their own data come from two courses at one university. Fyfield and colleagues say the research field lacks coherence and poorly reports what the videos were actually like.",
+      "use_in_test_teach_test": "In Teach, the authoring tool should nudge authors to make one segment per milestone or stumble and to place a prompt to summarise, explain or try an item after each segment. For teacher video: draw or write as you talk, film hands-on demonstrations from the doer's viewpoint, and add subtitles for second-language learners. In an app trial, never accept watch time or completion as the outcome; the outcome is Test 2 and the delayed retest.",
+      "kitchen_table_experiment": "Take one twelve-minute teaching video. Version A is watched straight through. Version B is the same video cut into three parts, with one question to answer aloud after each part. Give a short test on the topic before watching. Half the learners (or half the topics, if there is one learner and two videos) get A and half get B. Test straight after and one week later, and compare the gains. Note total time spent, since version B takes longer.",
+      "cross_pollination": "Hypothesis for first aid or cooking: learners shown a technique filmed from the doer's own viewpoint will make fewer errors on their first attempt than learners shown the same technique filmed from across the table.",
+      "sources": [
+        {
+          "authors": "Fyfield, M., Henderson, M., Phillips, M.",
+          "year": 2022,
+          "title": "Improving instructional video design: A systematic review",
+          "venue": "Australasian Journal of Educational Technology, 38(3), 150-178",
+          "url": "https://doi.org/10.14742/ajet.7296",
+          "doi": "10.14742/ajet.7296",
+          "kind": "systematic-review",
+          "how_checked": "Independent check: OpenAlex record and abstract read (open-access journal; authors, year, volume and pages match). Full text not read.",
+          "quote": "Instructional videos that are shorter, segmented, coherent and paired with learning activities are more likely to lead to improved learning gains in students.",
+          "quote_url": "https://api.openalex.org/works/doi:10.14742/ajet.7296"
+        },
+        {
+          "authors": "Guo, P. J., Kim, J., Rubin, R.",
+          "year": 2014,
+          "title": "How video production affects student engagement: an empirical study of MOOC videos",
+          "venue": "Proceedings of the first ACM Conference on Learning @ Scale, 41-50",
+          "url": "https://doi.org/10.1145/2556325.2566239",
+          "doi": "10.1145/2556325.2566239",
+          "kind": "observational",
+          "how_checked": "Independent check: full-text PDF from a university-hosted copy downloaded and read (abstract, video length findings, limitations). Record and abstract also matched in OpenAlex.",
+          "quote": "This paper presents a retrospective study, not a controlled experiment.",
+          "quote_url": "https://www.cs.rochester.edu/hci/pubs/pdfs/edX-MOOC-video-production-and-engagement_LAS-2014.pdf"
+        },
+        {
+          "authors": "Mayer, R. E., Fiorella, L., Stull, A.",
+          "year": 2020,
+          "title": "Five ways to increase the effectiveness of instructional video",
+          "venue": "Educational Technology Research and Development, 68(3), 837-852",
+          "url": "https://doi.org/10.1007/s11423-020-09749-6",
+          "doi": "10.1007/s11423-020-09749-6",
+          "kind": "review",
+          "how_checked": "Independent check: publisher page fetched; metadata and abstract read. Matched in OpenAlex. Full text is behind a paywall and was not read.",
+          "quote": "People do not learn better from a multimedia lesson when interesting but extraneous video is added (seductive details principle).",
+          "quote_url": "https://link.springer.com/article/10.1007/s11423-020-09749-6"
+        },
+        {
+          "authors": "Lagerstrom, L., Johanes, P., Ponsukcharoen, U.",
+          "year": 2015,
+          "title": "The Myth of the Six-Minute Rule: Student Engagement with Online Videos",
+          "venue": "ASEE Annual Conference and Exposition, paper 26.1558",
+          "url": "https://doi.org/10.18260/p.24895",
+          "doi": "10.18260/p.24895",
+          "kind": "observational",
+          "how_checked": "Independent check: OpenAlex record and abstract read, and the publisher's full-text PDF downloaded and read (introduction, data description, watching-session results). The earlier researcher could not open the PDF; it opened in this check.",
+          "quote": "there is a bimodal distribution with most students either watching the video in its entirety (usually over multiple sessions) or not at all",
+          "quote_url": "https://peer.asee.org/24895.pdf"
+        }
+      ]
+    },
+    {
+      "id": "peer-versus-expert-models",
+      "title": "Peer models are not automatically better than experts",
+      "claim": "Research on model-observer similarity shows that learners do not reliably learn more from models who resemble them: when example content was held equal, adolescents learned more from adult models than from peer models, although in one writing study weaker pupils learned more from attending to a weaker peer model.",
+      "plain_english": "It is tempting to think learners learn best from someone like themselves. The evidence is mixed. When a peer and an adult demonstrate exactly the same thing, teenagers learned more from the adult. Similarity seems to matter in narrower ways: a struggling writer may get more from watching another struggler and working out what went wrong than from watching a polished performance.",
+      "mechanisms": [
+        "observation-modelling",
+        "worked-example",
+        "error-correction"
+      ],
+      "origin_discipline": "social cognitive psychology and educational psychology",
+      "applies_to": [
+        "children's classroom skills and self-belief",
+        "adolescents learning electrical circuit troubleshooting from video",
+        "argumentative writing at age 13 to 14"
+      ],
+      "effect_note": "Hoogerheide and colleagues (157 adolescents) found no effect of the model's stated expertise and an advantage for adult over peer models, the opposite of the similarity prediction (abstract). Braaksma and colleagues (214 pupils) found weak learners gained more from focusing on the weak model and better learners from focusing on the good model (abstract). Schunk's review concludes that similarity 'does not automatically enhance modeling'. No effect sizes are given in the abstracts read and no pooled estimate was found.",
+      "evidence_strength": "contested",
+      "boundary_conditions": "Earlier studies often changed what the model said as well as who the model was, which muddies comparisons. The adult advantage comes from one study with scripted video in one topic. Schunk's review concerns children. The abstracts read do not report long-term outcomes.",
+      "criticisms": "The model-observer similarity hypothesis has mixed support, as Hoogerheide and colleagues note, and their controlled test went against it. On the other side, in real life peers do not deliver the same content as experts, so holding content equal may remove the very thing that makes a peer explanation different. The adult advantage has not, in the sources checked here, been repeated by another team.",
+      "use_in_test_teach_test": "Do not assume learner teach-back videos teach other learners better than the author's video. Before a teach-back is shown to others in Teach, check its content against the taxonomy. Use weaker performances deliberately: give learners a recording that contains a named stumble and ask them to find and fix it. In an experiment design, a clean test is the same script delivered by a peer and by a teacher, with Test 2 as the outcome.",
+      "kitchen_table_experiment": "Write one short script explaining a skill (for example how to round decimals). Have an adult and an older child each record it word for word. Test a small group of learners first, show half the adult video and half the child video (chosen by coin toss), and test again with new questions. Compare gains, and separately ask how confident each learner feels, because confidence and learning may not move together.",
+      "cross_pollination": "Hypothesis for sports: novice climbers who watch another novice make and correct a named footwork error will make that error less often on their next climb than novices who watch a flawless expert climb the same route.",
+      "sources": [
+        {
+          "authors": "Hoogerheide, V., van Wermeskerken, M., Loyens, S. M. M., van Gog, T.",
+          "year": 2016,
+          "title": "Learning from video modeling examples: Content kept equal, adults are more effective models than peers",
+          "venue": "Learning and Instruction, 44, 22-30",
+          "url": "https://doi.org/10.1016/j.learninstruc.2016.02.004",
+          "doi": "10.1016/j.learninstruc.2016.02.004",
+          "kind": "randomised-trial",
+          "how_checked": "Independent check: abstract and metadata read on the Erasmus University repository page fetched; record matched in OpenAlex. Allocation method is not stated in the abstract, so the kind label is not confirmed.",
+          "quote": "In contrast to the MOS hypothesis, adult models were more effective and efficient to learn from than peer models.",
+          "quote_url": "https://repub.eur.nl/pub/83207"
+        },
+        {
+          "authors": "Schunk, D. H.",
+          "year": 1987,
+          "title": "Peer Models and Children's Behavioral Change",
+          "venue": "Review of Educational Research, 57(2), 149-174",
+          "url": "https://doi.org/10.3102/00346543057002149",
+          "doi": "10.3102/00346543057002149",
+          "kind": "review",
+          "how_checked": "Independent check: OpenAlex record and abstract read (author, year, volume and pages match).",
+          "quote": "Peer models can foster diverse types of behavioral change in children, but attribute similarity does not automatically enhance modeling.",
+          "quote_url": "https://api.openalex.org/works/doi:10.3102/00346543057002149"
+        },
+        {
+          "authors": "Braaksma, M. A. H., Rijlaarsdam, G., van den Bergh, H.",
+          "year": 2002,
+          "title": "Observational learning and the effects of model-observer similarity",
+          "venue": "Journal of Educational Psychology, 94(2), 405-415",
+          "url": "https://doi.org/10.1037/0022-0663.94.2.405",
+          "doi": "10.1037/0022-0663.94.2.405",
+          "kind": "quasi-experiment",
+          "how_checked": "Independent check: OpenAlex record and abstract read. The abstract says participants 'were assigned' to conditions without saying how.",
+          "quote": "Weak learners learn more from focusing their observations on weak models, whereas better learners learn more from focusing on good models.",
+          "quote_url": "https://api.openalex.org/works/doi:10.1037/0022-0663.94.2.405"
+        }
+      ]
+    },
+    {
+      "id": "lesson-study-plan-observe-refine",
+      "title": "Lesson study: plan, watch learners, refine together",
+      "claim": "Lesson study, in which teachers jointly plan a lesson, watch it being taught while observing particular pupils and then revise it, improved teachers' and pupils' fractions knowledge in a United States randomised trial that paired it with research-based materials, but a large English trial of a structured version found no effect on attainment.",
+      "plain_english": "In lesson study a small group of teachers designs one lesson, one of them teaches it, and the others watch the pupils, not the teacher. Then they improve the lesson and try again. Teachers value it highly. Whether pupils learn more depends on what goes into it: a trial that supplied good research-based materials found gains, and a larger trial of a general version found none.",
+      "mechanisms": [
+        "debrief-review",
+        "observation-modelling",
+        "social-accountability",
+        "diagnosis-first"
+      ],
+      "origin_discipline": "teacher professional development (Japan)",
+      "applies_to": [
+        "primary mathematics, especially fractions",
+        "primary literacy and numeracy in England",
+        "teacher professional development generally"
+      ],
+      "effect_note": "Lewis and Perry randomly assigned 39 teams of educators across the United States; teams doing lesson study with a fractions resource kit over three months showed significantly greater improvement in teachers' and pupils' fractions knowledge than control teams (abstract, no effect size given there). The English trial (181 schools, about 12,700 pupils, teachers of Years 4 and 5) found zero months of additional progress after one or two years; its funder calls it a well-run, high-security trial. A 2014 systematic review found nine studies, all positive, but of varied quality and with different outcome measures (abstract).",
+      "evidence_strength": "contested",
+      "boundary_conditions": "The successful trial combined lesson study with a kit of research-based fractions materials, so the method alone was not isolated. In the English trial some comparison schools already used lesson observation, which may have narrowed the gap. It needs timetabled time for several teachers. It has not been tested here for solo tutors, parents or online course authors.",
+      "criticisms": "The Education Endowment Foundation concluded there was 'no evidence that this version of Lesson Study improves maths and reading attainment', even though teachers rated it useful and reported changing their practice. That gap between satisfaction and measured learning is the main warning. The 2014 systematic review asked for better controlled studies with randomisation and blinding, and the largest randomised test since then is the null English trial. Lewis, Perry and Murata themselves warned in 2006 that the method could be adopted and dropped before being understood.",
+      "use_in_test_teach_test": "Use it as the improvement cycle for recipes in the repository: two or three authors agree a recipe and the stumbles it targets, one runs it, the others watch learners or learner recordings (not the teacher) and log which stumbles appeared, then a revised recipe is committed as a new version with the observations attached. Supply the relevant evidence cards as the 'resource kit'. Always check with Test 1 and Test 2 on learners, because author satisfaction is not evidence.",
+      "kitchen_table_experiment": "Two tutors or parents plan one 20-minute lesson together and write down three things they expect learners to get wrong. One teaches it to a learner while the other watches only the learner and notes what actually went wrong. They revise the lesson and teach it to a second learner of similar level. Both learners take the same short test before and after. Compare the two gains and compare the predicted mistakes with the observed ones. Two learners cannot prove anything, so repeat with another pair.",
+      "cross_pollination": "Hypothesis for sports coaching: coaches who co-plan a single training session, watch the athletes while a colleague runs it and then revise it will produce a larger gain on the targeted skill test than coaches who each plan alone for the same total time.",
+      "sources": [
+        {
+          "authors": "Lewis, C., Perry, R.",
+          "year": 2017,
+          "title": "Lesson Study to Scale Up Research-Based Knowledge: A Randomized, Controlled Trial of Fractions Learning",
+          "venue": "Journal for Research in Mathematics Education, 48(3), 261-299",
+          "url": "https://doi.org/10.5951/jresematheduc.48.3.0261",
+          "doi": "10.5951/jresematheduc.48.3.0261",
+          "kind": "randomised-trial",
+          "how_checked": "Independent check: OpenAlex record and abstract read (authors, year, volume and pages match). Full text not read, so no effect size is given.",
+          "quote": "HLM analyses indicated significantly greater improvement of educators' and students' fractions knowledge for teams randomly assigned to lesson study with resource kits.",
+          "quote_url": "https://api.openalex.org/works/doi:10.5951/jresematheduc.48.3.0261"
+        },
+        {
+          "authors": "Murphy, R., Weinhardt, F., Wyness, G., Rolfe, H.",
+          "year": 2017,
+          "title": "Lesson Study: Evaluation report and executive summary",
+          "venue": "Education Endowment Foundation (independent evaluation led from the London School of Economics; programme by Edge Hill University)",
+          "url": "https://educationendowmentfoundation.org.uk/projects-and-evaluation/projects/lesson-study",
+          "kind": "randomised-trial",
+          "how_checked": "Independent check: official project page fetched and read (design, sample, months of progress, evaluation conclusions; completed November 2017). The evaluation report PDF linked from that page was downloaded and its title page read: authors and the date November 2017.",
+          "quote": "The project found no evidence that this version of Lesson Study improves maths and reading attainment at KS2.",
+          "quote_url": "https://educationendowmentfoundation.org.uk/projects-and-evaluation/projects/lesson-study"
+        },
+        {
+          "authors": "Lewis, C., Perry, R., Murata, A.",
+          "year": 2006,
+          "title": "How Should Research Contribute to Instructional Improvement? The Case of Lesson Study",
+          "venue": "Educational Researcher, 35(3), 3-14",
+          "url": "https://doi.org/10.3102/0013189x035003003",
+          "doi": "10.3102/0013189x035003003",
+          "kind": "theory",
+          "how_checked": "Independent check: OpenAlex record and abstract read (authors, year, volume and pages match).",
+          "quote": "three types of research are needed if lesson study is to avoid the fate of so many other once-promising reforms that were discarded before being fully understood or well implemented",
+          "quote_url": "https://api.openalex.org/works/doi:10.3102/0013189x035003003"
+        },
+        {
+          "authors": "Cheung, W. M., Wong, W. Y.",
+          "year": 2014,
+          "title": "Does Lesson Study work? A systematic review on the effects of Lesson Study and Learning Study on teachers and students",
+          "venue": "International Journal for Lesson and Learning Studies, 3(2), 137-149",
+          "url": "https://doi.org/10.1108/ijlls-05-2013-0024",
+          "doi": "10.1108/ijlls-05-2013-0024",
+          "kind": "systematic-review",
+          "how_checked": "Added by the checker. OpenAlex record and abstract read. It covers studies from 2000 to 2010, so it predates both trials in this card.",
+          "quote": "Although all nine studies showed positive effects of Lesson Study and Learning Study on teaching, learning or both, different outcome measures were employed and the study designs varied in qualities.",
+          "quote_url": "https://api.openalex.org/works/doi:10.1108/ijlls-05-2013-0024"
+        },
+        {
+          "authors": "Stigler, J. W., Hiebert, J.",
+          "year": 1999,
+          "title": "The Teaching Gap: Best Ideas from the World's Teachers for Improving Education in the Classroom",
+          "venue": "Free Press (book)",
+          "url": "https://openlibrary.org/isbn/9780684852744",
+          "kind": "book",
+          "how_checked": "Independent check: Open Library catalogue record read (title, subtitle, Free Press, New York, 1999; its statement of responsibility reads 'James W. Stigler and James Hiebert'). The book itself was not read, and nothing in this card relies on its content; it is listed as background on how lesson study reached the United States."
+        }
+      ]
+    },
+    {
+      "id": "experts-misjudge-novice-difficulty",
+      "title": "Experts misjudge what beginners find hard",
+      "claim": "A small number of experiments suggest that people who know more are often worse at predicting how novices will perform: experts underestimated how long novices would need for a task and resisted correction, and trainee teachers with more mathematics education held a view of which algebra problems are hardest that conflicts with pupils' actual results.",
+      "plain_english": "Once you know something well, it is hard to remember what it was like not to know it. Experts therefore guess wrongly about what beginners will find difficult and how long they will take, and the methods one study tried for correcting the bias did not work. People with middling knowledge may be better judges of beginners than the experts are.",
+      "mechanisms": [
+        "diagnosis-first",
+        "baseline-measurement",
+        "progression-mapping"
+      ],
+      "origin_discipline": "behavioural economics and cognitive psychology",
+      "applies_to": [
+        "predicting novices' time on a technical task",
+        "trainee secondary teachers judging algebra problem difficulty",
+        "economic judgement and market experiments"
+      ],
+      "effect_note": "Hinds reports that in two studies those with more expertise were worse predictors of novice completion times and that intermediate users may be more accurate (abstract; no numbers given there). Nathan and Petrosino (N = 48) found that trainee teachers with more advanced mathematics were more likely to hold a view of problem difficulty that contradicts pupils' actual performance (abstract). Camerer and colleagues found market forces reduced the bias 'by approximately 50 percent' without removing it. For one branch, adult false-belief reasoning, seven experiments with large samples estimated the true effect at less than half the original.",
+      "evidence_strength": "emerging",
+      "boundary_conditions": "The teaching evidence here is one study of 48 trainee teachers in algebra plus a time-prediction task; the abstract says a similar pattern appears in science and language arts but that was not checked. It shows experts misjudge difficulty, not that experts teach worse. The debiasing methods Hinds tried did not work, so awareness alone may not be a remedy. All sources were checked from abstracts only.",
+      "criticisms": "The phrase 'curse of knowledge' covers several different tasks. Ryskin and Brown-Schmidt found the version about adults reasoning about others' false beliefs was much weaker than first reported, with the original study having 'less than 33% power'. The original Camerer study concerns economic judgements, not teaching. The direct evidence for the teaching claim is a few studies from around 1999 to 2003, one of them correlational, and no synthesis or modern replication was found in this check, which is why the strength is rated as emerging.",
+      "use_in_test_teach_test": "Do not let the author's sense of 'easy' and 'hard' fix the order of a course. Use Test 1 results and logged stumbles to rank difficulty. Before launch, ask the author to predict the percentage of beginners who will get each Test 1 item right, then show the prediction beside the real figures. Build the stumbles side of the taxonomy from learner data and from recent learners, who sit at the intermediate level that Hinds suggests may judge beginners more accurately. Have a beginner try every recipe before it is published.",
+      "kitchen_table_experiment": "Write a ten-question beginner quiz in something you know well. Before anyone takes it, write down for each question how many out of ten beginners you think will get it right, and how long the quiz will take. Ask someone who learned the subject recently to make the same predictions. Give the quiz to at least five real beginners and time them. Compare both sets of predictions with what happened, question by question.",
+      "cross_pollination": "Hypothesis for health information: patient leaflets on sleep or medicines that are revised after recently diagnosed patients predict and mark the confusing parts will be understood better on a short comprehension check than leaflets revised by clinicians alone.",
+      "sources": [
+        {
+          "authors": "Hinds, P. J.",
+          "year": 1999,
+          "title": "The curse of expertise: The effects of expertise and debiasing methods on prediction of novice performance",
+          "venue": "Journal of Experimental Psychology: Applied, 5(2), 205-221",
+          "url": "https://doi.org/10.1037/1076-898x.5.2.205",
+          "doi": "10.1037/1076-898x.5.2.205",
+          "kind": "randomised-trial",
+          "how_checked": "Independent check: OpenAlex record and abstract read. Study 1 compared existing groups; in Study 2 expertise was experimentally manipulated. The abstract does not describe the debiasing methods or give sample sizes.",
+          "quote": "those with more expertise were worse predictors of novice performance times and were resistant to debiasing techniques intended to reduce underestimation",
+          "quote_url": "https://api.openalex.org/works/doi:10.1037/1076-898x.5.2.205"
+        },
+        {
+          "authors": "Nathan, M. J., Petrosino, A.",
+          "year": 2003,
+          "title": "Expert Blind Spot Among Preservice Teachers",
+          "venue": "American Educational Research Journal, 40(4), 905-928",
+          "url": "https://doi.org/10.3102/00028312040004905",
+          "doi": "10.3102/00028312040004905",
+          "kind": "observational",
+          "how_checked": "Independent check: OpenAlex record and abstract read (authors, year, volume and pages match).",
+          "quote": "This view is in contrast with students’ actual performance patterns.",
+          "quote_url": "https://api.openalex.org/works/doi:10.3102/00028312040004905"
+        },
+        {
+          "authors": "Camerer, C., Loewenstein, G., Weber, M.",
+          "year": 1989,
+          "title": "The Curse of Knowledge in Economic Settings: An Experimental Analysis",
+          "venue": "Journal of Political Economy, 97(5), 1232-1254",
+          "url": "https://doi.org/10.1086/261651",
+          "doi": "10.1086/261651",
+          "kind": "randomised-trial",
+          "how_checked": "Independent check: OpenAlex record and abstract read (authors, year, volume and pages match). The abstract describes individual and market experiments; allocation was not read.",
+          "quote": "Better-informed agents are unable to ignore private information even when it is in their interest to do so; more information is not always better.",
+          "quote_url": "https://api.openalex.org/works/doi:10.1086/261651"
+        },
+        {
+          "authors": "Ryskin, R. A., Brown-Schmidt, S.",
+          "year": 2014,
+          "title": "Do Adults Show a Curse of Knowledge in False-Belief Reasoning? A Robust Estimate of the True Effect Size",
+          "venue": "PLoS ONE, 9(3), e92406",
+          "url": "https://doi.org/10.1371/journal.pone.0092406",
+          "doi": "10.1371/journal.pone.0092406",
+          "kind": "randomised-trial",
+          "how_checked": "Independent check: OpenAlex record and abstract read (open-access journal).",
+          "quote": "We estimate the true effect size to be less than half of that reported in the original findings.",
+          "quote_url": "https://api.openalex.org/works/doi:10.1371/journal.pone.0092406"
+        }
+      ]
+    }
+  ]
+}

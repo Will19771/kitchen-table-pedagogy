@@ -14,16 +14,10 @@ The list of every card is in [INDEX.md](INDEX.md).
 - A second pass, which the cards call "the checker", then opened each source again, corrected
   the card, and wrote down for every source what it had actually read. That note is the
   `how_checked` line beside each source.
-- The first draft had 140 cards. In that second pass 132 of them were corrected. That is how
-  often the first draft was wrong or overstated, so read the cards with the same care.
+- In that second pass 132 of the 140 cards were corrected. That is how often the first draft
+  was wrong or overstated, so read the cards with the same care.
 - **A person has not yet read every card.** Until one has, treat a card as a pointer to its
   sources and not as a substitute for them.
-
-**This folder holds 27 of the 140.** They are the cards the software leans on: 22 are cited
-by a result page or by the educator's report, and 5 are for the course builder that is being
-added next. The other 113 are held back until a person has read them, and are added as they
-are read. [Issue 7](https://github.com/Will19771/kitchen-table-pedagogy/issues/7) lists
-them and tracks the reading.
 
 Where a card says "in this check", it means that second pass, on the date in the file's
 `checked_on` line. Where only an abstract or a summary was read, the card says so. A

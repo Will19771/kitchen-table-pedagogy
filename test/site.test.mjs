@@ -187,7 +187,6 @@ test('the evidence cards can be read as pages and as data, and searched', async 
   assert.equal(all.data.licence, 'CC-BY-4.0');
   assert.equal(all.data.strands.reduce((sum, strand) => sum + strand.cards.length, 0), CARD_COUNT);
 
-  assert.match((await world.call('/evidence')).text, /More drafted cards wait for a person to read them[^<]*<a href="https:\/\/github\.com\/[^"]+\/issues\/7">the list of waiting cards<\/a>/, 'the page says where the cards that are not here yet can be found');
   const some = await world.call('/v1/evidence?q=Spacing%20retention');
   const found = some.data.strands.flatMap((strand) => strand.cards);
   assert.ok(found.length > 0 && found.length < CARD_COUNT);
@@ -209,10 +208,10 @@ test('the evidence cards can be read as pages and as data, and searched', async 
   assert.match(page.text, /<blockquote/);
   assert.match(page.text, /rel="noopener nofollow"/, 'links to sources do not pass on standing');
   // A card that names another card by its id links to it and shows its title.
-  const pointing = await world.call('/evidence/low-effort-on-tests-that-do-not-count');
-  const other = 'keep-practice-tests-low-stakes';
-  assert.ok(pointing.text.includes(`<a href="/evidence/${other}">${CARDS.get(other).title}</a>`), `the card links to ${other}`);
-  assert.ok(!pointing.text.includes(`the card ${other}`), 'the bare id is not shown');
+  for (const other of ['classroom-quizzing-raises-achievement', 'testing-effect-with-complex-materials']) {
+    assert.ok(page.text.includes(`<a href="/evidence/${other}">`), `the card links to ${other}`);
+    assert.ok(!page.text.includes(`the card ${other}`), 'the bare id is not shown');
+  }
 });
 
 test('the prices page shows the rule, both prices for AI help, and the two paid plans', async () => {

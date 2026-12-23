@@ -8,6 +8,650 @@
   "checked_on": "2026-12-23",
   "cards": [
     {
+      "id": "blooms-levels-classify-goals-not-a-ladder",
+      "title": "Bloom's levels classify goals; they are not rungs",
+      "claim": "Bloom's taxonomy and its 2001 revision are frameworks for classifying what a course intends learners to do; the revision itself relaxed the strict hierarchy, published verb lists disagree about which level a verb belongs to, and in one study of biology questions the prompt word was a poor guide to the thinking required.",
+      "plain_english": "Bloom's six levels (remember, understand, apply, analyse, evaluate, create) are a useful checklist for asking whether a course only ever tests memory. They are not a proven staircase that every learner climbs in order, and the verb in a question ('explain', 'compare') does not reliably tell you how hard the thinking is. A different scheme, SOLO, grades the learner's answer rather than the task.",
+      "mechanisms": [
+        "progression-mapping",
+        "goal-setting"
+      ],
+      "origin_discipline": "educational measurement and curriculum design",
+      "applies_to": [
+        "writing learning outcomes",
+        "higher education course design",
+        "biology assessment items",
+        "checking that parallel tests ask for the same kind of thinking"
+      ],
+      "effect_note": "Not an effect size; this is a classification framework. Stanny (2016, full text read) compared 30 published verb lists: of 433 distinct verbs, 236 (54.5%) appeared under one level only and 197 (45.5%) under two to six levels, three verbs appeared under all six, and no verb was placed in the same level by all 30 lists. Newton and colleagues (2020, abstract read) repeated the exercise with 47 verb lists from 35 UK universities and textbooks and also found very little agreement. Larsen and colleagues (2022, abstract read) coded 940 biology assessment items and found that the two dimensions of the revised taxonomy (kind of knowledge, kind of thinking) were related rather than independent, and that question prompt words showed no clear relation to the thinking required.",
+      "evidence_strength": "theoretical",
+      "boundary_conditions": "Useful for checking coverage and for making two tests comparable. Not validated as a measure of difficulty or as a required teaching order. Krathwohl's own overview says categories overlap (explaining, a kind of 'understand', is more complex than executing, a kind of 'apply'), although it still treats the six categories as a loose scale from simple to complex. The SOLO taxonomy (Biggs and Collis 1982) has five levels for the structure of a response: pre-structural, uni-structural, multi-structural, relational and extended abstract. In this check the SOLO book was confirmed to exist but not read; the level names were read in the abstract of a study that applies them (Hodges and Harvey 2003, Journal of Chemical Education, doi 10.1021/ed080p785), and no test of SOLO's reliability was checked.",
+      "criticisms": "The strongest objection is empirical. Published lists do not agree on which level a verb belongs to (Stanny 2016; Newton et al. 2020), and the verb in a question does not predict the thinking it needs (Larsen et al. 2022), so levels assigned from verbs are unreliable. None of these studies measured how far trained people agree when they label the same question; a study of that kind exists (Karpen and Welch 2016, Currents in Pharmacy Teaching and Learning, doi 10.1016/j.cptl.2016.08.003) but its text could not be read in this check. Krathwohl (2002) concedes that the strict cumulative hierarchy assumed in 1956 was relaxed in the revision.",
+      "use_in_test_teach_test": "In the taxonomy: let authors tag each milestone on two dimensions (kind of knowledge, kind of thinking) as a coverage check, and show a warning when every milestone sits at 'remember'. Never calculate progress from the level number. Write each milestone as an observable performance with an example answer, not as a verb. In Test 1 and Test 2: require the two tests to match item by item on both dimensions so that they are genuinely parallel. In the teach-back: grade the structure of the learner's explanation (one idea, several unconnected ideas, ideas connected, ideas extended to a new case) rather than the task label.",
+      "kitchen_table_experiment": "Take ten questions from an old worksheet. Two adults separately label each with one of the six Bloom levels, without talking. Count how many labels match (before). Then, for each question, write one sentence describing what a good answer would actually contain, and label again from those sentences. Count matches again (after). If agreement stays low, do not use level labels to measure progress in your course.",
+      "cross_pollination": "Hypothesis: sports coaches who tag each drill by kind of knowledge (rule, tactic, technique) and by what the player must do with it (recall a set play, apply it under pressure, create a new option) will find that most session time sits in one cell, and rebalancing will improve decision-making in matches more than adding session time.",
+      "sources": [
+        {
+          "authors": "Krathwohl, D. R.",
+          "year": 2002,
+          "title": "A Revision of Bloom's Taxonomy: An Overview",
+          "venue": "Theory Into Practice, 41(4), 212-218",
+          "url": "https://doi.org/10.1207/s15430421tip4104_2",
+          "doi": "10.1207/s15430421tip4104_2",
+          "kind": "theory",
+          "how_checked": "Rechecked in this check. Title, author, year, journal, volume, issue and pages confirmed through the OpenAlex API. The English text was read in a PDF copy hosted by a UK university, downloaded and converted to text; the quoted sentence was found word for word and the passage around it read. The article also describes the 1956 handbook and the 2001 revision by Anderson, Krathwohl and colleagues, which were not fetched directly.",
+          "quote": "the requirement of a strict hierarchy has been relaxed to allow the categories to overlap one another",
+          "quote_url": "https://rvc-web-app01.live01.azure.rvc.ac.uk/Media/Default/About/Academic%20Quality,%20Regulations%20and%20Procedures/Academic%20Quality%20Assurance%20and%20Enhancement%20Procedures/Module%20Development%20and%20Approval/A%20Revision%20of%20Bloom's%20Taxonomy%20-%20An%20Overview.%20David%20R.%20Krathwohl.pdf"
+        },
+        {
+          "authors": "Stanny, C. J.",
+          "year": 2016,
+          "title": "Reevaluating Bloom's Taxonomy: What Measurable Verbs Can and Cannot Say about Student Learning",
+          "venue": "Education Sciences, 6(4), 37",
+          "url": "https://doi.org/10.3390/educsci6040037",
+          "doi": "10.3390/educsci6040037",
+          "kind": "observational",
+          "how_checked": "Rechecked in this check. Metadata confirmed through OpenAlex; the open-access PDF was downloaded from the publisher and the method and results sections read. Every figure quoted in the card (30 lists, 433 verbs, 236 and 197, three verbs in all six levels) and the quotation were found in the results section.",
+          "quote": "No verb was assigned consistently to the same category by all 30 lists in the sample.",
+          "quote_url": "https://www.mdpi.com/2227-7102/6/4/37/pdf?version=1478931211"
+        },
+        {
+          "authors": "Larsen, T. M.; Endo, B. H.; Yee, A. T.; Do, T.; Lo, S. M.",
+          "year": 2022,
+          "title": "Probing Internal Assumptions of the Revised Bloom's Taxonomy",
+          "venue": "CBE-Life Sciences Education, 21(4), ar66",
+          "url": "https://doi.org/10.1187/cbe.20-08-0170",
+          "doi": "10.1187/cbe.20-08-0170",
+          "kind": "observational",
+          "how_checked": "Rechecked in this check. Metadata and abstract read through both the OpenAlex API and the Europe PMC API, which agree; the figure of 940 items and the quotation are in the abstract. Full text not read.",
+          "quote": "question prompt words or action verbs alone are not sufficient in classifying the embedded learning objectives within assessment items",
+          "quote_url": "https://api.openalex.org/works/doi:10.1187/cbe.20-08-0170"
+        },
+        {
+          "authors": "Newton, P. M.; Da Silva, A.; Peters, L.",
+          "year": 2020,
+          "title": "A Pragmatic Master List of Action Verbs for Bloom's Taxonomy",
+          "venue": "Frontiers in Education, 5, article 107",
+          "url": "https://doi.org/10.3389/feduc.2020.00107",
+          "doi": "10.3389/feduc.2020.00107",
+          "kind": "observational",
+          "how_checked": "Added by the checker. Metadata and abstract read through the OpenAlex API; full text not read. The counts of 47 lists and 35 universities and textbooks are in the abstract.",
+          "quote": "There was very little agreement between these lists, most of which were not supported by evidence explaining where the verbs came from.",
+          "quote_url": "https://api.openalex.org/works/doi:10.3389/feduc.2020.00107"
+        },
+        {
+          "authors": "Biggs, J. B.; Collis, K. F.",
+          "year": 1982,
+          "title": "Evaluating the Quality of Learning: The SOLO Taxonomy (Structure of the Observed Learning Outcome)",
+          "venue": "Academic Press, New York",
+          "url": "https://openlibrary.org/works/OL1980554W",
+          "doi": "10.1016/C2013-0-10375-3",
+          "kind": "book",
+          "how_checked": "Rechecked in this check. Authors, full title, publisher, place and 1982 date confirmed in the Open Library edition record (ISBN 0120975505); the publisher's DOI record in OpenAlex gives the same title and year. The book was not read. The five level names were read in the abstract of Hodges and Harvey (2003), doi 10.1021/ed080p785, through OpenAlex."
+        }
+      ]
+    },
+    {
+      "id": "novice-to-expert-ladders-describe-not-measure",
+      "title": "Novice-to-expert ladders describe; they do not measure",
+      "claim": "Fitts and Posner's three stages of skill learning and the Dreyfus five-stage model are descriptive accounts of how performance changes with practice, built from observation and argument rather than measurement, and reviewers question whether fixed stages fit complex skills.",
+      "plain_english": "Two famous ladders say that beginners follow rules slowly and consciously, and experts act smoothly without thinking about each step. They are helpful pictures for planning teaching. Nobody has shown that people pass through the stages in a fixed order, and critics say experts still reason carefully as well as acting on instinct.",
+      "mechanisms": [
+        "progression-mapping",
+        "scaffolding-fading",
+        "deliberate-practice"
+      ],
+      "origin_discipline": "human performance psychology; philosophy of skill; medical and nursing education",
+      "applies_to": [
+        "motor skills and sport coaching",
+        "pilot and military training (the original Dreyfus report)",
+        "nursing and medical education",
+        "professional development in general"
+      ],
+      "effect_note": "No effect size exists: these are frameworks, not interventions. The 1980 Dreyfus report (abstract read) names five stages as novice, competence, proficiency, expertise and mastery; later accounts summarised by Pena (2010) use novice, advanced beginner, competent, proficient and expert. The Fitts and Posner stages are cognitive, associative and autonomous (read in the abstract of a 2019 paper that applies them; the 1967 book was confirmed to exist but not read).",
+      "evidence_strength": "theoretical",
+      "boundary_conditions": "The stage names are not anchored to any measurement, so two teachers can place the same learner on different rungs. The models say little about what kind of teaching moves a learner from one stage to the next. Pena argues the Dreyfus model may partly explain some skills but is doubtful for clinical problem-solving, where explicit reasoning stays important at every level.",
+      "criticisms": "Pena (2010) reviews evidence from cognitive science and concludes that the claim that experts work from intuition rather than reason should be treated with caution. Dall'Alba and Sandberg (2006) argue that concentrating on stages hides more basic differences in how people understand their practice. No study validating the five stages as a measured sequence was found in this check.",
+      "use_in_test_teach_test": "In the taxonomy: allow stage names only as plain-language labels attached to groups of milestones. Every rung must be defined by observable milestones and typical stumbles, and a learner is placed on a rung by Test 2 and the delayed retest, never by self-rating or by time served. In Teach: use the ladder as a prompt for fading support (rules and worked steps early, varied unfamiliar cases later) and record that this is a design assumption, not a finding. In the teach-back: ask early-stage learners to state the rule and later-stage learners to handle a case the rule does not cover.",
+      "kitchen_table_experiment": "Pick a skill with a clear right answer and a clock, such as times tables or typing a set sentence. Before: ask the learner which of three stages they think they are at (has to think about every step, gets it mostly right with some effort, can do it without thinking), then time ten attempts done alone and ten attempts done while counting backwards aloud in threes. After two weeks of short daily practice, repeat both. The stage account predicts that the slow-down caused by counting shrinks with practice. Also record whether the self-chosen stage matched the measured result.",
+      "cross_pollination": "Hypothesis: in language speaking, a learner who can use a grammar point correctly only when attending to it will lose accuracy when given a simple second task (tapping a rhythm), while a learner at the 'autonomous' stage will not, so a dual-task check could tell a memorised rule from a usable habit.",
+      "sources": [
+        {
+          "authors": "Dreyfus, S. E.; Dreyfus, H. L.",
+          "year": 1980,
+          "title": "A Five-Stage Model of the Mental Activities Involved in Directed Skill Acquisition",
+          "venue": "Operations Research Center, University of California, Berkeley; Defense Technical Information Center report ADA084551",
+          "url": "https://doi.org/10.21236/ada084551",
+          "doi": "10.21236/ada084551",
+          "kind": "report",
+          "how_checked": "Rechecked in this check. Title, authors, February 1980 date and abstract read through the OpenAlex API; the five stage names and the quotation are in the abstract. The issuing body (Operations Research Center, Berkeley) was confirmed from the reference list of Pena (2010). The DTIC site refused the request, so the full report was not read.",
+          "quote": "as the student becomes skilled, he depends less on abstract principles and more on concrete experience",
+          "quote_url": "https://api.openalex.org/works/doi:10.21236/ada084551"
+        },
+        {
+          "authors": "Pena, A.",
+          "year": 2010,
+          "title": "The Dreyfus model of clinical problem-solving skills acquisition: a critical perspective",
+          "venue": "Medical Education Online, 15(1), 4846",
+          "url": "https://doi.org/10.3402/meo.v15i0.4846",
+          "doi": "10.3402/meo.v15i0.4846",
+          "kind": "review",
+          "how_checked": "Rechecked in this check. Metadata confirmed through OpenAlex; full text read through the Europe PMC full-text service (PMC2887319). The quotation is the last sentence of the abstract and the later stage names are in the introduction.",
+          "quote": "The idea that experts work from intuition, not from reason, should be evaluated carefully.",
+          "quote_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC2887319/fullTextXML"
+        },
+        {
+          "authors": "Dall'Alba, G.; Sandberg, J.",
+          "year": 2006,
+          "title": "Unveiling Professional Development: A Critical Review of Stage Models",
+          "venue": "Review of Educational Research, 76(3), 383-412",
+          "url": "https://doi.org/10.3102/00346543076003383",
+          "doi": "10.3102/00346543076003383",
+          "kind": "review",
+          "how_checked": "Rechecked in this check. Metadata and abstract read through the OpenAlex API; the quotation is in the abstract. Full text not read.",
+          "quote": "a focus on stages veils or conceals more fundamental aspects of professional skill development",
+          "quote_url": "https://api.openalex.org/works/doi:10.3102/00346543076003383"
+        },
+        {
+          "authors": "Fitts, P. M.; Posner, M. I.",
+          "year": 1967,
+          "title": "Human Performance",
+          "venue": "Brooks/Cole, Belmont, California",
+          "url": "https://openlibrary.org/works/OL6554807W",
+          "kind": "book",
+          "how_checked": "Rechecked in this check. Both authors, the publisher, Belmont, California and the 1967 date confirmed in Open Library edition records. The book was not read; the three stage names were read in the abstract of Kee (2019), Journal of Sport Psychology in Action, 10(4), 214-219, doi 10.1080/21520704.2018.1549640, through OpenAlex."
+        }
+      ]
+    },
+    {
+      "id": "mastery-gating-raises-course-scores-but-costs-time",
+      "title": "Mastery gating raises course scores but costs time",
+      "claim": "Requiring learners to reach a set standard before moving on improved results on course examinations across many controlled evaluations and in health-professions simulation training, but it takes more time, and one careful review found no gain on standardised tests for group-based school versions.",
+      "plain_english": "In mastery learning nobody moves to the next unit until they have shown they can do the current one. Studies mostly find better scores on the course's own tests, with the weakest learners gaining most, but learners spend longer and some drop out of self-paced versions. Medicine has added a further idea: describe the end goal as a real task the person can be trusted to do without supervision.",
+      "mechanisms": [
+        "mastery-gating",
+        "feedback",
+        "baseline-measurement",
+        "progression-mapping"
+      ],
+      "origin_discipline": "educational psychology; medical education",
+      "applies_to": [
+        "college, secondary and upper primary courses",
+        "simulation-based training of doctors and nurses",
+        "graduate medical training (entrustable activities)"
+      ],
+      "effect_note": "Kulik, Kulik and Bangert-Drowns (1990, abstract read): 108 controlled evaluations showed positive effects on examination performance, stronger for weaker students, with possible increases in time and lower completion in self-paced college courses. The pooled size is not quoted here because it was not read in the source. Cook and colleagues (2013, abstract read): 82 studies; against no intervention, mastery simulation training had a large effect on skills (41 studies, effect size 1.29, 95% CI 1.08 to 1.50) and a moderate effect on patient outcomes (11 studies, 0.73, 95% CI 0.36 to 1.10); against non-mastery simulation the benefit for skills was large (1.17, 95% CI 0.29 to 2.05) but rests on 3 studies and took more time. Slavin (1987, abstract read): essentially no evidence of benefit on standardised achievement measures for group-based mastery learning lasting at least four weeks; moderate positive effects on experimenter-made tests with little evidence that they lasted.",
+      "evidence_strength": "moderate",
+      "boundary_conditions": "Benefits show up mainly on tests written for the course, which may reward teaching to the test. Extra time is the usual price, so a fair comparison must report minutes spent. Self-paced designs lose some learners. Evidence for entrustment decisions is mostly about feasibility rather than learning gains, and nothing in this check tested mastery gating for home learners or for open-ended skills.",
+      "criticisms": "Slavin's best-evidence synthesis is the strongest counter-evidence: when outcomes are standardised tests rather than tests made by the experimenters, the school-level effect disappears. For entrustable professional activities, Krupat (2018, Academic Medicine, 93(3), 371-376, doi 10.1097/acm.0000000000001865; abstract read) argues that judging 'trust' adds layers of inference that may reduce accuracy and agreement between raters.",
+      "use_in_test_teach_test": "In the taxonomy: each milestone carries an explicit pass standard, set by the author before any learner is tested. In Test 2: a milestone is provisionally passed when the standard is met; it is confirmed only at the delayed retest. The platform records minutes spent in Teach so that every gain is shown alongside its time cost. For the top of each taxonomy, authors write one or more 'trusted to do alone' tasks with levels of supervision (with help, with someone watching, alone), in the style of entrustable activities. In app trials: report gain per hour as well as gain, and include at least one outcome the app's makers did not write.",
+      "kitchen_table_experiment": "Choose two equally hard sets of 20 items (spellings, number facts, vocabulary). Test both sets first. For set A, practise ten minutes a day for five days and move on regardless. For set B, practise until the learner scores 18 out of 20 on two separate days, however long it takes, and write down the minutes. Test both sets again two weeks later. Compare delayed scores and total minutes for A and B.",
+      "cross_pollination": "Hypothesis: in AI familiarisation, defining the goal as a trusted task (for example 'can use a chatbot to draft a letter and catch its factual mistakes without anyone checking') and granting independence only after it is shown on three separate occasions will produce fewer unchecked errors a month later than a fixed-length course.",
+      "sources": [
+        {
+          "authors": "Kulik, C.-L. C.; Kulik, J. A.; Bangert-Drowns, R. L.",
+          "year": 1990,
+          "title": "Effectiveness of Mastery Learning Programs: A Meta-Analysis",
+          "venue": "Review of Educational Research, 60(2), 265-299",
+          "url": "https://doi.org/10.3102/00346543060002265",
+          "doi": "10.3102/00346543060002265",
+          "kind": "meta-analysis",
+          "how_checked": "Rechecked in this check. Metadata and abstract read through the OpenAlex API; the figure of 108 evaluations and the quotation are in the abstract. Full text not read, so no pooled effect size is quoted.",
+          "quote": "The effects appear to be stronger on the weaker students in a class",
+          "quote_url": "https://api.openalex.org/works/doi:10.3102/00346543060002265"
+        },
+        {
+          "authors": "Slavin, R. E.",
+          "year": 1987,
+          "title": "Mastery Learning Reconsidered",
+          "venue": "Review of Educational Research, 57(2), 175-213",
+          "url": "https://doi.org/10.3102/00346543057002175",
+          "doi": "10.3102/00346543057002175",
+          "kind": "review",
+          "how_checked": "Rechecked in this check. Metadata and abstract read through the OpenAlex API; the quotation is in the abstract. Full text not read.",
+          "quote": "The review found essentially no evidence to support the effectiveness of group-based mastery learning on standardized achievement measures.",
+          "quote_url": "https://api.openalex.org/works/doi:10.3102/00346543057002175"
+        },
+        {
+          "authors": "Cook, D. A.; Brydges, R.; Zendejas, B.; Hamstra, S. J.; Hatala, R.",
+          "year": 2013,
+          "title": "Mastery Learning for Health Professionals Using Technology-Enhanced Simulation: A Systematic Review and Meta-Analysis",
+          "venue": "Academic Medicine, 88(8), 1178-1186",
+          "url": "https://doi.org/10.1097/acm.0b013e31829a365d",
+          "doi": "10.1097/acm.0b013e31829a365d",
+          "kind": "meta-analysis",
+          "how_checked": "Rechecked in this check. Metadata and structured abstract read through the OpenAlex API; every effect size, interval and study count quoted in the card matches the abstract. Full text not read.",
+          "quote": "Limited evidence suggests that mastery learning SBME is superior to nonmastery instruction but takes more time.",
+          "quote_url": "https://api.openalex.org/works/doi:10.1097/acm.0b013e31829a365d"
+        },
+        {
+          "authors": "ten Cate, O.",
+          "year": 2013,
+          "title": "Nuts and Bolts of Entrustable Professional Activities",
+          "venue": "Journal of Graduate Medical Education, 5(1), 157-158",
+          "url": "https://doi.org/10.4300/jgme-d-12-00380.1",
+          "doi": "10.4300/jgme-d-12-00380.1",
+          "kind": "theory",
+          "how_checked": "Rechecked in this check. Metadata and the article text as indexed read through the OpenAlex API; the quotation was found there. The original proposal, ten Cate (2005), 'Entrustability of professional activities and competency-based training', Medical Education, 39(12), 1176-1177, doi 10.1111/j.1365-2929.2005.02341.x, was confirmed to exist through OpenAlex but has no abstract and its text was not retrieved.",
+          "quote": "EPAs are units of professional practice, defined as tasks or responsibilities to be entrusted to the unsupervised execution by a trainee once he or she has attained sufficient specific competence.",
+          "quote_url": "https://api.openalex.org/works/doi:10.4300/jgme-d-12-00380.1"
+        }
+      ]
+    },
+    {
+      "id": "learning-progressions-are-testable-hypotheses",
+      "title": "Learning progressions are hypotheses to test, not syllabuses",
+      "claim": "A learning progression is an evidence-based, testable hypothesis about the path learners usually follow towards mastery of a core idea, usefully built around a construct map of ordered levels; few progressions have been tested as a basis for teaching, and when one was checked against test data many learners did not sit cleanly on a single level.",
+      "plain_english": "A learning progression is a careful guess, based on studying real learners, about the steps most people go through on the way to understanding something. A construct map is the simple picture behind it: one ability, drawn as a line from 'cannot yet' to 'can', with described levels along the way. The guess has to be checked against what learners actually do, and it can be wrong.",
+      "mechanisms": [
+        "progression-mapping",
+        "diagnosis-first",
+        "baseline-measurement"
+      ],
+      "origin_discipline": "science education; educational measurement",
+      "applies_to": [
+        "school science (matter, energy, force and motion and similar topics)",
+        "assessment design",
+        "curriculum sequencing"
+      ],
+      "effect_note": "No effect size. Jin and colleagues (2019, abstract read) located 130 articles on learning progressions published from 2006 to 2018 and reviewed 86. They report an established method for building and validating progressions but limited attention to teaching interventions based on them, and only one study linking classroom to large-scale assessment. Steedle and Shavelson (2009, abstract read) tested a proposed progression for force and motion against answers to diagnostic multiple-choice questions: learners with an accurate scientific understanding usually reasoned consistently from one question to the next, but many others did not, so placing them on a single level would often be wrong.",
+      "evidence_strength": "theoretical",
+      "boundary_conditions": "Most worked examples are in school science and mathematics. A progression describes what happens 'with appropriate instruction', so a different way of teaching may produce a different path. Levels that are tidy on paper may not form a single line in real data: a learner can be at different levels in different contexts.",
+      "criticisms": "Sikorski and Hammer (2010) argue that progressions wrongly assume that an idea is more sophisticated the closer it is to the textbook answer, and that progress can be described as a sequence of levels, when research increasingly shows learners' reasoning to depend on context. Steedle and Shavelson (2009) give the empirical version of that objection: for many learners a level diagnosis was not a valid description. Corcoran, Mosher and Rogat themselves stress that progressions are hypotheses requiring validation, and Jin and colleagues show that tests of their use in teaching are scarce.",
+      "use_in_test_teach_test": "In the taxonomy: treat every author's 'taxonomy of success' as a versioned hypothesis. Each milestone sits on a named construct map with an order, and each gap between levels lists the stumbles expected there. In Test 1 and Test 2: include at least one item per level, and preferably two in different contexts, so that the platform can check the order with real results (learners who pass a higher level should nearly always pass the lower ones) and flag reversals and inconsistent learners to the author. In experiments: a twist can be a proposed reordering of two levels, tested by comparing reversal counts. In the delayed retest: check whether learners slip back by a level or lose scattered items.",
+      "kitchen_table_experiment": "Write four levels for one idea, for example fractions: (1) names a half and a quarter of a shape, (2) places a half and a quarter on a number line, (3) compares two fractions with different denominators, (4) adds them. Write two questions per level. Give all eight to as many learners as you can find (even five or six). Make a grid of ticks and crosses. Before: count 'reversals', where someone passes a higher level but fails a lower one. Reorder or rewrite the levels, try again with new learners, and count reversals after.",
+      "cross_pollination": "Hypothesis: sleep habits form a progression (a fixed wake-up time comes before a fixed bedtime, which comes before a wind-down routine), so that people coached in that order keep more of the habits at one month than people who try to adopt all of them at once. A sleep diary scored against a four-level construct map would test it.",
+      "sources": [
+        {
+          "authors": "Corcoran, T.; Mosher, F. A.; Rogat, A.",
+          "year": 2009,
+          "title": "Learning Progressions in Science: An Evidence-based Approach to Reform",
+          "venue": "Consortium for Policy Research in Education, Research Report RR-63",
+          "url": "https://doi.org/10.12698/cpre.2009.rr63",
+          "doi": "10.12698/cpre.2009.rr63",
+          "kind": "report",
+          "how_checked": "Rechecked in this check. Metadata confirmed through OpenAlex; the DOI redirects to the report PDF on the publisher's site, which was downloaded and converted to text. The quotation was found word for word in the executive summary (the same sentence appears again later in the report with a hyphen in 'empirically-grounded').",
+          "quote": "Learning progressions in science are empirically grounded and testable hypotheses about how students’ understanding of, and ability to use, core scientific concepts and explanations and related scientific practices grow and become more sophisticated over time, with appropriate instruction",
+          "quote_url": "https://www.cpre.org/sites/default/files/researchreport/829_lpsciencerr63.pdf"
+        },
+        {
+          "authors": "Wilson, M.",
+          "year": 2009,
+          "title": "Measuring progressions: Assessment structures underlying a learning progression",
+          "venue": "Journal of Research in Science Teaching, 46(6), 716-730",
+          "url": "https://doi.org/10.1002/tea.20318",
+          "doi": "10.1002/tea.20318",
+          "kind": "theory",
+          "how_checked": "Rechecked in this check. Metadata and abstract read through the OpenAlex API; the quotation is in the abstract. Full text not read. Wilson's book Constructing Measures: An Item Response Modeling Approach (Lawrence Erlbaum, editions dated 2004 and 2005 in Open Library) was confirmed to exist but not read.",
+          "quote": "The core of all of these developments has been the construct map, which is the first building block in the BEAR Assessment System (BAS).",
+          "quote_url": "https://api.openalex.org/works/doi:10.1002/tea.20318"
+        },
+        {
+          "authors": "Jin, H.; Mikeska, J. N.; Hokayem, H.; Mavronikolas, E.",
+          "year": 2019,
+          "title": "Toward coherence in curriculum, instruction, and assessment: A review of learning progression literature",
+          "venue": "Science Education, 103(5), 1206-1234",
+          "url": "https://doi.org/10.1002/sce.21525",
+          "doi": "10.1002/sce.21525",
+          "kind": "systematic-review",
+          "how_checked": "Rechecked in this check. Metadata and abstract read through the OpenAlex API; the counts of 130 and 86 articles and the quotation are in the abstract. Full text not read.",
+          "quote": "limited attention has been given to LP-based interventions and teachers’ understanding and use of LPs",
+          "quote_url": "https://api.openalex.org/works/doi:10.1002/sce.21525"
+        },
+        {
+          "authors": "Sikorski, T.-R.; Hammer, D.",
+          "year": 2010,
+          "title": "A critique of how learning progressions research conceptualizes sophistication and progress",
+          "venue": "In K. Gomez, L. Lyons and J. Radinsky (Eds.), Learning in the Disciplines: Proceedings of the 9th International Conference of the Learning Sciences (ICLS 2010), Volume 1, Full Papers, 1032-1039. International Society of the Learning Sciences",
+          "url": "https://doi.org/10.22318/icls2010.1.1032",
+          "doi": "10.22318/icls2010.1.1032",
+          "kind": "theory",
+          "how_checked": "Rechecked in this check. Full citation confirmed on the society's repository record; the open-access PDF was downloaded and the abstract and the section on levels read (parts of the PDF text layer are garbled, so only a cleanly readable passage is quoted; the same sentence is in the OpenAlex abstract).",
+          "quote": "learning progressions as an organizing concept for research, the community risks surrendering its own hard-won progress",
+          "quote_url": "https://repository.isls.org/bitstream/1/2641/1/1032-1039.pdf"
+        },
+        {
+          "authors": "Steedle, J. T.; Shavelson, R. J.",
+          "year": 2009,
+          "title": "Supporting valid interpretations of learning progression level diagnoses",
+          "venue": "Journal of Research in Science Teaching, 46(6), 699-715",
+          "url": "https://doi.org/10.1002/tea.20308",
+          "doi": "10.1002/tea.20308",
+          "kind": "observational",
+          "how_checked": "Added by the checker. Metadata and abstract read through the OpenAlex API; full text not read. It concerns one proposed progression (force and motion) and one multiple-choice test, so it shows the problem can occur, not how common it is.",
+          "quote": "interpretations of learning progression level diagnoses on a proposed learning progression would often be invalid",
+          "quote_url": "https://api.openalex.org/works/doi:10.1002/tea.20308"
+        }
+      ]
+    },
+    {
+      "id": "rubrics-improve-work-when-learners-use-them",
+      "title": "Rubrics improve work when learners use them",
+      "claim": "A meta-analysis found that giving learners rubrics (criteria with described levels of quality) and having them use the rubrics for self-assessment or peer assessment has a moderate positive effect on academic performance, with small and statistically uncertain effects on self-regulated learning and self-efficacy.",
+      "plain_english": "A rubric is a grid that says what you are being judged on and what weak, good and excellent look like for each point. When learners see and use the grid to check their own or each other's work, the work tends to get better. The evidence that rubrics also make people better at managing their own learning or more confident is thin, and nobody has yet shown how long the benefit lasts.",
+      "mechanisms": [
+        "feedback",
+        "goal-setting",
+        "self-explanation",
+        "progression-mapping"
+      ],
+      "origin_discipline": "educational assessment",
+      "applies_to": [
+        "school and university writing",
+        "presentations and projects",
+        "self-assessment and peer assessment"
+      ],
+      "effect_note": "Panadero and colleagues (2023, abstract and full text read). The effect sizes are Hedges' g, a standardised difference between groups (0.2 is usually called small, 0.5 moderate, 0.8 large). Academic performance: before any correction the pooled effect was 0.57 (21 studies, 54 effect sizes, 95% CI 0.312 to 0.831), with a 95% prediction interval of -0.558 to 1.701, which means the effect in a new setting could plausibly lie anywhere from negative to very large. A model allowing for publication bias gave 0.45 if the bias is moderate and 0.33 if it is severe; the authors prefer 0.45. The abstract prints 0.45 beside the interval that belongs to 0.57. Twelve studies with before and after measures in both groups gave a standardised gain of 0.38 (30 effect sizes, 95% CI 0.02 to 0.75). Self-regulated learning: 0.23 (5 studies, 17 effect sizes, 95% CI -0.15 to 0.60), not statistically significant. Self-efficacy: 0.18, but the abstract (3 studies, 95% CI -0.81 to 0.91) and the results section (four studies, 95% CI 0.07 to 0.29) disagree, so the precision of that figure is unsettled. Most of the moderators tested were not significant. Brookhart (2018, abstract and full text read) reviewed rubric studies in higher education from 2005 to 2017: for 7 of 51 rubrics the level descriptions used rating-scale language or counted features instead of describing quality, and every study reported positive outcomes whatever the type or quality of the rubric.",
+      "evidence_strength": "moderate",
+      "boundary_conditions": "Every study in the meta-analysis combined the rubric with self-assessment, peer assessment or both, so it shows nothing about a rubric that is simply handed out, and the authors say they could not separate the effect of the rubric from the effect of the checking activity. A grid that only counts features or uses vague words such as 'good' and 'excellent' is a rating scale, not a rubric. The intervals for self-regulation include zero. The authors call for studies of long-term effects and of whether skill in using rubrics carries over to other subjects, and they describe the reporting quality of the studies as low.",
+      "criticisms": "Jonsson and Svingby (2007), as reported in Panadero et al. (2023), judged that the mixed findings then available did not allow a conclusion that rubrics improve performance. Critics cited in the same paper (Sadler; Torrance) argue that sharing criteria encourages 'criteria compliance', where learners aim only to tick the boxes; Panadero and colleagues reply that the evidence for that worry is mostly anecdotal. Brookhart's observation that all reviewed studies were positive regardless of rubric quality, and the drop from 0.57 to 0.45 or 0.33 once publication bias is allowed for, suggest that the published picture is somewhat inflated. The wide prediction interval is the most practical warning: an average benefit does not guarantee a benefit in any one classroom.",
+      "use_in_test_teach_test": "In the taxonomy: generate a rubric automatically from the author's milestones (criteria) and stumbles (what falling short looks like), with each level described in words and illustrated by a real example. In Teach: show the rubric before the learner starts and ask them to mark their own draft against it, since the evidence is for rubrics that are used and not merely shown. In Test 2 and the teach-back: markers use the same rubric, so the learner's self-mark and the marker's mark can be compared. In experiments: 'rubric shown and used for self-marking' versus 'rubric shown only' is a clean single twist that the published studies have not yet run.",
+      "kitchen_table_experiment": "Set two similar short tasks a week apart, for example two 100-word descriptions or two one-minute spoken explanations. Toss a coin to decide which task gets the rubric. For that task, give the learner a four-row grid with described levels and ask them to mark their own draft before finishing. Afterwards, ask someone who does not know which was which to say which piece is better and to mark both on the grid. Compare the two marks.",
+      "cross_pollination": "Hypothesis: a tennis or swimming learner who scores their own video against a four-level described rubric for one technique will improve more on a coach's blind rating after three weeks than a learner who watches the same video without a rubric.",
+      "sources": [
+        {
+          "authors": "Panadero, E.; Jonsson, A.; Pinedo, L.; Fernandez-Castilla, B.",
+          "year": 2023,
+          "title": "Effects of Rubrics on Academic Performance, Self-Regulated Learning, and Self-Efficacy: a Meta-analytic Review",
+          "venue": "Educational Psychology Review, 35(4), article 113",
+          "url": "https://doi.org/10.1007/s10648-023-09823-4",
+          "doi": "10.1007/s10648-023-09823-4",
+          "kind": "meta-analysis",
+          "how_checked": "Rechecked in this check. Metadata and abstract confirmed through OpenAlex; the open-access PDF was downloaded from the publisher and the abstract, results, discussion and limitations read. The results section shows that the interval 0.312 to 0.831 belongs to the uncorrected estimate of 0.57, not to the corrected 0.45 beside which the abstract prints it, and gives a different interval for self-efficacy from the abstract.",
+          "quote": "a moderate and positive effect was found in favor of rubrics on academic performance",
+          "quote_url": "https://link.springer.com/content/pdf/10.1007/s10648-023-09823-4.pdf"
+        },
+        {
+          "authors": "Brookhart, S. M.",
+          "year": 2018,
+          "title": "Appropriate Criteria: Key to Effective Rubrics",
+          "venue": "Frontiers in Education, 3, article 22",
+          "url": "https://doi.org/10.3389/feduc.2018.00022",
+          "doi": "10.3389/feduc.2018.00022",
+          "kind": "review",
+          "how_checked": "Rechecked in this check. Metadata and abstract confirmed through OpenAlex; the open-access PDF was downloaded from the publisher and the abstract and literature section read. The quotation and the figure of 7 out of 51 are in the abstract.",
+          "quote": "Finally, no relationship was found between type or quality of rubric and study results. All studies described positive outcomes for rubric use.",
+          "quote_url": "https://www.frontiersin.org/articles/10.3389/feduc.2018.00022/pdf"
+        },
+        {
+          "authors": "Jonsson, A.; Svingby, G.",
+          "year": 2007,
+          "title": "The use of scoring rubrics: Reliability, validity and educational consequences",
+          "venue": "Educational Research Review, 2(2), 130-144",
+          "url": "https://doi.org/10.1016/j.edurev.2007.05.002",
+          "doi": "10.1016/j.edurev.2007.05.002",
+          "kind": "review",
+          "how_checked": "Rechecked in this check. Title, authors, year, volume, issue and pages confirmed through OpenAlex and Semantic Scholar. No abstract is available from either and the publisher's page was blocked, so its conclusions are given only as reported in the full text of Panadero et al. (2023), where the relevant sentences were read."
+        },
+        {
+          "authors": "Panadero, E.; Jonsson, A.",
+          "year": 2013,
+          "title": "The use of scoring rubrics for formative assessment purposes revisited: A review",
+          "venue": "Educational Research Review, 9, 129-144",
+          "url": "https://doi.org/10.1016/j.edurev.2013.01.002",
+          "doi": "10.1016/j.edurev.2013.01.002",
+          "kind": "review",
+          "how_checked": "Rechecked in this check. Title, authors, year, volume and pages confirmed through OpenAlex and Semantic Scholar. No abstract is available from either and the publisher's page was blocked. Its argument (rubrics help through transparency, reduced anxiety, easier feedback, self-efficacy and support for self-regulation, and may help most when combined with self-assessment) is given as summarised in the full texts of Brookhart (2018) and Panadero et al. (2023)."
+        }
+      ]
+    },
+    {
+      "id": "comparative-judgement-scales-open-work",
+      "title": "Comparative judgement scales open work without mark schemes",
+      "claim": "Asking several judges to decide, many times over, which of two pieces of work is better can produce a usefully reliable scale of quality, with reliability rising with the number of comparisons per piece, although adaptive pairing inflates the reliability figure that is reported and honest estimates are lower than early claims.",
+      "plain_english": "People are better at saying which of two essays is better than at giving one essay a mark out of ten. If several people each make lots of these quick either-or choices, a computer can turn the choices into a ranking with scores. It works for writing, art, recordings and portfolios, but it tells you who is ahead rather than what to fix, and some published reliability figures are too rosy.",
+      "mechanisms": [
+        "independent-evaluation",
+        "baseline-measurement",
+        "comparative-judgement"
+      ],
+      "origin_discipline": "psychophysics and educational measurement",
+      "applies_to": [
+        "writing",
+        "design and technology portfolios",
+        "mathematics problem solving",
+        "peer assessment"
+      ],
+      "effect_note": "Verhavert and colleagues (2019, abstract read): a meta-analysis of 49 comparative judgement assessments found that reliability rises with the number of comparisons; about 10 to 14 comparisons per piece are needed for reliability of .70 and 26 to 37 for .90, and expert and peer judges were more likely than novices to reach the point where extra comparisons add very little. Bramley (2015, full report read): in simulations, adaptive pairing (choosing the next pair from earlier results) pushed the usual reliability statistic above 0.70 and as high as 0.89 for purely random judgements, where the true reliability is zero. Bramley and Vitello (2019, abstract read) confirmed the inflation with real GCSE English essays: the adaptive study reported 0.97, which fell to 0.84 once the inflation was removed, and a non-adaptive study of the same kind gave 0.72. Bramley (2015) also notes that two studies of mathematics tasks which compared separate groups of judges found reliabilities of 0.72 to 0.87, lower than the figure above 0.95 that is usual for conventional marking of that kind of task.",
+      "evidence_strength": "moderate",
+      "boundary_conditions": "The method gives a rank order and a scale, not a diagnosis, so it does not say which milestone was missed. It needs several judges and many comparisons, which is heavy for long pieces of work. Reliability should be checked in ways that do not depend on the pairing method, for example by comparing the results of two separate groups of judges. For tasks with clear right answers, ordinary marking may be more reliable. What judges are actually rewarding (length, handwriting, accent) has to be checked separately. The abstract of the meta-analysis does not say how many of its 49 assessments used adaptive pairing, so some of the reliabilities it pools may be inflated; this needs checking in the full text.",
+      "criticisms": "Bramley (2015) concludes that the scale separation reliability statistic is at best misleading whenever a study has used a significant amount of adaptivity, and that studies claiming adaptive comparative judgement is more reliable than marking on that basis need re-evaluation. Bramley and Vitello (2019) showed the same inflation in a real study. Pollitt's (2012) claim of extremely high reliability relies on that statistic.",
+      "use_in_test_teach_test": "In Test 1 and Test 2 for open performances (writing, speaking recordings, drawings, teach-back videos): put each learner's before and after pieces into one anonymous pool, with dates and order hidden, and have judges compare randomly chosen pairs. Use random pairing, not adaptive pairing. Aim for at least 10 comparisons per piece for low-stakes use and more where a decision depends on it. Report agreement between two halves of the judging group. In the taxonomy: use the method to choose and order the example pieces that illustrate each level. In app trials: outside judges who do not know which pieces followed the app give an independent outcome.",
+      "kitchen_table_experiment": "Collect a piece of work from the same learner before and after a block of teaching (or from four learners, before and after: eight pieces). Remove names and dates and label them with random letters. Ask three family members or colleagues each to judge 20 randomly drawn pairs: which is better? Count wins for each piece. Before looking at the key, rank the pieces by wins. Then reveal which were 'after' pieces and see whether they sit higher. Also check whether the three judges' rankings agree.",
+      "cross_pollination": "Hypothesis: in sports with judged technique (gymnastics, diving, dressage), club coaches comparing pairs of short video clips will reach a more consistent ranking of young athletes in less total time than the same coaches scoring each clip against a criteria sheet.",
+      "sources": [
+        {
+          "authors": "Verhavert, S.; Bouwer, R.; Donche, V.; De Maeyer, S.",
+          "year": 2019,
+          "title": "A meta-analysis on the reliability of comparative judgement",
+          "venue": "Assessment in Education: Principles, Policy & Practice, 26(5), 541-562",
+          "url": "https://doi.org/10.1080/0969594x.2019.1602027",
+          "doi": "10.1080/0969594x.2019.1602027",
+          "kind": "meta-analysis",
+          "how_checked": "Rechecked in this check. Metadata and abstract read through the OpenAlex API; the figure of 49 assessments and the quotation are in the abstract. An open copy listed by OpenAlex refused the request, so the full text was not read and the mix of adaptive and non-adaptive assessments is unknown.",
+          "quote": "For reliability levels of .70 between 10 and 14 comparisons per performance are needed. This rises to 26 to 37 comparisons for a reliability of .90.",
+          "quote_url": "https://api.openalex.org/works/doi:10.1080/0969594x.2019.1602027"
+        },
+        {
+          "authors": "Pollitt, A.",
+          "year": 2012,
+          "title": "The method of Adaptive Comparative Judgement",
+          "venue": "Assessment in Education: Principles, Policy & Practice, 19(3), 281-300",
+          "url": "https://doi.org/10.1080/0969594x.2012.665354",
+          "doi": "10.1080/0969594x.2012.665354",
+          "kind": "theory",
+          "how_checked": "Rechecked in this check. Metadata and abstract read through the OpenAlex API; the quotation and the claim of 'extremely high levels of reliability' are in the abstract. Full text not read.",
+          "quote": "a judge is asked to compare the work of two students and simply to decide which of them is the better",
+          "quote_url": "https://api.openalex.org/works/doi:10.1080/0969594x.2012.665354"
+        },
+        {
+          "authors": "Bramley, T.",
+          "year": 2015,
+          "title": "Investigating the reliability of Adaptive Comparative Judgment",
+          "venue": "Cambridge Assessment Research Report. Cambridge, UK: Cambridge Assessment",
+          "url": "https://doi.org/10.17863/cam.110782",
+          "doi": "10.17863/cam.110782",
+          "kind": "report",
+          "how_checked": "Rechecked in this check. Metadata confirmed through OpenAlex; the full report PDF (dated 23 March 2015) was downloaded from the Cambridge Assessment website and the discussion and conclusion read. The quotation, the conclusion about the statistic and the figures of 0.72 to 0.87 and above 0.95 were found there.",
+          "quote": "SSR values above 0.70 and even as high as 0.89 can be obtained from random judgments",
+          "quote_url": "https://www.cambridgeassessment.org.uk/Images/232694-investigating-the-reliability-of-adaptive-comparative-judgment.pdf"
+        },
+        {
+          "authors": "Bramley, T.; Vitello, S.",
+          "year": 2019,
+          "title": "The effect of adaptivity on the reliability coefficient in adaptive comparative judgement",
+          "venue": "Assessment in Education: Principles, Policy & Practice, 26(1), 43-58",
+          "url": "https://doi.org/10.1080/0969594x.2017.1418734",
+          "doi": "10.1080/0969594x.2017.1418734",
+          "kind": "observational",
+          "how_checked": "Added by the checker. Metadata and abstract read through the OpenAlex API and dates confirmed through Crossref (online January 2018, in print 2019); full text not read. The three reliability figures are in the abstract.",
+          "quote": "the reported adaptive reliability was 0.97 whereas the deflated value was 0.84",
+          "quote_url": "https://api.openalex.org/works/doi:10.1080/0969594x.2017.1418734"
+        },
+        {
+          "authors": "Thurstone, L. L.",
+          "year": 1927,
+          "title": "A law of comparative judgment",
+          "venue": "Psychological Review, 34(4), 273-286",
+          "url": "https://doi.org/10.1037/h0070288",
+          "doi": "10.1037/h0070288",
+          "kind": "theory",
+          "how_checked": "Rechecked in this check. Title, author, year, journal, volume and pages and a database abstract confirmed through the OpenAlex API; the original article was not read."
+        }
+      ]
+    },
+    {
+      "id": "practice-curves-flatten-and-averages-mislead",
+      "title": "Practice curves flatten; averaged curves can mislead",
+      "claim": "Improvement with practice is fast at first and then slows, but the well-known power law of practice appears to be partly an artefact of averaging over people, and estimates of how much learners differ in learning rate depend on modelling choices.",
+      "plain_english": "When you practise something, the early sessions bring big gains and later ones bring smaller and smaller gains. A famous claim says this follows one exact mathematical curve for everyone, but that curve mostly appears when you average many people together; individual learners look different. So always look at one learner's own curve, and be wary of anyone claiming to know who is a 'fast learner' from a small amount of data.",
+      "mechanisms": [
+        "deliberate-practice",
+        "baseline-measurement",
+        "progression-mapping"
+      ],
+      "origin_discipline": "cognitive psychology; learning analytics",
+      "applies_to": [
+        "speeded skills (mirror tracing, typing, mental arithmetic)",
+        "online practice systems in mathematics, science and language",
+        "progress charts for any repeated task"
+      ],
+      "effect_note": "Heathcote, Brown and Mewhort (2000, abstract and opening pages read): across 40 data sets with 7,910 learning series from 475 people in 24 experiments, an exponential function fitted better than a power function in all the unaveraged data sets, and averaging biased results towards the power function. Koedinger and colleagues (2023, abstract read): in 1.3 million observations across 27 data sets, learners started at about 65% correct (about 55% for the lower half and 75% for the upper half) and improved by about 0.1 log odds, roughly 2.5 percentage points, per practice opportunity, with rates that looked very similar across learners. Lee and colleagues (2026, abstract read) refitted the same model to the same data with different choices about which observations to include: the estimated spread in learning rates grew by a median of 118% under one choice and several-fold under another, while the spread in starting level stayed stable.",
+      "evidence_strength": "contested",
+      "boundary_conditions": "The curve-shape debate concerns response time on well-defined tasks; accuracy on complex skills may plateau, jump or regress. The 'similar learning rates' result comes from practice systems that give feedback after errors and count only opportunities to practise a defined skill, so it says nothing about learners who never get the practice. A curve plotted against calendar time rather than practice opportunities mixes learning with how often someone practised.",
+      "criticisms": "Newell and Rosenbloom (1981) argued that a single power law describes all practice data; Heathcote and colleagues (2000) directly contradict this for individuals. The claim that everyone learns at nearly the same rate per opportunity (Koedinger et al. 2023) is challenged by Lee et al. (2026), a very recent conference paper not yet replicated, which shows the estimate is sensitive to which observations are modelled.",
+      "use_in_test_teach_test": "In progress displays: plot each learner's error rate or time on each milestone against the number of practice opportunities, one learner and one milestone per line, and never present a class average as if it described individuals. In mastery rules: expect diminishing returns, so set a fixed standard rather than 'still improving'. In the delayed retest: the gap between the last practice point and the retest is the measure of forgetting. In app trials and experiments: report starting level and gain per opportunity separately, give the number of opportunities, and do not label learners fast or slow from a handful of attempts.",
+      "kitchen_table_experiment": "Choose a short, repeatable task: 20 mental subtractions, typing one sentence, or naming 20 flashcards. Time one attempt and count errors (before). Do two attempts a day for ten days, recording time and errors each time. Plot the 20 points by attempt number. Mark where the gain per attempt becomes small. Repeat with a second person, then compare each person's own plot with a plot of the two averaged together, and note whether the averaged line looks smoother than either real one.",
+      "cross_pollination": "Hypothesis from sports science thinking about marginal gains: once a learner's curve on one language drill has flattened, ten minutes moved to a different, weaker sub-skill will yield more measured gain per minute than ten more minutes on the flattened drill. The platform could test this by letting learners switch at the flattening point or continue, decided by coin toss.",
+      "sources": [
+        {
+          "authors": "Heathcote, A.; Brown, S.; Mewhort, D. J. K.",
+          "year": 2000,
+          "title": "The power law repealed: The case for an exponential law of practice",
+          "venue": "Psychonomic Bulletin & Review, 7(2), 185-207",
+          "url": "https://doi.org/10.3758/bf03212979",
+          "doi": "10.3758/bf03212979",
+          "kind": "review",
+          "how_checked": "Rechecked in this check. Metadata confirmed through OpenAlex; the full PDF was downloaded from the publisher and the abstract read. The counts of data sets, learning series, people and experiments and the quotation are in the abstract.",
+          "quote": "The exponential function fit better than the power function in all the unaveraged data sets. Averaging produced a bias in favor of the power function.",
+          "quote_url": "https://link.springer.com/content/pdf/10.3758/BF03212979.pdf"
+        },
+        {
+          "authors": "Newell, A.; Rosenbloom, P. S.",
+          "year": 1981,
+          "title": "Mechanisms of skill acquisition and the law of practice",
+          "venue": "In J. R. Anderson (Ed.), Cognitive Skills and their Acquisition. Hillsdale, NJ: Erlbaum (also Carnegie-Mellon University technical report CMU-CS-80-145, September 1980)",
+          "url": "https://doi.org/10.1184/r1/6607196",
+          "doi": "10.1184/r1/6607196",
+          "kind": "theory",
+          "how_checked": "Rechecked in this check. The technical-report version was downloaded from the Carnegie Mellon repository; its cover page gives the report number, the September 1980 date and the book it was to appear in, and the quotation is in its abstract (and in the OpenAlex record, which misdates the deposit as 1990). The 1981 book chapter is listed separately in OpenAlex (doi 10.4324/9780203728178-6).",
+          "quote": "it is argued that a single law, the power law of practice, adequately describes all of the practice data",
+          "quote_url": "https://api.openalex.org/works/doi:10.1184/r1/6607196"
+        },
+        {
+          "authors": "Koedinger, K. R.; Carvalho, P. F.; Liu, R.; McLaughlin, E. A.",
+          "year": 2023,
+          "title": "An astonishing regularity in student learning rate",
+          "venue": "Proceedings of the National Academy of Sciences, 120(13), e2221311120",
+          "url": "https://doi.org/10.1073/pnas.2221311120",
+          "doi": "10.1073/pnas.2221311120",
+          "kind": "observational",
+          "how_checked": "Rechecked in this check. Metadata and abstract read through the OpenAlex API; every figure quoted in the card and the quotation are in the abstract. Full text not read.",
+          "quote": "we found students to be astonishingly similar in estimated learning rate, typically increasing by about 0.1 log odds or 2.5% in accuracy per opportunity",
+          "quote_url": "https://api.openalex.org/works/doi:10.1073/pnas.2221311120"
+        },
+        {
+          "authors": "Lee, H.; Lichand, G.; Barnard, C.; Klotz, L.; Thille, C.; Kim, Y.; Domingue, B. W.",
+          "year": 2026,
+          "title": "Revisiting the Regularity of Student Learning Rate: Sensitivity to Which Observations Are Included",
+          "venue": "Proceedings of the ACM Conference on Learning @ Scale (L@S), 191-201",
+          "url": "https://doi.org/10.1145/3774398.3811619",
+          "doi": "10.1145/3774398.3811619",
+          "kind": "observational",
+          "how_checked": "Rechecked in this check. Metadata and abstract read through the OpenAlex API (publication date June 2026); the quotation is in the abstract. Full text not read. Very recent and cited once so far.",
+          "quote": "it inflates by a median of 118% under one specification and is several times larger under the other",
+          "quote_url": "https://api.openalex.org/works/doi:10.1145/3774398.3811619"
+        }
+      ]
+    },
+    {
+      "id": "tag-items-with-skills-and-trace-each-skill",
+      "title": "Tag every item with skills; track each skill",
+      "claim": "Breaking a subject into knowledge components, recording which components each task needs in a table called a Q-matrix, and updating an estimate of mastery of each component after every attempt lets a system predict later performance and choose what to practise next, provided the skill map is right.",
+      "plain_english": "Instead of one score for 'fractions', list the small things a learner must know or be able to do, and note which of them each question needs. Every answer then tells you something about particular skills, and a simple running estimate shows which ones are secure. The weak point is the list itself: it is drawn up by people, and if it is wrong the estimates are wrong.",
+      "mechanisms": [
+        "diagnosis-first",
+        "mastery-gating",
+        "progression-mapping",
+        "baseline-measurement"
+      ],
+      "origin_discipline": "cognitive science; psychometrics; intelligent tutoring systems",
+      "applies_to": [
+        "computer programming tutors",
+        "school mathematics (fraction subtraction is the classic data set)",
+        "second-language vocabulary and grammar practice",
+        "diagnostic testing"
+      ],
+      "effect_note": "No single effect size. Corbett and Anderson (1995, abstract read) report that their knowledge-tracing model was 'quite successful' at predicting test performance in a programming tutor, without a figure in the abstract. Khajah, Lindsey and Mozer (2016, preprint, abstract and full text read) found that the simple Bayesian model, once extended, predicted as well as a deep neural network while staying interpretable.",
+      "evidence_strength": "moderate",
+      "boundary_conditions": "The evidence read in this check is about predicting answers; nothing read here shows that learners taught with per-skill tracking learn more than learners taught without it. Works best where skills can be stated crisply and each attempt is right or wrong. Open performances such as essays need human coding of errors before they can be traced. Estimates need several attempts per skill, so they are unreliable for small tests. The standard model assumes a skill is either known or not and is not forgotten (stated in Khajah et al.), which a delayed retest can contradict. A skill that only matters in combination with others has to be tested with a harder item and an easier item that differ only in that skill (Koedinger et al. 2012).",
+      "criticisms": "De la Torre and Chiu (2016) point out that the Q-matrix is usually built by experts, remains largely subjective, and that mistakes in it have practical consequences if left unchecked; they propose statistical checks. Pelanek's 2017 overview (abstract read) notes that the research does not give guidance on which tracking model suits which situation.",
+      "use_in_test_teach_test": "In the taxonomy: every milestone and every stumble is a knowledge component with a stable identifier. Every test item, and every error code a marker applies, is tagged with the components it needs: this tagging is the Q-matrix and is stored in the repository where others can challenge it. Test 1 sets the starting estimate for each component, each later attempt updates it, and a component is gated as mastered only when the estimate passes the author's threshold and the delayed retest agrees. The platform should flag components whose items behave inconsistently, as a sign that the map needs splitting or merging. For plug-in apps: ask the app to report results per component, not only a total.",
+      "kitchen_table_experiment": "Take a 12-question worksheet on one topic. List three or four skills the topic needs (for fraction subtraction: finding a common denominator, borrowing from the whole number, simplifying). Mark which skills each question needs. After the learner does the sheet, work out the success rate per skill. Before the next sheet, predict which of six new questions the learner will get wrong, once using the skill table and once using only the total score. After: count how many predictions were right each way.",
+      "cross_pollination": "Hypothesis: a music learner who tags each bar of a piece by the technique it demands (shift, string crossing, awkward rhythm), logs errors by technique, and practises the weakest technique first will reach a clean play-through in fewer total minutes than one who practises the piece from start to finish.",
+      "sources": [
+        {
+          "authors": "Koedinger, K. R.; Corbett, A. T.; Perfetti, C.",
+          "year": 2012,
+          "title": "The Knowledge-Learning-Instruction Framework: Bridging the Science-Practice Chasm to Enhance Robust Student Learning",
+          "venue": "Cognitive Science, 36(5), 757-798",
+          "url": "https://doi.org/10.1111/j.1551-6709.2012.01245.x",
+          "doi": "10.1111/j.1551-6709.2012.01245.x",
+          "kind": "theory",
+          "how_checked": "Rechecked in this check. Metadata and abstract confirmed through OpenAlex; the authors' final version was downloaded from the Carnegie Mellon figshare repository and the sections on knowledge components and their assessment read. The quotation and the point about harder and easier tasks for combination skills were found there.",
+          "quote": "We define a Knowledge Component (KC) as an acquired unit of cognitive function or structure that can be inferred from performance on a set of related tasks.",
+          "quote_url": "https://ndownloader.figshare.com/files/11899079"
+        },
+        {
+          "authors": "Corbett, A. T.; Anderson, J. R.",
+          "year": 1995,
+          "title": "Knowledge tracing: Modeling the acquisition of procedural knowledge",
+          "venue": "User Modeling and User-Adapted Interaction, 4(4), 253-278",
+          "url": "https://doi.org/10.1007/bf01099821",
+          "doi": "10.1007/bf01099821",
+          "kind": "observational",
+          "how_checked": "Rechecked in this check. Metadata confirmed through OpenAlex and Crossref, both of which give 1995, the year by which the paper is normally cited; the publisher's page dates the issue December 1994. The abstract was read on the publisher's article page and the quotation and the words 'quite successful' found there. Full text not read.",
+          "quote": "The tutor presents an individualized sequence of exercises to the student based on these probability estimates until the student has ‘mastered’ each rule.",
+          "quote_url": "https://link.springer.com/article/10.1007/BF01099821"
+        },
+        {
+          "authors": "Tatsuoka, K. K.",
+          "year": 1983,
+          "title": "Rule Space: An Approach for Dealing with Misconceptions Based on Item Response Theory",
+          "venue": "Journal of Educational Measurement, 20(4), 345-354",
+          "url": "https://doi.org/10.1111/j.1745-3984.1983.tb00212.x",
+          "doi": "10.1111/j.1745-3984.1983.tb00212.x",
+          "kind": "theory",
+          "how_checked": "Rechecked in this check. Title, author, year, journal and pages confirmed through OpenAlex and Semantic Scholar; no abstract is available from either and the text was not retrieved. That the Q-matrix is credited to this paper was read in the open-access PDF of de la Torre and Minchen (2014), Psicologia Educativa, 20(2), 89-97, doi 10.1016/j.pse.2014.11.001."
+        },
+        {
+          "authors": "de la Torre, J.; Chiu, C.-Y.",
+          "year": 2016,
+          "title": "A General Method of Empirical Q-matrix Validation",
+          "venue": "Psychometrika, 81(2), 253-273",
+          "url": "https://doi.org/10.1007/s11336-015-9467-8",
+          "doi": "10.1007/s11336-015-9467-8",
+          "kind": "theory",
+          "how_checked": "Rechecked in this check. Metadata and abstract read through the OpenAlex API; the quotation is in the abstract. Full text not read.",
+          "quote": "Although construction of Q-matrix is typically performed by domain experts, it nonetheless, to a large extent, remains a subjective process",
+          "quote_url": "https://api.openalex.org/works/doi:10.1007/s11336-015-9467-8"
+        },
+        {
+          "authors": "Khajah, M.; Lindsey, R. V.; Mozer, M. C.",
+          "year": 2016,
+          "title": "How deep is knowledge tracing?",
+          "venue": "arXiv preprint arXiv:1604.02416",
+          "url": "https://arxiv.org/abs/1604.02416",
+          "kind": "observational",
+          "how_checked": "Listed as a source by the checker; the original card cited it only in the text. Title, authors, date and abstract read through the arXiv API, and the PDF downloaded to confirm the statement that the standard model treats knowledge as known or not known and assumes no forgetting. It is a preprint.",
+          "quote": "BKT achieves a level of performance indistinguishable from that of DKT",
+          "quote_url": "https://export.arxiv.org/api/query?id_list=1604.02416"
+        },
+        {
+          "authors": "Pelanek, R.",
+          "year": 2017,
+          "title": "Bayesian knowledge tracing, logistic models, and beyond: an overview of learner modeling techniques",
+          "venue": "User Modeling and User-Adapted Interaction, 27(3-5), 313-350",
+          "url": "https://doi.org/10.1007/s11257-017-9193-2",
+          "doi": "10.1007/s11257-017-9193-2",
+          "kind": "review",
+          "how_checked": "Listed as a source by the checker; the original card cited it only in the text. Metadata confirmed through OpenAlex; the abstract was read on the publisher's article page and the quotation found there. Full text not read.",
+          "quote": "The research literature provides a wide range of modeling approaches, but it does not provide guidance for choosing a model suitable for a particular situation.",
+          "quote_url": "https://link.springer.com/article/10.1007/s11257-017-9193-2"
+        }
+      ]
+    },
+    {
       "id": "wrong-ideas-are-raw-material-then-address-them",
       "title": "Treat wrong ideas as raw material, then address them",
       "claim": "Learners' misconceptions are usually systematic and often sensible in other contexts, so teaching should refine and reorganise them rather than simply replace them, and short texts that name a common wrong idea and explain why it fails produce small to moderately better learning than texts that do not.",
@@ -67,6 +711,263 @@
           "how_checked": "Added by the checker. Metadata and abstract read through the OpenAlex API; full text not read. Its finding about scientific versus political or social topics is given as reported in the full text of Schroeder and Kucera (2022).",
           "quote": "the ability of a refutation text to change a learner’s mind on a topic needs to be qualified and modulated",
           "quote_url": "https://api.openalex.org/works/doi:10.1080/00461520.2020.1861948"
+        }
+      ]
+    },
+    {
+      "id": "separate-errors-from-slips-and-count-avoidance",
+      "title": "Separate errors from slips; count what learners avoid",
+      "claim": "A language learner's repeated errors are systematic evidence of the language system they currently hold and should be separated from one-off slips, but counting errors alone misleads, because learners avoid the structures they find hard.",
+      "plain_english": "If a learner keeps making the same mistake, it shows the rule they are actually using, and that is useful information. A slip made when tired, which they can fix themselves, tells you very little. Also watch what the learner never attempts: someone can look accurate simply by steering round the difficult grammar.",
+      "mechanisms": [
+        "diagnosis-first",
+        "error-correction",
+        "baseline-measurement",
+        "progression-mapping"
+      ],
+      "origin_discipline": "second language acquisition; learner-corpus linguistics",
+      "applies_to": [
+        "marking second-language writing and speaking",
+        "error-tagged learner corpora",
+        "automatic grammatical error correction for English"
+      ],
+      "effect_note": "No effect size; this is a method. Bryant, Felice and Briscoe (2017, abstract and paper read) built a rule-based tool that sorts corrections into 25 main error categories, each marked as a missing, unnecessary or replaced word. In a small check, five researchers each rated the labels given to 200 corrections, and every rater judged at least 95% of the labels good or acceptable. Bryant and Ng (2015, abstract read) had 10 annotators each correct the same 50 student essays and found that even humans could not score above 75% on the field's usual accuracy measure when judged against one another's corrections; the authors note that this is a field where there may be more than one correct answer. Schachter (1974, abstract read) studied English relative clauses written by speakers of Persian, Arabic, Chinese and Japanese and found that the Chinese and Japanese learners had more difficulty with the structure and therefore avoided it, which an analysis of errors alone had hidden.",
+      "evidence_strength": "theoretical",
+      "boundary_conditions": "Corder says that telling an error from a slip (Corder's word is 'mistake') is difficult and needs more careful analysis than it usually gets. Markers often disagree about what the learner meant to say, and therefore about the correction and its category. The automatic tagging evidence is for written English and for word-level grammar, not for pronunciation, word choice in context or the organisation of a text, and its accuracy check was small. A fixed list of codes makes results comparable over time, but it cannot record a problem it has no code for.",
+      "criticisms": "Schachter (1974) is the classic objection: error analysis based only on what learners produce misses avoidance, so a low error count can hide a large gap. The line between a systematic error and a performance slip, on which Corder's whole approach rests, is hard to draw reliably in practice. Bryant and Ng (2015) show that competent annotators correct the same text differently, so a single marker's error count is partly a fact about the marker.",
+      "use_in_test_teach_test": "In the taxonomy (this is the direct ancestor of the platform's fixed list of codes and patterns): each code should carry (1) a description of the form, as what was written against what was needed; (2) a rule for telling an error from a slip, for example that it recurs or that the learner cannot correct it when it is pointed out; (3) a count of opportunities, so that results are reported as errors per attempt at the structure rather than errors per text; and (4) a machine-readable edit type (missing, unnecessary or replaced, plus the part of speech) so that different markers and plug-in apps can be compared. In Test 1 and Test 2: design tasks that oblige the learner to use the target structure, so avoidance shows. In the next attempt after a lesson: record both whether the error returned and whether the structure was attempted at all. Where a decision depends on the count, have a second marker code a sample and report how far the two agree.",
+      "kitchen_table_experiment": "Take three recent pieces of a learner's writing. Underline every mistake without correcting it and hand the pieces back: whatever the learner can fix alone is a slip, whatever they cannot fix is an error. Choose one error type. Before: count how often it occurs and how often the learner attempts that structure at all (for example every sentence that needed a past tense). Teach it. After: set a new piece that forces the structure, such as telling yesterday's events, and count attempts and errors again. Report errors per attempt, not per page.",
+      "cross_pollination": "Hypothesis: in school mathematics, sorting wrong answers into slips (the learner can correct them when asked to look again) and systematic errors (they cannot), and counting the methods a learner avoids (for example always turning fractions into decimals), will predict performance on a later test better than the raw number of wrong answers.",
+      "sources": [
+        {
+          "authors": "Corder, S. P.",
+          "year": 1967,
+          "title": "The Significance of Learner's Errors",
+          "venue": "IRAL: International Review of Applied Linguistics in Language Teaching, 5(1-4), 161-170",
+          "url": "https://doi.org/10.1515/iral.1967.5.1-4.161",
+          "doi": "10.1515/iral.1967.5.1-4.161",
+          "kind": "theory",
+          "how_checked": "Rechecked in this check. Metadata confirmed through OpenAlex; the full text was read in the scanned copy held by ERIC (document ED019903), downloaded and converted to text. The quotation and the passage on the difficulty of telling mistakes from errors were found there.",
+          "quote": "The learner's errors are evidence of this system and are themselves systematic.",
+          "quote_url": "https://files.eric.ed.gov/fulltext/ED019903.pdf"
+        },
+        {
+          "authors": "Schachter, J.",
+          "year": 1974,
+          "title": "An Error in Error Analysis",
+          "venue": "Language Learning, 24(2), 205-214",
+          "url": "https://doi.org/10.1111/j.1467-1770.1974.tb00502.x",
+          "doi": "10.1111/j.1467-1770.1974.tb00502.x",
+          "kind": "observational",
+          "how_checked": "Rechecked in this check. Title, author, year, journal, volume, issue, pages and abstract confirmed through the OpenAlex API; the quotation is in the abstract. Full text not read.",
+          "quote": "The aposteriori approach obscured the fact that the Chinese and Japanese learners have more difficulty with relative clauses and therefore avoid them",
+          "quote_url": "https://api.openalex.org/works/doi:10.1111/j.1467-1770.1974.tb00502.x"
+        },
+        {
+          "authors": "James, C.",
+          "year": 1998,
+          "title": "Errors in Language Learning and Use: Exploring Error Analysis",
+          "venue": "Longman; reissued by Routledge",
+          "url": "https://doi.org/10.4324/9781315842912",
+          "doi": "10.4324/9781315842912",
+          "kind": "book",
+          "how_checked": "Rechecked in this check. Author, year and the publisher's description read through the OpenAlex API; the full title and the 1998 Longman edition confirmed in Open Library. The book itself was not read. The quotation is from the publisher's description.",
+          "quote": "The reader is led from definitions of error and related concepts, to categorization of types of linguistic deviance, discussion of error gravities, the utility of teacher correction and towards writing learner profiles.",
+          "quote_url": "https://api.openalex.org/works/doi:10.4324/9781315842912"
+        },
+        {
+          "authors": "Bryant, C.; Felice, M.; Briscoe, T.",
+          "year": 2017,
+          "title": "Automatic Annotation and Evaluation of Error Types for Grammatical Error Correction",
+          "venue": "Proceedings of the 55th Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers), 793-805",
+          "url": "https://doi.org/10.18653/v1/p17-1074",
+          "doi": "10.18653/v1/p17-1074",
+          "kind": "observational",
+          "how_checked": "Rechecked in this check. Metadata and abstract confirmed through OpenAlex and the ACL Anthology record; the open-access PDF was downloaded from the ACL Anthology and the sections on error categories and on the manual evaluation read (25 categories; five raters, 200 corrections).",
+          "quote": "Human experts rated the automatic edits as “Good” or “Acceptable” in at least 95% of cases",
+          "quote_url": "https://api.openalex.org/works/doi:10.18653/v1/p17-1074"
+        },
+        {
+          "authors": "Bryant, C.; Ng, H. T.",
+          "year": 2015,
+          "title": "How Far are We from Fully Automatic High Quality Grammatical Error Correction?",
+          "venue": "Proceedings of the 53rd Annual Meeting of the Association for Computational Linguistics and the 7th International Joint Conference on Natural Language Processing (Volume 1: Long Papers), 697-707",
+          "url": "https://doi.org/10.3115/v1/p15-1068",
+          "doi": "10.3115/v1/p15-1068",
+          "kind": "observational",
+          "how_checked": "Added by the checker. Metadata confirmed through OpenAlex and the ACL Anthology record; abstract read through the OpenAlex API. Full text not read. The figures of 50 essays, 10 annotators and 75% are in the abstract.",
+          "quote": "we first explore the role of inter-annotator agreement statistics in grammatical error correction and conclude that they are less informative in fields where there may be more than one correct answer",
+          "quote_url": "https://api.openalex.org/works/doi:10.3115/v1/p15-1068"
+        }
+      ]
+    },
+    {
+      "id": "name-active-ingredients-and-describe-the-teaching",
+      "title": "Name the active ingredients; describe the teaching fully",
+      "claim": "A shared, tested vocabulary of intervention techniques and a twelve-item description checklist make interventions reportable and repeatable; without them, most published non-drug interventions cannot be reproduced from their reports.",
+      "plain_english": "Health researchers found that most reports of a non-drug treatment left out what you would need to copy it. They fixed this with two tools: an agreed list of named techniques (the 'active ingredients'), and a twelve-point checklist covering what was done, by whom, how, where, when and how much. Teaching has the same problem, and the same tools would let one person's lesson be repeated and fairly compared by another.",
+      "mechanisms": [
+        "checklist",
+        "interoperability",
+        "independent-evaluation",
+        "intervention-description"
+      ],
+      "origin_discipline": "health psychology and medical research reporting standards",
+      "applies_to": [
+        "behaviour change interventions in health",
+        "reports of non-drug trials",
+        "hypothesised here for lessons, courses and learning apps"
+      ],
+      "effect_note": "Michie and colleagues (2013, abstract and full text read): a consensus exercise produced 93 distinct behaviour change techniques in 16 groups; when six researchers coded 85 intervention descriptions, 23 of the 26 techniques that occurred at least five times reached adjusted kappa of 0.60 or above (kappa is a measure of agreement beyond chance). Hoffmann, Erueti and Glasziou (2013, abstract read): of 137 non-drug interventions in 133 trial reports in six leading general medical journals, only 53 (39%) were described adequately; contacting authors raised this to 81 (59%). The checklist paper (Hoffmann and colleagues 2014) defines the 12 items; it is a standard and does not itself show that using the checklist improves replication.",
+      "evidence_strength": "theoretical",
+      "boundary_conditions": "Both tools were built for health interventions; no equivalent agreed taxonomy of teaching techniques was confirmed in this check, so applying them to education is a transfer, not a finding. A technique label says a technique was present, not how well it was delivered. Agreement between coders was acceptable for common techniques and is unknown for rare ones. Describing an intervention fully does not make it effective.",
+      "criticisms": "Ogden (2016) argues that this kind of systematisation may be neither feasible nor desirable: there is always a gap between a coded protocol and what a practitioner actually does, variety in theory is healthy, and practitioners should remain professionals rather than technicians. The same objection would be raised by teachers.",
+      "use_in_test_teach_test": "In recipes and in Teach: every recipe in the repository is stored under the twelve headings (brief name; why; what materials; what procedure; who provided it; how; where; when and how much; tailoring; modifications; how well it was planned to be delivered; how well it was actually delivered). The platform's list of mechanism tags plays the part of the technique taxonomy: each tag needs a definition and an example, and two people should be able to tag the same recipe alike before the tag is trusted. In kitchen-table experiments: the 'one declared twist' is a change to exactly one heading or one tag, which is what makes results comparable. In app trials: an app files the same description before it is tested, so that a result can be tied to what the app actually does.",
+      "kitchen_table_experiment": "Write up a ten-minute lesson you already teach under the twelve headings, on one page. Before: hand the page to another adult, who teaches it to a learner while you watch silently and tick which of the twelve items were delivered as you intended. Rewrite the page to close the gaps. After: a third adult teaches from the new page and you count again. The number of items delivered as intended, before and after, is the result.",
+      "cross_pollination": "Hypothesis: youth sports clubs that record each training tweak under the same twelve headings, with named technique tags, will be able to tell which small changes (the 'marginal gains') actually carried over to other squads, where clubs keeping free-text notes cannot.",
+      "sources": [
+        {
+          "authors": "Michie, S.; Richardson, M.; Johnston, M.; Abraham, C.; Francis, J.; Hardeman, W.; Eccles, M. P.; Cane, J.; Wood, C. E.",
+          "year": 2013,
+          "title": "The Behavior Change Technique Taxonomy (v1) of 93 Hierarchically Clustered Techniques: Building an International Consensus for the Reporting of Behavior Change Interventions",
+          "venue": "Annals of Behavioral Medicine, 46(1), 81-95",
+          "url": "https://doi.org/10.1007/s12160-013-9486-6",
+          "doi": "10.1007/s12160-013-9486-6",
+          "kind": "standard",
+          "how_checked": "Rechecked in this check. Metadata and abstract confirmed through OpenAlex; the accepted-manuscript PDF was downloaded from a university repository and the introduction read. The figures quoted in the card are in the abstract and the quotation is in the introduction.",
+          "quote": "observable, replicable and irreducible component of an intervention designed to alter or redirect causal processes that regulate behavior",
+          "quote_url": "https://openaccess.city.ac.uk/id/eprint/3293/1/Michie%20et%20al%20Annals%20of%20Behavioral%20Medicine%202013%20-%20BCT%20Taxonomy%20v1.pdf"
+        },
+        {
+          "authors": "Hoffmann, T. C.; Glasziou, P. P.; Boutron, I.; Milne, R.; Perera, R.; Moher, D.; Altman, D. G.; Barbour, V.; Macdonald, H.; Johnston, M.; Lamb, S. E.; Dixon-Woods, M.; McCulloch, P.; Wyatt, J. C.; Chan, A.-W.; Michie, S.",
+          "year": 2014,
+          "title": "Better reporting of interventions: template for intervention description and replication (TIDieR) checklist and guide",
+          "venue": "BMJ, 348, g1687",
+          "url": "https://doi.org/10.1136/bmj.g1687",
+          "doi": "10.1136/bmj.g1687",
+          "kind": "standard",
+          "how_checked": "Rechecked in this check. Metadata, the full author list and the abstract (which lists the 12 items) read through the OpenAlex API; the quotation is the first sentence of the abstract. Full text not read.",
+          "quote": "Without a complete published description of interventions, clinicians and patients cannot reliably implement interventions that are shown to be useful, and other researchers cannot replicate or build on research findings.",
+          "quote_url": "https://api.openalex.org/works/doi:10.1136/bmj.g1687"
+        },
+        {
+          "authors": "Hoffmann, T. C.; Erueti, C.; Glasziou, P. P.",
+          "year": 2013,
+          "title": "Poor description of non-pharmacological interventions: analysis of consecutive sample of randomised trials",
+          "venue": "BMJ, 347, f3755",
+          "url": "https://doi.org/10.1136/bmj.f3755",
+          "doi": "10.1136/bmj.f3755",
+          "kind": "observational",
+          "how_checked": "Rechecked in this check. Metadata and structured abstract read through the OpenAlex API; all figures quoted in the card and the quotation are in the abstract. Full text not read.",
+          "quote": "Of 137 interventions, only 53 (39%) were adequately described",
+          "quote_url": "https://api.openalex.org/works/doi:10.1136/bmj.f3755"
+        },
+        {
+          "authors": "Ogden, J.",
+          "year": 2016,
+          "title": "Celebrating variability and a call to limit systematisation: the example of the Behaviour Change Technique Taxonomy and the Behaviour Change Wheel",
+          "venue": "Health Psychology Review, 10(3), 245-250",
+          "url": "https://doi.org/10.1080/17437199.2016.1190291",
+          "doi": "10.1080/17437199.2016.1190291",
+          "kind": "theory",
+          "how_checked": "Rechecked in this check. Metadata and abstract read through the OpenAlex API; the quotation and the three arguments summarised in the card are in the abstract. Full text not read.",
+          "quote": "this systematisation may be neither feasible nor desirable",
+          "quote_url": "https://api.openalex.org/works/doi:10.1080/17437199.2016.1190291"
+        }
+      ]
+    },
+    {
+      "id": "liking-a-course-is-weak-evidence-of-learning",
+      "title": "Liking a course is weak evidence of learning",
+      "claim": "Reviews and meta-analyses of workplace training and of university teaching find that how much learners enjoy or rate a course is at best weakly related to how much they learn, so satisfaction, learning, retention and real-world use have to be measured separately.",
+      "plain_english": "Kirkpatrick's well-known model lists four things to check after training: did people like it, did they learn, do they now behave differently, and did results improve. People often measure only the first and assume the rest follow. The evidence says they do not: enjoyment tells you little about learning, and passing a test is not the same as doing the thing for real.",
+      "mechanisms": [
+        "independent-evaluation",
+        "baseline-measurement",
+        "debrief-review"
+      ],
+      "origin_discipline": "industrial and organisational psychology; medical education; higher education evaluation",
+      "applies_to": [
+        "workplace training",
+        "university courses rated by students",
+        "assessment of clinical competence",
+        "evaluating learning apps by their star ratings"
+      ],
+      "effect_note": "Alliger and colleagues (1997, abstract read): 34 studies yielding 115 correlations; ratings of usefulness were more strongly related to learning and to on-the-job use than ratings of enjoyment were, and usefulness ratings were related to on-the-job use more strongly than test scores for immediate or retained learning were. The abstract gives no correlation values, so none are quoted. Arthur and colleagues (2003, full text read) summarise that literature as showing a lack of relationship between reaction measures and learning, behaviour or results, and cite an industry survey in which 78% of organisations measured reactions but only 32%, 9% and 7% measured learning, behaviour and results. Sitzmann and colleagues (2008, abstract read): reactions mainly reflect features of the course such as the instructor's style, and they predicted changes in motivation and confidence; in that analysis enjoyment and usefulness ratings did not differ in how they related to learning. Uttl, White and Gonzalez (2017): the abstract could not be retrieved. According to a later open-access paper with the same first author (Uttl, Cnudde and White 2019, full text read), the 2017 analysis covered 97 studies of courses taught in several parallel sections, from 51 articles, and after adjusting for the tendency of small studies to show large effects found a correlation between student ratings and learning of r = .12 (95% CI .03 to .21), or -.06 (95% CI -.17 to .07) when only studies that allowed for prior ability were used. The 2019 paper's own abstract adds that studies published from 1981 onwards show a correlation near zero (r = .06) where earlier ones showed r = .31.",
+      "evidence_strength": "moderate",
+      "boundary_conditions": "Most of the evidence is from adult workplace training and university courses, not from children or home learning. Ratings of usefulness carry more information than ratings of enjoyment in one meta-analysis, so the two should be asked separately. Reactions still matter for whether people keep going, and Sitzmann and colleagues found they track motivation. Miller's four levels for clinical assessment (knows, knows how, shows how, does; read in the abstract of Cruess, Cruess and Steinert 2016, Academic Medicine, 91(2), 180-185) make the related point that each level needs its own kind of assessment, but the pyramid is a framework and not a tested sequence.",
+      "criticisms": "Alliger and colleagues and Sitzmann and colleagues disagree on whether usefulness ratings are better than enjoyment ratings as a pointer to learning. The near-zero figures for university teaching come from one research group and overturn earlier meta-analyses that reported correlations of about .43 (as described in Uttl et al. 2019; the earlier papers were not checked in this check), so that part of the picture is still argued over. The Kirkpatrick model is criticised for implying that each level causes the next, which the weak correlations contradict; a critical analysis by Bates (2004, Evaluation and Program Planning, 27(3), 341-347) was confirmed to exist but not read. Kirkpatrick's original articles from 1959 and 1960 were not retrieved; they are known here only from the Alliger abstract and from Arthur et al. (2003).",
+      "use_in_test_teach_test": "In every loop the platform records four things and never merges them into one score: reaction (a two-question rating of enjoyment and usefulness after Teach), learning (Test 2 against Test 1), retention (the delayed retest) and doing (the teach-back, or evidence of the skill used for real). Dashboards show them side by side. In experiments: the pre-declared primary outcome must be learning or retention, never a rating. In app trials: star ratings, time in the app and streaks are reported as reactions and engagement, and cannot be offered as evidence that the app works.",
+      "kitchen_table_experiment": "Over six short lessons on comparable material, measure before and after each one with a five-question quiz. At the end of each lesson the learner gives two marks out of five: 'I enjoyed it' and 'I can use this'. When all six are done, rank the lessons by enjoyment, by usefulness and by quiz gain, and see whether the best-liked lessons were the ones with the biggest gains. Add a one-week retest to see which ranking predicts what was kept.",
+      "cross_pollination": "Hypothesis: in sleep improvement, how much someone likes a new routine and how refreshed they say they feel (reactions) will be only weakly related to what a sleep diary shows about regular bedtimes and hours slept (behaviour), so a sleep course should record both and judge itself on the diary.",
+      "sources": [
+        {
+          "authors": "Alliger, G. M.; Tannenbaum, S. I.; Bennett, W.; Traver, H.; Shotland, A.",
+          "year": 1997,
+          "title": "A Meta-Analysis of the Relations Among Training Criteria",
+          "venue": "Personnel Psychology, 50(2), 341-358",
+          "url": "https://doi.org/10.1111/j.1744-6570.1997.tb00911.x",
+          "doi": "10.1111/j.1744-6570.1997.tb00911.x",
+          "kind": "meta-analysis",
+          "how_checked": "Rechecked in this check. Metadata and abstract read through the OpenAlex API; the counts of studies and correlations and the quotation are in the abstract. Full text not read, so no correlation values are given.",
+          "quote": "Utility-type reaction measures were more strongly related to learning or on-the-job performance (transfer) than affective-type reaction measures.",
+          "quote_url": "https://api.openalex.org/works/doi:10.1111/j.1744-6570.1997.tb00911.x"
+        },
+        {
+          "authors": "Sitzmann, T.; Brown, K. G.; Casper, W. J.; Ely, K.; Zimmerman, R. D.",
+          "year": 2008,
+          "title": "A review and meta-analysis of the nomological network of trainee reactions",
+          "venue": "Journal of Applied Psychology, 93(2), 280-295",
+          "url": "https://doi.org/10.1037/0021-9010.93.2.280",
+          "doi": "10.1037/0021-9010.93.2.280",
+          "kind": "meta-analysis",
+          "how_checked": "Rechecked in this check. Metadata and abstract read through the OpenAlex API; the quotation is in the abstract. Full text not read.",
+          "quote": "affective and utility reactions did not differ in their relationships with learning outcomes",
+          "quote_url": "https://api.openalex.org/works/doi:10.1037/0021-9010.93.2.280"
+        },
+        {
+          "authors": "Arthur, W.; Bennett, W.; Edens, P. S.; Bell, S. T.",
+          "year": 2003,
+          "title": "Effectiveness of training in organizations: A meta-analysis of design and evaluation features",
+          "venue": "Journal of Applied Psychology, 88(2), 234-245",
+          "url": "https://doi.org/10.1037/0021-9010.88.2.234",
+          "doi": "10.1037/0021-9010.88.2.234",
+          "kind": "meta-analysis",
+          "how_checked": "Listed as a source by the checker; the original card mentioned it only in a note. Metadata and abstract confirmed through OpenAlex; a PDF copy hosted by a German university was downloaded and the introduction and discussion read. The quotation, the phrase 'weak intercorrelations reported by Alliger et al. (1997)' and the survey percentages (which it cites from a 2002 industry report) were found there. Its own meta-analysis concerns how well training works, not how the four kinds of outcome relate to each other.",
+          "quote": "there is very little reason to believe that how trainees feel about or whether they like a training program tells researchers much, if anything, about (a) how much they learned from the program",
+          "quote_url": "https://www.psychologie.uni-mannheim.de/cip/tut/seminare_wittmann/meta_fribourg/Arthur_etal_2003_MA_Trainings_in_organisations.pdf"
+        },
+        {
+          "authors": "Uttl, B.; White, C. A.; Gonzalez, D. W.",
+          "year": 2017,
+          "title": "Meta-analysis of faculty's teaching effectiveness: Student evaluation of teaching ratings and student learning are not related",
+          "venue": "Studies in Educational Evaluation, 54, 22-42",
+          "url": "https://doi.org/10.1016/j.stueduc.2016.08.007",
+          "doi": "10.1016/j.stueduc.2016.08.007",
+          "kind": "meta-analysis",
+          "how_checked": "Rechecked in this check. Title, authors, journal, volume and pages confirmed through OpenAlex, Crossref and Semantic Scholar (online 2016; the volume is dated September 2017). The publisher's page was blocked and no index holds the abstract, so neither abstract nor text was read. Its method and results are given only as described in the introduction of Uttl, Cnudde and White (2019), which was read in full; the figures should be confirmed against the 2017 paper itself."
+        },
+        {
+          "authors": "Uttl, B.; Cnudde, K.; White, C. A.",
+          "year": 2019,
+          "title": "Conflict of interest explains the size of student evaluation of teaching and learning correlations in multisection studies: a meta-analysis",
+          "venue": "PeerJ, 7, e7225",
+          "url": "https://doi.org/10.7717/peerj.7225",
+          "doi": "10.7717/peerj.7225",
+          "kind": "meta-analysis",
+          "how_checked": "Added by the checker. Metadata and abstract read through the OpenAlex and Europe PMC APIs; full text read through the Europe PMC full-text service (PMC6611447). The figures for studies before and after 1981 are in the abstract and the account of the 2017 analysis is in the introduction. It shares its first author with the 2017 paper, so it is not an independent confirmation.",
+          "quote": "researchers with no identifiable COIs found that SET/learning correlations were zero or nearly zero",
+          "quote_url": "https://api.openalex.org/works/doi:10.7717/peerj.7225"
+        },
+        {
+          "authors": "Miller, G. E.",
+          "year": 1990,
+          "title": "The assessment of clinical skills/competence/performance",
+          "venue": "Academic Medicine, 65(9 Supplement), S63-S67",
+          "url": "https://doi.org/10.1097/00001888-199009000-00045",
+          "doi": "10.1097/00001888-199009000-00045",
+          "kind": "theory",
+          "how_checked": "Rechecked in this check. Title, author, year, journal, volume and pages confirmed through OpenAlex; no abstract exists and the text was not retrieved. The four levels were read in the abstract of Cruess, Cruess and Steinert, 'Amending Miller's Pyramid to Include Professional Identity Formation', Academic Medicine, 91(2), 180-185, doi 10.1097/acm.0000000000000913, through OpenAlex."
         }
       ]
     }
