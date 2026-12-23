@@ -3,7 +3,7 @@
 
 import { JUDGEMENT, RULES, SPOT_CHECK_ONE_IN } from '../protocol/approval.mjs';
 import { MAX_PRIMARY, PROTOCOL } from '../protocol/plan.mjs';
-import { MARKUP_PERCENT, PLANS, PRICES_CHECKED_ON, planPrice, priceList } from '../protocol/price.mjs';
+import { MARKUP_PERCENT, PLANS, PRICES_CHECKED_ON, TRIAL_KINDS, planPrice, priceList } from '../protocol/price.mjs';
 import { MIN_GROUP } from '../protocol/result.mjs';
 import { VERB_COMPLETED, VERB_EXPERIENCED, X_CLOCK, X_OBSERVATIONS } from '../protocol/statements.mjs';
 import { html } from './html.mjs';
@@ -165,7 +165,14 @@ export const pricesPage = () =>
 <thead><tr><th>Plan</th><th>Price</th><th>What it is for</th></tr></thead>
 <tbody>${PLANS.map((plan) => html`<tr><td>${plan.name}</td><td>${planPrice(plan)}</td><td>${plan.purpose}</td></tr>`)}</tbody>
 </table></div>
-<p>A trial run in private is a rehearsal. It will never earn a public result page: a result counts here only if it was registered in the open first. What else each plan includes is not decided.</p>
+<h3>Three kinds of trial</h3>
+<div class="scroll"><table>
+<thead><tr><th>Kind</th><th>Who can run one</th><th>What the public sees</th></tr></thead>
+<tbody>${TRIAL_KINDS.map((kind) => html`<tr><td>${kind.name}</td><td>${kind.who}</td><td>${kind.public}</td></tr>`)}</tbody>
+</table></div>
+<p>A result counts here only if it was registered in the open first. A trial that is held back is registered in the open: its fingerprint is public from the first day, so anyone can check later that the plan published is the plan that was registered. The day is set at registration.</p>
+<p>A rehearsal is for practice. It cannot be turned into a result afterwards.</p>
+<p>Only open trials are built. The other two need accounts first. What else each plan includes is not decided.</p>
 `,
   });
 

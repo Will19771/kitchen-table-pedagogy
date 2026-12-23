@@ -359,7 +359,7 @@ export function evidenceIndex(q) {
     description: `${CARD_COUNT} evidence cards about teaching and learning, each with its sources and how they were checked.`,
     body: html`<h1>Evidence cards</h1>
 <p>One finding, method or standard on each card, written so that someone could act on it at a kitchen table. Each card gives its sources, a short quotation where one could be found, how each source was checked, and what its critics say.</p>
-<div class="card"><p><strong>Read these as a careful first draft.</strong> They were drafted by an AI research assistant and then checked by a second pass that opened each source again. A person has not yet read every card. If you find a mistake, <a href="${REPO}/issues">tell us</a>.</p></div>
+<div class="card"><p><strong>Read these as a careful first draft.</strong> They were drafted by an AI research assistant and then checked by a second pass that opened each source again. A person has not yet read every card. If you find a mistake, <a href="${REPO}/issues">tell us</a>.</p><p>These are the cards the software leans on. More drafted cards wait for a person to read them before they are added: <a href="${REPO}/issues/7">the list of waiting cards</a>.</p></div>
 <form method="get" action="/evidence" role="search"><p><label for="q">Search the cards</label><br><input id="q" name="q" type="search" value="${q}"></p></form>
 ${q ? html`<p>${found} ${found === 1 ? 'card mentions' : 'cards mention'} "${q}". <a href="/evidence">Show all ${CARD_COUNT}</a></p>` : ''}
 <h2>What the labels mean</h2>

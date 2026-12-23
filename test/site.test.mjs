@@ -187,6 +187,7 @@ test('the evidence cards can be read as pages and as data, and searched', async 
   assert.equal(all.data.licence, 'CC-BY-4.0');
   assert.equal(all.data.strands.reduce((sum, strand) => sum + strand.cards.length, 0), CARD_COUNT);
 
+  assert.match((await world.call('/evidence')).text, /More drafted cards wait for a person to read them[^<]*<a href="https:\/\/github\.com\/[^"]+\/issues\/7">the list of waiting cards<\/a>/, 'the page says where the cards that are not here yet can be found');
   const some = await world.call('/v1/evidence?q=Spacing%20retention');
   const found = some.data.strands.flatMap((strand) => strand.cards);
   assert.ok(found.length > 0 && found.length < CARD_COUNT);
@@ -208,10 +209,10 @@ test('the evidence cards can be read as pages and as data, and searched', async 
   assert.match(page.text, /<blockquote/);
   assert.match(page.text, /rel="noopener nofollow"/, 'links to sources do not pass on standing');
   // A card that names another card by its id links to it and shows its title.
-  for (const other of ['classroom-quizzing-raises-achievement', 'testing-effect-with-complex-materials']) {
-    assert.ok(page.text.includes(`<a href="/evidence/${other}">`), `the card links to ${other}`);
-    assert.ok(!page.text.includes(`the card ${other}`), 'the bare id is not shown');
-  }
+  const pointing = await world.call('/evidence/low-effort-on-tests-that-do-not-count');
+  const other = 'keep-practice-tests-low-stakes';
+  assert.ok(pointing.text.includes(`<a href="/evidence/${other}">${CARDS.get(other).title}</a>`), `the card links to ${other}`);
+  assert.ok(!pointing.text.includes(`the card ${other}`), 'the bare id is not shown');
 });
 
 test('the prices page shows the rule, both prices for AI help, and the two paid plans', async () => {
@@ -223,9 +224,13 @@ test('the prices page shows the rule, both prices for AI help, and the two paid 
   assert.match(page.text, /<td>Organisation or app maker<\/td><td>\$20 a month for each seat<\/td>/);
   assert.match(page.text, /Neither is on sale yet/, 'the page does not suggest that a plan can be bought today');
   assert.match(page.text, /What else each plan includes is not decided/);
+  assert.match(page.text, /<td>Held back until a date<\/td><td>The organisation plan<\/td>/);
+  assert.match(page.text, /whatever the result shows/);
+  assert.match(page.text, /Only open trials are built/, 'the page does not suggest that a trial can be held back today');
   const { data } = await world.call('/v1/prices');
   assert.deepEqual(data.plans.map((plan) => [plan.id, plan.usd_a_month, plan.each, plan.on_sale]), [['personal', 9, 'person', false], ['organisation', 20, 'seat', false]]);
   assert.equal(data.status, 'proposed');
+  assert.deepEqual(data.trial_kinds.map((kind) => [kind.id, kind.built]), [['open', true], ['held-back', false], ['rehearsal', false]]);
   const sonnet = data.models.find((model) => model.id === 'sonnet');
   assert.deepEqual([sonnet.list.in, sonnet.list.out], [2, 10]);
   assert.ok(Math.abs(sonnet.ours.in - 3.8) < 1e-9 && Math.abs(sonnet.ours.out - 19) < 1e-9);

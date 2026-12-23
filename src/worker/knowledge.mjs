@@ -5,16 +5,12 @@ import testTeachTest from '../../knowledge/evidence/test-teach-test-and-diagnost
 import testing from '../../knowledge/evidence/testing-as-learning.json' with { type: 'json' };
 import practice from '../../knowledge/evidence/practice-design.json' with { type: 'json' };
 import feedback from '../../knowledge/evidence/feedback-and-tutoring.json' with { type: 'json' };
-import byTeaching from '../../knowledge/evidence/learning-by-teaching-and-video.json' with { type: 'json' };
-import language from '../../knowledge/evidence/language-teaching.json' with { type: 'json' };
 import experiments from '../../knowledge/evidence/kitchen-table-experiments.json' with { type: 'json' };
 import taxonomies from '../../knowledge/evidence/taxonomies-of-success.json' with { type: 'json' };
-import borrowed from '../../knowledge/evidence/cross-pollination.json' with { type: 'json' };
-import apps from '../../knowledge/evidence/app-efficacy-and-standards.json' with { type: 'json' };
 import measuring from '../../knowledge/evidence/measuring-change-and-harm.json' with { type: 'json' };
 import fairness from '../../knowledge/evidence/fair-tests-and-fair-trials.json' with { type: 'json' };
 
-export const STRANDS = [testTeachTest, testing, practice, feedback, byTeaching, language, experiments, taxonomies, borrowed, apps, measuring, fairness];
+export const STRANDS = [testTeachTest, testing, practice, feedback, experiments, taxonomies, measuring, fairness];
 
 export const STRENGTHS = {
   strong: 'Several meta-analyses or large trials agree.',

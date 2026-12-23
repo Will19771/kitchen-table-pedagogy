@@ -89,9 +89,9 @@ The result becomes public if and when the trial is listed.
 - **Question flaws.** A test with a catch-all answer, or with the right answer always in the
   same place, measures test-taking and not the skill.
 
-Evidence cards: `health-and-brain-claims-need-screening-and-proof`,
-`well-meant-teaching-can-harm-record-harms`,
-`item-writing-rules-flawed-items-distort-scores`.
+The evidence cards behind these lines have not yet been read by a person, so they are not
+in the knowledge folder yet.
+[Issue 7](https://github.com/Will19771/kitchen-table-pedagogy/issues/7) lists them.
 
 ## If you disagree
 

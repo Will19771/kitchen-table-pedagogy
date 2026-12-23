@@ -26,7 +26,9 @@ What is here:
 - **The builder:** a page where an educator answers one question at a time and watches a
   trial plan take shape, with the two tests kept even and the plan checked at the end. It
   is a script, with no AI behind it. [docs/BUILDER.md](docs/BUILDER.md)
-- **140 evidence cards** about teaching and learning, each with its sources.
+- **27 evidence cards** about teaching and learning, each with its sources. They are the
+  cards the software leans on. Another 113 are drafted and wait for a person to read them:
+  [issue 7](https://github.com/Will19771/kitchen-table-pedagogy/issues/7).
   [knowledge/evidence](knowledge/evidence/README.md)
 - **The approval checklist** a trial must pass before it is listed in public.
   [docs/APPROVAL.md](docs/APPROVAL.md)

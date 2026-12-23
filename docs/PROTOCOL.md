@@ -5,7 +5,10 @@ Version 0.1. Its name in data is `ktp-trial/0.1`.
 One way to find out whether teaching worked, for any subject, at any table, in any app. This
 document gives each rule, the reason for it, and the evidence cards behind it. The cards are
 in [`knowledge/evidence`](../knowledge/evidence/INDEX.md), and each line that begins
-"Evidence cards:" names cards by their ids.
+"Evidence cards:" names cards by their ids. Some rules rest on cards that are not in the
+folder yet, because no person has read them. Those cards are listed in
+[issue 7](https://github.com/Will19771/kitchen-table-pedagogy/issues/7), and are named
+here again when they are added.
 
 The code that carries out the protocol is in [`src/protocol`](../src/protocol). Where this
 document and the code disagree, the code is what runs, and the disagreement is a fault to
@@ -68,9 +71,6 @@ A single score hides what changed. Two learners with the same score can have opp
 problems. Counting each code separately shows which skill moved and which mistake faded, and
 it lets an author in any subject describe success in their own terms.
 
-Evidence cards: `learner-errors-are-systematic-evidence`,
-`separate-errors-from-slips-and-count-avoidance`.
-
 ## 2. The plan is frozen
 
 On arrival the plan is dated and given a fingerprint: the SHA-256 of the plan and the day,
@@ -95,8 +95,7 @@ first is decided in shuffled pairs by a secret the author never sees.
 With `"forms": "fixed"` everyone takes form A first. The result then carries a caution that
 a difference between the forms would look like learning, or hide it.
 
-Evidence cards: `counterbalance-test-forms-across-learners`,
-`item-writing-rules-flawed-items-distort-scores`.
+Evidence cards: `counterbalance-test-forms-across-learners`.
 
 ## 4. Codes are kept. Answers are not
 
@@ -107,8 +106,6 @@ not trimmed. [PRIVACY.md](PRIVACY.md) lists every column that is kept.
 
 The test page tells the learner how many they got right. It does not show which answers were
 right, because the same questions may be another learner's Test 2.
-
-Evidence cards: `learner-data-research-needs-minimisation-and-consent`.
 
 ## 5. The result is counts of learners
 
@@ -155,9 +152,7 @@ Why counts of learners and not an average: counts can be read by anyone, they do
 learner's large change carry the table, and they need no assumption about how scores are
 spread.
 
-Evidence cards: `randomisation-tests-for-small-experiments`,
-`report-a-range-in-plain-counts-and-allow-cannot-tell`,
-`minimal-detectable-change-beside-every-score`.
+Evidence cards: `report-a-range-in-plain-counts-and-allow-cannot-tell`.
 
 ### The worst case
 
@@ -196,8 +191,7 @@ Every listed trial stays in the registry whatever it found. A lesson that change
 as much a result as one that worked, and hiding the first kind would make the second kind
 look more common than it is.
 
-Evidence cards: `register-every-run-before-it-starts`,
-`developer-commissioned-trials-report-bigger-effects`.
+Evidence cards: `register-every-run-before-it-starts`.
 
 ## 7. What stuck
 
@@ -249,9 +243,7 @@ told apart from one that works.
   each piece of work into codes and sends the codes, never the work. The result says
   plainly that the codes were sent in.
 
-Evidence cards: `small-studies-and-maker-made-tests-inflate-effects`,
-`tutoring-software-looks-better-on-its-own-tests`,
-`count-errors-per-opportunity-and-check-coder-agreement`.
+Evidence cards: `count-errors-per-opportunity-and-check-coder-agreement`.
 
 ## What the protocol cannot do
 
@@ -271,3 +263,5 @@ Evidence cards: `small-studies-and-maker-made-tests-inflate-effects`,
 - A page that draws a lesson's family tree from its versions.
 - A second marker's check on a sample of externally marked work.
 - Accounts. For now a trial is controlled by its key and nothing else.
+- Rehearsals, and trials held back until a date. Both belong to the paid plans in
+  [PRICING.md](PRICING.md) and need accounts first. Every trial today is open.

@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { canStart, dollars, listCost, MARKUP_PERCENT, MICROS, modelOf, MODELS, planPrice, PLANS, priceList, priceOf, settle } from '../src/protocol/price.mjs';
+import { canStart, dollars, listCost, MARKUP_PERCENT, MICROS, modelOf, MODELS, planPrice, PLANS, priceList, priceOf, settle, TRIAL_KINDS } from '../src/protocol/price.mjs';
 
 test('the price is what the maker charges, plus 90 per cent', () => {
   assert.equal(MARKUP_PERCENT, 90);
@@ -46,6 +46,16 @@ test('there are two paid plans, in whole dollars a month', () => {
   assert.deepEqual(PLANS.map((plan) => [plan.id, plan.usd_a_month, plan.each]), [['personal', 9, 'person'], ['organisation', 20, 'seat']]);
   assert.deepEqual(PLANS.map(planPrice), ['$9 a month', '$20 a month for each seat']);
   for (const plan of PLANS) assert.ok(Number.isInteger(plan.usd_a_month) && plan.purpose.length > 20);
+});
+
+test('a trial is open, held back until a date, or a rehearsal', () => {
+  assert.deepEqual(TRIAL_KINDS.map((kind) => [kind.id, kind.plans, kind.built]), [['open', [], true], ['held-back', ['organisation'], false], ['rehearsal', ['personal', 'organisation'], false]]);
+  const planIds = PLANS.map((plan) => plan.id);
+  for (const kind of TRIAL_KINDS) for (const plan of kind.plans) assert.ok(planIds.includes(plan), `${kind.id} names the plan ${plan}`);
+  const heldBack = TRIAL_KINDS.find((kind) => kind.id === 'held-back');
+  assert.match(heldBack.public, /From the first day: that the trial exists/, 'a trial held back is still registered in the open');
+  assert.match(heldBack.public, /whatever the result shows/, 'holding back never decides whether a result is published');
+  assert.match(TRIAL_KINDS.find((kind) => kind.id === 'rehearsal').public, /never earns a public result page/);
 });
 
 test('money is written plainly', () => {

@@ -6,7 +6,7 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { CHECKLIST, JUDGEMENT, RULES, SPOT_CHECK_ONE_IN } from '../src/protocol/approval.mjs';
 import { MAX_PRIMARY, PROTOCOL } from '../src/protocol/plan.mjs';
-import { MARKUP_PERCENT, PLANS, planPrice, priceList } from '../src/protocol/price.mjs';
+import { MARKUP_PERCENT, PLANS, planPrice, priceList, TRIAL_KINDS } from '../src/protocol/price.mjs';
 import { FEWEST_WHO_CAN_TELL } from '../src/protocol/report.mjs';
 import { MIN_GROUP, QUICK_SECONDS_PER_ITEM } from '../src/protocol/result.mjs';
 import { LEARNER_CODE_LENGTH, VERB_COMPLETED, VERB_EXPERIENCED, X_CLOCK, X_FORM, X_OBSERVATIONS } from '../src/protocol/statements.mjs';
@@ -54,7 +54,7 @@ test('every evidence card a document leans on exists', () => {
       }
     }
   }
-  assert.ok(named >= 20, `only ${named} cards are named`);
+  assert.ok(named >= 10, `only ${named} cards are named, so the pattern above may have stopped matching`);
 });
 
 test('the protocol document gives the numbers the code uses', () => {
@@ -95,6 +95,12 @@ test('the prices document shows the prices the code charges', () => {
     const row = `| ${plan.name} | ${planPrice(plan)} | ${plan.purpose} |`;
     assert.ok(text.includes(row), `the plans table should have the row: ${row}`);
   }
+  for (const kind of TRIAL_KINDS) {
+    const row = `| ${kind.name} | ${kind.who} | ${kind.public} |`;
+    assert.ok(text.includes(row), `the kinds of trial should have the row: ${row}`);
+  }
+  assert.match(flat('docs/PRICING.md'), /Only open trials are built\./, 'the document does not suggest that a trial can be held back today');
+  assert.match(flat('docs/PROTOCOL.md'), /Rehearsals, and trials held back until a date\. Both belong to the paid plans/);
   assert.match(text, /Neither is on sale yet/, 'the document does not suggest that a plan can be bought today');
   assert.match(text, /Nothing is charged yet/);
 });

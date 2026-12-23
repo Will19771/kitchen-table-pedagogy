@@ -109,6 +109,14 @@ test('our own words follow the house style and hold no contact details', () => {
   }
 });
 
+test('a card that points at another card points at one that is in the folder', () => {
+  for (const { card } of cards) {
+    for (const [, id] of JSON.stringify(card).matchAll(/the card ([a-z0-9]+(?:-[a-z0-9]+){2,})/g)) {
+      assert.ok(CARDS.has(id), `${card.id} points at the card "${id}", which is not in the folder`);
+    }
+  }
+});
+
 test('the index lists every card and is up to date', () => {
   const current = readFileSync(INDEX, 'utf8');
   assert.equal(current, indexText(files), 'run: node tools/knowledge-index.mjs');

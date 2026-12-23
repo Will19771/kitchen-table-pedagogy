@@ -4,7 +4,7 @@ import { review } from '../protocol/approval.mjs';
 import { formFor, placeOf } from '../protocol/assign.mjs';
 import { hashOf, isCode, randomCode, readCode, sha256Hex, showCode } from '../protocol/canonical.mjs';
 import { checkPlan, freeze, kindsOf, mark } from '../protocol/plan.mjs';
-import { MARKUP_PERCENT, PLANS, PRICES_CHECKED_ON, planPrice, priceList } from '../protocol/price.mjs';
+import { MARKUP_PERCENT, PLANS, PRICES_CHECKED_ON, TRIAL_KINDS, planPrice, priceList } from '../protocol/price.mjs';
 import { reportOf } from '../protocol/report.mjs';
 import { analyse, publicResult, publicRetest, retestOf } from '../protocol/result.mjs';
 import { LEARNER_CODE_LENGTH, readStatement, Refused } from '../protocol/statements.mjs';
@@ -338,6 +338,7 @@ export async function prices() {
     list_prices_checked_on: PRICES_CHECKED_ON,
     models: priceList(),
     plans: PLANS.map((plan) => ({ id: plan.id, name: plan.name, usd_a_month: plan.usd_a_month, each: plan.each, price: planPrice(plan), purpose: plan.purpose, on_sale: false })),
+    trial_kinds: TRIAL_KINDS.map((kind) => ({ id: kind.id, name: kind.name, plans: kind.plans, who: kind.who, public: kind.public, built: kind.built })),
   });
 }
 
