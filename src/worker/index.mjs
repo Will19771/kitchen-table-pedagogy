@@ -4,6 +4,7 @@ import * as api from './api.mjs';
 import { buildPage, checkHandler, debriefExampleHandler, exampleHandler, triedHandler, turnHandler } from './build.mjs';
 import { BUILD_SCRIPT } from './build-script.mjs';
 import { approvalPage, plugPage, pricesPage, privacyPage, protocolPage } from './guides.mjs';
+import { lessonsFor, needsOf } from '../protocol/find.mjs';
 import { html } from './html.mjs';
 import { json, Problem, readText, text } from './http.mjs';
 import { CARD_COUNT, CARDS, CREDIT, STRENGTHS, catalogue } from './knowledge.mjs';
@@ -14,6 +15,7 @@ import { DEBRIEF_SCRIPT, STYLE, TEST_SCRIPT } from './style.mjs';
 
 const MAX_KEY_FORM_BYTES = 2000;
 const MAX_DEBRIEF_FORM_BYTES = 20_000;
+const MAX_FIND_FORM_BYTES = 4000;
 
 const page = (markup, status = 200, cache = 'no-store') => new Response(markup, { status, headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': cache } });
 const staticPage = (markup) => page(markup, 200, 'public, max-age=300');
@@ -56,6 +58,40 @@ async function reportPage(ctx) {
     if (error instanceof Problem) return page(pages.reportForm(found, error.message), error.status);
     throw error;
   }
+}
+
+// Finding a lesson by what a learner gets wrong. A check is the public taster of a listed
+// trial. An id that is not listed, or has no taster, gets the same answer as an unknown one.
+async function findTrial(ctx) {
+  const id = ctx.params.id.toUpperCase().replace(/[\s-]/g, '');
+  const found = /^[0-9A-Z]{10}$/.test(id) ? await api.listedTrial(ctx.db, id) : null;
+  return found?.plan.taster ? found : null;
+}
+
+async function findIndex(ctx) {
+  const rows = await store.withTaster(ctx.db, pages.FIND_SHOWN + 1);
+  return page(pages.findIndex(rows.slice(0, pages.FIND_SHOWN), rows.length > pages.FIND_SHOWN));
+}
+
+async function findCheck(ctx) {
+  const found = await findTrial(ctx);
+  return found ? page(pages.findCheck(found)) : page(pages.notFound(), 404);
+}
+
+// The answers are marked in memory. Nothing is written, and nothing is put in a log.
+async function findShown(ctx) {
+  const found = await findTrial(ctx);
+  if (!found) return page(pages.notFound(), 404);
+  const sent = new URLSearchParams(await readText(ctx.request, MAX_FIND_FORM_BYTES));
+  const answers = {};
+  for (const item of found.plan.taster.items) {
+    const picked = sent.get(item.id);
+    if (picked !== null && /^[0-9]$/.test(picked) && Number(picked) < item.options.length) answers[item.id] = Number(picked);
+  }
+  if (Object.keys(answers).length < found.plan.taster.items.length) return page(pages.findCheck(found), 422);
+  const shown = needsOf(found.plan, answers);
+  const rows = shown.needs.length > 0 ? await store.resultsOn(ctx.db, found.plan.taxonomy.id, found.plan.taxonomy.version, pages.FIND_SHOWN + 1) : [];
+  return page(pages.findShown(found, shown, lessonsFor(shown.needs, rows.slice(0, pages.FIND_SHOWN)), rows.length > pages.FIND_SHOWN));
 }
 
 // A debrief in place of a test. Three addresses: the prompts a learner answers, a form that
@@ -122,6 +158,9 @@ const ROUTES = [
   ['GET', '/build/example/debrief', debriefExampleHandler],
   ['GET', '/build/tried', triedHandler],
   ['POST', '/build/turn', turnHandler],
+  ['GET', '/find', findIndex],
+  ['GET', '/find/:id', findCheck],
+  ['POST', '/find/:id', findShown],
   ['GET', '/trials', async (ctx) => page(pages.registry(await api.registryRows(ctx.db)))],
   ['GET', '/trials/:id', trialPage],
   ['GET', '/trials/:id/report', reportForm],

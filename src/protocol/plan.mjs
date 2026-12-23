@@ -22,6 +22,9 @@ export const MAX_PRIMARY = 5;
 // A debrief is coded by hand, one learner at a time, so it has to stay short. Starting values.
 export const MAX_PROMPTS = 20;
 export const MAX_CODES_PER_PROMPT = 6;
+// A taster is a few public questions that help a learner find a lesson. It is not a test.
+export const FEWEST_TASTER = 2;
+export const MAX_TASTER = 8;
 
 const isObject = (value) => value !== null && typeof value === 'object' && !Array.isArray(value);
 const isText = (value, min, max) => typeof value === 'string' && value.trim().length >= min && value.length <= max;
@@ -48,7 +51,7 @@ export function checkPlan(input) {
 
   if (!isObject(input)) return { errors: ['The plan must be a JSON object.'], warnings, plan: null, tests: null };
   known('The plan', input, [
-    'protocol', 'title', 'author', 'lesson', 'taxonomy', 'claim', 'table', 'design', 'marking', 'dose', 'teaching', 'tests', 'debrief', 'supersedes',
+    'protocol', 'title', 'author', 'lesson', 'taxonomy', 'claim', 'table', 'design', 'marking', 'dose', 'teaching', 'tests', 'debrief', 'taster', 'supersedes',
   ]);
   need(input.protocol === PROTOCOL, `"protocol" must be "${PROTOCOL}".`);
   need(isText(input.title, 3, 140), '"title" must be 3 to 140 characters.');
@@ -220,6 +223,21 @@ export function checkPlan(input) {
     need(input.debrief === undefined, '"debrief" belongs only in a plan whose "marking.method" is "debrief".');
   }
 
+  // A taster: a few public questions on the plan's own codes, which anyone may answer to see
+  // whether this lesson is for them. It is shown to everyone, so it is no part of the measure,
+  // and it may not give away a sealed question.
+  let taster;
+  if (input.taster !== undefined) {
+    if (need(isObject(input.taster), '"taster" must be an object with "items".')) {
+      const form = checkForm(input.taster, 'The taster', kinds, need, known);
+      if (form && need(form.items.length >= FEWEST_TASTER && form.items.length <= MAX_TASTER, `The taster must have ${FEWEST_TASTER} to ${MAX_TASTER} questions.`)) {
+        const sealed = new Set(Object.values(tests ?? {}).flatMap((sealedForm) => sealedForm.items.map((item) => item.prompt.toLowerCase())));
+        const given = form.items.filter((item) => sealed.has(item.prompt.toLowerCase())).length;
+        if (need(given === 0, `${given === 1 ? '1 taster question is' : `${given} taster questions are`} also in a test. A taster is public, so it must not repeat a sealed question.`)) taster = form;
+      }
+    }
+  }
+
   if (errors.length > 0) return { errors, warnings, plan: null, tests: null };
 
   const plan = {
@@ -250,6 +268,7 @@ export function checkPlan(input) {
     ...(dose ? { dose } : {}),
     ...(teaching ? { teaching } : {}),
     ...(debrief ? { debrief } : {}),
+    ...(taster ? { taster } : {}),
   };
   return { errors, warnings, plan, tests };
 }

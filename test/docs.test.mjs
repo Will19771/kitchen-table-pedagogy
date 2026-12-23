@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { CHECKLIST, JUDGEMENT, RULES, SPOT_CHECK_ONE_IN } from '../src/protocol/approval.mjs';
-import { COPYING_LICENCES, MAX_CODES_PER_PROMPT, MAX_PRIMARY, MAX_PROMPTS, PROTOCOL } from '../src/protocol/plan.mjs';
+import { FEWEST_TASTER, MAX_TASTER, COPYING_LICENCES, MAX_CODES_PER_PROMPT, MAX_PRIMARY, MAX_PROMPTS, PROTOCOL } from '../src/protocol/plan.mjs';
 import { MARKUP_PERCENT, PLANS, planPrice, priceList, TRIAL_KINDS } from '../src/protocol/price.mjs';
 import { FEWEST_WHO_CAN_TELL } from '../src/protocol/report.mjs';
 import { MIN_GROUP, QUICK_SECONDS_PER_ITEM } from '../src/protocol/result.mjs';
@@ -258,4 +258,14 @@ test('the documents follow the house style', () => {
     assert.doesNotMatch(text, /\u2014|\u2013/, `${path} uses a long dash`);
     assert.doesNotMatch(text, /\p{Extended_Pictographic}/u, `${path} uses an emoji`);
   }
+});
+
+test('the documents describe finding a lesson with the numbers and words the code uses', () => {
+  const protocol = flat('docs/PROTOCOL.md');
+  assert.ok(protocol.includes(`A plan may carry a **taster**: ${FEWEST_TASTER} to ${MAX_TASTER} public questions on the plan's own codes`));
+  assert.ok(protocol.includes('A few questions are a pointer and not a diagnosis.'));
+  assert.ok(flat('docs/PRIVACY.md').includes('No answer, no code and no count that anyone took a check is written anywhere.'));
+  for (const route of ['GET /find', 'GET /find/:id', 'POST /find/:id']) assert.ok(ROUTE_PATTERNS.includes(route), route);
+  const pages = read('src/worker/pages.mjs');
+  assert.ok(pages.includes('A few questions are a pointer and not a diagnosis.'));
 });

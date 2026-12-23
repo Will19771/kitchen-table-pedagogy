@@ -27,6 +27,8 @@ What is here:
 - **The first pages:** a registry of trials, a page for each result, the test page, a
   private report for the educator with up to three suggestions for what to try next, and
   the evidence cards.
+- **Find a lesson:** a learner answers a few public questions and is shown the lessons
+  whose trials improved what the answers showed. Nothing they do there is kept.
 - **The builder:** a page where an educator answers one question at a time and watches a
   trial plan take shape, with the two tests kept even and the plan checked at the end. For
   a skill that cannot be tested on a screen it asks for the prompts of a debrief in place

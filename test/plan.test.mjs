@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { hashOf } from '../src/protocol/canonical.mjs';
-import { COPYING_LICENCES, checkPlan, freeze, isRerun, kindsOf, madeFromProblems, mark, sameMeasure, summarise } from '../src/protocol/plan.mjs';
+import { COPYING_LICENCES, FEWEST_TASTER, MAX_TASTER, checkPlan, freeze, isRerun, kindsOf, madeFromProblems, mark, sameMeasure, summarise } from '../src/protocol/plan.mjs';
 import { debriefPlan, examplePlan } from '../tools/world.mjs';
 
 const problems = (change) => {
@@ -279,4 +279,29 @@ test('two plans are said to measure the same way only when their questions or th
   assert.equal(sameMeasure(knitting, await changed(debriefPlan, (input) => (input.debrief.prompts[0].prompt = 'Tell me about your first stitch, from the very start.'))), 'different');
   assert.equal(sameMeasure(knitting, await changed(debriefPlan, (input) => input.debrief.prompts.pop())), 'different');
   assert.equal(sameMeasure(knitting, recipe), 'different');
+});
+
+test('a taster is a few public questions on the plan\'s codes, and never a sealed one', () => {
+  const fine = checkPlan(examplePlan());
+  assert.deepEqual(fine.errors, []);
+  assert.equal(fine.plan.taster.items.length, 4);
+  // It is part of the public plan, and the sealed tests are not.
+  assert.equal(fine.plan.tests, undefined);
+
+  const without = examplePlan();
+  delete without.taster;
+  assert.deepEqual(checkPlan(without).errors, []);
+  assert.equal(checkPlan(without).plan.taster, undefined);
+
+  const refused = (change, pattern) => {
+    const plan = examplePlan();
+    change(plan);
+    const { errors } = checkPlan(plan);
+    assert.ok(errors.some((error) => pattern.test(error)), `${pattern} not in ${JSON.stringify(errors)}`);
+  };
+  refused((plan) => { plan.taster.items = plan.taster.items.slice(0, FEWEST_TASTER - 1); }, /The taster must have 2 to 8 questions\./);
+  refused((plan) => { plan.taster.items = Array.from({ length: MAX_TASTER + 1 }, (_, at) => ({ ...plan.taster.items[0], id: `t${at + 1}`, prompt: `${plan.taster.items[0].prompt} (${at})` })); }, /The taster must have 2 to 8 questions\./);
+  refused((plan) => { plan.taster.items[0].prompt = plan.tests.A.items[0].prompt.toUpperCase(); }, /1 taster question is also in a test\. A taster is public, so it must not repeat a sealed question\./);
+  refused((plan) => { plan.taster.items[0].codes = ['no-such-code']; }, /The taster, item 1: "codes" must name 1 to 4 codes from the taxonomy\./);
+  refused((plan) => { plan.taster = []; }, /"taster" must be an object with "items"\./);
 });

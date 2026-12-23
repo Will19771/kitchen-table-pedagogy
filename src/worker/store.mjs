@@ -67,6 +67,24 @@ export async function lessonsTried(db, limit) {
   return results.map((row) => ({ ...row, plan: parse(row.plan), result: parse(row.result) }));
 }
 
+// Listed trials whose plans carry a taster, newest first.
+export async function withTaster(db, limit) {
+  const { results } = await db
+    .prepare(`SELECT id, registered_on, plan FROM trials WHERE listing = 'listed' AND json_extract(plan, '$.taster') IS NOT NULL ORDER BY registered_on DESC, id LIMIT ?`)
+    .bind(limit)
+    .all();
+  return results.map((row) => ({ ...row, plan: parse(row.plan) }));
+}
+
+// Listed trials on one list of codes that have a result, newest first.
+export async function resultsOn(db, taxonomyId, taxonomyVersion, limit) {
+  const { results } = await db
+    .prepare(`SELECT id, plan, result FROM trials WHERE listing = 'listed' AND taxonomy_id = ? AND taxonomy_version = ? AND result IS NOT NULL ORDER BY closed_on DESC, id LIMIT ?`)
+    .bind(taxonomyId, taxonomyVersion, limit)
+    .all();
+  return results.map((row) => ({ ...row, plan: parse(row.plan), result: parse(row.result) }));
+}
+
 export async function listed(db, limit = 200) {
   const { results } = await db
     .prepare(

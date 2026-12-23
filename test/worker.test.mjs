@@ -637,3 +637,80 @@ test('the module the service starts from exports nothing the Workers runtime wou
     assert.ok(typeof value === 'function' || (typeof value === 'object' && value !== null), `"${name}" is exported from src/worker/index.mjs as a ${typeof value}, which stops the service from starting`);
   }
 });
+
+test('a learner finds a lesson by what they get wrong, with a short public check, and nothing is kept', async () => {
+  const world = makeWorld();
+  const plan = examplePlan();
+  const check = plan.taster.items;
+  const sealed = Object.values(plan.tests).flatMap((form) => form.items.map((item) => item.prompt));
+  const answer = (choose) => Object.fromEntries(check.map((item) => [item.id, String(choose(item))]));
+  const tables = async () => Object.fromEntries(await Promise.all(['trials', 'learners', 'sittings', 'observations', 'use_records'].map(async (table) => [table, await count(world, table)])));
+
+  // With nothing listed, the page says so.
+  const none = await world.call('/find');
+  assert.equal(none.status, 200);
+  assert.ok(none.text.includes('No listed lesson has a short check yet.'));
+
+  // Registered and not listed: no check is shown, and its address answers as an unknown one does.
+  const trial = await world.register(plan);
+  assert.ok(!(await world.call('/find')).text.includes(plan.title));
+  assert.equal((await world.call(`/find/${trial.trial_id}`)).status, 404);
+  assert.equal((await world.call('/find/ABCDEFGH12')).status, 404);
+  assert.equal((await world.call(`/find/${trial.trial_id}`, { method: 'POST', form: answer(right) })).status, 404);
+
+  await world.list(trial);
+  const index = await world.call('/find');
+  assert.ok(index.text.includes(`<a href="/find/${trial.trial_id}">${plan.title}</a> by A made-up example: ${check.length} questions.`));
+
+  // The check shows its own public questions and none of the sealed ones.
+  const page = await world.call(`/find/${trial.trial_id}`);
+  assert.equal(page.status, 200);
+  assert.equal(page.headers.get('cache-control'), 'no-store');
+  for (const item of check) assert.ok(page.text.includes(item.prompt));
+  for (const prompt of sealed) assert.ok(!page.text.includes(prompt));
+  const before = await tables();
+
+  // An answer left out sends the check back.
+  const short = answer(right);
+  delete short[check[0].id];
+  assert.equal((await world.call(`/find/${trial.trial_id}`, { method: 'POST', form: short })).status, 422);
+
+  // The mistake is named. The trial has no result yet, so no lesson is suggested on hope.
+  const early = await world.call(`/find/${trial.trial_id}`, { method: 'POST', form: answer(MISTAKE) });
+  assert.equal(early.status, 200);
+  assert.ok(early.text.includes(`You got 0 of ${check.length} right.`));
+  assert.ok(early.text.includes(`<strong>Treats the bottom number like the top number.</strong> You made this mistake in ${check.length} of the ${check.length} questions that could show it.`));
+  assert.ok(early.text.includes('No listed lesson on this list of codes has a published result that improved any of these yet.'));
+  assert.ok(early.text.includes('A few questions are a pointer and not a diagnosis.'));
+
+  // Once a trial of the lesson has a result that improved those codes, it is offered.
+  const learners = await world.enrol(trial, 8);
+  for (const learner of learners) await world.sit(plan, learner.tests[1], MISTAKE);
+  for (const learner of learners) await world.sit(plan, learner.tests[2], right);
+  assert.equal((await world.call(`/v1/trials/${trial.trial_id}/close`, { method: 'POST', key: trial.trial_key })).status, 200);
+  const kept = await tables();
+  const later = await world.call(`/find/${trial.trial_id}`, { method: 'POST', form: answer(MISTAKE) });
+  assert.match(later.text, new RegExp(`<li><a href="/trials/${trial.trial_id}">${plan.title}</a> by A made-up example, version 2\\. Improved 3 of your 3: [^<]*Treats the bottom number like the top number[^<]*\\. 8 learners finished its trial\\.</li>`));
+  assert.ok(later.text.includes('It does not promise the same for you.'));
+
+  // A second trial on the same codes that improved nothing is left out.
+  const other = examplePlan();
+  other.title = 'A made-up lesson that changed nothing';
+  other.lesson = { id: 'a-made-up-lesson-that-changed-nothing', version: '1', licence: 'CC-BY-4.0' };
+  await runTrial(world, other, { learned: 0 });
+  const both = await world.call(`/find/${trial.trial_id}`, { method: 'POST', form: answer(MISTAKE) });
+  assert.ok(both.text.includes(plan.title) && !both.text.includes('A made-up lesson that changed nothing</a>'));
+
+  // Every answer right: nothing to change is found, and it says how little that shows.
+  const clean = await world.call(`/find/${trial.trial_id}`, { method: 'POST', form: answer(right) });
+  assert.ok(clean.text.includes(`You got ${check.length} of ${check.length} right.`));
+  assert.ok(clean.text.includes('These questions found nothing for a lesson to change.'));
+
+  // Taking a check wrote nothing anywhere.
+  assert.deepEqual(before, { trials: 1, learners: 0, sittings: 0, observations: 0, use_records: 0 });
+  const after = await tables();
+  await world.call(`/find/${trial.trial_id}`, { method: 'POST', form: answer(MISTAKE) });
+  await world.call(`/find/${trial.trial_id}`);
+  await world.call('/find');
+  assert.deepEqual(await tables(), after);
+});
