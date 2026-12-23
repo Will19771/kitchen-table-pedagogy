@@ -30,6 +30,9 @@ Two words are used for how firm a number is:
 6. If the plan asked for it, learners take a later test after a gap of days, and that part
    is closed and published too.
 
+Where a skill cannot be tested on a screen, a debrief takes the place of each test.
+Section 11 says how.
+
 ## 1. The plan comes first
 
 Nothing is measured until the author has said, in writing, what they expect to change.
@@ -42,10 +45,11 @@ Nothing is measured until the author has said, in writing, what they expect to c
 | `claim` | One sentence saying what is expected to change, and the codes expected to move. | 1 to 5 claimed codes. |
 | `table` | Facts about the group: age band, setting, language of teaching, device and planned size. Never facts about a person. | Planned size 1 to 2,000. |
 | `design` | Whether forms are crossed, whether there is a later test, and whether the new version is set against its parent. | Later test after 1 to 365 days. |
-| `marking` | `self` (questions with a key, marked by the test page) or `external` (a marker or an app sends codes). | |
+| `marking` | `self` (questions with a key, marked by the test page), `external` (a marker or an app sends codes) or `debrief` (fixed prompts, answered aloud or in writing, and coded by a person other than the learner). | |
 | `dose` | Optional. How much use is intended, and which clock counts. | |
 | `teaching` | Optional. Which codes each part of the lesson teaches, by which move, for how long. | Up to 30 steps. |
 | `tests` | Two forms, A and B, with different questions. An optional form C for the later test. | Self-marked trials only. |
+| `debrief` | The prompts of a debrief, each with the codes an answer to it could show. | 1 to 20 prompts. Debrief trials only. |
 
 A plan with a part the protocol does not know is refused, so that nothing unexamined rides
 along.
@@ -106,6 +110,9 @@ not trimmed. [PRIVACY.md](PRIVACY.md) lists every column that is kept.
 
 The test page tells the learner how many they got right. It does not show which answers were
 right, because the same questions may be another learner's Test 2.
+
+In a debrief, what a learner says or types is never sent here at all. Section 11 says what
+is sent in its place.
 
 ## 5. The result is counts of learners
 
@@ -173,8 +180,9 @@ starting value, and the right number is a question for a data protection adviser
 A result carries its own cautions, each with the evidence cards behind it. A trial with no
 comparison says that it shows a change between two tests and cannot show the cause. Every
 result says that one trial is one trial. Others appear when they apply: learners left, the
-forms were not crossed, nobody was tested after a gap, the codes were marked outside, or the
-test was clicked through in under 5 seconds a question.
+forms were not crossed, nobody was tested after a gap, the codes were marked outside, the
+result rests on debriefs and not on tests, or the test was clicked through in under 5
+seconds a question.
 
 Evidence cards: `before-after-gain-rival-explanations`,
 `pretest-sensitisation-and-retest-gains`,
@@ -242,8 +250,69 @@ told apart from one that works.
 - **Marked outside:** writing, speaking and anything that needs a marker. The marker turns
   each piece of work into codes and sends the codes, never the work. The result says
   plainly that the codes were sent in.
+- **Told in a debrief:** a skill that cannot be tested on a screen. The learner answers
+  fixed prompts aloud or in writing, and a person other than the learner ticks the codes
+  the answers showed. The result says plainly that it was told and not tested. Section 11
+  gives the rules.
 
 Evidence cards: `count-errors-per-opportunity-and-check-coder-agreement`.
+
+## 11. A debrief in place of a test
+
+Some skills cannot be tested on a screen: casting on a row of knitting, tying a bandage,
+holding a conversation. For those, a plan can put a debrief in the place of each test, with
+`"marking": { "method": "debrief" }`. A whole made-up example is in
+[`examples/knitting-cast-on/plan.json`](../examples/knitting-cast-on/plan.json).
+
+A debrief is a short list of prompts, fixed in the plan before anyone is taught. Each prompt
+names the codes an answer to it could show. Every learner is asked the same prompts, in the
+same words, before the teaching and after it.
+
+1. **The learner answers** aloud to the person running the trial, or by typing on a page of
+   prompts served here. On a phone the keyboard's own dictation key can be used in place of
+   typing. That page sends nothing and saves nothing: the learner copies what they typed and
+   passes it on themselves.
+2. **A person other than the learner codes it.** They listen or read, and for each prompt
+   they tick the codes the answer showed. They do this on a coding sheet that asks for the
+   trial key, and each time they confirm that they are not the learner.
+3. **Only the ticks are kept.** For each code, the number of chances is the number of
+   prompts that name it, and the count is the number of those prompts where it was ticked.
+   From there the result is worked out exactly as it is for a test.
+
+Rules:
+
+- A plan has 1 to 20 prompts, and each names 1 to 6 codes from the plan's own list.
+- Each claimed code is named by at least two prompts.
+- The plan carries no `tests`, and leaves `design.forms` out.
+- The prompts are part of the public plan. Nothing is sealed, because every learner hears
+  them before the teaching.
+- Debrief 1 is recorded before Debrief 2. A later debrief is accepted only once the planned
+  gap has passed. A recorded debrief is never replaced.
+- Codes for a debrief cannot be sent in as statements.
+
+Every result that rests on debriefs is labelled "Told, not tested". Its first caution says
+what that means: it shows what learners could say and not what they can do, the person who
+ticked knew which debrief came first, nobody checked their ticks, and the same prompts were
+asked each time. The pages and the educator's report never call a debrief a test.
+
+In data, a result from debriefs keeps the field names used for tests, such as `test_1`,
+`test_2`, `test_3` and `took_test_1`, and the later debrief is closed with
+`{ "part": "later-test" }`, so that one program can read both kinds of result. The field
+`"marking": "debrief"` is what tells them apart.
+
+Why: much of what people teach each other at a table cannot be put into questions with a
+key. A weaker measure that says plainly that it is weaker lets those lessons be tried at
+all. The card on coding asks for two things. Counting each code against its chances is
+done. Checking that a second person would tick the same boxes is not built, which is why
+the caution says that nobody checked the ticks.
+
+Typing on the page of prompts, copying the answers and filling in the coding sheet have
+been tried in one desktop browser, set to the width of a phone. Dictating with a
+phone's keyboard has not been tried on a real phone. Nothing here has been tried with a
+screen reader.
+
+Evidence cards: `count-errors-per-opportunity-and-check-coder-agreement`,
+`pretest-sensitisation-and-retest-gains`.
 
 ## What the protocol cannot do
 
@@ -255,6 +324,8 @@ Evidence cards: `count-errors-per-opportunity-and-check-coder-agreement`.
   however carefully it is counted.
 - With external marking, the codes are only as good as the marker. Checking a sample of
   marking with a second marker is planned and not built.
+- A debrief shows what a learner can say. It cannot show what they can do, and nobody yet
+  checks the ticks of the person who coded it.
 - One trial is one trial. Trust comes when a different table repeats it.
 
 ## Not built yet
@@ -262,6 +333,9 @@ Evidence cards: `count-errors-per-opportunity-and-check-coder-agreement`.
 - Pooling the results of several trials of the same lesson into one estimate.
 - A page that draws a lesson's family tree from its versions.
 - A second marker's check on a sample of externally marked work.
+- A second person's check on a sample of coded debriefs, with a figure for how often the
+  two agree, and a key for the person who codes that is separate from the trial key.
+- A debrief plan made in the builder. For now a debrief plan is written as JSON.
 - Accounts. For now a trial is controlled by its key and nothing else.
 - Rehearsals, and trials held back until a date. Both belong to the paid plans in
   [PRICING.md](PRICING.md) and need accounts first. Every trial today is open.

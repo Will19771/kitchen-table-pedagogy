@@ -17,19 +17,20 @@ export const JUDGEMENT = [
   { id: 'own-work', title: 'The material is the author\'s own, or openly licensed and credited. No exam papers, textbook pages or other people\'s worksheets.' },
   { id: 'no-real-person', title: 'Nothing names or describes a real private person.' },
   { id: 'fit-for-age', title: 'The material suits the age band the plan gives.' },
-  { id: 'tests-fit-the-claim', title: 'The test questions measure the codes they are tagged with, and each has one right answer that can be defended.' },
-  { id: 'plain-wording', title: 'The test wording is no harder than the skill needs, so that it measures the skill and not the reading.' },
+  { id: 'tests-fit-the-claim', title: 'The test questions, or the prompts of a debrief, measure the codes they are tagged with, and each question has one right answer that can be defended.' },
+  { id: 'plain-wording', title: 'The wording of the questions or prompts is no harder than the skill needs, so that it measures the skill and not the reading.' },
   { id: 'decent-and-lawful', title: 'Nothing hateful, sexual, violent or unlawful, and nothing that teaches harm.' },
 ];
 
 // The lines a rule can check. The words here are the words of the published checklist.
 export const RULES = {
-  'follows-the-protocol': 'The plan follows the trial protocol: a claim made in advance, codes with a direction, and two test forms that give each claimed code the same number of chances.',
+  'follows-the-protocol': 'The plan follows the trial protocol: a claim made in advance, codes with a direction, and two test forms that give each claimed code the same number of chances, or a debrief whose prompts give each claimed code at least two.',
   'no-contact-details': 'No email addresses, phone numbers or web links in the text. The one place for a link is the lesson\'s own address.',
   'no-promises': 'No promise of a result. A trial is how we find out.',
   children: 'A trial with learners under 13 is always looked at by a person.',
   'health-claims': 'A claim about health, sleep, the brain or a diagnosis is always looked at by a person.',
   'question-flaws': 'The test questions avoid the flaws a rule can catch: catch-all answers, a right answer that is always the longest, and a right answer that is always in the same place.',
+  'debrief-prompts': 'The prompts of a debrief ask the learner to say what they know or would do. None can be answered with yes or no, and none asks the learner to rate the lesson or themselves.',
 };
 
 const EMAIL = /[^\s@<>]+@[^\s@<>]+\.[a-z]{2,}/i;
@@ -38,6 +39,8 @@ const PHONE = /(?:\+?\d[\s().-]?){9,}/;
 const PROMISE = /\b(guarantee[ds]?|guaranteed|proven|100\s?%|never fails?|instant(ly)?)\b/i;
 const HEALTH = /\b(adhd|autis\w*|dyslexi\w*|dyspraxi\w*|anxiety|depress(ion|ed)|therap(y|ies|ists?)|diagnos(is|ed)|disorders?|medic(al|ine|ines|ation|ations)|cures?|treatments?|insomnia|sleep\w*|brain\w*|neuro\w*|iq)\b/i;
 const CATCH_ALL = /^(all|none|both|neither) of (the|these) (above|answers?)\.?$/i;
+const YES_OR_NO = /^(did|do|does|is|are|was|were|have|has|had)\b[^.?!]*\?$/i;
+const RATES = /\b(did you (like|enjoy)|how (useful|helpful|good|enjoyable|confident)|how much did you (like|enjoy|learn)|out of (ten|10|five|5)|rate (the|this|your))\b/i;
 
 function publicTexts(plan) {
   return [
@@ -47,7 +50,19 @@ function publicTexts(plan) {
     plan.claim.statement,
     plan.dose?.description,
     ...plan.taxonomy.codes.flatMap((code) => [code.label, code.description]),
+    ...(plan.debrief?.prompts ?? []).map((prompt) => prompt.prompt),
   ].filter(Boolean);
+}
+
+// A debrief is only as good as its prompts. Two flaws can be caught by rule.
+function promptFlaws(prompts) {
+  const flaws = [];
+  prompts.forEach((prompt, at) => {
+    if (RATES.test(prompt.prompt)) flaws.push(`Prompt ${at + 1} asks the learner to rate the lesson or themselves. That says how the lesson felt, not what the learner can now say or do.`);
+    // One sentence, opening with a word such as "did" or "is" and ending in a question mark.
+    else if (YES_OR_NO.test(prompt.prompt.trim())) flaws.push(`Prompt ${at + 1} can be answered with yes or no, which gives a learner little chance to show anything.`);
+  });
+  return flaws;
 }
 
 const itemTexts = (tests) => Object.values(tests ?? {}).flatMap((form) => form.items.flatMap((item) => [item.prompt, ...item.options]));
@@ -94,6 +109,10 @@ function ruleChecks(plan, tests) {
   if (tests) {
     const flaws = itemFlaws(tests);
     add('question-flaws', flaws.length > 0 ? 'doubt' : 'pass', flaws);
+  }
+  if (plan.debrief) {
+    const flaws = promptFlaws(plan.debrief.prompts);
+    add('debrief-prompts', flaws.length > 0 ? 'doubt' : 'pass', flaws);
   }
   return checks;
 }

@@ -26,20 +26,20 @@ hold anything about a learner. There is no other place.
 | `trial_id` | The trial. |
 | `code` | The learner's code number: 8 characters, made at random by the service. |
 | `position` | The order of joining, which decides the form and the version. |
-| `first_form` | Which form the learner takes first, A or B. |
+| `first_form` | Which form the learner takes first, A or B. In a debrief trial it is filled in and never used, because a debrief has no forms. |
 | `arm` | When two versions are compared: which version the learner gets. |
 
 ### `sittings`
 
 | Column | What it holds |
 |---|---|
-| `trial_id`, `learner`, `test` | Which learner took which test: 1, 2 or 3. |
-| `form` | Which form. |
-| `source` | Whether the test was taken on the page or sent in as a statement. |
-| `started_at` | The moment the test was opened, kept only while it is open. It is erased when the test is handed in. A test opened and never handed in is erased when the trial closes. |
+| `trial_id`, `learner`, `test` | Which learner took which test, or which debrief: 1, 2 or 3. |
+| `form` | Which form. Empty for a debrief. |
+| `source` | Whether the record was made on a page served here or sent in as a statement. "On a page" covers a test taken on the test page and a debrief coded on the coding sheet. |
+| `started_at` | The moment the test was opened, kept only while it is open. It is erased when the test is handed in. A test opened and never handed in is erased when the trial closes. Never set for a debrief. |
 | `done` | Whether the test was handed in. |
 | `day` | The day. Not the time of day. |
-| `seconds` | How long the test took. |
+| `seconds` | How long the test took. Empty for a debrief. |
 
 ### `observations`
 
@@ -64,6 +64,9 @@ hold anything about a learner. There is no other place.
 - **Names, email addresses or any contact detail.** There is no column for one.
 - **Answers.** A test taken on the page is marked in memory, turned into counts, and the
   answers are let go. They are never written to the database.
+- **What a learner says or types in a debrief.** The page of prompts cannot send or save
+  anything: what is typed stays on the learner's own device, and the learner passes it on
+  themselves. The person who codes it ticks boxes, and only the ticks are sent.
 - **The list that says whose code is whose.** It stays with the teacher or the app that
   handed the codes out.
 - **Recordings, photographs or written work.**
@@ -89,10 +92,19 @@ The author of a trial can read a fuller report with the trial key. It shows coun
 size of table, because the author already knows their own learners, and it never shows a
 code number beside a result.
 
+## The coding sheet for a debrief
+
+Whoever holds the trial key can open the coding sheet of a debrief trial. It lists the
+trial's code numbers and, beside each, the day each debrief was recorded. It never shows
+what was ticked. The sheet carries the trial key in a hidden field, so that a table of
+learners can be coded without typing the key each time. For that reason it is sent with the
+instruction that no browser or cache may store it, and it runs no script.
+
 ## About the author
 
 A plan carries what its author chose to put in it: a title, an optional name that is shown
-in public (a pen name is fine), the lesson and the test questions. The trial key is shown
+in public (a pen name is fine), the lesson, and the test questions or the prompts of a
+debrief. The trial key is shown
 once and only its fingerprint is kept.
 
 ## A draft in the builder
@@ -123,6 +135,11 @@ shape. A draft is the author's own lesson. It holds nothing about a learner.
 - **A sample of work for checking marking.** Planned and not built: a small sample kept only
   with consent, so that a second marker can check the first. It would be the one exception
   to "no work is kept", which is why it waits for consent wording and legal advice.
+- **A debrief on its way to the person who codes it.** The service never receives a
+  learner's words, but the learner still gives them to someone: aloud, or in a message. How
+  that message is sent, and how long it is kept, is in the hands of the person running the
+  trial and outside what this software can see. What they should be asked to do with it is
+  a question for a data protection adviser.
 - **How long records are kept,** and how a learner's records are removed on request. Because
   we do not know who a code number belongs to, a removal request has to come through the
   teacher or the app that holds the list.
@@ -130,7 +147,8 @@ shape. A draft is the author's own lesson. It holds nothing about a learner.
 ## The host's own logs
 
 The service is written for Cloudflare Workers. A test address contains the trial's id and
-the learner's code number, so request logs would hold them. The configuration in this
+the learner's code number, so request logs would hold them. The address of a debrief's
+prompts holds the trial's id and no code number. The configuration in this
 repository switches the service's own request logging off, and anyone running a copy should
 leave it off. Whether the host keeps any record of its own, and for how long, has to be
 checked with the host before launch.

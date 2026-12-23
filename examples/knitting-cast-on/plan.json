@@ -1,0 +1,123 @@
+{
+  "protocol": "ktp-trial/0.1",
+  "title": "Casting on: a first twenty minutes with the needles",
+  "author": "A made-up example",
+  "lesson": {
+    "id": "casting-on-in-twenty-minutes",
+    "version": "1",
+    "licence": "CC-BY-4.0"
+  },
+  "taxonomy": {
+    "id": "first-knitting",
+    "version": "1",
+    "codes": [
+      {
+        "id": "makes-a-slip-knot",
+        "label": "Says how to make a slip knot",
+        "kind": "success"
+      },
+      {
+        "id": "keeps-stitches-loose",
+        "label": "Says the stitches must be loose enough to slide",
+        "kind": "success"
+      },
+      {
+        "id": "tells-working-yarn-from-tail",
+        "label": "Tells the working yarn from the tail",
+        "kind": "success"
+      },
+      {
+        "id": "picks-up-a-dropped-stitch",
+        "label": "Says how to pick up a dropped stitch",
+        "kind": "success"
+      },
+      {
+        "id": "pulls-every-stitch-tight",
+        "label": "Says to pull each stitch as tight as it will go",
+        "kind": "error",
+        "description": "The learner says that tighter is better, or describes tugging each stitch hard against the needle."
+      }
+    ]
+  },
+  "claim": {
+    "statement": "After twenty minutes with the needles, more learners say that cast-on stitches must be loose enough to slide, and fewer say to pull each one tight.",
+    "primary_codes": [
+      "keeps-stitches-loose",
+      "pulls-every-stitch-tight"
+    ]
+  },
+  "table": {
+    "age_band": "adult",
+    "setting": "community",
+    "language_of_teaching": "en",
+    "planned_size": 8,
+    "device": "phone"
+  },
+  "design": {
+    "retest_after_days": 7
+  },
+  "marking": {
+    "method": "debrief"
+  },
+  "teaching": [
+    {
+      "codes": [
+        "keeps-stitches-loose",
+        "pulls-every-stitch-tight"
+      ],
+      "move": "worked-example",
+      "minutes": 10
+    }
+  ],
+  "debrief": {
+    "prompts": [
+      {
+        "id": "first-stitch",
+        "prompt": "Tell me how you would get the first stitch onto the needle.",
+        "codes": [
+          "makes-a-slip-knot"
+        ]
+      },
+      {
+        "id": "cast-on",
+        "prompt": "Talk me through casting on ten stitches.",
+        "codes": [
+          "makes-a-slip-knot",
+          "keeps-stitches-loose",
+          "tells-working-yarn-from-tail",
+          "pulls-every-stitch-tight"
+        ]
+      },
+      {
+        "id": "how-tight",
+        "prompt": "How can you tell that a stitch is the right tightness?",
+        "codes": [
+          "keeps-stitches-loose",
+          "pulls-every-stitch-tight"
+        ]
+      },
+      {
+        "id": "which-strand",
+        "prompt": "Two strands hang from the needle. Which one do you knit with, and how can you tell?",
+        "codes": [
+          "tells-working-yarn-from-tail"
+        ]
+      },
+      {
+        "id": "stuck",
+        "prompt": "The needle will not go into the next stitch. What has happened, and what would you do?",
+        "codes": [
+          "keeps-stitches-loose",
+          "pulls-every-stitch-tight"
+        ]
+      },
+      {
+        "id": "dropped",
+        "prompt": "A stitch has slipped off the needle. What would you do?",
+        "codes": [
+          "picks-up-a-dropped-stitch"
+        ]
+      }
+    ]
+  }
+}

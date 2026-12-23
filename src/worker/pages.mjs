@@ -1,8 +1,8 @@
 // The pages people read: home, the registry, a trial and its result, the test a learner
-// takes, the educator's report and the evidence cards.
+// takes, the debrief that can take a test's place, the educator's report and the evidence cards.
 
 import { showCode } from '../protocol/canonical.mjs';
-import { CLAIM_WORDS, COMPARISON_WORDS, VERDICT_WORDS, codeSentence, comparisonSentence, ratesSentence } from '../protocol/result.mjs';
+import { CLAIM_WORDS, COMPARISON_WORDS, VERDICT_WORDS, codeSentence, comparisonSentence, namesFor, ratesSentence } from '../protocol/result.mjs';
 import { html } from './html.mjs';
 import { CARD_COUNT, CARDS, CREDIT, SOURCE_COUNT, STRENGTHS, catalogue } from './knowledge.mjs';
 
@@ -27,7 +27,7 @@ function withCardLinks(text) {
 }
 const DESCRIPTION = 'Teach anything with test, teach, test, and find out what worked. Every trial is registered before it runs and every result is published.';
 
-export function layout({ title, body, framed = false, data = {}, description = DESCRIPTION, script = null }) {
+export function layout({ title, body, framed = false, data = {}, description = DESCRIPTION, script = null, served = 'This test is served by Kitchen Table Pedagogy.' }) {
   const attributes = Object.entries(data).map(([name, value]) => html` data-${name}="${value}"`);
   return html`<!doctype html>
 <html lang="en-GB">
@@ -49,8 +49,9 @@ ${framed
 ${body}
 </main>
 ${framed
-  ? html`<footer class="site"><p>This test is served by Kitchen Table Pedagogy.</p></footer>${data['ktp-event'] ? html`
-<script src="/assets/test.js"></script>` : ''}`
+  ? html`<footer class="site"><p>${served}</p></footer>${data['ktp-event'] ? html`
+<script src="/assets/test.js"></script>` : ''}${script ? html`
+<script src="${script}" defer></script>` : ''}`
   : html`<footer class="site">
 <p>Code under the Apache License 2.0. Knowledge under CC BY 4.0. <a href="${REPO}">Source on GitHub</a>. <a href="/privacy">What we keep</a>. <a href="/approval">How trials are approved</a>.</p>
 </footer>${script ? html`
@@ -78,6 +79,7 @@ export const home = () =>
 <li><strong>Publish.</strong> For each code: how many learners did better, how many did worse, how many stayed the same, and how often chance alone would do that. "Cannot tell" is a proper answer.</li>
 <li><strong>Test once more after a gap.</strong> What a learner can do at the end of a lesson is not the same as what stuck.</li>
 </ol>
+<p>Some skills cannot be tested on a screen, such as knitting. For those a debrief takes the place of each test: fixed prompts, answered aloud or in writing, and coded by a person other than the learner. The result says plainly that it was told, not tested.</p>
 <p><a href="/protocol">Read the protocol</a></p>
 
 <h2>Who it is for</h2>
@@ -96,6 +98,11 @@ export const home = () =>
   });
 
 const STATUS_WORDS = { open: 'Running', 'main-closed': 'Result published, later test still open', closed: 'Closed' };
+const statusWords = (status, marking) => (status === 'main-closed' && marking === 'debrief' ? 'Result published, later debrief still open' : STATUS_WORDS[status]);
+
+// The label on every trial whose result rests on debriefs. A debrief is never called a test.
+const TOLD = 'Told, not tested';
+const capital = (text) => text[0].toUpperCase() + text.slice(1);
 
 export const registry = (rows) =>
   layout({
@@ -109,10 +116,10 @@ ${rows.length === 0
 <thead><tr><th>Trial</th><th>Lesson</th><th>Registered</th><th>Where it is</th><th class="n">Finished</th><th>The claim</th></tr></thead>
 <tbody>${rows.map(
       (row) => html`<tr>
-<td><a href="/trials/${row.trial_id}">${row.title}</a></td>
+<td><a href="/trials/${row.trial_id}">${row.title}</a>${row.marking === 'debrief' ? html` <span class="tag">${TOLD}</span>` : ''}</td>
 <td>${row.lesson.id} <span class="small">version ${row.lesson.version}</span></td>
 <td class="d">${row.registered_on}</td>
-<td>${STATUS_WORDS[row.status]}</td>
+<td>${statusWords(row.status, row.marking)}</td>
 <td class="n">${row.finished ?? ''}</td>
 <td>${row.claim ? CLAIM_WORDS[row.claim] : row.status === 'open' ? 'Not known yet' : 'Too few to show'}</td>
 </tr>`,
@@ -122,31 +129,33 @@ ${rows.length === 0
 
 const evidenceLinks = (ids) => html`<span class="small">Evidence: ${ids.map((id, at) => html`${at > 0 ? ', ' : ''}<a href="/evidence/${id}">${CARDS.get(id)?.title ?? id}</a>`)}</span>`;
 
-function claimedCode(code, claimed, missing) {
+function claimedCode(code, claimed, missing, names) {
   return html`<div class="card">
 <h3>${code.label}</h3>
 <p class="verdict ${code.verdict}">${VERDICT_WORDS[code.verdict]}</p>
-<p>${codeSentence(code, claimed)}</p>
-<p>${ratesSentence(code)}</p>
-${missing > 0 ? html`<p class="small">${missing === 1 ? 'One learner took Test 1 and not Test 2. If that learner' : `${missing} learners took Test 1 and not Test 2. If every one of them`} had got worse on this, the verdict would be: ${VERDICT_WORDS[code.worst_case.verdict].toLowerCase()}.</p>` : ''}
+<p>${codeSentence(code, claimed, null, names)}</p>
+<p>${ratesSentence(code, 'test_2', names)}</p>
+${missing > 0 ? html`<p class="small">${missing === 1 ? `One learner ${names.took} ${names.one} and not ${names.two}. If that learner` : `${missing} learners ${names.took} ${names.one} and not ${names.two}. If every one of them`} had got worse on this, the verdict would be: ${VERDICT_WORDS[code.worst_case.verdict].toLowerCase()}.</p>` : ''}
 </div>`;
 }
 
 function resultBlock(result) {
+  const names = namesFor(result.marking);
+  const toldLine = result.marking === 'debrief' ? html`<p><span class="tag">${TOLD}</span> This result rests on what learners said in a debrief. Nobody was tested.</p>` : '';
   const people = html`<dl class="facts">
 <dt>Planned</dt><dd>${result.people.planned}</dd>
 <dt>Joined</dt><dd>${result.people.enrolled}</dd>
-<dt>Took Test 1</dt><dd>${result.people.took_test_1}</dd>
-<dt>Finished both tests</dt><dd>${result.people.finished}</dd>
-<dt>Took Test 1 only</dt><dd>${result.people.missing}</dd>
+<dt>${capital(names.took)} ${names.one}</dt><dd>${result.people.took_test_1}</dd>
+<dt>Finished ${names.both}</dt><dd>${result.people.finished}</dd>
+<dt>${capital(names.took)} ${names.one} only</dt><dd>${result.people.missing}</dd>
 </dl>`;
-  if (!result.enough) return html`<h2>The result</h2><div class="card"><p>${result.note}</p></div><h2>Who took part</h2>${people}`;
+  if (!result.enough) return html`<h2>The result</h2>${toldLine}<div class="card"><p>${result.note}</p></div><h2>Who took part</h2>${people}`;
   const claimed = result.codes.filter((code) => code.primary);
   const rest = result.codes.filter((code) => !code.primary);
   return html`
 <h2>The result</h2>
-<p class="lead verdict ${result.claim.verdict}">${CLAIM_WORDS[result.claim.verdict]}</p>
-${claimed.map((code) => claimedCode(code, result.claim.codes_claimed, result.people.missing))}
+${toldLine}<p class="lead verdict ${result.claim.verdict}">${CLAIM_WORDS[result.claim.verdict]}</p>
+${claimed.map((code) => claimedCode(code, result.claim.codes_claimed, result.people.missing, names))}
 ${rest.length > 0
   ? html`<h3>Codes that were watched and not claimed</h3>
 <div class="scroll"><table><thead><tr><th>Code</th><th>Kind</th><th class="n">Better</th><th class="n">Same</th><th class="n">Worse</th></tr></thead>
@@ -170,16 +179,16 @@ ${result.use
 `;
 }
 
-function retestBlock(retest) {
+function retestBlock(retest, names) {
   if (!retest) return '';
   if (!retest.enough) return html`<h2>What stuck</h2><div class="card"><p>${retest.note}</p></div>`;
   const claimed = retest.codes.filter((code) => code.primary);
   return html`<h2>What stuck</h2>
-<p>${retest.people.took_test_3} of the ${retest.people.took_test_1} learners who took Test 1 were tested again, at least ${retest.planned_after_days} days later.${retest.same_form_as_test_1 ? ' They took the form they had taken first, so some of them may have remembered the questions.' : ''}</p>
+<p>${retest.people.took_test_3} of the ${retest.people.took_test_1} learners who ${names.took} ${names.one} were ${names.again}, at least ${retest.planned_after_days} days later.${retest.same_form_as_test_1 ? ' They took the form they had taken first, so some of them may have remembered the questions.' : ''}</p>
 ${claimed.map(
     (code) => html`<div class="card"><h3>${code.label}</h3><p class="verdict ${code.verdict}">${VERDICT_WORDS[code.verdict]}</p>
-<p>${codeSentence(code, claimed.length, 'the later test')}</p><p>${ratesSentence(code, 'test_3')}</p>
-<p class="small">Of the ${code.kept.better_at_test_2} who were better at Test 2, ${code.kept.still_better} were still better after the gap.</p></div>`,
+<p>${codeSentence(code, claimed.length, names.later, names)}</p><p>${ratesSentence(code, 'test_3', names)}</p>
+<p class="small">Of the ${code.kept.better_at_test_2} who were better at ${names.two}, ${code.kept.still_better} were still better after the gap.</p></div>`,
   )}`;
 }
 
@@ -195,15 +204,18 @@ export function trialPage(found, shown) {
   }
   const plan = found.plan;
   const claimed = new Set(plan.claim.primary_codes);
+  const told = plan.marking.method === 'debrief';
+  const names = namesFor(plan.marking.method);
+  const labels = new Map(plan.taxonomy.codes.map((code) => [code.id, code.label]));
   return layout({
     title: plan.title,
-    description: `${plan.title}: a registered test, teach, test trial. ${plan.claim.statement}`,
+    description: `${plan.title}: a registered ${told ? 'debrief, teach, debrief' : 'test, teach, test'} trial. ${plan.claim.statement}`,
     body: html`
 <p class="small"><a href="/trials">Trials</a> / ${showCode(found.id)}</p>
 <h1>${plan.title}</h1>
-<p><span class="tag">${STATUS_WORDS[found.status]}</span><span class="tag">Registered before it ran</span>${plan.author ? html`<span class="tag">By ${plan.author}</span>` : ''}</p>
+<p><span class="tag">${statusWords(found.status, plan.marking.method)}</span><span class="tag">Registered before it ran</span>${told ? html`<span class="tag">${TOLD}</span>` : ''}${plan.author ? html`<span class="tag">By ${plan.author}</span>` : ''}</p>
 
-<h2>The claim, made before anyone was tested</h2>
+<h2>The claim, made before anyone was ${told ? 'debriefed' : 'tested'}</h2>
 <blockquote><p>${plan.claim.statement}</p></blockquote>
 <p>The codes the author claimed would move:</p>
 <ul>${plan.taxonomy.codes.filter((code) => claimed.has(code.id)).map((code) => html`<li>${code.label} <span class="small">(${code.kind === 'success' ? 'more is better' : 'fewer is better'})</span></li>`)}</ul>
@@ -214,19 +226,26 @@ export function trialPage(found, shown) {
 ${plan.lesson.parent ? html`<dt>Made from</dt><dd>version ${plan.lesson.parent}</dd>` : ''}
 ${plan.lesson.twist ? html`<dt>The one change</dt><dd>${plan.lesson.twist}</dd>` : ''}
 <dt>The table</dt><dd>${plan.table.age_band}, ${plan.table.setting}, taught in ${languageName(plan.table.language_of_teaching)}, on a ${plan.table.device === 'mixed' ? 'mix of devices' : plan.table.device}</dd>
-<dt>Tests</dt><dd>${plan.marking.method === 'self' ? 'Marked on a page we serve' : 'Marked by the maker or a marker'}; ${plan.design.forms === 'crossed' ? 'half the table took each form first' : 'everyone took the same form first'}${plan.design.retest_after_days ? `; tested again after ${plan.design.retest_after_days} days` : ''}</dd>
+${told
+  ? html`<dt>Debriefs</dt><dd>Told to a person, who ticked the codes; the same prompts each time${plan.design.retest_after_days ? `; debriefed again after ${plan.design.retest_after_days} days` : ''}</dd>`
+  : html`<dt>Tests</dt><dd>${plan.marking.method === 'self' ? 'Marked on a page we serve' : 'Marked by the maker or a marker'}; ${plan.design.forms === 'crossed' ? 'half the table took each form first' : 'everyone took the same form first'}${plan.design.retest_after_days ? `; tested again after ${plan.design.retest_after_days} days` : ''}</dd>`}
 ${plan.tests_summary ? html`<dt>Questions</dt><dd>${Object.entries(plan.tests_summary).map(([name, form]) => `form ${name}: ${form.items}`).join(', ')}. The questions stay sealed so that they can be used again.</dd>` : ''}
-</dl>
+</dl>${told
+  ? html`
+<h2>The prompts</h2>
+<p>Every learner is asked these, in these words, before the teaching and after it. Beside each prompt are the codes an answer could show. A person other than the learner listens or reads, and ticks the ones it did show.</p>
+<ol>${plan.debrief.prompts.map((prompt) => html`<li>${prompt.prompt} <span class="small">(${prompt.codes.map((id) => labels.get(id)).join('; ')})</span></li>`)}</ol>`
+  : ''}
 
 ${shown.result ? resultBlock(shown.result) : html`<h2>The result</h2><div class="card"><p>${shown.note}</p></div>`}
-${retestBlock(shown.retest)}
+${retestBlock(shown.retest, names)}
 
 <h2>Check it yourself</h2>
 <dl class="facts">
 <dt>Registered on</dt><dd>${found.registered_on}</dd>
 <dt>Plan fingerprint</dt><dd class="mono">${found.registration_hash}</dd>
 ${found.closed_on ? html`<dt>Closed on</dt><dd>${found.closed_on}</dd><dt>Result fingerprint</dt><dd class="mono">${found.result_hash}</dd>` : ''}
-${found.retest_hash ? html`<dt>Later test fingerprint</dt><dd class="mono">${found.retest_hash}</dd>` : ''}
+${found.retest_hash ? html`<dt>${told ? 'Later debrief' : 'Later test'} fingerprint</dt><dd class="mono">${found.retest_hash}</dd>` : ''}
 </dl>
 <p class="small">A fingerprint is the SHA-256 of the plan or the result, written out in a fixed way. Change one letter and it no longer matches. <a href="/protocol">The protocol</a> says how to work it out. The same facts as data: <a href="/v1/trials/${found.id}">the plan</a>, <a href="/v1/trials/${found.id}/result">the result</a>.</p>
 ${found.status !== 'open' ? html`<p>A published result is never changed. <a href="/trials/${found.id}/report">The educator's report</a> is private to whoever holds the trial key.</p>` : ''}
@@ -287,7 +306,7 @@ export const reportForm = (found, problem = null) =>
     title: 'The educator\'s report',
     body: html`<p class="small"><a href="/trials/${found.id}">Trial ${showCode(found.id)}</a> / report</p>
 <h1>The educator's report</h1>
-<p>What the first test showed, what moved, what did not, and up to three changes to try next. It is about the lesson, never about a learner, and it is private to whoever holds the trial key.</p>
+<p>What ${namesFor(found.plan.marking.method).first} showed, what moved, what did not, and up to three changes to try next. It is about the lesson, never about a learner, and it is private to whoever holds the trial key.</p>
 ${problem ? html`<div class="card"><p><strong>${problem}</strong></p></div>` : ''}
 <form method="post" action="/trials/${found.id}/report" autocomplete="off">
 <p><label for="key">Trial key</label><br><input id="key" name="key" type="password" required autocomplete="off" spellcheck="false"></p>
@@ -297,12 +316,14 @@ ${problem ? html`<div class="card"><p><strong>${problem}</strong></p></div>` : '
 
 export function reportPage(found, report) {
   const boxes = report.use?.boxes;
+  const told = found.plan.marking.method === 'debrief';
+  const names = namesFor(found.plan.marking.method);
   return layout({
     title: 'The educator\'s report',
     body: html`<p class="small"><a href="/trials/${found.id}">Trial ${showCode(found.id)}</a> / report</p>
 <h1>The educator's report</h1>
 <p class="lead">${report.headline}</p>
-<p>${report.people.finished} of the ${report.people.took_test_1} learners who took Test 1 finished both tests.</p>
+<p>${report.people.finished} of the ${report.people.took_test_1} learners who ${names.took} ${names.one} finished ${names.both}.</p>
 
 <h2>What to try next</h2>
 ${report.suggestions.map(
@@ -313,10 +334,10 @@ ${report.suggestions.map(
     )}
 <p><strong>${report.reminder}</strong></p>
 
-<h2>What the first test showed</h2>
+<h2>What ${names.first} showed</h2>
 <p>Most room to improve first. This is what the teaching had to aim at.</p>
-<div class="scroll"><table><thead><tr><th>Code</th><th>Kind</th><th class="n">At Test 1</th></tr></thead>
-<tbody>${report.first_test.map((code) => html`<tr><td>${code.label}${code.primary ? html` <span class="tag">claimed</span>` : ''}</td><td>${code.kind === 'success' ? 'got it right on' : 'made this error on'}</td><td class="n">${code.count} of ${code.chances} chances</td></tr>`)}</tbody></table></div>
+<div class="scroll"><table><thead><tr><th>Code</th><th>Kind</th><th class="n">At ${names.one}</th></tr></thead>
+<tbody>${report.first_test.map((code) => html`<tr><td>${code.label}${code.primary ? html` <span class="tag">claimed</span>` : ''}</td><td>${code.kind === 'success' ? (told ? 'showed it on' : 'got it right on') : told ? 'showed this error on' : 'made this error on'}</td><td class="n">${code.count} of ${code.chances} chances</td></tr>`)}</tbody></table></div>
 
 <h2>What changed, code by code</h2>
 ${report.changes.map(
@@ -345,6 +366,116 @@ ${report.comparison
 
 <h2>Keep in mind</h2>
 <ul>${report.cautions.map((caution) => html`<li>${caution.text}</li>`)}</ul>
+`,
+  });
+}
+
+// A debrief in place of a test, for a skill that cannot be tested on a screen.
+
+const debriefShell = (title, body, script = null) => layout({ title, body, framed: true, script, served: 'This page is served by Kitchen Table Pedagogy.' });
+
+// The prompts, for a learner. The boxes have no name and sit in no form, so a browser has
+// nothing to send, and the rules this page is served under forbid sending anything at all.
+// The address carries no learner code: every learner of a trial sees the same page.
+export function debriefPrompts(found) {
+  return debriefShell(
+    'In your own words',
+    html`<h1>In your own words</h1>
+<p class="lead">${found.plan.title}</p>
+<p>Answer each one as fully as you can, in your own words. This is not a test and nothing here is marked. It helps the person teaching you see what to work on, and later what changed.</p>
+<p>You can say your answers aloud to the person running this, or type them here. On a phone you can also tap the microphone on your keyboard and speak.</p>
+<div class="card"><p><strong>Nothing you type here is sent or saved.</strong> It stays on this screen until you close the page. To pass your answers on, copy them and send them to the person running this, in the way they asked.</p></div>
+<div class="debrief">
+${found.plan.debrief.prompts.map((prompt, at) => html`<p><label for="p${at + 1}">${at + 1}. ${prompt.prompt}</label><textarea id="p${at + 1}" rows="5" autocomplete="off"></textarea></p>`)}
+<p><button type="button" id="copy" hidden>Copy my answers</button> <span id="copied" class="small" role="status"></span></p>
+<p id="by-hand" hidden><label for="all">This device would not copy for you. Press and hold the words below, choose "Select all", then "Copy".</label><textarea id="all" rows="8" readonly></textarea></p>
+</div>`,
+    '/assets/debrief.js',
+  );
+}
+
+export function debriefState(state) {
+  if (state === 'closed') return debriefShell('This trial has finished', html`<h1>This trial has finished</h1><p>It is not taking any more debriefs. You can close this page.</p>`);
+  return debriefShell('This link is not right', html`<h1>This link is not right</h1><p>Check it with whoever gave it to you.</p>`);
+}
+
+// The door to the coding sheet. As with the report, the key is typed into a form and sent in
+// the body of the request, so that it never becomes part of an address.
+export const debriefForm = (found, problem = null) =>
+  layout({
+    title: 'Code a debrief',
+    body: html`<p class="small"><a href="/trials/${found.id}">Trial ${showCode(found.id)}</a> / debrief</p>
+<h1>Code a debrief</h1>
+<p>For the person who listens to, or reads, what a learner said in a debrief and ticks the codes it showed. That person must not be the learner. Only the ticks are sent. There is nowhere here to put a learner's words.</p>
+${problem ? html`<div class="card"><p><strong>${problem}</strong></p></div>` : ''}
+<form method="post" action="/trials/${found.id}/debrief" autocomplete="off">
+<p><label for="key">Trial key</label><br><input id="key" name="key" type="password" required autocomplete="off" spellcheck="false"></p>
+<p><button type="submit">Open the coding sheet</button></p>
+</form>
+<p class="small">Learners read the prompts at <a href="/d/${found.id}">this address</a>, or hear them from you.</p>`,
+  });
+
+// The coding sheet. It is shown only to someone who has just sent the trial key, and it
+// carries the key forward in a hidden field so that a table of learners can be coded without
+// typing it again for each one. The page is never stored by a browser or a cache, runs no
+// script, and can post only to this site.
+export function debriefSheet(found, key, sheet, { said = null, problem = null, kept = null } = {}) {
+  const plan = found.plan;
+  const codes = new Map(plan.taxonomy.codes.map((code) => [code.id, code]));
+  const gap = plan.design.retest_after_days;
+  const which = [
+    [1, 'Debrief 1, before the teaching'],
+    [2, 'Debrief 2, after the teaching'],
+    [3, `Debrief 3, at least ${gap} days later`],
+  ].filter(([test]) => sheet.planned.includes(test) && (test === 3 || found.status === 'open'));
+  const ticked = new Set(kept?.ticks ?? []);
+  const form =
+    found.status === 'closed'
+      ? html`<div class="card"><p>This trial is closed. It takes no more debriefs.</p></div>`
+      : sheet.learners.length === 0
+        ? html`<div class="card"><p>No learner codes have been given out yet. Whoever registered this trial asks for them through <a href="/plug">the plug</a>.</p></div>`
+        : html`<form class="test" method="post" action="/trials/${found.id}/debrief" autocomplete="off">
+<input type="hidden" name="key" value="${key}">
+<p><label for="learner">Learner code</label><br><select id="learner" name="learner" required>
+<option value="">Choose a code</option>
+${sheet.learners.map((learner) => html`<option value="${learner.code}"${kept?.learner === learner.code ? html` selected` : ''}>${showCode(learner.code)}</option>`)}
+</select></p>
+<fieldset><legend>Which debrief was it?</legend>
+${which.map(([test, words]) => html`<label><input type="radio" name="which" value="${test}" required${kept?.which === String(test) ? html` checked` : ''}> <span>${words}</span></label>`)}
+</fieldset>
+${plan.debrief.prompts.map(
+          (prompt, at) => html`<fieldset><legend>${at + 1}. ${prompt.prompt}</legend>
+${prompt.codes.map((id) => html`<label><input type="checkbox" name="tick" value="${prompt.id}.${id}"${ticked.has(`${prompt.id}.${id}`) ? html` checked` : ''}> <span>${codes.get(id).label}${codes.get(id).kind === 'error' ? html` <span class="tag">a mistake</span>` : ''}</span></label>`)}
+</fieldset>`,
+        )}
+<fieldset><legend>Before you send</legend>
+<label><input type="checkbox" name="confirm" value="yes" required> <span>I am not this learner, and I ticked only what they said or wrote.</span></label>
+</fieldset>
+<p><button type="submit">Record this debrief</button></p>
+</form>`;
+  return layout({
+    title: 'Code a debrief',
+    body: html`<p class="small"><a href="/trials/${found.id}">Trial ${showCode(found.id)}</a> / debrief</p>
+<h1>Code a debrief</h1>
+<p class="lead">${plan.title}</p>
+${said ? html`<div class="card"><p><strong>${said}</strong></p></div>` : ''}
+${problem ? html`<div class="card"><p><strong>${problem}</strong></p></div>` : ''}
+<h2>How to code</h2>
+<ul>
+<li>Ask every learner the same prompts, in the same words, before the teaching and after it. They can read them at <a href="/d/${found.id}">this address</a>, or hear them from you.</li>
+<li>Tick a code only where the learner's own words showed it at that prompt. If you are not sure, leave it unticked. A code marked "a mistake" is ticked when the learner showed that mistake.</li>
+<li>The person who ticks must not be the learner.</li>
+<li>Type nothing a learner said. There is nowhere here to put it, and only the ticks are sent.</li>
+<li>A coded debrief cannot be changed once it is recorded.</li>
+</ul>
+<h2>Code one debrief</h2>
+${form}
+<h2>Recorded so far</h2>
+${sheet.learners.length === 0
+  ? html`<p>Nothing yet.</p>`
+  : html`<div class="scroll"><table><thead><tr><th>Learner code</th>${sheet.planned.map((test) => html`<th>Debrief ${test}</th>`)}</tr></thead>
+<tbody>${sheet.learners.map((learner) => html`<tr><td class="mono">${showCode(learner.code)}</td>${learner.done.map((day) => html`<td class="d">${day ?? 'not yet'}</td>`)}</tr>`)}</tbody></table></div>`}
+<p class="small">The key for this trial is held in this page so that you need not type it for each learner. Close the page when you have finished.</p>
 `,
   });
 }

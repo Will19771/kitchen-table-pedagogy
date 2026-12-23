@@ -28,6 +28,7 @@ export const protocolPage = () =>
 <li><strong>The claim</strong>: one sentence, and up to ${MAX_PRIMARY} codes the author expects to move. Only these get a verdict.</li>
 <li><strong>The table</strong>: age band, setting, language of teaching, device and planned size. Facts about the group, never about a person.</li>
 <li><strong>The tests</strong>: two forms with different questions, each giving every claimed code the same number of chances.</li>
+<li>Or, where the skill cannot be tested on a screen, <strong>the prompts of a debrief</strong>. Section 9 says how.</li>
 </ul>
 
 <h2>2. The plan is frozen</h2>
@@ -56,11 +57,21 @@ export const protocolPage = () =>
 <h2>8. Two versions, one table</h2>
 <p>A plan can set a new version against its parent. A shuffle gives half the table each, everyone takes the same tests, and the result says whether more learners improved with one than with the other.</p>
 
+<h2>9. A debrief in place of a test</h2>
+<p>Some skills cannot be tested on a screen: casting on a row of knitting, tying a bandage, holding a conversation. For those a plan can put a debrief in the place of each test.</p>
+<ul>
+<li>The plan fixes a short list of prompts before anyone is taught. Each prompt names the codes an answer could show, and each claimed code is named by at least two prompts.</li>
+<li>Every learner is asked the same prompts, in the same words, before the teaching and after it. They answer aloud, or type on a page that sends nothing and saves nothing.</li>
+<li>A person other than the learner listens or reads, and ticks the codes each answer showed. Only the ticks are kept.</li>
+<li>The result is worked out in the same way, and it is labelled <strong>Told, not tested</strong>. It shows what learners could say, which is not the same as what they can do, and nobody yet checks the ticks.</li>
+</ul>
+
 <h2>What the protocol cannot do</h2>
 <ul>
 <li>A trial with no comparison shows that something changed between two tests. It cannot show what caused it.</li>
 <li>It cannot stop someone inventing learners. It can only make every step public enough that inventing them is risky.</li>
 <li>Codes are only as good as the questions. A badly written question measures the wrong thing however carefully it is counted.</li>
+<li>A debrief shows what a learner can say. It cannot show what they can do.</li>
 <li>One trial is one trial. Trust comes when a different table repeats it.</li>
 </ul>
 <p class="small">The protocol's name in data is <code>${PROTOCOL}</code>.</p>
@@ -119,6 +130,10 @@ export function plugPage(origin) {
 <p>Writing, speaking and anything else that needs a marker: register the plan with <code>"marking": { "method": "external" }</code> and no tests. Your marker turns each piece of work into codes, and you send the codes, never the work:</p>
 <pre><code>${pretty(test)}</code></pre>
 <p>The result page will say that the codes were sent in and not marked here.</p>
+
+<h2>If the skill cannot be tested on a screen</h2>
+<p>Knitting, first aid, a conversation: register the plan with <code>"marking": { "method": "debrief" }</code>, a list of prompts in <code>debrief</code>, and no tests. Each learner answers the prompts aloud, or types on a page we serve at <code>${origin}/d/{id}</code>, which sends nothing and saves nothing. A person other than the learner then ticks the codes each answer showed, on the coding sheet at <code>${origin}/trials/{id}/debrief</code>, which asks for the trial key. Nothing is sent as a statement, and you close the trial in the same way.</p>
+<p>The result page will say that the result was told and not tested.</p>
 
 <h2>What is refused</h2>
 <p>The records follow the shape of <a href="https://github.com/adlnet/xAPI-Spec" rel="noopener">xAPI</a> statements, so tools that speak xAPI can speak to the plug. What is accepted is narrower than xAPI on purpose. A statement that carries a learner's answer, a name, an email address or any field not listed in the guide is refused whole. Send one and you get back the reason.</p>
@@ -188,6 +203,7 @@ export const privacyPage = () =>
 <p>A learner is a code number given out by the trial. For that code number we keep:</p>
 <ul>
 <li>which tests it took, which form of each, the day, and how many seconds the test took;</li>
+<li>where a debrief takes the place of a test: which debriefs were coded for it, and the day;</li>
 <li>while a test is open on the learner's screen, the moment it was opened, so that we can work out how long it took. That moment is erased when the test is handed in. A test that is opened and never handed in is erased when the trial closes;</li>
 <li>for each code in the author's map: how many chances the test gave and how many times the code showed;</li>
 <li>how many minutes of use an app reported, if the trial measured that.</li>
@@ -196,6 +212,7 @@ export const privacyPage = () =>
 <ul>
 <li><strong>Names, email addresses or any contact detail.</strong> There is nowhere to put one.</li>
 <li><strong>Answers.</strong> A test taken here is marked, turned into codes, and the answers are let go. They are never written down.</li>
+<li><strong>What a learner says or types in a debrief.</strong> The page of prompts sends nothing and saves nothing, and the person who codes it sends only ticks.</li>
 <li><strong>The list that says whose code is whose.</strong> It stays with the teacher or the app that handed the codes out.</li>
 <li><strong>Recordings, photographs or written work.</strong></li>
 <li><strong>The time of day of a finished test.</strong> Only the day.</li>

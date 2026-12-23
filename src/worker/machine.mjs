@@ -1,7 +1,7 @@
 // The plug described for machines: a plain-text guide for an AI assistant and an OpenAPI
 // description for tools. Both are built from the same constants the code uses.
 
-import { AGE_BANDS, CLOCKS, DEVICES, MAX_PRIMARY, PROTOCOL, SETTINGS } from '../protocol/plan.mjs';
+import { AGE_BANDS, CLOCKS, DEVICES, MAX_CODES_PER_PROMPT, MAX_PRIMARY, MAX_PROMPTS, PROTOCOL, SETTINGS } from '../protocol/plan.mjs';
 import { MIN_GROUP } from '../protocol/result.mjs';
 import { LEARNER_CODE_LENGTH, VERB_COMPLETED, VERB_EXPERIENCED, X_CLOCK, X_FORM, X_OBSERVATIONS } from '../protocol/statements.mjs';
 import { CARD_COUNT } from './knowledge.mjs';
@@ -28,6 +28,7 @@ You are probably an AI assistant helping someone design a lesson, test an app or
 1. Ask what they teach and what they expect to change. Turn that into codes: each code is one thing a learner gets right (kind "success", more is better) or one kind of mistake (kind "error", fewer is better). Keep them few and observable.
 2. Help them write the claim: one sentence, and 1 to ${MAX_PRIMARY} codes they expect to move. Only claimed codes get a verdict.
 3. Help them write two test forms, A and B, with different questions. Each claimed code needs the same number of chances on both forms, and at least 2. For a wrong answer that shows a particular mistake, tag it in "wrong_codes".
+   If the skill cannot be tested on a screen, such as knitting or first aid, use a debrief in place of the tests: 1 to ${MAX_PROMPTS} fixed prompts, each tagged with the codes an answer could show, and every claimed code named by at least 2 prompts. A prompt asks the learner to say what they know or would do. It must not be answerable with yes or no, and it must not ask the learner to rate the lesson or themselves. Tell the person that a debrief shows what a learner can say, not what they can do, and that the result will say so.
 4. If the lesson was made from an earlier version, record the parent and the one change, written as "I changed X because I expect Y." Change one thing per trial.
 5. Read the evidence cards before suggesting how to teach. Say which card you are leaning on, and say when a card is labelled contested.
 6. Check the plan before anyone registers it: POST ${origin}/v1/plans/check with the plan as JSON. It needs no key, and it registers and stores nothing. The answer has "ok", and "problems" that say in plain words what to put right.
@@ -45,12 +46,13 @@ POST ${origin}/v1/trials with a JSON object. Unknown fields are refused.
 - taxonomy: { id, version, codes: [{ id, label, kind: "success" | "error", description? }] }
 - claim: { statement, primary_codes: [code ids] }
 - table: { age_band: ${AGE_BANDS.join(' | ')}, setting: ${SETTINGS.join(' | ')}, language_of_teaching: "en", planned_size: number, device: ${DEVICES.join(' | ')} }
-- design: { forms: "crossed" | "fixed", retest_after_days?, comparison: "none" | "parent" }, optional
-- marking: { method: "self" | "external", second_marker_share? }
+- design: { forms: "crossed" | "fixed", retest_after_days?, comparison: "none" | "parent" }, optional. Leave "forms" out for a debrief
+- marking: { method: "self" | "external" | "debrief", second_marker_share? }
 - dose: { description, min_minutes, clock: ${CLOCKS.join(' | ')} }, optional
 - teaching: [{ codes: [code ids], move: "worked-example", minutes? }], optional
 - tests: { A: { items }, B: { items }, C?: { items } }, only when marking is "self"
   - item: { id, prompt, options: [text], key: position of the right answer counting from 0, codes: [code ids], wrong_codes?: [null or an error code id, one per option] }
+- debrief: { prompts: [{ id, prompt, codes: [code ids] }] }, only when marking is "debrief", and then with no tests. 1 to ${MAX_PROMPTS} prompts, each naming 1 to ${MAX_CODES_PER_PROMPT} codes
 
 The answer gives trial_id, registration_hash and trial_key. The key is shown once. It belongs on a server, never in a page or an app that learners download. Send it as "Authorization: Bearer <trial key>".
 
@@ -61,6 +63,7 @@ The answer gives trial_id, registration_hash and trial_key. The key is shown onc
 - POST ${origin}/v1/trials/{id}/statements  -> records in the shape of xAPI statements, one or a list. All are stored or none.
 - POST ${origin}/v1/trials/{id}/close  -> works out the result and fixes it. Nobody can see the result before this, the maker included.
 - If the plan has a later test (design.retest_after_days), the first close fixes the main result and leaves the later test open. Once the gap has passed and the later tests are in, POST ${origin}/v1/trials/{id}/close  { "part": "later-test" }  to fix that part too.
+- A debrief trial has no test addresses. The answer to registration gives links.debrief_prompts, a page of the prompts for learners which sends and saves nothing, and links.debrief_coding, a page where a person other than the learner, holding the trial key, ticks the codes each answer showed. No address here records a debrief, and a test statement for a debrief trial is refused. Close the trial in the same way.
 - GET ${origin}/v1/trials/{id}/report  -> the educator's private report: what moved, what did not, and up to three ranked changes to try next, each with its evidence cards.
 
 ## Statements
@@ -82,6 +85,7 @@ A statement that carries a learner's answer, a name, an email address, or any fi
 - A claimed code's verdict is "improved", "worse" or "cannot-tell". Report "cannot-tell" as it is. Do not round it up.
 - With fewer than ${MIN_GROUP} finishers there is no breakdown.
 - A trial with no comparison shows a change between two tests. It does not show what caused it. Say so.
+- "marking": "debrief" means the result rests on what learners said, coded by a person other than the learner. The fields keep the names test_1, test_2 and test_3. Call them debriefs when you report them, never tests, and pass on the first caution: told, not tested.
 
 ## More
 
@@ -150,7 +154,7 @@ export const openapi = (origin) => ({
       post: {
         operationId: 'closeTrial',
         summary: 'Work out the result and fix it for good.',
-        description: 'The first call fixes the main result. If the plan has a later test, that part stays open: call again with { "part": "later-test" } once the later tests are in.',
+        description: 'The first call fixes the main result. If the plan has a later test, that part stays open: call again with { "part": "later-test" } once the later tests are in. A later debrief is closed in the same way.',
         security: withKey,
         parameters: [trialId],
         requestBody: {
@@ -232,6 +236,13 @@ export const openapi = (origin) => ({
         },
       },
       Form: { type: 'object', required: ['items'], additionalProperties: false, properties: { items: { type: 'array', items: ref('Item'), minItems: 1, maxItems: 80 } } },
+      Prompt: {
+        type: 'object',
+        required: ['id', 'prompt', 'codes'],
+        additionalProperties: false,
+        description: 'One prompt of a debrief, and the codes an answer to it could show.',
+        properties: { id: { type: 'string' }, prompt: { type: 'string' }, codes: { type: 'array', items: { type: 'string' }, minItems: 1, maxItems: MAX_CODES_PER_PROMPT } },
+      },
       Plan: {
         type: 'object',
         required: ['protocol', 'title', 'lesson', 'taxonomy', 'claim', 'table', 'marking'],
@@ -268,13 +279,13 @@ export const openapi = (origin) => ({
           design: {
             type: 'object',
             additionalProperties: false,
-            properties: { forms: { enum: ['crossed', 'fixed'] }, retest_after_days: { type: 'integer', minimum: 1, maximum: 365 }, comparison: { enum: ['none', 'parent'] } },
+            properties: { forms: { enum: ['crossed', 'fixed', 'same'], description: '"same" is for a debrief only, where it is also what leaving it out means.' }, retest_after_days: { type: 'integer', minimum: 1, maximum: 365 }, comparison: { enum: ['none', 'parent'] } },
           },
           marking: {
             type: 'object',
             required: ['method'],
             additionalProperties: false,
-            properties: { method: { enum: ['self', 'external'] }, second_marker_share: { type: 'number', minimum: 0, maximum: 1 } },
+            properties: { method: { enum: ['self', 'external', 'debrief'] }, second_marker_share: { type: 'number', minimum: 0, maximum: 1 } },
           },
           dose: {
             type: 'object',
@@ -293,6 +304,13 @@ export const openapi = (origin) => ({
             },
           },
           tests: { type: 'object', additionalProperties: false, properties: { A: ref('Form'), B: ref('Form'), C: ref('Form') } },
+          debrief: {
+            type: 'object',
+            required: ['prompts'],
+            additionalProperties: false,
+            description: 'Only when marking.method is "debrief", and then with no tests: fixed prompts that take the place of the tests.',
+            properties: { prompts: { type: 'array', items: ref('Prompt'), minItems: 1, maxItems: MAX_PROMPTS } },
+          },
         },
       },
       Observation: {

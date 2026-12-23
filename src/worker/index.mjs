@@ -10,9 +10,10 @@ import { CARD_COUNT, CARDS, CREDIT, STRENGTHS, catalogue } from './knowledge.mjs
 import { llmsTxt, openapi } from './machine.mjs';
 import * as pages from './pages.mjs';
 import * as store from './store.mjs';
-import { STYLE, TEST_SCRIPT } from './style.mjs';
+import { DEBRIEF_SCRIPT, STYLE, TEST_SCRIPT } from './style.mjs';
 
 const MAX_KEY_FORM_BYTES = 2000;
+const MAX_DEBRIEF_FORM_BYTES = 20_000;
 
 const page = (markup, status = 200, cache = 'no-store') => new Response(markup, { status, headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': cache } });
 const staticPage = (markup) => page(markup, 200, 'public, max-age=300');
@@ -45,6 +46,49 @@ async function reportPage(ctx) {
   }
 }
 
+// A debrief in place of a test. Three addresses: the prompts a learner answers, a form that
+// asks for the trial key, and the sheet on which a person codes what a learner said.
+
+async function debriefTrial(ctx) {
+  const found = await pageTrial(ctx);
+  return found?.plan.marking.method === 'debrief' ? found : null;
+}
+
+async function debriefPrompts(ctx) {
+  const found = await debriefTrial(ctx);
+  if (!found) return page(pages.debriefState('unknown'), 404);
+  return page(found.status === 'closed' ? pages.debriefState('closed') : pages.debriefPrompts(found));
+}
+
+async function debriefForm(ctx) {
+  const found = await debriefTrial(ctx);
+  return found ? page(pages.debriefForm(found)) : page(pages.notFound(), 404);
+}
+
+// With the key alone, the sheet is shown. With a learner as well, one coded debrief is
+// recorded first. The key comes in the body of the request, as it does for the report.
+async function debriefSheet(ctx) {
+  const found = await debriefTrial(ctx);
+  if (!found) return page(pages.notFound(), 404);
+  const sent = new URLSearchParams(await readText(ctx.request, MAX_DEBRIEF_FORM_BYTES));
+  const key = sent.get('key')?.trim() ?? '';
+  if (!(await api.holdsKey(found, key))) return page(pages.debriefForm(found, 'That is not the key for this trial.'), 401);
+  const outcome = { said: null, problem: null, kept: null };
+  let status = 200;
+  if (sent.has('learner')) {
+    try {
+      outcome.said = await api.recordDebrief(ctx, found, sent);
+    } catch (error) {
+      if (!(error instanceof Problem)) throw error;
+      outcome.problem = error.message;
+      // Nothing was stored, so the coder gets the same ticks back and need not make them again.
+      outcome.kept = { learner: sent.get('learner') ?? '', which: sent.get('which') ?? '', ticks: sent.getAll('tick') };
+      status = error.status;
+    }
+  }
+  return page(pages.debriefSheet(found, key, await api.debriefSheet(ctx.db, found), outcome), status);
+}
+
 const testState = (at) => page(at.state === 'ready' ? pages.testPage(at) : pages.testState(at), at.state === 'unknown' ? 404 : 200);
 
 function evidenceList(ctx) {
@@ -68,6 +112,9 @@ const ROUTES = [
   ['GET', '/trials/:id', trialPage],
   ['GET', '/trials/:id/report', reportForm],
   ['POST', '/trials/:id/report', reportPage],
+  ['GET', '/trials/:id/debrief', debriefForm],
+  ['POST', '/trials/:id/debrief', debriefSheet],
+  ['GET', '/d/:id', debriefPrompts],
   ['GET', '/t/:trial/:learner/:test', async (ctx) => testState(await api.openTest(ctx))],
   ['POST', '/t/:trial/:learner/:test', async (ctx) => testState(await api.submitTest(ctx))],
   ['GET', '/evidence', (ctx) => staticPage(pages.evidenceIndex((ctx.url.searchParams.get('q') ?? '').slice(0, 100)))],
@@ -79,9 +126,10 @@ const ROUTES = [
   ['GET', '/approval', () => staticPage(approvalPage())],
   ['GET', '/assets/site.css', () => text(STYLE, 'text/css', 'public, max-age=3600')],
   ['GET', '/assets/test.js', () => text(TEST_SCRIPT, 'text/javascript', 'public, max-age=3600')],
+  ['GET', '/assets/debrief.js', () => text(DEBRIEF_SCRIPT, 'text/javascript', 'public, max-age=3600')],
   ['GET', '/assets/build.js', () => text(BUILD_SCRIPT, 'text/javascript', 'public, max-age=300')],
   ['GET', '/llms.txt', (ctx) => text(llmsTxt(ctx.origin))],
-  ['GET', '/robots.txt', () => text('User-agent: *\nDisallow: /t/\nDisallow: /v1/admin/\n')],
+  ['GET', '/robots.txt', () => text('User-agent: *\nDisallow: /t/\nDisallow: /d/\nDisallow: /v1/admin/\n')],
   ['GET', '/v1/openapi.json', (ctx) => json(openapi(ctx.origin), 200, { 'cache-control': 'public, max-age=300' })],
   ['GET', '/v1/registry', api.registry],
   ['GET', '/v1/prices', api.prices],
@@ -122,14 +170,17 @@ function match(route, parts) {
 // shown inside another site or app, because that is its job: it carries no rule about who may
 // frame it, so that it also works inside phone apps whose pages are not served over HTTPS. No
 // address is ever passed on as a referrer, since a test address contains a learner's code.
-// Two pages run a script of ours: the test page, and the builder, which also sends each answer
-// back to this site.
+// Three pages run a script of ours: the test page, the builder, which also sends each answer
+// back to this site, and the page of prompts in a debrief. That last page is the strictest
+// of all. Its script copies what the learner typed to their own clipboard, and the page may
+// send nothing anywhere: no form can be posted from it and no connection can be opened.
 function secure(response, path) {
   const headers = new Headers(response.headers);
-  const framed = path.startsWith('/t/');
+  const prompts = path.startsWith('/d/');
+  const framed = path.startsWith('/t/') || prompts;
   const builder = (path.length > 1 ? path.replace(/\/+$/, '') : path) === '/build';
   const extra = framed ? "; script-src 'self'" : `; frame-ancestors 'none'${builder ? "; script-src 'self'; connect-src 'self'" : ''}`;
-  headers.set('content-security-policy', `default-src 'none'; style-src 'self'; form-action 'self'; base-uri 'none'${extra}`);
+  headers.set('content-security-policy', `default-src 'none'; style-src 'self'; form-action ${prompts ? "'none'" : "'self'"}; base-uri 'none'${extra}`);
   headers.set('x-content-type-options', 'nosniff');
   headers.set('referrer-policy', 'no-referrer');
   headers.set('permissions-policy', 'camera=(), microphone=(), geolocation=()');

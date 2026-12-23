@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { CHECKLIST, JUDGEMENT, review, RULES, SPOT_CHECK_ONE_IN } from '../src/protocol/approval.mjs';
 import { checkPlan } from '../src/protocol/plan.mjs';
-import { examplePlan } from '../tools/world.mjs';
+import { debriefPlan, examplePlan } from '../tools/world.mjs';
 
 function checked(change = () => {}) {
   const input = examplePlan();
@@ -27,7 +27,8 @@ test('with no AI check connected, every trial waits for a person', async () => {
     assert.equal(outcome(verdict, line.id).outcome, 'not-checked');
     assert.deepEqual(outcome(verdict, line.id).reasons, ['No AI check is connected yet, so a person decides.']);
   }
-  assert.deepEqual(verdict.checks.map((check) => check.id), [...Object.keys(RULES), ...JUDGEMENT.map((line) => line.id)], 'every published line is answered, in the published order');
+  const applies = Object.keys(RULES).filter((id) => id !== 'debrief-prompts');
+  assert.deepEqual(verdict.checks.map((check) => check.id), [...applies, ...JUDGEMENT.map((line) => line.id)], 'every published line that applies to a plan with tests is answered, in the published order');
 });
 
 test('when every line passes, the trial is listed at once', async () => {
@@ -137,4 +138,39 @@ test('a trial marked outside has no questions here to check', async () => {
   const verdict = await review(plan, tests, { judge: passAll });
   assert.equal(outcome(verdict, 'question-flaws'), undefined);
   assert.equal(verdict.decision, 'listed');
+});
+
+test('a debrief is checked on its prompts, because it has no questions', async () => {
+  const reviewed = async (change = () => {}) => {
+    const input = debriefPlan();
+    change(input.debrief.prompts);
+    const { errors, plan, tests } = checkPlan(input);
+    assert.deepEqual(errors, []);
+    return review(plan, tests, { judge: passAll });
+  };
+  const verdict = await reviewed();
+  const applies = Object.keys(RULES).filter((id) => id !== 'question-flaws');
+  assert.deepEqual(verdict.checks.map((check) => check.id), [...applies, ...JUDGEMENT.map((line) => line.id)], 'every published line that applies to a debrief is answered, in the published order');
+  assert.equal(outcome(verdict, 'debrief-prompts').title, RULES['debrief-prompts']);
+  assert.equal(verdict.decision, 'listed');
+
+  const yesOrNo = await reviewed((prompts) => (prompts[2].prompt = 'Is a tight stitch a good stitch?'));
+  assert.equal(outcome(yesOrNo, 'debrief-prompts').outcome, 'doubt');
+  assert.deepEqual(outcome(yesOrNo, 'debrief-prompts').reasons, ['Prompt 3 can be answered with yes or no, which gives a learner little chance to show anything.']);
+  assert.equal(yesOrNo.decision, 'held', 'the AI check passing every other line does not list it');
+
+  for (const words of ['How useful was the lesson, out of ten?', 'Did you enjoy the lesson?', 'Rate your knitting before and after.']) {
+    const rating = await reviewed((prompts) => (prompts[0].prompt = words));
+    assert.deepEqual(outcome(rating, 'debrief-prompts').reasons, ['Prompt 1 asks the learner to rate the lesson or themselves. That says how the lesson felt, not what the learner can now say or do.'], words);
+  }
+
+  for (const words of ['Do a row in the air with your hands, and tell me what each hand is doing.', 'Is this stitch too tight? How can you tell?', 'Have a look at this row. What would you change?']) {
+    const fine = await reviewed((prompts) => (prompts[0].prompt = words));
+    assert.equal(outcome(fine, 'debrief-prompts').outcome, 'pass', words);
+  }
+
+  const contact = await reviewed((prompts) => (prompts[0].prompt = 'Send your answer to sam@example.org when you have finished.'));
+  assert.equal(outcome(contact, 'no-contact-details').outcome, 'fail', 'the prompts are public text, so the other rules read them too');
+  const health = await reviewed((prompts) => (prompts[0].prompt = 'Tell me how knitting helps you sleep.'));
+  assert.equal(outcome(health, 'health-claims').outcome, 'doubt');
 });

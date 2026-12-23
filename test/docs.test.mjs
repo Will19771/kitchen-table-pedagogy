@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { CHECKLIST, JUDGEMENT, RULES, SPOT_CHECK_ONE_IN } from '../src/protocol/approval.mjs';
-import { MAX_PRIMARY, PROTOCOL } from '../src/protocol/plan.mjs';
+import { MAX_CODES_PER_PROMPT, MAX_PRIMARY, MAX_PROMPTS, PROTOCOL } from '../src/protocol/plan.mjs';
 import { MARKUP_PERCENT, PLANS, planPrice, priceList, TRIAL_KINDS } from '../src/protocol/price.mjs';
 import { FEWEST_WHO_CAN_TELL } from '../src/protocol/report.mjs';
 import { MIN_GROUP, QUICK_SECONDS_PER_ITEM } from '../src/protocol/result.mjs';
@@ -68,6 +68,28 @@ test('the protocol document gives the numbers the code uses', () => {
   assert.ok(text.includes(`With fewer than ${MIN_GROUP} learners who finished both tests`));
   assert.ok(text.includes(`at least ${MIN_GROUP} finishers`));
   assert.ok(text.includes(`under ${QUICK_SECONDS_PER_ITEM} seconds a question`));
+});
+
+test('the documents describe a debrief with the numbers, addresses and words the code uses', () => {
+  const protocol = flat('docs/PROTOCOL.md');
+  assert.ok(protocol.includes(`A plan has 1 to ${MAX_PROMPTS} prompts, and each names 1 to ${MAX_CODES_PER_PROMPT} codes`));
+  assert.ok(protocol.includes(`| 1 to ${MAX_PROMPTS} prompts. Debrief trials only. |`));
+  assert.ok(protocol.includes('Each claimed code is named by at least two prompts.'));
+  assert.ok(protocol.includes('labelled "Told, not tested"'));
+  assert.ok(read('src/protocol/result.mjs').includes('Told, not tested.'));
+  assert.match(protocol, /Dictating with a phone's keyboard has not been tried on a real phone\./, 'the document does not claim more than was tried');
+  for (const route of ['GET /d/:id', 'GET /trials/:id/debrief', 'POST /trials/:id/debrief', 'GET /assets/debrief.js']) assert.ok(ROUTE_PATTERNS.includes(route), route);
+  const plug = flat('docs/PLUG.md');
+  assert.ok(plug.includes('`debrief_prompts`: `/d/{id}`'));
+  assert.ok(plug.includes('`debrief_coding`: `/trials/{id}/debrief`'));
+  const api = read('src/worker/api.mjs');
+  assert.ok(api.includes('debrief_prompts: `${ctx.origin}/d/${id}`') && api.includes('debrief_coding: `${ctx.origin}/trials/${id}/debrief`'));
+  const privacy = flat('docs/PRIVACY.md');
+  assert.ok(privacy.includes('**What a learner says or types in a debrief.** The page of prompts cannot send or save anything'));
+  assert.ok(privacy.includes('It never shows what was ticked.'));
+  assert.match(privacy, /A debrief on its way to the person who codes it\.\*\* The service never receives a learner's words/);
+  for (const path of ['README.md', 'docs/PROTOCOL.md', 'docs/PLUG.md']) assert.ok(read(path).includes('examples/knitting-cast-on/plan.json') || path === 'README.md', path);
+  assert.ok(existsSync(new URL('examples/knitting-cast-on/plan.json', ROOT)));
 });
 
 test('the approval document is the checklist the code applies, word for word', () => {

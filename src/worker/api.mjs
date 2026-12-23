@@ -3,10 +3,10 @@
 import { review } from '../protocol/approval.mjs';
 import { formFor, placeOf } from '../protocol/assign.mjs';
 import { hashOf, isCode, randomCode, readCode, sha256Hex, showCode } from '../protocol/canonical.mjs';
-import { checkPlan, freeze, kindsOf, mark } from '../protocol/plan.mjs';
+import { checkPlan, codeDebrief, freeze, kindsOf, mark } from '../protocol/plan.mjs';
 import { MARKUP_PERCENT, PLANS, PRICES_CHECKED_ON, TRIAL_KINDS, planPrice, priceList } from '../protocol/price.mjs';
 import { reportOf } from '../protocol/report.mjs';
-import { analyse, publicResult, publicRetest, retestOf } from '../protocol/result.mjs';
+import { analyse, namesFor, publicResult, publicRetest, retestOf } from '../protocol/result.mjs';
 import { LEARNER_CODE_LENGTH, readStatement, Refused } from '../protocol/statements.mjs';
 import { bearer, dayOf, json, Problem, readJson, readText, sameText } from './http.mjs';
 import * as store from './store.mjs';
@@ -27,6 +27,7 @@ export const LIMITS = { statements: MAX_STATEMENTS, observations: MAX_OBSERVATIO
 const DAY_MS = 86_400_000;
 
 const isConstraint = (error) => /UNIQUE|constraint/i.test(String(error?.message));
+const capital = (text) => text[0].toUpperCase() + text.slice(1);
 const daysBetween = (from, to) => Math.round((Date.parse(to) - Date.parse(from)) / DAY_MS);
 
 async function isAdmin(ctx) {
@@ -54,13 +55,15 @@ async function ownedTrial(ctx) {
   return trial;
 }
 
-const links = (ctx, id) => ({
+const links = (ctx, id, plan) => ({
   page: `${ctx.origin}/trials/${id}`,
   result: `${ctx.origin}/v1/trials/${id}/result`,
   learners: `${ctx.origin}/v1/trials/${id}/learners`,
   statements: `${ctx.origin}/v1/trials/${id}/statements`,
   close: `${ctx.origin}/v1/trials/${id}/close`,
   report: `${ctx.origin}/trials/${id}/report`,
+  // A trial that uses debriefs: where learners read the prompts, and where a person codes what they said.
+  ...(plan.marking.method === 'debrief' ? { debrief_prompts: `${ctx.origin}/d/${id}`, debrief_coding: `${ctx.origin}/trials/${id}/debrief` } : {}),
 });
 
 // POST /v1/trials: register a plan before the trial runs.
@@ -102,7 +105,7 @@ export async function register(ctx) {
       listing: verdict.decision,
       review: verdict,
       warnings,
-      links: links(ctx, id),
+      links: links(ctx, id, frozen.plan),
     },
     201,
   );
@@ -118,7 +121,7 @@ function publicTrial(ctx, trial) {
 export async function trial(ctx) {
   const found = await trialFor(ctx);
   if (await holdsKey(found, bearer(ctx.request))) {
-    return json({ ...publicTrial(ctx, { ...found, listing: 'listed' }), listing: found.listing, review: found.review, links: links(ctx, found.id) });
+    return json({ ...publicTrial(ctx, { ...found, listing: 'listed' }), listing: found.listing, review: found.review, links: links(ctx, found.id, found.plan) });
   }
   return json(publicTrial(ctx, found));
 }
@@ -130,6 +133,7 @@ function summary(row) {
     title: row.plan.title,
     author: row.plan.author ?? null,
     lesson: row.plan.lesson,
+    marking: row.plan.marking.method,
     taxonomy: { id: row.plan.taxonomy.id, version: row.plan.taxonomy.version },
     registered_on: row.registered_on,
     registration_hash: row.registration_hash,
@@ -156,6 +160,8 @@ function presentLearner(ctx, found, learner) {
     out.tests = { 1: `${ctx.origin}/t/${found.id}/${learner.code}/1`, 2: `${ctx.origin}/t/${found.id}/${learner.code}/2` };
     if (found.plan.design.retest_after_days) out.tests[3] = `${ctx.origin}/t/${found.id}/${learner.code}/3`;
   }
+  // The prompts of a debrief are the same for everyone, so the address carries no learner code.
+  if (found.plan.marking.method === 'debrief') out.debrief = `${ctx.origin}/d/${found.id}`;
   return out;
 }
 
@@ -220,10 +226,11 @@ export async function statements(ctx) {
     }
     if (!known.has(record.learner)) return refuse('That learner code was not given out by this trial.');
     if (record.kind === 'use') {
-      if (found.status !== 'open') return refuse('The first part of this trial is closed. Only the later test is still accepted.');
+      if (found.status !== 'open') return refuse(`The first part of this trial is closed. Only ${namesFor(found.plan.marking.method).later} is still accepted.`);
       return records.push(record);
     }
     if (found.plan.marking.method === 'self') return refuse('The tests of this trial are marked on the test page. Test results cannot be sent in.');
+    if (found.plan.marking.method === 'debrief') return refuse('This trial uses debriefs, which a person codes on the coding page. Results cannot be sent in.');
     const name = `${record.learner}:${record.test}`;
     if (finished.has(name)) return refuse(`Test ${record.test} is already recorded for this learner. A record is never replaced.`);
     if (record.test < 3 && found.status !== 'open') return refuse('The first part of this trial is closed. Only the later test is still accepted.');
@@ -257,10 +264,11 @@ export async function close(ctx) {
   if (found.status === 'main-closed') {
     const body = await readJson(ctx.request, 1000, {});
     if (body?.part !== 'later-test') {
-      throw new Problem(409, 'The first part of this trial is already closed and its result is fixed. To close the later test as well, send { "part": "later-test" }.');
+      throw new Problem(409, `The first part of this trial is already closed and its result is fixed. To close ${found.plan.marking.method === 'debrief' ? 'the later debrief' : 'the later test'} as well, send { "part": "later-test" }.`);
     }
   }
   const closedOn = dayOf(ctx.now());
+  const names = namesFor(found.plan.marking.method);
   const facts = { trialId: found.id, registrationHash: found.registration_hash, closedOn };
   for (let attempt = 0; attempt < 3; attempt += 1) {
     const records = await store.recordsOf(ctx.db, found.id);
@@ -277,12 +285,12 @@ export async function close(ctx) {
           status: next,
           result_hash: resultHash,
           result: shown,
-          note: next === 'closed' ? 'The trial is closed and its result is fixed.' : 'The first part is closed and its result is fixed. The later test is still open. When it is done, close again with { "part": "later-test" }.',
+          note: next === 'closed' ? 'The trial is closed and its result is fixed.' : `The first part is closed and its result is fixed. ${capital(names.later)} is still open. When it is done, close again with { "part": "later-test" }.`,
         });
       }
     } else {
       const retest = retestOf(found.plan, records, facts);
-      const shown = publicRetest(retest);
+      const shown = publicRetest(retest, names);
       const retestHash = await hashOf(shown);
       if (await store.closeRetest(ctx.db, found.id, { retest, retestHash, closedOn, observations: records.observations.length })) {
         await store.dropUnfinished(ctx.db, found.id, 3);
@@ -304,7 +312,7 @@ export function shownResult(found) {
     result_hash: found.result_hash,
     result: publicResult(found.result),
     retest_hash: found.retest_hash,
-    retest: found.retest ? publicRetest(found.retest) : null,
+    retest: found.retest ? publicRetest(found.retest, namesFor(found.plan.marking.method)) : null,
   };
 }
 
@@ -358,6 +366,65 @@ export async function adminDecide(ctx) {
   const decided = { ...found.review, decided: { by: 'person', on: dayOf(ctx.now()), decision: body.decision, note: body.note ?? null } };
   if (!(await store.setListing(ctx.db, found.id, body.decision, decided))) throw new Problem(409, 'This trial has already been decided.');
   return json({ trial_id: found.id, listing: body.decision });
+}
+
+// A debrief in place of a test, for a skill that cannot be tested on a screen.
+
+// Everything the coding sheet may send. There is no field for what a learner said.
+const DEBRIEF_FIELDS = ['key', 'learner', 'which', 'tick', 'confirm'];
+
+// What the coding page shows: every learner in the order of joining, and the day each of
+// their debriefs was coded.
+export async function debriefSheet(db, found) {
+  const [learners, finished] = await Promise.all([store.learnersOf(db, found.id), store.finishedTests(db, found.id)]);
+  const planned = found.plan.design.retest_after_days ? [1, 2, 3] : [1, 2];
+  return { planned, learners: learners.map((code) => ({ code, done: planned.map((test) => finished.get(`${code}:${test}`) ?? null) })) };
+}
+
+// Record one coded debrief. `sent` is the form the coder filled in: a learner code, which
+// debrief it was, and a tick for each code the learner showed at each prompt. The ticks are
+// counted and the counts are kept. What the learner said is not asked for, and there is
+// nowhere to put it. Answers with a sentence for the coder, or throws a Problem that says
+// what to put right. Nothing is stored unless everything is in order.
+export async function recordDebrief(ctx, found, sent) {
+  const plan = found.plan;
+  if (found.status === 'closed') throw new Problem(409, 'This trial is closed. It takes no more debriefs.');
+  // The sheet asks for a learner code, which debrief it was, ticks and a confirmation. A form
+  // that carries anything else is refused whole, as a statement is. Nothing is trimmed and kept.
+  for (const name of sent.keys()) {
+    if (!DEBRIEF_FIELDS.includes(name)) throw new Problem(422, 'This form carries something the coding sheet does not ask for. Nothing was stored.');
+  }
+  const learner = readCode(sent.get('learner') ?? '');
+  if (!isCode(learner, LEARNER_CODE_LENGTH) || !(await store.learnerOf(ctx.db, found.id, learner))) throw new Problem(422, 'Choose a learner code from the list. Nothing was stored.');
+  const gap = plan.design.retest_after_days;
+  const test = Number(sent.get('which'));
+  if (![1, 2, 3].includes(test) || (test === 3 && !gap)) throw new Problem(422, 'Choose which debrief this was. Nothing was stored.');
+  if (sent.get('confirm') !== 'yes') throw new Problem(422, 'Tick the last box, to say that you are not this learner. Nothing was stored.');
+
+  const prompts = plan.debrief.prompts;
+  const shown = {};
+  for (const tick of sent.getAll('tick')) {
+    const [promptId, codeId, ...more] = tick.split('.');
+    const prompt = prompts.find((one) => one.id === promptId);
+    if (more.length > 0 || !prompt || !prompt.codes.includes(codeId)) throw new Problem(422, 'One of the ticks does not belong to the prompts of this trial. Nothing was stored.');
+    (shown[promptId] ??= []).push(codeId);
+  }
+
+  const who = showCode(learner);
+  const today = dayOf(ctx.now());
+  const finished = await store.finishedTests(ctx.db, found.id);
+  const twice = `Debrief ${test} is already recorded for ${who}. A record is never replaced.`;
+  if (finished.has(`${learner}:${test}`)) throw new Problem(409, twice);
+  if (test < 3 && found.status !== 'open') throw new Problem(409, 'The first part of this trial is closed. Only the later debrief is still accepted.');
+  if (test > 1 && !finished.has(`${learner}:1`)) throw new Problem(422, `Debrief 1 has to be recorded for ${who} first. Nothing was stored.`);
+  if (test === 3) {
+    const wait = gap - daysBetween(finished.get(`${learner}:2`) ?? finished.get(`${learner}:1`), today);
+    if (wait > 0) throw new Problem(422, `The later debrief comes at least ${gap} days after the last one. For ${who} that is in ${wait} ${wait === 1 ? 'day' : 'days'}. Nothing was stored.`);
+  }
+  const stored = await store.insertDebrief(ctx.db, found.id, learner, test, codeDebrief(prompts, shown), today);
+  if (stored === 'already') throw new Problem(409, twice);
+  if (stored === 'closed') throw new Problem(409, 'This trial was closed a moment ago. Nothing was stored.');
+  return `Debrief ${test} is recorded for ${who}.`;
 }
 
 // The test page.

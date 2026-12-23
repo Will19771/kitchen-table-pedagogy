@@ -7,7 +7,7 @@
 // The rule that matters most is at the end of every report: pick one, and change one thing
 // per trial. Change three things and the next result cannot say which of them helped.
 
-import { codeSentence, ratesSentence, CLAIM_WORDS, MIN_GROUP, QUICK_SECONDS_PER_ITEM } from './result.mjs';
+import { codeSentence, namesFor, ratesSentence, CLAIM_WORDS, MIN_GROUP, QUICK_SECONDS_PER_ITEM } from './result.mjs';
 
 export const REPORT = 'ktp-report/0.1';
 export const MAX_SUGGESTIONS = 3;
@@ -45,6 +45,9 @@ const AFTER = {
 
 export function reportOf(plan, analysis, { retest = null, others = [] } = {}) {
   const { result, workings } = analysis;
+  // A trial built on debriefs is never described as tested.
+  const told = plan.marking.method === 'debrief';
+  const names = namesFor(plan.marking.method);
   const claimed = result.codes.filter((code) => code.primary);
   const tooFew = result.people.finished < FEWEST_WHO_CAN_TELL;
   const taughtBy = new Map();
@@ -58,7 +61,7 @@ export function reportOf(plan, analysis, { retest = null, others = [] } = {}) {
       1,
       'too-few',
       'Run it again before you change anything',
-      `${result.people.finished} ${result.people.finished === 1 ? 'learner' : 'learners'} finished both tests. With fewer than ${FEWEST_WHO_CAN_TELL}, no pattern can be told from chance, whichever way it points.`,
+      `${result.people.finished} ${result.people.finished === 1 ? 'learner' : 'learners'} finished ${names.both}. With fewer than ${FEWEST_WHO_CAN_TELL}, no pattern can be told from chance, whichever way it points.`,
       'Run the same version at another table, or with another group, and let the results add up. If you change the lesson now, you are changing it on the strength of noise.',
       ['small-runs-that-find-effects-overstate-them', 'replication-rare-recipe-plus-one-twist'],
     );
@@ -88,7 +91,7 @@ export function reportOf(plan, analysis, { retest = null, others = [] } = {}) {
         `${target.improved} of ${target.improved + target.same + target.worse} learners improved on it, ${target.worse} got worse and ${target.same} stayed the same, which the result cannot tell from chance.` +
           (used ? ` The lesson taught it with the move "${used}".` : '') +
           (stuck.length > 1 ? ` The same is true of ${stuck.length - 1} more claimed ${stuck.length === 2 ? 'code' : 'codes'}. Start with this one: it had the most room to improve.` : ''),
-        next.change,
+        told ? next.change.replace('Judge it by the tests.', 'Judge it by the debriefs.') : next.change,
         next.evidence,
       );
     }
@@ -101,7 +104,7 @@ export function reportOf(plan, analysis, { retest = null, others = [] } = {}) {
           4,
           'did-not-stick',
           'It was learned, then lost. Spread the practice out',
-          `On "${code.label}", ${code.kept.better_at_test_2} learners were better at Test 2, and ${code.kept.still_better} of them ${code.kept.still_better === 1 ? 'was' : 'were'} still better at the later test.`,
+          `On "${code.label}", ${code.kept.better_at_test_2} learners were better at ${names.two}, and ${code.kept.still_better} of them ${code.kept.still_better === 1 ? 'was' : 'were'} still better at ${names.later}.`,
           'Stop when learners can do it, and come back to it for five minutes on two later days. Getting it right again on another day lasts longer than doing it ten more times today.',
           ['spaced-practice-gap-matched-to-retention-goal', 'overlearning-fades-successive-relearning-lasts'],
         );
@@ -114,8 +117,12 @@ export function reportOf(plan, analysis, { retest = null, others = [] } = {}) {
         6,
         'no-room',
         'The table already knew this',
-        `At Test 1 the table was already right on "${code.label}" about nine times in ten, so the test had little room to show learning.`,
-        'Use this lesson with learners who still get it wrong, or write harder questions for this code. Help that suits a beginner can get in the way of someone who already knows.',
+        told
+          ? `At Debrief 1 the table ${code.kind === 'success' ? `already showed "${code.label}" about nine times in ten` : `showed the error "${code.label}" about one time in ten or less`}, so the debrief had little room to show learning.`
+          : `At Test 1 the table was already right on "${code.label}" about nine times in ten, so the test had little room to show learning.`,
+        told
+          ? 'Use this lesson with learners who cannot yet say it, or write prompts that ask for more. Help that suits a beginner can get in the way of someone who already knows.'
+          : 'Use this lesson with learners who still get it wrong, or write harder questions for this code. Help that suits a beginner can get in the way of someone who already knows.',
         ['expertise-reversal-fade-guidance'],
       );
     }
@@ -139,9 +146,9 @@ export function reportOf(plan, analysis, { retest = null, others = [] } = {}) {
     suggest(
       5,
       'drop-out',
-      'Too many learners did not come back for Test 2',
-      `${result.people.missing} of ${result.people.took_test_1} learners took Test 1 and not Test 2. The people who finish are usually the keener ones, so finishers alone flatter a lesson.`,
-      'Make Test 2 the last ten minutes of the teaching, not something to do afterwards, and keep both tests short.',
+      `Too many learners did not come back for ${names.two}`,
+      `${result.people.missing} of ${result.people.took_test_1} learners ${names.took} ${names.one} and not ${names.two}. The people who finish are usually the keener ones, so finishers alone flatter a lesson.`,
+      `Make ${names.two} the last ten minutes of the teaching, not something to do afterwards, and keep ${names.both} short.`,
       ['dropout-bias-report-attrition-by-group'],
     );
   }
@@ -161,9 +168,13 @@ export function reportOf(plan, analysis, { retest = null, others = [] } = {}) {
     suggest(
       9,
       'no-retest',
-      'Test again after a gap',
-      'This trial stopped at Test 2, so it shows what learners could do at the end of the teaching and nothing about what they kept.',
-      'Next time, plan a third short test a week or more later. It is the only honest check of what stuck.',
+      told ? 'Debrief again after a gap' : 'Test again after a gap',
+      told
+        ? 'This trial stopped at Debrief 2, so it shows what learners could say at the end of the teaching and nothing about what they kept.'
+        : 'This trial stopped at Test 2, so it shows what learners could do at the end of the teaching and nothing about what they kept.',
+      told
+        ? 'Next time, plan a third debrief a week or more later. It is the only honest check of what stuck.'
+        : 'Next time, plan a third short test a week or more later. It is the only honest check of what stuck.',
       ['delayed-retest-shows-real-learning', 'practice-scores-mislead-test-after-a-delay'],
     );
   }
@@ -173,8 +184,12 @@ export function reportOf(plan, analysis, { retest = null, others = [] } = {}) {
       10,
       'no-comparison',
       plan.lesson.parent ? 'Run this version against its parent' : 'Next time, run old and new side by side',
-      'A gain between two tests has rival explanations: learners had seen a test like it, time passed, and low scorers tend to rise anyway.',
-      'Split one table by coin flip. Half get one version and half get the other, and both take the same tests. Then the only difference between the halves is the change you made.',
+      told
+        ? 'A gain between two debriefs has rival explanations: learners had been asked the same things before, time passed, and those who start low tend to rise anyway.'
+        : 'A gain between two tests has rival explanations: learners had seen a test like it, time passed, and low scorers tend to rise anyway.',
+      told
+        ? 'Split one table by coin flip. Half get one version and half get the other, and both are debriefed with the same prompts. Then the only difference between the halves is the change you made.'
+        : 'Split one table by coin flip. Half get one version and half get the other, and both take the same tests. Then the only difference between the halves is the change you made.',
       ['teacher-led-diy-evaluation-comparison-group', 'before-after-gain-rival-explanations'],
     );
   }
@@ -221,8 +236,8 @@ export function reportOf(plan, analysis, { retest = null, others = [] } = {}) {
       primary: code.primary,
       verdict: code.verdict ?? null,
       taught_with: taughtBy.get(code.code) ?? null,
-      rates: ratesSentence(code),
-      split: codeSentence(code, result.claim.codes_claimed),
+      rates: ratesSentence(code, 'test_2', names),
+      split: codeSentence(code, result.claim.codes_claimed, null, names),
     })),
     use: useTable(plan, result, workings),
     comparison: othersTable(result, others),
