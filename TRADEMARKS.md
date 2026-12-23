@@ -1,6 +1,6 @@
 # Names and logos
 
-The name "Learning Laboratories" and the project's logos identify this project. The
+The name "Kitchen Table Pedagogy" and the project's logos identify this project. The
 licences in this repository do not cover them.
 
 What the licences say:
@@ -20,8 +20,8 @@ What the licences say:
 In practice:
 
 - You may say, truthfully, where the code or the material came from, for example that your
-  course was adapted from Learning Laboratories material or that your service runs on the
-  Learning Laboratories code. The licences ask you to give that credit.
+  course was adapted from Kitchen Table Pedagogy material or that your service runs on the
+  Kitchen Table Pedagogy code. The licences ask you to give that credit.
 - Without written permission, do not use the name or the logos as the name of your own
   product, service, organisation, app or web address, and do not use them in a way that
   suggests the project runs, approves or certifies what you offer.

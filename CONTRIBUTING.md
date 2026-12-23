@@ -1,6 +1,6 @@
 # Contributing
 
-Learning Laboratories is at its start and is not yet open to outside contributions. The
+Kitchen Table Pedagogy is at its start and is not yet open to outside contributions. The
 rules below already apply to everything that goes into this repository, whoever or
 whatever adds it.
 

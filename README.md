@@ -1,8 +1,8 @@
-# Learning Laboratories
+# Kitchen Table Pedagogy
 
 A learning design and research tool for collaboration between educators.
 
-Learning Laboratories is being built as an open platform for teaching anything with
+Kitchen Table Pedagogy is being built as an open platform for teaching anything with
 test, teach, test: test first, teach to what the test showed, then test again on fresh
 material and compare. Every course doubles as a small experiment, so that what works can
 be found, shared and built on.

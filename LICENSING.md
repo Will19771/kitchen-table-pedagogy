@@ -55,7 +55,7 @@ the creator or the project endorses you or your use.
 
 A credit line that does the job:
 
-> "Title of the lesson" by Author Name, from Learning Laboratories, licensed under
+> "Title of the lesson" by Author Name, from Kitchen Table Pedagogy, licensed under
 > CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Changes: describe them, or "none".
 
 ## What the licences do not cover
