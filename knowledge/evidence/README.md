@@ -20,9 +20,8 @@ The list of every card is in [INDEX.md](INDEX.md).
   sources and not as a substitute for them.
 
 **This folder holds 27 of the 140.** They are the cards the software leans on: 22 are cited
-by a result page or by the educator's report, and 5 are for the course builder that is being
-added next. The other 113 are held back until a person has read them, and are added as they
-are read. [Issue 7](https://github.com/Will19771/kitchen-table-pedagogy/issues/7) lists
+by a result page or by the educator's report, and 5 by the course builder. The other 113 are
+held back until a person has read them, and are added as they are read. [Issue 7](https://github.com/Will19771/kitchen-table-pedagogy/issues/7) lists
 them and tracks the reading.
 
 Where a card says "in this check", it means that second pass, on the date in the file's

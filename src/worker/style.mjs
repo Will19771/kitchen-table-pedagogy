@@ -23,7 +23,7 @@ html { font-size: 106.25%; -webkit-text-size-adjust: 100%; }
 body { margin: 0; background: var(--paper); color: var(--ink); font: 1rem/1.6 system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif; }
 a { color: var(--accent); text-underline-offset: 0.15em; }
 a:hover { color: var(--deep); }
-a:focus-visible, button:focus-visible, input:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible, summary:focus-visible, [tabindex]:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
 header.site, footer.site, main { max-width: 46rem; margin: 0 auto; padding: 0 1.25rem; }
 header.site { padding-top: 1.25rem; padding-bottom: 0.75rem; display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; align-items: baseline; border-bottom: 1px solid var(--line); }
 header.site .name { font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif; font-size: 1.15rem; font-weight: 700; color: var(--ink); text-decoration: none; }
@@ -71,8 +71,69 @@ button:hover, .button:hover { filter: brightness(0.93); }
 a.button:hover { color: var(--button-ink); }
 a.button.quiet:hover { color: var(--sky-ink); }
 button.quiet, .button.quiet { background: var(--sky); color: var(--sky-ink); }
-input[type="text"], input[type="password"], input[type="search"] { font: inherit; width: 100%; padding: 0.65rem 0.75rem; border: 1px solid var(--line); border-radius: 8px; background: var(--card); color: var(--ink); }
+input[type="text"], input[type="password"], input[type="search"], textarea, select { font: inherit; width: 100%; padding: 0.65rem 0.75rem; border: 1px solid var(--line); border-radius: 8px; background: var(--card); color: var(--ink); }
 .framed main { padding-top: 1rem; }
+[hidden] { display: none !important; }
+button.mini, .button.mini { padding: 0.3rem 0.7rem; font-size: 0.85rem; min-height: 2rem; }
+button.link { background: none; color: var(--accent); padding: 0.25rem 0.3rem; font-size: 0.88rem; text-decoration: underline; text-underline-offset: 0.15em; }
+button.link:hover { color: var(--deep); filter: none; }
+button:disabled { opacity: 0.6; cursor: default; }
+.not-yet { color: var(--soft); font-style: italic; }
+.passes { color: var(--good); font-weight: 700; }
+.fails { color: var(--bad); font-weight: 700; }
+.tag.right { color: var(--good); border-color: var(--good); }
+.tag.claim { color: var(--sky-ink); background: var(--sky); border-color: var(--sky); }
+.plan .part { border: 1px solid var(--line); border-radius: 10px; background: var(--card); padding: 0.9rem 1.1rem; margin: 0 0 1rem; scroll-margin: 1rem; }
+.plan .part > :first-child { margin-top: 0; }
+.plan .part > :last-child { margin-bottom: 0; }
+.plan .part h3 { margin-top: 1.2rem; }
+.plan .part.fresh { border-color: var(--accent); box-shadow: 0 0 0 3px var(--sky); }
+.plan dl.facts dd, .plan h2, .plan p { overflow-wrap: anywhere; }
+.questions > li { margin-bottom: 0.8rem; }
+.questions p, .questions ul { margin-bottom: 0.3rem; }
+body[data-page="build"] footer.site { padding-bottom: 5.5rem; }
+.bubble { position: fixed; right: 1rem; bottom: 1rem; z-index: 3; border-radius: 999px; box-shadow: 0 4px 14px color-mix(in srgb, var(--ink) 25%, transparent); }
+.chat { position: fixed; right: 1rem; bottom: 4.6rem; z-index: 2; width: min(26rem, calc(100vw - 2rem)); height: min(48rem, calc(100vh - 6rem)); display: flex; flex-direction: column; background: var(--paper); border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 8px 28px color-mix(in srgb, var(--ink) 25%, transparent); overflow: hidden; }
+.chat-head { display: flex; align-items: baseline; gap: 0.75rem; padding: 0.6rem 0.9rem; border-bottom: 1px solid var(--line); background: var(--card); }
+.chat-head h2 { font-size: 1.05rem; margin: 0; }
+.chat-head p { margin: 0; flex: 1; }
+.chat-body { flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; position: relative; }
+.log { flex: 1 0 auto; padding: 0.8rem 0.9rem; display: flex; flex-direction: column; justify-content: flex-end; gap: 0.5rem; }
+.msg { max-width: 92%; border-radius: 12px; padding: 0.5rem 0.8rem; }
+.msg p { margin: 0 0 0.35rem; overflow-wrap: anywhere; }
+.msg p:last-child { margin-bottom: 0; }
+.msg .who { display: block; font-size: 0.75rem; font-weight: 700; }
+.msg.from-script { background: var(--blush); align-self: flex-start; }
+.msg.from-you { background: var(--sky); color: var(--sky-ink); align-self: flex-end; }
+.answer { border-top: 1px solid var(--line); padding: 0.6rem 0.9rem 0.8rem; background: var(--card); }
+.answer > :last-child { margin-bottom: 0; }
+.answer label { display: block; font-weight: 600; font-size: 0.92rem; margin: 0.4rem 0 0.2rem; }
+.answer .label-small { font-weight: 400; font-size: 0.85rem; color: var(--soft); }
+.answer textarea { resize: vertical; display: block; }
+.answer button[type="submit"] { margin-top: 0.6rem; }
+.answer p { margin: 0.3rem 0 0; }
+.chips { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0.5rem 0 0; }
+.chips .chip { padding: 0.5rem 0.9rem; border-radius: 999px; }
+.pick, .wrong { border: 1px solid var(--line); border-radius: 8px; padding: 0.3rem 0.7rem 0.6rem; margin: 0.5rem 0 0; }
+.pick legend, .wrong legend { font-weight: 600; font-size: 0.92rem; padding: 0 0.3rem; }
+.pick label { display: flex; gap: 0.5rem; align-items: baseline; font-weight: 400; }
+.pick input { flex: none; width: 1.1rem; height: 1.1rem; accent-color: var(--accent); }
+.wrong-row.with-shows { display: grid; grid-template-columns: 1fr 1fr; column-gap: 0.5rem; align-items: end; }
+.wrong-row.with-shows > :nth-child(1) { grid-area: 1 / 1; }
+.wrong-row.with-shows > :nth-child(2) { grid-area: 2 / 1; }
+.wrong-row.with-shows > :nth-child(3) { grid-area: 1 / 2; }
+.wrong-row.with-shows > :nth-child(4) { grid-area: 2 / 2; }
+.paste { margin-top: 0.7rem; }
+.paste summary { cursor: pointer; color: var(--accent); }
+.paste button { margin-top: 0.5rem; }
+.chat-tools { display: flex; flex-wrap: wrap; gap: 0.4rem; padding: 0.5rem 0.9rem; border-top: 1px solid var(--line); background: var(--card); }
+.chat-tools:not(:has(button:not([hidden]))) { display: none; }
+@media (min-width: 60rem) { body.chat-open { padding-right: 28rem; } }
+@media (max-width: 40rem) {
+  .chat { left: 0; right: 0; bottom: 0; width: auto; height: 72vh; border-radius: 14px 14px 0 0; border-width: 1px 0 0; }
+  body.chat-open { padding-bottom: 72vh; }
+  body.chat-open .bubble { display: none; }
+}
 `;
 
 // Tells the app that holds the test page that the learner has finished. It carries the trial

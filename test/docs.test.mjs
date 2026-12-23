@@ -11,7 +11,9 @@ import { FEWEST_WHO_CAN_TELL } from '../src/protocol/report.mjs';
 import { MIN_GROUP, QUICK_SECONDS_PER_ITEM } from '../src/protocol/result.mjs';
 import { LEARNER_CODE_LENGTH, VERB_COMPLETED, VERB_EXPERIENCED, X_CLOCK, X_FORM, X_OBSERVATIONS } from '../src/protocol/statements.mjs';
 import { THRESHOLD } from '../src/protocol/stats.mjs';
+import { CITED, FEWEST_QUESTIONS } from '../src/builder/script.mjs';
 import { LIMITS } from '../src/worker/api.mjs';
+import { BUILD_SCRIPT } from '../src/worker/build-script.mjs';
 import { ROUTE_PATTERNS } from '../src/worker/index.mjs';
 import { CARDS } from '../src/worker/knowledge.mjs';
 
@@ -25,7 +27,7 @@ const PROSE = ['README.md', 'CONTRIBUTING.md', 'LICENSING.md', 'TRADEMARKS.md', 
 const words = (count) => ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'][count];
 
 test('the documents the pages point to are all there', () => {
-  assert.deepEqual(DOCS.toSorted(), ['docs/APPROVAL.md', 'docs/PLUG.md', 'docs/PRICING.md', 'docs/PRIVACY.md', 'docs/PROTOCOL.md']);
+  assert.deepEqual(DOCS.toSorted(), ['docs/APPROVAL.md', 'docs/BUILDER.md', 'docs/PLUG.md', 'docs/PRICING.md', 'docs/PRIVACY.md', 'docs/PROTOCOL.md']);
   const source = ['src/worker/guides.mjs', 'src/worker/machine.mjs', 'src/worker/pages.mjs'].map(read).join('\n');
   const linked = [...source.matchAll(/\/blob\/main\/([\w./-]+)/g)].map((match) => match[1]);
   assert.ok(linked.length >= 3);
@@ -114,6 +116,41 @@ test('the plug document names the real addresses, verbs and limits', () => {
     const [method, path] = route.replace(/:(\w+)/g, '{$1}').split(' ');
     assert.ok(text.includes(`\`${method} ${path}\``), `the document does not list ${method} ${path}`);
   }
+});
+
+test('the builder document gives the numbers, addresses and cards the code uses', () => {
+  const text = flat('docs/BUILDER.md');
+  assert.ok(text.includes(`up to ${MAX_PRIMARY}, and the claim as one sentence`));
+  assert.ok(text.includes(`at least ${FEWEST_QUESTIONS} questions for each skill in the claim`));
+  assert.ok(text.includes(`fewer than ${FEWEST_QUESTIONS} chances to show`));
+  assert.ok(text.includes(`With fewer than ${MIN_GROUP} learners the public result shows only how many took part.`));
+  assert.ok(text.includes(`With fewer than ${FEWEST_WHO_CAN_TELL} the answer will be "cannot tell".`));
+
+  const inBrowser = (name) => Number(new RegExp(`var ${name} = (\\d+);`).exec(BUILD_SCRIPT)[1]);
+  assert.ok(text.includes(`the last ${inBrowser('MOST_UNDO')} changes can be undone`));
+  assert.ok(text.includes(`one right answer and one to ${words(inBrowser('MOST_WRONG'))} wrong ones`));
+
+  const served = ROUTE_PATTERNS.filter((route) => /^[A-Z]+ \/build(\/|$)/.test(route));
+  assert.deepEqual(served.toSorted(), ['GET /build', 'GET /build/example', 'POST /build/turn']);
+  for (const route of served) assert.ok(text.includes(`| \`${route}\` |`), `the document does not list ${route}`);
+  assert.ok(ROUTE_PATTERNS.includes('POST /v1/plans/check'));
+  assert.ok(text.includes('`POST /v1/plans/check` checks a plan and registers nothing'));
+  for (const field of ['draft', 'say', 'question', 'step', 'remove']) {
+    assert.ok(text.includes(`\`${field}\``), `the document does not name the field "${field}"`);
+    assert.ok(read('src/builder/script.mjs').includes(`from.${field}`), `the script does not read "${field}"`);
+  }
+
+  const [, list] = /Evidence cards: ([^.]+)\./.exec(text);
+  const named = [...list.matchAll(/`([^`]+)`/g)].map((match) => match[1]);
+  assert.deepEqual(named.toSorted(), CITED.toSorted(), 'the document names the cards the script cites, and no others');
+
+  for (const file of ['src/builder/script.mjs', 'src/builder/example.mjs', 'src/worker/build.mjs', 'src/worker/build-script.mjs']) {
+    assert.ok(read('docs/BUILDER.md').includes(`(../${file})`), `the document does not point to ${file}`);
+  }
+  assert.match(text, /\*\*The builder is a script, not an AI\.\*\*/);
+  assert.match(text, /\*\*Nothing is registered from the builder\.\*\*/);
+  assert.ok(flat('docs/PRIVACY.md').includes('No table holds drafts, and the builder writes nothing to a log.'));
+  assert.ok(text.includes('No table holds drafts, and the builder writes nothing to a log.'));
 });
 
 test('the privacy document lists every column that concerns a learner', () => {

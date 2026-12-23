@@ -95,6 +95,21 @@ A plan carries what its author chose to put in it: a title, an optional name tha
 in public (a pen name is fine), the lesson and the test questions. The trial key is shown
 once and only its fingerprint is kept.
 
+## A draft in the builder
+
+[The builder](BUILDER.md) is a page where an author answers questions and a plan takes
+shape. A draft is the author's own lesson. It holds nothing about a learner.
+
+- The draft is kept in the author's browser, in the browser's storage for the site,
+  together with up to 30 earlier versions of it so that a change can be undone. They stay
+  there until later changes push them out or the browser's storage for the site is cleared.
+- Each answer is sent to the service together with the draft, so that the script can
+  reply. It is used for that one reply. No table holds drafts, and the builder writes
+  nothing to a log. If the service fails unexpectedly it logs the fault's own message, as
+  it does at every address.
+- Nothing is registered from the builder. A plan becomes public only when its author
+  registers it.
+
 ## Not settled
 
 - **The smallest group.** Five is a starting value. When every learner in a small group has

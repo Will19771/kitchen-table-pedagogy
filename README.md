@@ -23,6 +23,9 @@ What is here:
 - **The first pages:** a registry of trials, a page for each result, the test page, a
   private report for the educator with up to three suggestions for what to try next, and
   the evidence cards.
+- **The builder:** a page where an educator answers one question at a time and watches a
+  trial plan take shape, with the two tests kept even and the plan checked at the end. It
+  is a script, with no AI behind it. [docs/BUILDER.md](docs/BUILDER.md)
 - **27 evidence cards** about teaching and learning, each with its sources. They are the
   cards the software leans on. Another 113 are drafted and wait for a person to read them:
   [issue 7](https://github.com/Will19771/kitchen-table-pedagogy/issues/7).
@@ -33,9 +36,9 @@ What is here:
   [docs/PRIVACY.md](docs/PRIVACY.md)
 - **Proposed prices.** [docs/PRICING.md](docs/PRICING.md)
 
-What is not here yet: accounts, a course builder, the AI check that reads the approval
-checklist, payments, pages where people add to a topic together, and pooled results across
-trials. Each document says what is built and what is only planned.
+What is not here yet: accounts, an AI behind the builder, the AI check that reads the
+approval checklist, payments, pages where people add to a topic together, and pooled
+results across trials. Each document says what is built and what is only planned.
 
 ### Read the evidence cards as a first draft
 

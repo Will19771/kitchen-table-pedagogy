@@ -99,7 +99,8 @@ export function plugPage(origin) {
 <h2>The steps</h2>
 <ol class="steps">
 <li><strong>Register the plan.</strong> <code>POST ${origin}/v1/trials</code>. You get back the trial's id, its fingerprint and the trial key. The key is shown once.
-<pre><code>${pretty(plan)}</code></pre></li>
+<pre><code>${pretty(plan)}</code></pre>
+<p>To check a plan first, send the same JSON to <code>POST ${origin}/v1/plans/check</code>. It needs no key, registers nothing and says in plain words what to put right. <a href="/build">The builder</a> makes a plan like this one from your answers.</p></li>
 <li><strong>Ask for code numbers.</strong> <code>POST ${origin}/v1/trials/{id}/learners</code> with <code>{ "count": 12 }</code>. Each code comes back with the addresses of its tests.</li>
 <li><strong>Show Test 1.</strong> Open the learner's first test address in a frame or a web view. There is nothing to sign in to.</li>
 <li><strong>Listen for the end.</strong> When the learner hands in, the page sends your app a message: <code>{ "source": "kitchen-table-pedagogy", "event": "test-completed", "trial": "...", "test": 1 }</code>. It says nothing about how they did.</li>
@@ -202,6 +203,9 @@ export const privacyPage = () =>
 
 <h2>In public</h2>
 <p>A result is counts for a whole table. It never shows one learner. With fewer than ${MIN_GROUP} finishers no breakdown is published at all.</p>
+
+<h2>A draft in the builder</h2>
+<p>A draft made on <a href="/build">the builder page</a> is the author's own lesson. It holds nothing about a learner. It is kept in the author's browser. Each answer is sent here with the draft so that the script can reply, and it is used for that one reply: no table holds drafts, and the builder writes nothing to a log.</p>
 
 <h2>What is not settled</h2>
 <ul>
