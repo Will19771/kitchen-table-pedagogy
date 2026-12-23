@@ -68,6 +68,8 @@ form.test label:hover { background: var(--paper); }
 form.test input[type="radio"] { width: 1.25rem; height: 1.25rem; flex: none; accent-color: var(--accent); }
 button, .button { font: inherit; font-weight: 600; background: var(--button); color: var(--button-ink); border: 0; border-radius: 8px; padding: 0.75rem 1.4rem; cursor: pointer; text-decoration: none; display: inline-block; }
 button:hover, .button:hover { filter: brightness(0.93); }
+a.button:hover { color: var(--button-ink); }
+a.button.quiet:hover { color: var(--sky-ink); }
 button.quiet, .button.quiet { background: var(--sky); color: var(--sky-ink); }
 input[type="text"], input[type="password"], input[type="search"] { font: inherit; width: 100%; padding: 0.65rem 0.75rem; border: 1px solid var(--line); border-radius: 8px; background: var(--card); color: var(--ink); }
 .framed main { padding-top: 1rem; }

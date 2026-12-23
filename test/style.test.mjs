@@ -61,3 +61,14 @@ test('every colour in the stylesheet comes from the named set', () => {
     assert.ok(LIGHT[used[1]], `--${used[1]} is used and not defined`);
   }
 });
+
+// A link can be dressed as a button. The rule for a link under the mouse is stronger than the
+// rule for a button, so without a rule of its own such a link would take the link's colour
+// on top of the button's colour, which is hard to read.
+test('a link dressed as a button keeps the words of a button when the mouse is over it', () => {
+  const rule = (selector) => new RegExp(`(?:^|\\n|, )${selector.replaceAll('.', '\\.')} \\{([^}]*)\\}`).exec(STYLE)?.[1] ?? '';
+  assert.match(rule('a:hover'), /color: var\(--deep\)/, 'a link changes colour under the mouse');
+  assert.match(rule('a.button:hover'), /color: var\(--button-ink\)/);
+  assert.match(rule('a.button.quiet:hover'), /color: var\(--sky-ink\)/);
+  assert.ok(contrast(LIGHT.deep, LIGHT.button) < 4.5, 'the pair this guards against is hard to read');
+});
