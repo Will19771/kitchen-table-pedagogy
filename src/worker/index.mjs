@@ -1,7 +1,7 @@
 // The Worker: every address the site and the plug answer.
 
 import * as api from './api.mjs';
-import { buildPage, checkHandler, exampleHandler, turnHandler } from './build.mjs';
+import { buildPage, checkHandler, debriefExampleHandler, exampleHandler, turnHandler } from './build.mjs';
 import { BUILD_SCRIPT } from './build-script.mjs';
 import { approvalPage, plugPage, pricesPage, privacyPage, protocolPage } from './guides.mjs';
 import { html } from './html.mjs';
@@ -107,6 +107,7 @@ const ROUTES = [
   ['GET', '/', () => staticPage(pages.home())],
   ['GET', '/build', () => staticPage(buildPage())],
   ['GET', '/build/example', exampleHandler],
+  ['GET', '/build/example/debrief', debriefExampleHandler],
   ['POST', '/build/turn', turnHandler],
   ['GET', '/trials', async (ctx) => page(pages.registry(await api.registryRows(ctx.db)))],
   ['GET', '/trials/:id', trialPage],

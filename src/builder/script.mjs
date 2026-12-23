@@ -8,7 +8,8 @@
 // Everything that comes in is untrusted. A draft is tidied before it is used, and no answer
 // can make a turn throw.
 
-import { AGE_BANDS, checkPlan, DEVICES, MAX_PRIMARY, PROTOCOL, SETTINGS } from '../protocol/plan.mjs';
+import { promptFlaw } from '../protocol/approval.mjs';
+import { AGE_BANDS, checkPlan, DEVICES, MAX_CODES_PER_PROMPT, MAX_PRIMARY, MAX_PROMPTS, PROTOCOL, SETTINGS } from '../protocol/plan.mjs';
 import { FEWEST_WHO_CAN_TELL } from '../protocol/report.mjs';
 import { MIN_GROUP } from '../protocol/result.mjs';
 
@@ -18,6 +19,8 @@ export const MAX_QUESTIONS_A_FORM = 40;
 export const MAX_TEACHING_STEPS = 12;
 // A code with a claim on it needs this many chances on each test. The plan checker says so.
 export const FEWEST_QUESTIONS = 2;
+// In a debrief, a code with a claim on it needs this many prompts that could show it.
+export const FEWEST_PROMPTS = 2;
 export const LICENCES = ['CC-BY-4.0'];
 // The most one answer may hold, and the most one line of it. Longer text is cut before it is read.
 const MAX_SAY = 20_000;
@@ -29,17 +32,21 @@ const LANGUAGE_TAG = /^[A-Za-z]{2,3}(-[A-Za-z0-9]{2,8})?$/;
 export const AGE_WORDS = { 'under-13': 'Children under 13', '13-17': 'Teenagers, 13 to 17', adult: 'Adults', mixed: 'A mix of ages' };
 export const SETTING_WORDS = { home: 'At home', school: 'At a school', university: 'At a university or college', work: 'At work', community: 'In a community group', online: 'Online' };
 export const DEVICE_WORDS = { phone: 'A phone', computer: 'A computer', mixed: 'A mix of both' };
+// How a lesson is checked: two tests on a screen or, for a skill no screen can test, a debrief.
+export const WAY_WORDS = { tests: 'Yes, with questions on a screen', debrief: 'No, it is done by hand or aloud' };
 const VERSION_WORDS = { new: 'A new lesson', changed: 'A changed version of an earlier lesson' };
 const LICENCE_WORDS = { 'CC-BY-4.0': 'Yes, with credit to me (CC BY 4.0)', undecided: 'Not decided yet' };
 
-// The parts of the page that shows the plan. Each step fills in one of them.
-export const PARTS = ['lesson', 'aims', 'first-test', 'second-test', 'teaching', 'check'];
+// The parts of the page that shows the plan. Each step fills in one of them. A plan has two
+// tests or, where a debrief stands in for them, a list of prompts.
+export const PARTS = ['lesson', 'aims', 'first-test', 'second-test', 'prompts', 'teaching', 'check'];
 const PART_OF = {
-  topic: 'lesson', age: 'lesson', setting: 'lesson', size: 'lesson', device: 'lesson', language: 'lesson', version: 'lesson', parent: 'lesson', twist: 'lesson', licence: 'lesson', author: 'lesson',
+  topic: 'lesson', way: 'lesson', age: 'lesson', setting: 'lesson', size: 'lesson', device: 'lesson', language: 'lesson', version: 'lesson', parent: 'lesson', twist: 'lesson', licence: 'lesson', author: 'lesson',
   skills: 'aims', mistakes: 'aims', claim: 'aims', statement: 'aims', balance: 'aims',
-  'first-test': 'first-test', 'second-test': 'second-test', teaching: 'teaching', retest: 'teaching', done: 'check',
+  'first-test': 'first-test', 'second-test': 'second-test', prompts: 'prompts', teaching: 'teaching', retest: 'teaching', done: 'check',
 };
-const ORDER = ['topic', 'age', 'setting', 'size', 'device', 'language', 'skills', 'mistakes', 'claim', 'statement', 'version', 'parent', 'twist', 'first-test', 'second-test', 'balance', 'teaching', 'retest', 'licence', 'author', 'done'];
+// With tests, the steps from "first-test" to "balance" are asked. With a debrief, "prompts" is.
+const ORDER = ['topic', 'way', 'age', 'setting', 'size', 'device', 'language', 'skills', 'mistakes', 'claim', 'statement', 'version', 'parent', 'twist', 'first-test', 'second-test', 'balance', 'prompts', 'teaching', 'retest', 'licence', 'author', 'done'];
 
 // The evidence cards behind each question, by step. The page links to them beside the
 // question, and the tests check that every one exists.
@@ -55,7 +62,17 @@ const WHY = {
   teaching: ['test-teach-test-lesson-shape'],
   retest: ['delayed-retest-shows-real-learning', 'practice-scores-mislead-test-after-a-delay'],
 };
-export const CITED = [...new Set(Object.values(WHY).flat())];
+// A debrief has no wrong answers to choose between, so these two questions rest on other cards.
+const WHY_TOLD = {
+  mistakes: ['count-errors-per-opportunity-and-check-coder-agreement'],
+  prompts: ['count-errors-per-opportunity-and-check-coder-agreement', 'pretest-sensitisation-and-retest-gains'],
+};
+export const CITED = [...new Set([...Object.values(WHY), ...Object.values(WHY_TOLD)].flat())];
+
+const told = (draft) => draft.way === 'debrief';
+const whyFor = (name, draft) => (told(draft) && WHY_TOLD[name]) || WHY[name];
+// What a learner does before the teaching and again after it.
+const roundsOf = (draft) => (told(draft) ? 'debriefs' : 'tests');
 
 const isObject = (value) => value !== null && typeof value === 'object' && !Array.isArray(value);
 const tidy = (value) => String(value ?? '').replace(/\s+/g, ' ').trim();
@@ -107,6 +124,7 @@ const linesOf = (say) =>
 
 export const emptyDraft = () => ({
   title: null,
+  way: null, // "tests", or "debrief" for a skill that cannot be tested on a screen
   age_band: null,
   setting: null,
   size: null,
@@ -122,6 +140,8 @@ export const emptyDraft = () => ({
   twist: null,
   forms: { A: [], B: [] }, // each question: { prompt, options, key, skill, wrong }
   enough: [], // skills whose first-test questions the author has called enough
+  prompts: [], // for a debrief, each prompt: { prompt, codes }
+  prompts_done: false, // true once the author has called the prompts enough
   teaching: null, // [{ text, move, minutes }]: an empty list means "not said"
   retest: null, // days, or 0 for no later test
   licence: null, // a licence, or "" for not decided
@@ -164,12 +184,22 @@ function tidyStep(entry) {
   return { text: said, move: slugOf(said, 'step'), minutes };
 }
 
+// A prompt names things from the author's lists. They are kept in the order of those lists.
+function tidyPrompt(entry, order) {
+  if (!isObject(entry)) return null;
+  const prompt = text(entry.prompt, 3, 300);
+  if (!prompt || !Array.isArray(entry.codes)) return null;
+  const codes = order.filter((id) => entry.codes.includes(id)).slice(0, MAX_CODES_PER_PROMPT);
+  return codes.length > 0 ? { prompt, codes } : null;
+}
+
 // Make a sound draft out of anything at all. Whatever does not fit is dropped: a claim on a
 // code that is gone, a question for a skill that is gone, a number out of range.
 export function tidyDraft(input) {
   const from = isObject(input) ? input : {};
   const draft = emptyDraft();
   draft.title = text(from.title, 3, 140);
+  draft.way = from.way === 'tests' || from.way === 'debrief' ? from.way : null;
   draft.age_band = AGE_BANDS.includes(from.age_band) ? from.age_band : null;
   draft.setting = SETTINGS.includes(from.setting) ? from.setting : null;
   draft.size = Number.isInteger(from.size) && from.size >= 1 && from.size <= 2000 ? from.size : null;
@@ -203,6 +233,16 @@ export function tidyDraft(input) {
     }
   }
   draft.enough = Array.isArray(from.enough) ? [...skillIds].filter((id) => from.enough.includes(id)) : [];
+  const order = codesOf(draft).map((code) => code.id);
+  const asked = new Set();
+  for (const entry of (Array.isArray(from.prompts) ? from.prompts : []).slice(0, 100)) {
+    if (draft.prompts.length >= MAX_PROMPTS) break;
+    const prompt = tidyPrompt(entry, order);
+    if (!prompt || asked.has(prompt.prompt.toLowerCase())) continue;
+    asked.add(prompt.prompt.toLowerCase());
+    draft.prompts.push(prompt);
+  }
+  draft.prompts_done = from.prompts_done === true && draft.prompts.length > 0;
   draft.teaching = Array.isArray(from.teaching) ? from.teaching.slice(0, MAX_TEACHING_STEPS).map(tidyStep).filter(Boolean) : null;
   draft.retest = Number.isInteger(from.retest) && from.retest >= 0 && from.retest <= 365 ? from.retest : null;
   draft.licence = from.licence === '' || LICENCES.includes(from.licence) ? from.licence : null;
@@ -234,6 +274,18 @@ export function uneven(draft) {
     .filter((code) => code.a !== code.b || code.a < FEWEST_QUESTIONS);
 }
 
+const promptsFor = (draft, code) => draft.prompts.filter((prompt) => prompt.codes.includes(code)).length;
+
+// In a debrief, each thing in the claim with the number of prompts that give a chance to show it.
+export function claimChances(draft) {
+  return codesOf(draft)
+    .filter((code) => (draft.claimed ?? []).includes(code.id))
+    .map((code) => ({ ...code, prompts: promptsFor(draft, code.id) }));
+}
+
+// The things in the claim that too few prompts give a chance to show.
+export const tooFew = (draft) => claimChances(draft).filter((code) => code.prompts < FEWEST_PROMPTS);
+
 export function suggestedStatement(draft) {
   const claimed = codesOf(draft).filter((code) => (draft.claimed ?? []).includes(code.id));
   if (claimed.length === 0) return null;
@@ -242,8 +294,14 @@ export function suggestedStatement(draft) {
   const down = claimed.filter((code) => code.kind === 'error').map((code) => bare(code.label));
   const mistakes = `${down.length === 1 ? 'this mistake' : 'these mistakes'}: ${down.join('; ')}.`;
   const parts = [];
-  if (up.length > 0) parts.push(`After the lesson, more learners get ${up.length === 1 ? 'this' : 'these'} right: ${up.join('; ')}.`);
-  if (down.length > 0) parts.push(up.length > 0 ? `Fewer make ${mistakes}` : `After the lesson, fewer learners make ${mistakes}`);
+  if (told(draft)) {
+    // A debrief records what was said, so the sentence claims no more than that.
+    if (up.length > 0) parts.push(`After the lesson, more learners' answers show ${up.length === 1 ? 'this' : 'these'}: ${up.join('; ')}.`);
+    if (down.length > 0) parts.push(up.length > 0 ? `Fewer show ${mistakes}` : `After the lesson, fewer learners' answers show ${mistakes}`);
+  } else {
+    if (up.length > 0) parts.push(`After the lesson, more learners get ${up.length === 1 ? 'this' : 'these'} right: ${up.join('; ')}.`);
+    if (down.length > 0) parts.push(up.length > 0 ? `Fewer make ${mistakes}` : `After the lesson, fewer learners make ${mistakes}`);
+  }
   const sentence = parts.join(' ');
   return sentence.length <= 400 ? sentence : `After the lesson, learners do better on the ${claimed.length} things this plan makes a claim about.`;
 }
@@ -251,6 +309,7 @@ export function suggestedStatement(draft) {
 // Which step comes next, worked out from the draft alone.
 export function stepOf(draft) {
   if (draft.title === null) return 'topic';
+  if (draft.way === null) return 'way';
   if (draft.age_band === null) return 'age';
   if (draft.setting === null) return 'setting';
   if (draft.size === null) return 'size';
@@ -263,13 +322,17 @@ export function stepOf(draft) {
   if (draft.kind === null) return 'version';
   if (draft.kind === 'changed' && draft.parent === null) return 'parent';
   if (draft.kind === 'changed' && draft.twist === null) return 'twist';
-  const tested = testedSkills(draft);
-  for (const skill of tested) {
-    const a = countFor(draft, 'A', skill.id);
-    if (a < FEWEST_QUESTIONS || !draft.enough.includes(skill.id) || a < countFor(draft, 'B', skill.id)) return `first-test/${skill.id}`;
+  if (told(draft)) {
+    if (draft.prompts.length === 0 || tooFew(draft).length > 0 || !draft.prompts_done) return 'prompts';
+  } else {
+    const tested = testedSkills(draft);
+    for (const skill of tested) {
+      const a = countFor(draft, 'A', skill.id);
+      if (a < FEWEST_QUESTIONS || !draft.enough.includes(skill.id) || a < countFor(draft, 'B', skill.id)) return `first-test/${skill.id}`;
+    }
+    for (const skill of tested) if (countFor(draft, 'B', skill.id) < countFor(draft, 'A', skill.id)) return `second-test/${skill.id}`;
+    if (uneven(draft).length > 0) return 'balance';
   }
-  for (const skill of tested) if (countFor(draft, 'B', skill.id) < countFor(draft, 'A', skill.id)) return `second-test/${skill.id}`;
-  if (uneven(draft).length > 0) return 'balance';
   if (draft.teaching === null) return 'teaching';
   if (draft.retest === null) return 'retest';
   if (draft.licence === null) return 'licence';
@@ -279,6 +342,7 @@ export function stepOf(draft) {
 
 const ANSWERED = {
   topic: (draft) => draft.title !== null,
+  way: (draft) => draft.way !== null,
   age: (draft) => draft.age_band !== null,
   setting: (draft) => draft.setting !== null,
   size: (draft) => draft.size !== null,
@@ -305,7 +369,9 @@ export function canReopen(draft, step) {
   if (typeof step !== 'string' || step.length > 80) return false;
   const [name, id, more] = step.split('/');
   if (more !== undefined) return false;
-  if (name === 'first-test') return ORDER.indexOf(nameOf(stepOf(draft))) >= ORDER.indexOf('first-test') && testedSkills(draft).some((code) => code.id === id);
+  const reached = (first) => ORDER.indexOf(nameOf(stepOf(draft))) >= ORDER.indexOf(first);
+  if (name === 'first-test') return !told(draft) && reached('first-test') && testedSkills(draft).some((code) => code.id === id);
+  if (name === 'prompts') return id === undefined && told(draft) && reached('prompts');
   return id === undefined && Object.hasOwn(ANSWERED, name) && ANSWERED[name](draft);
 }
 
@@ -502,6 +568,108 @@ function addQuestions(draft, form, skill, from) {
   return { ok: taking.length > 0, reply };
 }
 
+const findCode = (codes, said) => (/^\d{1,2}$/.test(said) ? codes[Number(said) - 1] : codes.find((code) => code.id === said || code.label.toLowerCase() === said.toLowerCase())) ?? null;
+const clipped = (words) => (words.length > 80 ? `${words.slice(0, 77)}...` : words);
+
+// A prompt as it was typed or pasted: the prompt on the first line and, on each line after
+// it, one thing from the author's lists that an answer could show.
+function readPrompt(lines, codes) {
+  const prompt = lines[0].replace(/^(?:prompt\s*\d*\s*[:.)]|\d{1,2}\s*[.)])\s*/i, '');
+  const named = [];
+  const problems = [];
+  if (lines.length < 2) problems.push('under the prompt, write what an answer could show: one thing from your lists on each line.');
+  for (const line of lines.slice(1)) {
+    const said = line.replace(/^[-*\u2022\u00b7]\s+/, '');
+    const whole = findCode(codes, said);
+    // One line may also hold several, with commas between them.
+    const found = whole ? [whole] : said.split(/[,;]/).map(tidy).filter(Boolean).map((part) => findCode(codes, part));
+    if (found.length === 0 || found.includes(null)) problems.push(`"${clipped(said)}" is not on your lists.`);
+    else named.push(...found.map((code) => code.id));
+  }
+  return { parsed: { prompt, codes: named }, problems };
+}
+
+// Check one prompt, however it arrived. Returns the problems, in plain words.
+function promptProblems(parsed, draft) {
+  const problems = [];
+  const prompt = text(parsed.prompt, 3, 300);
+  if (!prompt) problems.push('the prompt needs 3 to 300 characters.');
+  else if (draft.prompts.some((other) => other.prompt.toLowerCase() === prompt.toLowerCase())) problems.push('that prompt is already on your list.');
+  const given = Array.isArray(parsed.codes) ? parsed.codes : [];
+  const codes = codesOf(draft).map((code) => code.id).filter((id) => given.includes(id));
+  if (codes.length === 0) problems.push('say what an answer could show: pick at least one thing from your lists.');
+  else if (codes.length > MAX_CODES_PER_PROMPT) problems.push(`one prompt can name at most ${MAX_CODES_PER_PROMPT} things an answer could show. A prompt that wide is better as two.`);
+  return { problems, prompt: { prompt, codes } };
+}
+
+// The two flaws a rule can catch, in the words the author is told. The approval check
+// catches the same two when a plan is registered.
+const FLAW_WORDS = {
+  rates: 'asks the learner to rate the lesson or themselves. That says how the lesson felt, and not what the learner can now say or do.',
+  'yes-or-no': 'can be answered with yes or no, which gives a learner little chance to show anything. A prompt that opens "Tell me how" or "Talk me through" gets more.',
+};
+
+function addPrompts(draft, from) {
+  const said = typeof from.say === 'string' ? tidy(from.say).toLowerCase() : '';
+  if (!isObject(from.prompt) && /^(next|enough|that is enough|that is all|that is all my prompts|done|move on)\.?$/.test(said)) {
+    if (draft.prompts.length === 0) return no('There is no prompt yet. A debrief needs at least one.');
+    const few = tooFew(draft);
+    if (few.length > 0) return no(...few.map((code) => `"${code.label}" is in your claim, and ${count(code.prompts, 'prompt')} could show it. It needs at least ${FEWEST_PROMPTS}.`));
+    draft.prompts_done = true;
+    return yes(
+      ...codesOf(draft)
+        .filter((code) => promptsFor(draft, code.id) === 0)
+        .map((code) => `No prompt gives a chance to show "${code.label}", so the result will have nothing to say about it. You can add a prompt for it from the page.`),
+    );
+  }
+
+  const found = [];
+  const problems = [];
+  if (isObject(from.prompt)) {
+    const checked = promptProblems(from.prompt, draft);
+    if (checked.problems.length > 0) problems.push(...checked.problems.map((problem) => problem[0].toUpperCase() + problem.slice(1)));
+    else found.push(checked.prompt);
+  } else {
+    const blocks = String(from.say ?? '')
+      .replace(/\r/g, '')
+      .split(/\n\s*\n/)
+      .map((block) => block.split('\n').map((line) => tidy(line.slice(0, MAX_LINE))).filter(Boolean))
+      .filter((lines) => lines.length > 0)
+      .slice(0, MAX_PROMPTS * 2);
+    const held = { ...draft, prompts: [...draft.prompts] };
+    blocks.forEach((lines, at) => {
+      const where = blocks.length > 1 ? `Prompt ${at + 1}: ` : '';
+      const block = readPrompt(lines, codesOf(draft));
+      const checked = block.problems.length > 0 ? { problems: [] } : promptProblems(block.parsed, held);
+      const all = [...block.problems, ...checked.problems];
+      if (all.length > 0) problems.push(...all.map((problem) => (where ? where + problem : problem[0].toUpperCase() + problem.slice(1))));
+      else {
+        found.push(checked.prompt);
+        // Later blocks in the same paste are checked against this one too.
+        held.prompts.push(checked.prompt);
+      }
+    });
+  }
+  if (found.length === 0) {
+    return no(...(problems.length > 0 ? problems : ['Write the prompt on the first line. Then, on each line after it, write one thing from your lists that an answer could show.']));
+  }
+
+  const taking = found.slice(0, Math.max(MAX_PROMPTS - draft.prompts.length, 0));
+  const reply = [];
+  draft.prompts.push(...taking);
+  if (taking.length < found.length) {
+    const left = found.length - taking.length;
+    reply.push(`${count(left, 'prompt')} ${left === 1 ? 'was' : 'were'} left out: a debrief can have at most ${MAX_PROMPTS}.`);
+  }
+  reply.push(...problems);
+  for (const prompt of taking) {
+    const flaw = promptFlaw(prompt.prompt);
+    if (flaw) reply.push(`"${clipped(prompt.prompt)}" ${FLAW_WORDS[flaw]} It is kept for now. A person would look at a plan with a prompt like this before it is listed, and you can remove it on the page.`);
+  }
+  if (taking.length > 0) reply.push(`That is ${count(draft.prompts.length, 'prompt')}.`);
+  return { ok: taking.length > 0, reply };
+}
+
 function readStep(line) {
   const found = /^(.*?)[\s,:-]+(\d{1,3})\s*(?:min(?:ute)?s?\.?)?$/i.exec(line);
   const minutes = found ? Number(found[2]) : null;
@@ -514,6 +682,21 @@ const HANDLERS = {
     if (!title) return no(`A topic needs 3 to 140 characters. That one has ${tidy(say).length}.`);
     draft.title = title;
     return yes();
+  },
+  way(draft, { say }) {
+    const way = choose(say, WAY_WORDS, { debrief: [/^no\b/, /can ?not be tested/, /can't be tested/, /by hand/, /aloud/, /out loud/, /debrief/], tests: [/^y(es)?\b/, /on a screen/, /quiz/] });
+    if (!way) return no('Pick one of the two.');
+    const changed = draft.way !== null && draft.way !== way;
+    draft.way = way;
+    const kept = way === 'debrief' ? draft.forms.A.length + draft.forms.B.length : draft.prompts.length;
+    return yes(
+      way === 'debrief' ? 'A debrief, then. Learners can answer aloud or in writing. The result is labelled "Told, not tested", because a debrief shows what learners could say and not what they can do.' : null,
+      changed && kept > 0
+        ? way === 'debrief'
+          ? 'Your test questions are kept in this draft in case you change back. They are not part of the plan while it uses a debrief.'
+          : 'Your prompts are kept in this draft in case you change back. They are not part of the plan while it uses tests.'
+        : null,
+    );
   },
   age(draft, { say }) {
     const band = choose(say, AGE_WORDS, { 'under-13': [/under.?13/, /child/, /kid/, /primary/], '13-17': [/teen/, /13.{1,4}17/, /secondary/], adult: [/adult/, /grown/], mixed: [/mix/, /all ages/] });
@@ -532,8 +715,8 @@ const HANDLERS = {
     const size = found ? Number(found[0]) : 0;
     if (size < 1 || size > 2000) return no('Give a whole number from 1 to 2000.');
     draft.size = size;
-    if (size < MIN_GROUP) return yes(`With fewer than ${MIN_GROUP} learners who finish both tests, the public result shows how many took part and nothing more. You can still run it.`);
-    if (size < FEWEST_WHO_CAN_TELL) return yes(`With fewer than ${FEWEST_WHO_CAN_TELL} learners who finish both tests, no pattern can be told from chance, so the answer will be "cannot tell". You can still run it.`);
+    if (size < MIN_GROUP) return yes(`With fewer than ${MIN_GROUP} learners who finish both ${roundsOf(draft)}, the public result shows how many took part and nothing more. You can still run it.`);
+    if (size < FEWEST_WHO_CAN_TELL) return yes(`With fewer than ${FEWEST_WHO_CAN_TELL} learners who finish both ${roundsOf(draft)}, no pattern can be told from chance, so the answer will be "cannot tell". You can still run it.`);
     if (size < FEWEST_WHO_CAN_TELL * 2) return yes(`A table of ${size} is fine. It is small enough that "cannot tell" is a likely answer, and that is a proper answer.`);
     return yes();
   },
@@ -646,7 +829,7 @@ const HANDLERS = {
   },
   retest(draft, { say }) {
     const said = tidy(say).toLowerCase();
-    if (/^(no|none|no later test|0|skip)\.?$/.test(said)) {
+    if (/^(no|none|no later (test|debrief)|0|skip)\.?$/.test(said)) {
       draft.retest = 0;
       return yes();
     }
@@ -687,34 +870,59 @@ export function askFor(step, draft) {
   switch (name) {
     case 'topic':
       return { part, kind: 'text', say: ['What do you want to teach? A few words will do.'], label: 'The topic', hint: 'For example: Halving and doubling a recipe', value: draft.title ?? '' };
+    case 'way':
+      return {
+        part,
+        kind: 'choice',
+        say: [
+          'Can a learner show what they have learned by answering questions on a screen?',
+          'Halving a recipe can be tested that way. Casting on a row of knitting cannot. For a skill like that, you put the same few prompts to each learner before the teaching and again after it, and a person other than the learner ticks what each answer showed. That is a debrief.',
+        ],
+        chips: chipsOf(WAY_WORDS),
+      };
     case 'age':
       return { part, kind: 'choice', say: [`Who is at your table for "${draft.title}"?`], chips: chipsOf(AGE_WORDS) };
     case 'setting':
       return { part, kind: 'choice', say: ['Where does the teaching happen?'], chips: chipsOf(SETTING_WORDS) };
     case 'size':
-      return { part, kind: 'text', say: ['About how many learners will take part?'], label: 'How many learners', hint: 'A number, such as 12', value: draft.size ? String(draft.size) : '', evidence: WHY[name] };
+      return { part, kind: 'text', say: ['About how many learners will take part?'], label: 'How many learners', hint: 'A number, such as 12', value: draft.size ? String(draft.size) : '', evidence: whyFor(name, draft) };
     case 'device':
-      return { part, kind: 'choice', say: ['What will they take the tests on?'], chips: chipsOf(DEVICE_WORDS) };
+      return {
+        part,
+        kind: 'choice',
+        say: [told(draft) ? 'What will learners read the prompts on? If you will ask the prompts aloud yourself, pick what you will read them from.' : 'What will they take the tests on?'],
+        chips: chipsOf(DEVICE_WORDS),
+      };
     case 'language':
       return { part, kind: 'text', say: ['Which language do you teach in?'], label: 'The language', hint: 'A name or a short tag, such as English or pt-BR', chips: [{ value: 'en', label: 'English' }], value: '' };
     case 'skills':
       return {
         part,
         kind: 'lines',
-        say: ['What should a learner be able to do afterwards? Give one to three things, one on each line.', 'Each one has to be something a test question can show. "Doubles a fraction correctly" works. "Understands fractions" is hard to write a question for.'],
+        say: [
+          'What should a learner be able to do afterwards? Give one to three things, one on each line.',
+          told(draft)
+            ? 'Each one has to be something a person could hear or read in a learner\'s answer. "Says the stitches must be loose enough to slide" works. "Understands tension" is hard to tick.'
+            : 'Each one has to be something a test question can show. "Doubles a fraction correctly" works. "Understands fractions" is hard to write a question for.',
+        ],
         label: 'One on each line',
         value: (draft.skills ?? []).map((code) => code.label).join('\n'),
-        evidence: WHY[name],
+        evidence: whyFor(name, draft),
       };
     case 'mistakes':
       return {
         part,
         kind: 'lines',
-        say: ['What mistakes do learners usually make with this? One on each line.', 'These become wrong answers in your tests, so a test can show which mistake was made and not only that something went wrong. Skip this if you do not know yet.'],
+        say: [
+          'What mistakes do learners usually make with this? One on each line.',
+          told(draft)
+            ? 'The person who codes a debrief ticks a mistake when an answer shows it, so write each one as something a learner might say. Skip this if you do not know yet.'
+            : 'These become wrong answers in your tests, so a test can show which mistake was made and not only that something went wrong. Skip this if you do not know yet.',
+        ],
         label: 'One on each line',
         value: (draft.mistakes ?? []).map((code) => code.label).join('\n'),
         chips: [{ value: 'skip', label: 'Skip this' }],
-        evidence: WHY[name],
+        evidence: whyFor(name, draft),
       };
     case 'claim':
       return {
@@ -723,7 +931,7 @@ export function askFor(step, draft) {
         say: [`Which of these do you expect your lesson to change? Pick up to ${MAX_PRIMARY}.`, 'Only the ones you pick get a verdict. The others are still counted.'],
         options: codesOf(draft).map((code) => ({ value: code.id, label: code.label, note: code.kind === 'success' ? 'more is better' : 'fewer is better', picked: (draft.claimed ?? []).includes(code.id) })),
         button: 'That is my claim',
-        evidence: WHY[name],
+        evidence: whyFor(name, draft),
       };
     case 'statement':
       return {
@@ -735,7 +943,7 @@ export function askFor(step, draft) {
         chips: [{ value: 'keep', label: 'Keep it' }],
       };
     case 'version':
-      return { part, kind: 'choice', say: ['Is this a new lesson, or a changed version of one that has been tried before?'], chips: chipsOf(VERSION_WORDS), evidence: WHY[name] };
+      return { part, kind: 'choice', say: ['Is this a new lesson, or a changed version of one that has been tried before?'], chips: chipsOf(VERSION_WORDS), evidence: whyFor(name, draft) };
     case 'parent':
       return { part, kind: 'text', say: ['What was the earlier version called? A number or a short name.'], label: 'The earlier version', hint: 'Such as 1', value: draft.parent ?? '' };
     case 'twist':
@@ -745,7 +953,7 @@ export function askFor(step, draft) {
         say: ['What is the one thing you changed, and what do you expect it to do?', 'Write it as: I changed X because I expect Y. One change at a time, so that the result can be read.'],
         label: 'The one change',
         value: draft.twist ?? '',
-        evidence: WHY[name],
+        evidence: whyFor(name, draft),
       };
     case 'first-test':
     case 'second-test': {
@@ -767,7 +975,7 @@ export function askFor(step, draft) {
         form: ordinal(form),
         mistakes: (draft.mistakes ?? []).map((code) => ({ value: code.id, label: code.label })),
         chips: form === 'A' && a >= FEWEST_QUESTIONS && a >= b && !draft.enough.includes(id) ? [{ value: 'enough', label: 'That is enough for this skill' }] : [],
-        evidence: WHY[name],
+        evidence: whyFor(name, draft),
       };
     }
     case 'balance': {
@@ -786,30 +994,59 @@ export function askFor(step, draft) {
         chips: chipsOf(choices),
       };
     }
+    case 'prompts': {
+      const few = tooFew(draft);
+      const say = [];
+      if (draft.prompts.length === 0) {
+        say.push(
+          'Now the prompts of the debrief. A prompt is something you ask every learner, in the same words, before the teaching and again after it.',
+          'Write one that gets a learner to explain or describe, such as "Talk me through how you would start". Then say what an answer could show.',
+          `Each thing in your claim needs at least ${FEWEST_PROMPTS} prompts that could show it. A debrief can have up to ${MAX_PROMPTS} prompts, and a short one is kinder to the person who codes it.`,
+          'The same prompts are asked both times, so some of a gain can come from having been asked before. The result says so.',
+          'Use prompts you wrote yourself. They are part of the public plan, and nothing in a debrief is sealed.',
+        );
+      } else {
+        say.push(few.length > 0 || draft.prompts_done ? 'Another prompt for the debrief.' : 'Another prompt, or say that is all.');
+        for (const code of few) say.push(`"${code.label}" is in your claim and needs ${count(FEWEST_PROMPTS - code.prompts, 'more prompt')} that could show it.`);
+      }
+      return {
+        part,
+        kind: 'prompt',
+        say,
+        codes: codesOf(draft).map((code) => ({ value: code.id, label: code.label, note: (draft.claimed ?? []).includes(code.id) ? 'in your claim' : '' })),
+        chips: draft.prompts.length > 0 && few.length === 0 ? [{ value: 'enough', label: 'That is all my prompts' }] : [],
+        evidence: whyFor(name, draft),
+      };
+    }
     case 'teaching':
       return {
         part,
         kind: 'lines',
-        say: ['Now the teaching, which comes between the two tests. What will you do, and for how long? One step on each line, with its minutes after a comma.', 'Skip this if you would rather not say yet.'],
+        say: [`Now the teaching, which comes between the two ${roundsOf(draft)}. What will you do, and for how long? One step on each line, with its minutes after a comma.`, 'Skip this if you would rather not say yet.'],
         label: 'One step on each line',
         hint: 'worked example, 15',
         value: (draft.teaching ?? []).map((step) => (step.minutes ? `${step.text}, ${step.minutes}` : step.text)).join('\n'),
         chips: [{ value: 'skip', label: 'Skip this' }],
-        evidence: WHY[name],
+        evidence: whyFor(name, draft),
       };
     case 'retest':
       return {
         part,
         kind: 'text',
-        say: ['Do you want to test once more after a gap? What a learner can do at the end of a lesson is not always what stuck.'],
-        label: 'Days before the later test',
+        say: [told(draft) ? 'Do you want to debrief once more after a gap? What a learner can say at the end of a lesson is not always what stuck.' : 'Do you want to test once more after a gap? What a learner can do at the end of a lesson is not always what stuck.'],
+        label: told(draft) ? 'Days before the later debrief' : 'Days before the later test',
         hint: 'Or type a number of days',
         value: '',
-        chips: [{ value: '7', label: 'After 7 days' }, { value: '14', label: 'After 14 days' }, { value: '28', label: 'After 28 days' }, { value: 'none', label: 'No later test' }],
-        evidence: WHY[name],
+        chips: [{ value: '7', label: 'After 7 days' }, { value: '14', label: 'After 14 days' }, { value: '28', label: 'After 28 days' }, { value: 'none', label: told(draft) ? 'No later debrief' : 'No later test' }],
+        evidence: whyFor(name, draft),
       };
     case 'licence':
-      return { part, kind: 'choice', say: ['May other people copy and change your lesson, as long as they credit you? That is how a lesson gets tried at another table.', 'Your test questions stay sealed either way.'], chips: chipsOf(LICENCE_WORDS) };
+      return {
+        part,
+        kind: 'choice',
+        say: ['May other people copy and change your lesson, as long as they credit you? That is how a lesson gets tried at another table.', told(draft) ? 'Your prompts are public either way: they are part of the plan.' : 'Your test questions stay sealed either way.'],
+        chips: chipsOf(LICENCE_WORDS),
+      };
     case 'author':
       return { part, kind: 'text', say: ['Last one. What name should be shown as the author? A pen name is fine.'], label: 'The author', hint: 'A name, or leave it out', value: draft.author ?? '', chips: [{ value: 'skip', label: 'Leave it out' }] };
     default:
@@ -844,22 +1081,27 @@ export function planOf(draft) {
     taxonomy: { id: lessonId, version: '1', codes: codesOf(draft).map((code) => ({ id: code.id, label: code.label, kind: code.kind })) },
     claim: { statement: draft.statement, primary_codes: draft.claimed ?? [] },
     table: { age_band: draft.age_band, setting: draft.setting, language_of_teaching: draft.language, planned_size: draft.size, device: draft.device },
-    design: { forms: 'crossed', comparison: 'none', ...(draft.retest ? { retest_after_days: draft.retest } : {}) },
-    marking: { method: 'self' },
+    design: { forms: told(draft) ? 'same' : 'crossed', comparison: 'none', ...(draft.retest ? { retest_after_days: draft.retest } : {}) },
+    marking: { method: told(draft) ? 'debrief' : 'self' },
     ...(draft.teaching && draft.teaching.length > 0 ? { teaching: draft.teaching.map((step) => ({ codes: draft.claimed ?? [], move: step.move, ...(step.minutes ? { minutes: step.minutes } : {}) })) } : {}),
-    tests: { A: { items: itemsOf('A') }, B: { items: itemsOf('B') } },
+    // A debrief has prompts where a tested plan has two forms of questions.
+    ...(told(draft)
+      ? { debrief: { prompts: draft.prompts.map((prompt, at) => ({ id: `p${at + 1}`, prompt: prompt.prompt, codes: prompt.codes })) } }
+      : { tests: { A: { items: itemsOf('A') }, B: { items: itemsOf('B') } } }),
   };
 }
 
 const MILESTONES = [
   (draft) => draft.title !== null,
-  (draft) => draft.age_band !== null && draft.setting !== null && draft.size !== null && draft.device !== null && draft.language !== null,
+  (draft) => draft.way !== null && draft.age_band !== null && draft.setting !== null && draft.size !== null && draft.device !== null && draft.language !== null,
   (draft) => draft.skills !== null,
   (draft) => draft.mistakes !== null,
   (draft) => draft.claimed !== null && draft.statement !== null,
   (draft) => draft.kind === 'new' || (draft.kind === 'changed' && draft.parent !== null && draft.twist !== null),
-  (draft, step) => ORDER.indexOf(nameOf(step)) > ORDER.indexOf('first-test'),
-  (draft, step) => ORDER.indexOf(nameOf(step)) > ORDER.indexOf('balance'),
+  // The first test is whole or, in a debrief, every claim has the prompts it needs.
+  (draft, step) => (told(draft) ? draft.prompts.length > 0 && tooFew(draft).length === 0 : ORDER.indexOf(nameOf(step)) > ORDER.indexOf('first-test')),
+  // Both tests are whole and even or, in a debrief, the author has called the prompts enough.
+  (draft, step) => ORDER.indexOf(nameOf(step)) > ORDER.indexOf('prompts'),
   (draft) => draft.teaching !== null,
   (draft) => draft.retest !== null,
   (draft) => draft.licence !== null,
@@ -870,8 +1112,10 @@ const MILESTONES = [
 //   draft     the draft so far
 //   say       what the person typed or picked
 //   question  one question from the page's form: { prompt, right, wrong: [{ text, shows }] }
+//   prompt    one prompt of a debrief from the page's form: { prompt, codes: [ids] }
 //   step      a step to open again, or the step being answered
-//   remove    { form: "A" or "B", at: position }, to take one question out
+//   remove    { form: "A" or "B", at: position }, to take one question out, or
+//             { prompt: position }, to take one prompt out
 export function turn(input) {
   const from = isObject(input) ? { ...input } : {};
   if (typeof from.say === 'string') from.say = from.say.slice(0, MAX_SAY);
@@ -884,24 +1128,38 @@ export function turn(input) {
     draft.forms[from.remove.form].splice(from.remove.at, 1);
     reply.push('That question was removed.');
     touched = from.remove.form === 'A' ? 'first-test' : 'second-test';
+  } else if (isObject(from.remove) && Number.isInteger(from.remove.prompt) && draft.prompts[from.remove.prompt]) {
+    draft.prompts.splice(from.remove.prompt, 1);
+    if (draft.prompts.length === 0) draft.prompts_done = false;
+    reply.push('That prompt was removed.');
+    touched = 'prompts';
   }
 
   let step = canReopen(draft, from.step) ? from.step : stepOf(draft);
-  const answered = typeof from.say === 'string' || isObject(from.question);
+  const answered = typeof from.say === 'string' || isObject(from.question) || isObject(from.prompt);
   if (answered && step !== 'done') {
     const [name, id] = step.split('/');
     const claimedBefore = (draft.claimed ?? []).join(' ');
     const questionsBefore = draft.forms.A.length + draft.forms.B.length;
+    const promptsBefore = draft.prompts.length;
     const skill = (draft.skills ?? []).find((code) => code.id === id);
-    const outcome = name === 'first-test' || name === 'second-test' ? addQuestions(draft, name === 'first-test' ? 'A' : 'B', skill, from) : HANDLERS[name](draft, { say: from.say ?? '' });
+    const outcome =
+      name === 'first-test' || name === 'second-test'
+        ? addQuestions(draft, name === 'first-test' ? 'A' : 'B', skill, from)
+        : name === 'prompts'
+          ? addPrompts(draft, from)
+          : HANDLERS[name](draft, { say: from.say ?? '' });
     ok = outcome.ok;
     reply.push(...outcome.reply);
     if (ok) {
       // An answer can leave things behind that no longer fit. Tidy them away, and say so.
       const grew = name === 'first-test' || name === 'second-test' ? draft.forms.A.length + draft.forms.B.length - questionsBefore : 0;
+      const more = name === 'prompts' ? draft.prompts.length - promptsBefore : 0;
       Object.assign(draft, tidyDraft(draft));
       const lost = questionsBefore + grew - (draft.forms.A.length + draft.forms.B.length);
-      if (lost > 0) reply.push(`${count(lost, 'question')} belonged to a skill that is no longer on the list, so ${lost === 1 ? 'it was' : 'they were'} removed.`);
+      if (lost > 0 && !told(draft)) reply.push(`${count(lost, 'question')} belonged to a skill that is no longer on the list, so ${lost === 1 ? 'it was' : 'they were'} removed.`);
+      const fewer = promptsBefore + more - draft.prompts.length;
+      if (fewer > 0 && told(draft)) reply.push(`${count(fewer, 'prompt')} could show only things that are no longer on your lists, so ${fewer === 1 ? 'it was' : 'they were'} removed.`);
       if (draft.claimed === null && draft.skills !== null && draft.mistakes !== null && codesOf(draft).length === 1) {
         draft.claimed = [codesOf(draft)[0].id];
         reply.push('With one thing on the list, that one is your claim.');

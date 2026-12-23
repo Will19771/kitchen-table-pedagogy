@@ -23,6 +23,7 @@ export const BUILD_SCRIPT = String.raw`
   var progress = byId('progress');
   var undoButton = byId('undo');
   var exampleButton = byId('example');
+  var debriefButton = byId('example-debrief');
   var againButton = byId('again');
   var closeButton = byId('close');
   if (!preview || !bubble || !chat || !log || !form || !window.fetch) return;
@@ -94,7 +95,7 @@ export const BUILD_SCRIPT = String.raw`
   function lock(on) {
     var controls = chat.querySelectorAll('button, input, textarea, select');
     for (var i = 0; i < controls.length; i += 1) {
-      if (controls[i] !== closeButton && controls[i] !== exampleButton) controls[i].disabled = on;
+      if (controls[i] !== closeButton && controls[i] !== exampleButton && controls[i] !== debriefButton) controls[i].disabled = on;
     }
   }
 
@@ -119,6 +120,7 @@ export const BUILD_SCRIPT = String.raw`
     var body = { draft: state.draft, step: Object.prototype.hasOwnProperty.call(extra, 'step') ? extra.step : current ? current.step : null };
     if (typeof extra.say === 'string') body.say = extra.say;
     if (extra.question) body.question = extra.question;
+    if (extra.prompt) body.prompt = extra.prompt;
     if (extra.remove) body.remove = extra.remove;
     return post(body).then(function (out) {
       apply(out, before);
@@ -129,7 +131,7 @@ export const BUILD_SCRIPT = String.raw`
     }).then(function (worked) {
       busy = false;
       form.removeAttribute('aria-busy');
-      lock(playing);
+      lock(!!playing);
       return worked;
     });
   }
@@ -150,10 +152,14 @@ export const BUILD_SCRIPT = String.raw`
 
   function tools() {
     var started = !!(state.draft && state.draft.title !== null && state.draft.title !== undefined);
-    undoButton.hidden = playing || state.history.length === 0;
-    againButton.hidden = playing || !started;
-    exampleButton.hidden = started && !playing;
-    exampleButton.textContent = playing ? 'Stop the example' : 'Play the example';
+    undoButton.hidden = !!playing || state.history.length === 0;
+    againButton.hidden = !!playing || !started;
+    exampleButton.hidden = (started && !playing) || playing === 'debrief';
+    exampleButton.textContent = playing === 'tests' ? 'Stop the example' : 'Play the recipe example';
+    if (debriefButton) {
+      debriefButton.hidden = (started && !playing) || playing === 'tests';
+      debriefButton.textContent = playing === 'debrief' ? 'Stop the example' : 'Play the knitting example';
+    }
   }
 
   function apply(out, before) {
@@ -250,6 +256,24 @@ export const BUILD_SCRIPT = String.raw`
         make('textarea', { id: 'q-paste', rows: '6', 'aria-describedby': 'paste-help' }),
         make('button', { type: 'button', class: 'quiet', id: 'send-paste', text: 'Add the pasted questions' })
       ]));
+    } else if (ask.kind === 'prompt') {
+      var could = make('fieldset', { class: 'pick', id: 'p-codes' }, [make('legend', { text: 'What an answer could show' })]);
+      add(make('label', { for: 'p-prompt', text: 'A prompt for the debrief' }));
+      add(make('textarea', { id: 'p-prompt', rows: '2' }));
+      ask.codes.forEach(function (code, at) {
+        var tick = make('input', { type: 'checkbox', id: 'p-code-' + at, value: code.value });
+        could.appendChild(make('label', { for: 'p-code-' + at }, [tick, make('span', { text: code.label }), code.note ? make('span', { class: 'small', text: '(' + code.note + ')' }) : null]));
+      });
+      add(could);
+      add(make('button', { type: 'submit', text: 'Add this prompt' }));
+      add(chips(ask));
+      add(make('details', { class: 'paste' }, [
+        make('summary', { text: 'Paste several prompts at once' }),
+        make('p', { class: 'small', id: 'paste-help', text: 'One block for each prompt, with an empty line between blocks. Put the prompt on the first line. On each line after it, write one thing an answer could show, in the words of your lists.' }),
+        make('label', { for: 'p-paste', text: 'Pasted prompts' }),
+        make('textarea', { id: 'p-paste', rows: '6', 'aria-describedby': 'paste-help' }),
+        make('button', { type: 'button', class: 'quiet', id: 'send-paste', text: 'Add the pasted prompts' })
+      ]));
     } else if (plan) {
       add(make('p', {}, [make('a', { class: 'button download-plan', download: 'trial-plan.json', href: '#plan-json', text: 'Download the plan' })]));
       add(make('p', { class: 'small', text: 'The whole plan is on the page, with the check it passed.' }));
@@ -322,6 +346,18 @@ export const BUILD_SCRIPT = String.raw`
       var question = { prompt: byId('q-prompt').value, right: byId('q-right').value, wrong: wrong };
       var shown = [question.prompt, 'Right: ' + question.right].concat(wrong.map(function (entry) { return 'Wrong: ' + entry.text; }));
       send({ question: question }, shown).then(focusField);
+    } else if (kind === 'prompt') {
+      var could = [];
+      var named = [];
+      current.ask.codes.forEach(function (code, at) {
+        var tick = byId('p-code-' + at);
+        if (tick && tick.checked) {
+          could.push(code.value);
+          named.push(code.label);
+        }
+      });
+      var asked = byId('p-prompt').value;
+      send({ prompt: { prompt: asked, codes: could } }, [asked, 'An answer could show: ' + (named.length > 0 ? named.join('; ') : 'nothing ticked')]).then(focusField);
     }
   });
 
@@ -334,17 +370,18 @@ export const BUILD_SCRIPT = String.raw`
       var added = addWrong(byId('q-wrong'), current.ask.mistakes);
       if (added) added.focus();
     } else if (target.id === 'send-paste') {
-      var pasted = byId('q-paste');
+      var pasted = byId('q-paste') || byId('p-paste');
       if (pasted && pasted.value.trim() !== '') send({ say: pasted.value }, linesOf(pasted.value)).then(focusField);
     }
   });
 
-  // The buttons inside the plan: change an answer, add a question, remove a question.
+  // The buttons inside the plan: change an answer, add or remove a question, add or remove a prompt.
   preview.addEventListener('click', function (event) {
     var target = event.target;
     if (!target || !target.getAttribute || busy || playing) return;
     var step = target.getAttribute('data-step');
     var removeFrom = target.getAttribute('data-remove-form');
+    var removePrompt = target.getAttribute('data-remove-prompt');
     var said = [target.getAttribute('aria-label') || target.textContent];
     if (step) {
       openChat();
@@ -352,6 +389,10 @@ export const BUILD_SCRIPT = String.raw`
     } else if (removeFrom) {
       send({ step: null, remove: { form: removeFrom, at: Number(target.getAttribute('data-remove-at')) } }, said).then(function () {
         focusPart(removeFrom === 'A' ? 'first-test' : 'second-test');
+      });
+    } else if (removePrompt !== null) {
+      send({ step: null, remove: { prompt: Number(removePrompt) } }, said).then(function () {
+        focusPart('prompts');
       });
     }
   });
@@ -390,10 +431,11 @@ export const BUILD_SCRIPT = String.raw`
     send({ step: null, keepHistory: true }, null).then(focusField);
   });
 
-  // Play a made-up lesson from start to finish, one answer at a time.
-  function play() {
+  // Play a made-up lesson from start to finish, one answer at a time: the one with two tests,
+  // or the one with a debrief.
+  function play(which) {
     if (busy) return;
-    playing = true;
+    playing = which;
     tools();
     lock(true);
     var stop = function (words) {
@@ -403,7 +445,8 @@ export const BUILD_SCRIPT = String.raw`
       if (words) show(tell('script', [words]));
       focusField();
     };
-    window.fetch('/build/example').then(function (response) { return response.json(); }).then(function (data) {
+    var asked = which === 'debrief' ? window.fetch('/build/example/debrief') : window.fetch('/build/example');
+    asked.then(function (response) { return response.json(); }).then(function (data) {
       var answers = data && Array.isArray(data.answers) ? data.answers : [];
       var at = 0;
       var pause = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 400;
@@ -423,8 +466,14 @@ export const BUILD_SCRIPT = String.raw`
   }
   exampleButton.addEventListener('click', function () {
     if (playing) playing = false;
-    else play();
+    else play('tests');
   });
+  if (debriefButton) {
+    debriefButton.addEventListener('click', function () {
+      if (playing) playing = false;
+      else play('debrief');
+    });
+  }
 
   load();
   bubble.hidden = false;

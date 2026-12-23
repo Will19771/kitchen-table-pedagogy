@@ -1,12 +1,15 @@
 // The builder's script: that a whole conversation ends in a plan registration would accept,
-// that the two tests are kept even, that an answer can be changed afterwards, and that
-// nothing a browser can send makes a turn fail. Every lesson here is made up.
+// that the two tests are kept even, that a debrief can stand in for the tests, that an answer
+// can be changed afterwards, and that nothing a browser can send makes a turn fail. Every
+// lesson here is made up.
 
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
-import { EXAMPLE } from '../src/builder/example.mjs';
-import { CITED, FEWEST_QUESTIONS, MAX_SKILLS, PARTS, askFor, canReopen, emptyDraft, planOf, stepOf, tidyDraft, turn, uneven } from '../src/builder/script.mjs';
-import { MAX_PRIMARY, checkPlan } from '../src/protocol/plan.mjs';
+import { DEBRIEF_EXAMPLE, EXAMPLE } from '../src/builder/example.mjs';
+import { CITED, FEWEST_PROMPTS, FEWEST_QUESTIONS, MAX_SKILLS, PARTS, WAY_WORDS, askFor, canReopen, claimChances, emptyDraft, planOf, stepOf, tidyDraft, tooFew, turn, uneven } from '../src/builder/script.mjs';
+import { promptFlaw } from '../src/protocol/approval.mjs';
+import { MAX_CODES_PER_PROMPT, MAX_PRIMARY, MAX_PROMPTS, checkPlan } from '../src/protocol/plan.mjs';
 import { FEWEST_WHO_CAN_TELL } from '../src/protocol/report.mjs';
 import { MIN_GROUP } from '../src/protocol/result.mjs';
 import { CARDS } from '../src/worker/knowledge.mjs';
@@ -15,9 +18,20 @@ const DOUBLES = 'doubles-a-fraction-correctly';
 const HALVES = 'halves-a-fraction-correctly';
 const BOTTOM = 'treats-the-bottom-number-like-the-top-number';
 const BOTH = 'changes-the-top-and-the-bottom-together';
+// The codes of the made-up knitting lesson, which has a debrief in place of each test.
+const SLIP = 'says-how-to-make-a-slip-knot';
+const LOOSE = 'says-the-stitches-must-be-loose-enough-to-slide';
+const YARN = 'tells-the-working-yarn-from-the-tail';
+const DROPPED = 'says-how-to-pick-up-a-dropped-stitch';
+const TIGHT = 'says-to-pull-each-stitch-as-tight-as-it-will-go';
+// Where three of the recipe lesson's answers sit in the list.
+const TWIST = EXAMPLE[13];
+const FIRST_QUESTION = EXAMPLE[14];
+const UP_TO_LANGUAGE = EXAMPLE.slice(0, 7);
 const copy = (value) => JSON.parse(JSON.stringify(value));
 const answer = (state, say) => turn({ draft: state.draft, say, step: state.step });
 const ask = (state, question) => turn({ draft: state.draft, question, step: state.step });
+const prompted = (state, prompt, codes) => turn({ draft: state.draft, prompt: { prompt, codes }, step: state.step });
 
 // Give a list of answers, each to the step the script is on.
 function play(answers, from = turn({})) {
@@ -30,10 +44,10 @@ function play(answers, from = turn({})) {
   return { out, turns };
 }
 
-// The made-up lesson, stopped just before the named step is answered.
-function before(name) {
+// A made-up lesson, stopped just before the named step is answered.
+function before(name, answers = EXAMPLE) {
   let out = turn({});
-  for (const say of EXAMPLE) {
+  for (const say of answers) {
     if (out.step.split('/')[0] === name) return out;
     out = answer(out, say);
   }
@@ -62,12 +76,14 @@ test('the made-up lesson ends in a plan that registration would accept', () => {
   const plan = out.plan;
   assert.equal(plan.title, 'Halving and doubling a recipe');
   assert.equal(plan.author, 'A made-up example');
-  assert.deepEqual(plan.lesson, { id: 'halving-and-doubling-a-recipe', version: '2', parent: '1', twist: EXAMPLE[12], licence: 'CC-BY-4.0' });
+  assert.match(TWIST, /^I changed .* because I expect /);
+  assert.deepEqual(plan.lesson, { id: 'halving-and-doubling-a-recipe', version: '2', parent: '1', twist: TWIST, licence: 'CC-BY-4.0' });
   assert.deepEqual(plan.taxonomy.codes.map((code) => [code.id, code.kind]), [[DOUBLES, 'success'], [HALVES, 'success'], [BOTTOM, 'error'], [BOTH, 'error']]);
   assert.deepEqual(plan.claim.primary_codes, [DOUBLES, HALVES, BOTTOM]);
   assert.deepEqual(plan.table, { age_band: 'under-13', setting: 'home', language_of_teaching: 'en', planned_size: 12, device: 'phone' });
   assert.deepEqual(plan.design, { forms: 'crossed', comparison: 'none', retest_after_days: 7 });
   assert.deepEqual(plan.marking, { method: 'self' });
+  assert.ok(!('debrief' in plan), 'a plan with tests carries no prompts');
   assert.deepEqual(plan.teaching.map((step) => step.minutes), [15, 5]);
   assert.deepEqual([plan.tests.A.items.length, plan.tests.B.items.length], [4, 4]);
   assert.deepEqual(plan.tests.A.items.map((item) => item.id), ['a1', 'a2', 'a3', 'a4']);
@@ -81,6 +97,7 @@ test('the made-up lesson ends in a plan that registration would accept', () => {
   for (const each of turns) {
     assert.ok(PARTS.includes(each.ask.part), each.step);
     assert.ok(each.touched === null || PARTS.includes(each.touched), each.step);
+    assert.notEqual(each.step, 'prompts', 'a lesson with tests is never asked for prompts');
   }
 });
 
@@ -101,7 +118,7 @@ test('the draft is the whole state: the step is worked out from it, and it survi
 });
 
 test('a barer lesson: new, one skill, no mistakes, and everything that can be skipped is skipped', () => {
-  let out = play(['Telling the time', 'Adults', 'Online', '30', 'A computer', 'en', 'Reads an analogue clock to five minutes', 'skip']).out;
+  let out = play(['Telling the time', 'Yes, with questions on a screen', 'Adults', 'Online', '30', 'A computer', 'en', 'Reads an analogue clock to five minutes', 'skip']).out;
   assert.ok(out.reply.includes('With one thing on the list, that one is your claim.'));
   assert.equal(out.step, 'statement');
   out = play(['keep', 'A new lesson'], out).out;
@@ -161,7 +178,8 @@ test('the second test is kept as long as the first, skill by skill', () => {
   assert.match(three.reply.join(' '), /1 question was left out: the second test has to match the first, which has 2 for this skill\./);
   assert.equal(three.step, `second-test/${HALVES}`);
 
-  const repeat = answer(start, EXAMPLE[13]);
+  assert.match(FIRST_QUESTION, /^A recipe needs /);
+  const repeat = answer(start, FIRST_QUESTION);
   assert.equal(repeat.ok, false, 'a question from the first test cannot be used again in the second');
   assert.match(repeat.reply.join(' '), /already in one of your tests/);
   assert.deepEqual(repeat.draft, start.draft);
@@ -195,7 +213,7 @@ test('a mistake in the claim needs the same number of chances on both tests', ()
 });
 
 test('a mistake that is the whole claim cannot be dropped, and is put right by adding questions', () => {
-  let out = play(['Rounding to the nearest ten', 'Adults', 'At work', '20', 'A computer', 'English', 'Rounds a number to the nearest ten', 'Rounds a five down', '2', 'keep', 'A new lesson']).out;
+  let out = play(['Rounding to the nearest ten', 'yes', 'Adults', 'At work', '20', 'A computer', 'English', 'Rounds a number to the nearest ten', 'Rounds a five down', '2', 'keep', 'A new lesson']).out;
   const skill = 'rounds-a-number-to-the-nearest-ten';
   const mistake = 'rounds-a-five-down';
   assert.deepEqual(out.draft.claimed, [mistake]);
@@ -358,7 +376,7 @@ test('answers are understood in the ways people type them', () => {
   assert.equal(said('version', 'it is new').draft.kind, 'new');
   assert.equal(said('version', 'I adapted an earlier one').draft.kind, 'changed');
   assert.match(said('twist', 'I swapped the pizza pictures for real cups.').reply.join(' '), /I changed X because I expect Y/);
-  assert.deepEqual(said('twist', EXAMPLE[12]).reply, []);
+  assert.deepEqual(said('twist', TWIST).reply, []);
 
   const taught = said('teaching', '1. Worked example with real cups, 15\n- Talk it through for 5 minutes\nPractice in pairs');
   assert.deepEqual(taught.draft.teaching.map((step) => [step.text, step.minutes]), [['Worked example with real cups', 15], ['Talk it through', 5], ['Practice in pairs', null]]);
@@ -375,7 +393,7 @@ test('answers are understood in the ways people type them', () => {
 });
 
 test('a claim covers at most the number of codes the protocol allows', () => {
-  const six = play([...EXAMPLE.slice(0, 6), 'One thing\nTwo things\nThree things', 'First slip\nSecond slip\nThird slip']).out;
+  const six = play([...UP_TO_LANGUAGE, 'One thing\nTwo things\nThree things', 'First slip\nSecond slip\nThird slip']).out;
   assert.equal(six.step, 'claim');
   assert.equal(six.ask.options.length, 6);
   const all = answer(six, 'all');
@@ -423,6 +441,27 @@ test('a draft from a browser is tidied: whatever does not fit is dropped', () =>
   assert.deepEqual(tidyDraft(tidied), tidied);
   assert.deepEqual(tidyDraft({ ...copy(done), kind: 'new' }).twist, null, 'a new lesson has no earlier version and no change');
 
+  const told = play(DEBRIEF_EXAMPLE).out.draft;
+  const mixed = copy(told);
+  mixed.way = 'both';
+  assert.deepEqual([tidyDraft(mixed).way, stepOf(tidyDraft(mixed))], [null, 'way'], 'a way the script does not know is asked for again');
+  mixed.way = 'debrief';
+  mixed.prompts[0].codes = [TIGHT, 'no-such-code', SLIP, SLIP];
+  mixed.prompts[1].codes = ['no-such-code'];
+  mixed.prompts[2].prompt = told.prompts[3].prompt.toUpperCase();
+  mixed.prompts.push('not a prompt', null, { prompt: 'ab', codes: [SLIP] }, { prompt: 'A prompt whose codes are not a list', codes: SLIP }, { prompt: 'A prompt that is new', codes: [DROPPED], extra: true });
+  const sorted = tidyDraft(mixed);
+  assert.deepEqual(sorted.prompts[0], { prompt: told.prompts[0].prompt, codes: [SLIP, TIGHT] }, 'codes are kept in the order of the lists, each once');
+  // The second prompt names nothing that is on the lists. The third now repeats the fourth,
+  // so the fourth is the one left out.
+  assert.deepEqual(sorted.prompts.map((prompt) => prompt.prompt), [told.prompts[0].prompt, told.prompts[3].prompt.toUpperCase(), told.prompts[4].prompt, told.prompts[5].prompt, 'A prompt that is new']);
+  assert.deepEqual(sorted.prompts.at(-1), { prompt: 'A prompt that is new', codes: [DROPPED] });
+  assert.deepEqual(tidyDraft(sorted), sorted);
+  const crowded = tidyDraft({ ...copy(told), prompts: Array.from({ length: MAX_PROMPTS + 5 }, (_, at) => ({ prompt: `Tell me about stitch number ${at + 1}.`, codes: [LOOSE, TIGHT] })) });
+  assert.equal(crowded.prompts.length, MAX_PROMPTS);
+  assert.equal(tidyDraft({ ...copy(told), prompts: [] }).prompts_done, false, 'prompts cannot be called enough when there are none');
+  assert.equal(tidyDraft({ ...copy(told), prompts_done: 'yes' }).prompts_done, false);
+
   const labels = tidyDraft({ skills: ['Add fractions!', 'Add fractions?', 'add fractions!', 'x', '分数を二倍にする', 'يضاعف الكسر'], mistakes: [{ label: 'Add fractions.' }] });
   assert.deepEqual(labels.skills.slice(0, 2), [{ id: 'add-fractions', label: 'Add fractions!' }, { id: 'add-fractions-2', label: 'Add fractions?' }]);
   assert.equal(labels.skills.length, 4, 'a repeat and a label that is too short are left out');
@@ -448,7 +487,7 @@ test('nothing a browser can send makes a turn fail', () => {
     for (const value of junk) whole(turn({ draft: { ...copy(done), [key]: value } }), `a draft whose "${key}" is ${JSON.stringify(value) ?? String(value)}`);
   }
   for (const value of junk) {
-    whole(turn({ draft: done, say: value, step: value, remove: value, question: value }), 'junk in every field at once');
+    whole(turn({ draft: done, say: value, step: value, remove: value, question: value, prompt: value }), 'junk in every field at once');
     whole(turn({ draft: done, step: 'topic', say: value }), 'junk as an answer to a step opened again');
     whole(turn({ draft: before('first-test').draft, question: { prompt: value, right: value, wrong: value } }), 'a junk question');
     whole(turn({ draft: before('first-test').draft, question: { prompt: 'What is double 1/4?', right: '1/2', wrong: [value, { text: value, shows: value }] } }), 'junk wrong answers');
@@ -469,6 +508,35 @@ test('nothing a browser can send makes a turn fail', () => {
   }
   assert.doesNotThrow(() => checkPlan(planOf(emptyDraft())));
   assert.ok(checkPlan(planOf(emptyDraft())).errors.length > 0);
+
+  // The same again for a lesson with a debrief.
+  const toldStates = play(DEBRIEF_EXAMPLE).turns;
+  const told = toldStates.at(-1).draft;
+  const atPrompts = before('prompts', DEBRIEF_EXAMPLE).draft;
+  for (const key of ['way', 'prompts', 'prompts_done', 'skills', 'mistakes', 'claimed', 'forms']) {
+    for (const value of junk) whole(turn({ draft: { ...copy(told), [key]: value } }), `a debrief draft whose "${key}" is ${JSON.stringify(value) ?? String(value)}`);
+  }
+  for (const value of junk) {
+    whole(turn({ draft: told, say: value, step: value, remove: value, question: value, prompt: value }), 'junk in every field at once, in a debrief');
+    whole(turn({ draft: told, remove: { prompt: value } }), 'a junk prompt to remove');
+    whole(turn({ draft: atPrompts, prompt: { prompt: value, codes: value } }), 'a junk prompt');
+    whole(turn({ draft: atPrompts, prompt: { prompt: 'Talk me through casting on.', codes: [value, LOOSE, { id: LOOSE }] } }), 'junk codes');
+    whole(turn({ draft: atPrompts, question: { prompt: value, right: value, wrong: value } }), 'a question sent where a prompt is asked for');
+    whole(turn({ draft: before('first-test').draft, prompt: { prompt: value, codes: value } }), 'a prompt sent where a question is asked for');
+  }
+  for (const step of ['prompts/', 'prompts/x', `first-test/${LOOSE}`, `second-test/${LOOSE}`, 'balance']) {
+    const out = turn({ draft: told, step, say: 'anything' });
+    assert.equal(out.step, 'done', `the step "${step}" cannot be opened in a debrief`);
+    assert.deepEqual(out.draft, told);
+  }
+  const promptSayings = [...sayings, 'Talk me through it.\n1', 'Talk me through it.\n1, 2, 99', 'A?\n1\n\n'.repeat(60), `Tell me.\n${'1\n'.repeat(500)}`];
+  for (const state of toldStates) {
+    for (const say of promptSayings) {
+      const out = answer(state, say);
+      whole(out, `"${say.slice(0, 20)}" at ${state.step}, in a debrief`);
+      if (!out.ok) assert.deepEqual(out.draft, state.draft, `a refused answer changed the draft at ${state.step}`);
+    }
+  }
 });
 
 test('every evidence card the builder cites exists, and the example passes every question that cites one', () => {
@@ -478,4 +546,276 @@ test('every evidence card the builder cites exists, and the example passes every
   assert.deepEqual([...met].toSorted(), CITED.toSorted());
   assert.deepEqual(askFor('topic', emptyDraft()).evidence, undefined);
   assert.equal(FEWEST_QUESTIONS, 2, 'the plan checker asks for at least 2 chances for a claimed code');
+
+  // A debrief leans on cards the builder already cites, and on fewer of them.
+  const toldTurns = play(DEBRIEF_EXAMPLE).turns;
+  const toldMet = new Set(toldTurns.flatMap((each) => each.ask.evidence ?? []));
+  for (const id of toldMet) assert.ok(CITED.includes(id), id);
+  assert.deepEqual(before('prompts', DEBRIEF_EXAMPLE).ask.evidence, ['count-errors-per-opportunity-and-check-coder-agreement', 'pretest-sensitisation-and-retest-gains']);
+  assert.deepEqual(before('mistakes', DEBRIEF_EXAMPLE).ask.evidence, ['count-errors-per-opportunity-and-check-coder-agreement']);
+  assert.ok(!toldMet.has('diagnostic-questions-wrong-answers-carry-information') && !toldMet.has('counterbalance-test-forms-across-learners'), 'a debrief has no wrong answers to choose between and no forms to cross');
+  assert.deepEqual(before('way').ask.evidence, undefined, 'no card is claimed for the question about tests or a debrief');
+});
+
+// --- A debrief in place of the tests -----------------------------------------------------------
+
+test('one question decides between two tests and a debrief, and the words that follow fit the choice', () => {
+  const start = answer(turn({}), 'Casting on a row of knitting');
+  assert.deepEqual([start.step, start.ask.kind, start.ask.part], ['way', 'choice', 'lesson']);
+  assert.equal(start.ask.say[0], 'Can a learner show what they have learned by answering questions on a screen?');
+  assert.deepEqual(start.ask.chips, [{ value: 'tests', label: WAY_WORDS.tests }, { value: 'debrief', label: WAY_WORDS.debrief }]);
+  for (const say of ['No, it is done by hand or aloud', 'no', 'No.', 'debrief', 'A debrief', 'It cannot be tested on a screen', 'they do it by hand', 'it is said out loud']) assert.equal(answer(start, say).draft.way, 'debrief', say);
+  for (const say of ['Yes, with questions on a screen', 'yes', 'y', 'tests', 'a quiz would do it']) assert.equal(answer(start, say).draft.way, 'tests', say);
+  for (const say of ['maybe', '', 'both']) {
+    const unsure = answer(start, say);
+    assert.deepEqual([unsure.ok, unsure.step, unsure.reply], [false, 'way', ['Pick one of the two.']], say);
+    assert.deepEqual(unsure.draft, start.draft);
+  }
+  assert.deepEqual(answer(start, 'yes').reply, []);
+  assert.deepEqual(answer(start, 'no').reply, ['A debrief, then. Learners can answer aloud or in writing. The result is labelled "Told, not tested", because a debrief shows what learners could say and not what they can do.']);
+
+  const toldBefore = (name) => before(name, DEBRIEF_EXAMPLE);
+  const { turns } = play(DEBRIEF_EXAMPLE);
+  const visited = [...new Set(turns.map((each) => each.step.split('/')[0]))];
+  assert.deepEqual(visited, ['topic', 'way', 'age', 'setting', 'size', 'device', 'language', 'skills', 'mistakes', 'claim', 'statement', 'version', 'prompts', 'teaching', 'retest', 'licence', 'author', 'done'], 'a debrief is never asked for a test, or to balance two of them');
+  for (const each of turns) {
+    assert.ok(PARTS.includes(each.ask.part), each.step);
+    assert.ok(each.touched === null || PARTS.includes(each.touched), each.step);
+    assert.doesNotMatch(each.ask.say.join(' '), /\btests?\b/, `the question at "${each.step}" speaks of a test`);
+  }
+  const done = turns.map((each) => each.progress.done);
+  assert.deepEqual(done, done.toSorted((a, b) => a - b), 'the count of parts done never goes down');
+
+  assert.match(toldBefore('device').ask.say[0], /^What will learners read the prompts on\?/);
+  assert.match(toldBefore('skills').ask.say[1], /something a person could hear or read in a learner's answer/);
+  assert.match(toldBefore('mistakes').ask.say[1], /The person who codes a debrief ticks a mistake when an answer shows it/);
+  assert.match(toldBefore('teaching').ask.say[0], /which comes between the two debriefs\./);
+  assert.match(toldBefore('retest').ask.say[0], /^Do you want to debrief once more after a gap\?/);
+  assert.deepEqual(toldBefore('retest').ask.chips.at(-1), { value: 'none', label: 'No later debrief' });
+  assert.equal(answer(toldBefore('retest'), 'No later debrief').draft.retest, 0);
+  assert.match(toldBefore('licence').ask.say[1], /^Your prompts are public either way/);
+  assert.match(answer(toldBefore('size'), '4').reply.join(' '), /learners who finish both debriefs/);
+  const sentence = "After the lesson, more learners' answers show this: Says the stitches must be loose enough to slide. Fewer show this mistake: Says to pull each stitch as tight as it will go.";
+  assert.ok(toldBefore('statement').ask.say.includes(`"${sentence}"`), 'the sentence the script offers claims what was said, and no more');
+  assert.equal(toldBefore('version').draft.statement, sentence);
+});
+
+test('the made-up knitting lesson ends in a debrief plan that registration would accept', () => {
+  const { out, turns } = play(DEBRIEF_EXAMPLE);
+  for (const [at, each] of turns.entries()) assert.equal(each.ok, true, `answer ${at} was refused: ${each.reply.join(' ')}`);
+  assert.equal(out.step, 'done');
+  assert.deepEqual(out.check, { ok: true, problems: [], warnings: [] });
+  const checked = checkPlan(out.plan);
+  assert.deepEqual([checked.errors, checked.warnings, checked.tests], [[], [], null]);
+  assert.deepEqual(out.progress, { done: 12, of: 12 });
+  assert.equal(out.touched, 'check');
+
+  const plan = out.plan;
+  assert.ok(!('tests' in plan), 'a debrief plan carries no tests');
+  assert.equal(plan.title, 'Casting on: twenty minutes with the needles');
+  assert.deepEqual(plan.lesson, { id: 'casting-on-twenty-minutes-with-the-needles', version: '1', licence: 'CC-BY-4.0' });
+  assert.deepEqual(plan.taxonomy.codes.map((code) => [code.id, code.kind]), [[SLIP, 'success'], [LOOSE, 'success'], [YARN, 'success'], [DROPPED, 'success'], [TIGHT, 'error']]);
+  assert.deepEqual(plan.claim.primary_codes, [LOOSE, TIGHT]);
+  assert.deepEqual(plan.table, { age_band: 'adult', setting: 'community', language_of_teaching: 'en', planned_size: 8, device: 'phone' });
+  assert.deepEqual(plan.design, { forms: 'same', comparison: 'none', retest_after_days: 7 });
+  assert.deepEqual(plan.marking, { method: 'debrief' });
+  assert.deepEqual(plan.debrief.prompts.map((prompt) => prompt.id), ['p1', 'p2', 'p3', 'p4', 'p5', 'p6']);
+  assert.deepEqual(plan.debrief.prompts[1], { id: 'p2', prompt: 'Talk me through casting on ten stitches.', codes: [SLIP, LOOSE, YARN, TIGHT] });
+  assert.deepEqual(claimChances(out.draft).map((code) => [code.id, code.prompts]), [[LOOSE, 3], [TIGHT, 3]]);
+  assert.deepEqual(tooFew(out.draft), []);
+
+  // It is the same debrief as the plan written by hand in the examples folder: the same
+  // prompts in the same order, each naming the same things.
+  const byHand = JSON.parse(readFileSync(new URL('../examples/knitting-cast-on/plan.json', import.meta.url), 'utf8'));
+  const named = (from) => {
+    const labels = new Map(from.taxonomy.codes.map((code) => [code.id, code.label]));
+    return from.debrief.prompts.map((prompt) => [prompt.prompt, prompt.codes.map((id) => labels.get(id)).toSorted()]);
+  };
+  assert.deepEqual(named(plan), named(byHand));
+  assert.deepEqual(plan.taxonomy.codes.map((code) => [code.label, code.kind]), byHand.taxonomy.codes.map((code) => [code.label, code.kind]));
+
+  // The draft is the whole state here too.
+  for (const each of turns) {
+    const kept = copy(each.draft);
+    assert.equal(stepOf(tidyDraft(kept)), each.step);
+    assert.deepEqual(tidyDraft(kept), each.draft);
+  }
+  assert.deepEqual(turn({ draft: copy(out.draft) }).plan, plan);
+});
+
+test('prompts cannot be called enough until each thing in the claim has two that could show it', () => {
+  const start = before('prompts', DEBRIEF_EXAMPLE);
+  assert.deepEqual([start.ask.kind, start.ask.part], ['prompt', 'prompts']);
+  assert.deepEqual(start.ask.codes.map((code) => [code.value, code.note]), [[SLIP, ''], [LOOSE, 'in your claim'], [YARN, ''], [DROPPED, ''], [TIGHT, 'in your claim']]);
+  assert.deepEqual(start.ask.chips, [], 'with no prompt there is nothing to call enough');
+  assert.match(start.ask.say.join(' '), new RegExp(`Each thing in your claim needs at least ${FEWEST_PROMPTS} prompts that could show it\\. A debrief can have up to ${MAX_PROMPTS} prompts`));
+  assert.match(start.ask.say.join(' '), /Use prompts you wrote yourself\. They are part of the public plan/);
+  const none = answer(start, 'That is all my prompts');
+  assert.deepEqual([none.ok, none.reply], [false, ['There is no prompt yet. A debrief needs at least one.']]);
+
+  let out = prompted(start, 'Talk me through casting on ten stitches.', [TIGHT, LOOSE, SLIP]);
+  assert.equal(out.ok, true);
+  assert.deepEqual(out.draft.prompts, [{ prompt: 'Talk me through casting on ten stitches.', codes: [SLIP, LOOSE, TIGHT] }]);
+  assert.deepEqual(out.reply, ['That is 1 prompt.']);
+  assert.deepEqual(tooFew(out.draft).map((code) => [code.id, code.prompts]), [[LOOSE, 1], [TIGHT, 1]]);
+  assert.deepEqual(out.ask.chips, [], 'the claim does not have its prompts yet');
+  assert.deepEqual(out.ask.say, ['Another prompt for the debrief.', '"Says the stitches must be loose enough to slide" is in your claim and needs 1 more prompt that could show it.', '"Says to pull each stitch as tight as it will go" is in your claim and needs 1 more prompt that could show it.']);
+  const early = answer(out, 'enough');
+  assert.equal(early.ok, false);
+  assert.deepEqual(early.reply, ['"Says the stitches must be loose enough to slide" is in your claim, and 1 prompt could show it. It needs at least 2.', '"Says to pull each stitch as tight as it will go" is in your claim, and 1 prompt could show it. It needs at least 2.']);
+  assert.deepEqual(early.draft, out.draft);
+  assert.ok(checkPlan(planOf(out.draft)).errors.some((error) => /A code you make a claim about needs at least 2\./.test(error)), 'the plan checker asks for the same two');
+  assert.equal(FEWEST_PROMPTS, 2);
+
+  out = prompted(out, 'How can you tell that a stitch is the right tightness?', [LOOSE]);
+  assert.deepEqual(tooFew(out.draft).map((code) => code.id), [TIGHT]);
+  out = prompted(out, 'The needle will not go into the next stitch. What has happened, and what would you do?', [LOOSE, TIGHT]);
+  assert.deepEqual(tooFew(out.draft), []);
+  assert.deepEqual([out.step, out.ask.say, out.ask.chips], ['prompts', ['Another prompt, or say that is all.'], [{ value: 'enough', label: 'That is all my prompts' }]]);
+  assert.equal(out.draft.prompts_done, false);
+  assert.ok(!('plan' in out));
+
+  const enough = answer(out, 'enough');
+  assert.deepEqual([enough.ok, enough.step, enough.draft.prompts_done], [true, 'teaching', true]);
+  assert.deepEqual(enough.reply, [
+    'No prompt gives a chance to show "Tells the working yarn from the tail", so the result will have nothing to say about it. You can add a prompt for it from the page.',
+    'No prompt gives a chance to show "Says how to pick up a dropped stitch", so the result will have nothing to say about it. You can add a prompt for it from the page.',
+  ]);
+  const finished = play(DEBRIEF_EXAMPLE.slice(-4), enough).out;
+  assert.equal(finished.step, 'done');
+  assert.deepEqual(finished.check.warnings.length, 2, 'the plan checker warns about the same two codes');
+  assert.equal(finished.check.ok, true);
+});
+
+test('prompts can be pasted or sent from the form, and what does not fit is refused in plain words', () => {
+  const start = before('prompts', DEBRIEF_EXAMPLE);
+  const pasted = [
+    '1. Tell me how you would start.\n- Says how to make a slip knot',
+    'Prompt 2: Talk me through ten stitches.\n1, 2\n5',
+    '3) Which strand do you knit with?\ntells-the-working-yarn-from-the-tail',
+  ].join('\n\n');
+  const out = answer(start, pasted);
+  assert.equal(out.ok, true);
+  assert.deepEqual(out.draft.prompts, [
+    { prompt: 'Tell me how you would start.', codes: [SLIP] },
+    { prompt: 'Talk me through ten stitches.', codes: [SLIP, LOOSE, TIGHT] },
+    { prompt: 'Which strand do you knit with?', codes: [YARN] },
+  ]);
+  assert.deepEqual(out.reply, ['That is 3 prompts.']);
+
+  const refused = [
+    ['', 'Write the prompt on the first line. Then, on each line after it, write one thing from your lists that an answer could show.'],
+    ['Tell me how you would start.', 'Under the prompt, write what an answer could show: one thing from your lists on each line.'],
+    ['Tell me how you would start.\nKnits beautifully', '"Knits beautifully" is not on your lists.'],
+    ['Tell me how you would start.\n1, 9', '"1, 9" is not on your lists.'],
+    ['ab\n1', 'The prompt needs 3 to 300 characters.'],
+    [`${'x'.repeat(301)}\n1`, 'The prompt needs 3 to 300 characters.'],
+  ];
+  for (const [say, problem] of refused) {
+    const no = answer(start, say);
+    assert.equal(no.ok, false, say);
+    assert.deepEqual(no.reply, [problem]);
+    assert.deepEqual(no.draft, start.draft, 'a refused answer changes nothing');
+  }
+  const again = answer(out, 'tell me how you would start.\n2');
+  assert.deepEqual([again.ok, again.reply], [false, ['That prompt is already on your list.']]);
+
+  const twice = answer(start, 'Tell me how you would start.\n1\n\nTell me how you would start.\n2\n\nWhat is knitting?\nGuesses');
+  assert.equal(twice.ok, true, 'the good prompt is kept when others in the same paste are not');
+  assert.equal(twice.draft.prompts.length, 1);
+  assert.deepEqual(twice.reply, ['Prompt 2: that prompt is already on your list.', 'Prompt 3: "Guesses" is not on your lists.', 'That is 1 prompt.']);
+
+  const form = prompted(start, '  Tell me   how you would start. ', [SLIP, 'no-such-code', SLIP]);
+  assert.deepEqual([form.ok, form.draft.prompts], [true, [{ prompt: 'Tell me how you would start.', codes: [SLIP] }]]);
+  const empty = prompted(start, '', []);
+  assert.deepEqual([empty.ok, empty.reply], [false, ['The prompt needs 3 to 300 characters.', 'Say what an answer could show: pick at least one thing from your lists.']]);
+  assert.deepEqual(prompted(start, 'Tell me how you would start.', ['no-such-code']).reply, ['Say what an answer could show: pick at least one thing from your lists.']);
+
+  // A prompt can name only so many things.
+  const wide = play(['Many small things', 'debrief', 'Adults', 'Online', '12', 'A computer', 'en', Array.from({ length: MAX_CODES_PER_PROMPT + 1 }, (_, at) => `Thing number ${at + 1}`).join('\n'), 'skip', '1', 'keep', 'A new lesson']).out;
+  assert.equal(wide.step, 'prompts');
+  const all = wide.ask.codes.map((code) => code.value);
+  assert.equal(all.length, MAX_CODES_PER_PROMPT + 1);
+  const tooWide = prompted(wide, 'Tell me everything you know.', all);
+  assert.deepEqual([tooWide.ok, tooWide.reply], [false, [`One prompt can name at most ${MAX_CODES_PER_PROMPT} things an answer could show. A prompt that wide is better as two.`]]);
+  assert.equal(prompted(wide, 'Tell me everything you know.', all.slice(0, MAX_CODES_PER_PROMPT)).ok, true);
+
+  // A debrief has an end.
+  const many = answer(start, Array.from({ length: MAX_PROMPTS + 2 }, (_, at) => `Tell me about stitch number ${at + 1}.\n2\n5`).join('\n\n'));
+  assert.equal(many.draft.prompts.length, MAX_PROMPTS);
+  assert.deepEqual(many.reply, [`2 prompts were left out: a debrief can have at most ${MAX_PROMPTS}.`, `That is ${MAX_PROMPTS} prompts.`]);
+  const full = answer(many, 'One more prompt for luck.\n2');
+  assert.equal(full.ok, false);
+  assert.deepEqual(full.draft, many.draft);
+  assert.deepEqual(checkPlan(planOf({ ...many.draft, prompts_done: true })).errors.filter((error) => /prompt/i.test(error)), []);
+});
+
+test('a prompt that asks for a rating, or for yes or no, is kept and its author is told why to reword it', () => {
+  assert.deepEqual([promptFlaw('Did you like the lesson?'), promptFlaw('How useful was that, out of ten?'), promptFlaw('Is the stitch tight?'), promptFlaw('Talk me through it.'), promptFlaw('Is it tight? How can you tell?')], ['rates', 'rates', 'yes-or-no', null, null]);
+  const start = before('prompts', DEBRIEF_EXAMPLE);
+  const yesNo = answer(start, 'Is a tight stitch a good stitch?\n2\n5');
+  assert.equal(yesNo.ok, true);
+  assert.equal(yesNo.draft.prompts.length, 1);
+  assert.match(yesNo.reply[0], /^"Is a tight stitch a good stitch\?" can be answered with yes or no, which gives a learner little chance to show anything\. A prompt that opens "Tell me how" or "Talk me through" gets more\. It is kept for now\. A person would look at a plan with a prompt like this before it is listed, and you can remove it on the page\.$/);
+  const rated = prompted(start, 'How confident do you feel about casting on?', [LOOSE]);
+  assert.match(rated.reply[0], /asks the learner to rate the lesson or themselves\. That says how the lesson felt, and not what the learner can now say or do\./);
+  const fine = prompted(start, 'How can you tell that a stitch is the right tightness?', [LOOSE]);
+  assert.deepEqual(fine.reply, ['That is 1 prompt.']);
+});
+
+test('a prompt can be removed or added from the page, and the way can be changed without losing what was written', () => {
+  const done = play(DEBRIEF_EXAMPLE).out;
+  assert.equal(canReopen(done.draft, 'prompts'), true);
+  assert.equal(canReopen(done.draft, 'way'), true);
+  assert.equal(canReopen(done.draft, `first-test/${LOOSE}`), false, 'a debrief has no test to add a question to');
+  assert.equal(canReopen(before('version', DEBRIEF_EXAMPLE).draft, 'prompts'), false, 'nothing can be opened ahead of its turn');
+  assert.equal(canReopen(play(EXAMPLE).out.draft, 'prompts'), false, 'a lesson with tests has no prompts');
+
+  // The claim still has two prompts for each thing, so the plan stays whole.
+  const gone = turn({ draft: done.draft, remove: { prompt: 2 } });
+  assert.deepEqual([gone.reply, gone.step, gone.draft.prompts.length, gone.check.ok], [['That prompt was removed.'], 'done', 5, true]);
+  assert.deepEqual(gone.plan.debrief.prompts.map((prompt) => prompt.id), ['p1', 'p2', 'p3', 'p4', 'p5']);
+  // One more, and the claim is a prompt short: the script asks for it.
+  const short = turn({ draft: gone.draft, remove: { prompt: 1 } });
+  assert.deepEqual([short.step, short.touched, short.progress.done], ['prompts', 'prompts', 10]);
+  assert.ok(!('plan' in short) && !('check' in short));
+  assert.match(short.ask.say.join(' '), /"Says the stitches must be loose enough to slide" is in your claim and needs 1 more prompt that could show it\./);
+  const mended = prompted(short, 'What does a stitch that is too tight feel like on the needle?', [LOOSE, TIGHT]);
+  assert.deepEqual([mended.step, mended.check.ok], ['done', true], 'the prompts were called enough before, so the script does not ask again');
+  for (const remove of [{ prompt: 99 }, { prompt: -1 }, { prompt: '0' }, { prompt: 1.5 }, { prompt: null }, { prompts: 0 }, 'prompt']) {
+    const same = turn({ draft: done.draft, remove });
+    assert.deepEqual([same.step, same.reply, same.draft], ['done', [], done.draft]);
+  }
+  let none = done;
+  for (let at = 0; at < 6; at += 1) none = turn({ draft: none.draft, remove: { prompt: 0 } });
+  assert.deepEqual([none.step, none.draft.prompts, none.draft.prompts_done], ['prompts', [], false]);
+
+  const open = turn({ draft: done.draft, step: 'prompts' });
+  assert.deepEqual([open.step, open.reopened, open.ask.kind], ['prompts', true, 'prompt']);
+  assert.deepEqual(open.draft, done.draft, 'opening a step changes nothing');
+  const added = turn({ draft: done.draft, step: 'prompts', prompt: { prompt: 'What would you do differently on your next row?', codes: [LOOSE] } });
+  assert.deepEqual([added.ok, added.step, added.plan.debrief.prompts.length], [true, 'done', 7]);
+
+  // A list that changes takes the prompts that named only what is gone.
+  const fewer = turn({ draft: done.draft, step: 'skills', say: 'Says the stitches must be loose enough to slide' });
+  assert.match(fewer.reply.join(' '), /3 prompts could show only things that are no longer on your lists, so they were removed\./);
+  assert.deepEqual(fewer.draft.prompts.map((prompt) => prompt.codes), [[LOOSE, TIGHT], [LOOSE, TIGHT], [LOOSE, TIGHT]]);
+  assert.deepEqual([fewer.step, fewer.check.ok], ['done', true]);
+
+  // From a debrief to tests and back again.
+  const tests = turn({ draft: done.draft, step: 'way', say: 'Yes, with questions on a screen' });
+  assert.deepEqual(tests.reply, ['Your prompts are kept in this draft in case you change back. They are not part of the plan while it uses tests.']);
+  assert.deepEqual([tests.draft.way, tests.draft.prompts.length, tests.step], ['tests', 6, `first-test/${LOOSE}`]);
+  assert.equal(tests.draft.statement, 'After the lesson, more learners get this right: Says the stitches must be loose enough to slide. Fewer make this mistake: Says to pull each stitch as tight as it will go.');
+  assert.ok(!('debrief' in planOf(tests.draft)) && 'tests' in planOf(tests.draft));
+  const back = turn({ draft: tests.draft, step: 'way', say: 'debrief' });
+  assert.deepEqual([back.step, back.check.ok], ['done', true]);
+  assert.deepEqual(back.plan, done.plan);
+
+  const recipe = play(EXAMPLE).out;
+  const told = turn({ draft: recipe.draft, step: 'way', say: 'no' });
+  assert.equal(told.reply[1], 'Your test questions are kept in this draft in case you change back. They are not part of the plan while it uses a debrief.');
+  assert.deepEqual([told.step, told.draft.forms.A.length, told.draft.forms.B.length], ['prompts', 4, 4]);
+  assert.match(told.draft.statement, /^After the lesson, more learners' answers show these: /);
+  assert.deepEqual(turn({ draft: told.draft, step: 'way', say: 'yes' }).plan, recipe.plan);
 });
