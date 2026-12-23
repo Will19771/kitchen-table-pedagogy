@@ -1,21 +1,28 @@
 // The one stylesheet. No web fonts, no images and no scripts: a page is its text.
+//
+// The colours: a cream page, peach cards, deep blue for links and buttons, and sky blue for
+// second buttons. Text is dark grey, never black. test/style.test.mjs checks every pair of
+// text and background for contrast, in light and in dark.
 
 export const STYLE = `
 :root {
   color-scheme: light dark;
-  --paper: #fbf8f1; --ink: #1d1b16; --soft: #5c574d; --line: #d9d2c0; --card: #ffffff;
-  --accent: #1f5f4a; --good: #1e6b45; --bad: #a3341f; --unsure: #5c574d;
+  --paper: #fff8f1; --ink: #374151; --soft: #5b6178; --line: #f2c9a5; --card: #ffffff; --blush: #ffdfc2;
+  --accent: #2f5aa8; --deep: #244a8c; --sky: #d6e6ff; --sky-ink: #1e3a6e; --button: #2f5aa8; --button-ink: #ffffff;
+  --good: #166534; --bad: #991b1b; --unsure: #8a4b12;
 }
 @media (prefers-color-scheme: dark) {
   :root {
-    --paper: #16140f; --ink: #ece7db; --soft: #b3ac9c; --line: #3a362c; --card: #1f1c16;
-    --accent: #7fc8ab; --good: #7fd0a3; --bad: #f09a86; --unsure: #b3ac9c;
+    --paper: #10122a; --ink: #e8ebfa; --soft: #aab1d1; --line: #2f3566; --card: #191c3b; --blush: #1e2247;
+    --accent: #b5cdf5; --deep: #d6e6ff; --sky: #26315c; --sky-ink: #d6e6ff;
+    --good: #86d9a7; --bad: #fca5a5; --unsure: #f2c9a5;
   }
 }
 * { box-sizing: border-box; }
 html { font-size: 106.25%; -webkit-text-size-adjust: 100%; }
 body { margin: 0; background: var(--paper); color: var(--ink); font: 1rem/1.6 system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif; }
 a { color: var(--accent); text-underline-offset: 0.15em; }
+a:hover { color: var(--deep); }
 a:focus-visible, button:focus-visible, input:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
 header.site, footer.site, main { max-width: 46rem; margin: 0 auto; padding: 0 1.25rem; }
 header.site { padding-top: 1.25rem; padding-bottom: 0.75rem; display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; align-items: baseline; border-bottom: 1px solid var(--line); }
@@ -24,18 +31,18 @@ header.site nav { display: flex; flex-wrap: wrap; gap: 0.25rem 1rem; font-size: 
 main { padding-top: 1.5rem; padding-bottom: 3rem; }
 footer.site { padding-top: 1rem; padding-bottom: 2rem; border-top: 1px solid var(--line); color: var(--soft); font-size: 0.9rem; }
 h1, h2, h3 { font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif; line-height: 1.2; margin: 2rem 0 0.6rem; }
-h1 { font-size: 2.1rem; margin-top: 0.5rem; }
+h1 { font-size: 2.1rem; margin-top: 0.5rem; color: var(--accent); }
 h2 { font-size: 1.45rem; }
 h3 { font-size: 1.15rem; }
 p, ul, ol, dl, table, blockquote { margin: 0 0 1rem; }
 .lead { font-size: 1.2rem; }
 .small, small { font-size: 0.88rem; color: var(--soft); }
-.card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 1rem 1.15rem; margin: 0 0 1rem; }
+.card { background: var(--blush); border: 1px solid var(--line); border-radius: 10px; padding: 1rem 1.15rem; margin: 0 0 1rem; }
 .card > :last-child { margin-bottom: 0; }
 .card h3 { margin-top: 0; }
 .steps { counter-reset: step; list-style: none; padding: 0; }
 .steps li { counter-increment: step; position: relative; padding: 0 0 0.9rem 2.6rem; }
-.steps li::before { content: counter(step); position: absolute; left: 0; top: 0.05rem; width: 1.8rem; height: 1.8rem; border-radius: 50%; background: var(--accent); color: var(--paper); font-weight: 700; text-align: center; line-height: 1.8rem; }
+.steps li::before { content: counter(step); position: absolute; left: 0; top: 0.05rem; width: 1.8rem; height: 1.8rem; border-radius: 50%; background: var(--button); color: var(--button-ink); font-weight: 700; text-align: center; line-height: 1.8rem; }
 .verdict { font-weight: 700; }
 .verdict.improved, .verdict.held, .verdict.twist-better { color: var(--good); }
 .verdict.worse, .verdict.went-the-wrong-way { color: var(--bad); }
@@ -59,7 +66,9 @@ form.test legend + label { clear: both; }
 form.test label { display: flex; gap: 0.7rem; align-items: center; padding: 0.65rem 0.5rem; border-radius: 8px; cursor: pointer; min-height: 2.75rem; }
 form.test label:hover { background: var(--paper); }
 form.test input[type="radio"] { width: 1.25rem; height: 1.25rem; flex: none; accent-color: var(--accent); }
-button, .button { font: inherit; font-weight: 600; background: var(--accent); color: var(--paper); border: 0; border-radius: 8px; padding: 0.75rem 1.4rem; cursor: pointer; text-decoration: none; display: inline-block; }
+button, .button { font: inherit; font-weight: 600; background: var(--button); color: var(--button-ink); border: 0; border-radius: 8px; padding: 0.75rem 1.4rem; cursor: pointer; text-decoration: none; display: inline-block; }
+button:hover, .button:hover { filter: brightness(0.93); }
+button.quiet, .button.quiet { background: var(--sky); color: var(--sky-ink); }
 input[type="text"], input[type="password"], input[type="search"] { font: inherit; width: 100%; padding: 0.65rem 0.75rem; border: 1px solid var(--line); border-radius: 8px; background: var(--card); color: var(--ink); }
 .framed main { padding-top: 1rem; }
 `;
