@@ -79,17 +79,37 @@ Two plans go on sale when the service opens. Neither is on sale yet.
 | Plan | Price | What it is for |
 |---|---|---|
 | Personal | $9 a month | For one person who wants to keep courses and rehearsal trials private. |
-| Organisation or app maker | $20 a month for each seat | For a team that wants a private space to share. |
+| Organisation or app maker | $20 a month for each seat | For a team that wants a private space to share, or to hold a trial back until a date. |
 
-A trial run in private is a rehearsal. It will never earn a public result page: a result
-counts here only if it was registered in the open first.
+### Three kinds of trial
+
+| Kind | Who can run one | What the public sees |
+|---|---|---|
+| Open | Anyone. Free. | The plan as soon as the trial is listed, and the result when it closes. |
+| Held back until a date | The organisation plan | From the first day: that the trial exists, its fingerprint and the day its result is due. On that day: the plan and the result, whatever the result shows. |
+| Rehearsal | Either paid plan | Nothing. A rehearsal never earns a public result page. |
+
+A result counts here only if it was registered in the open first. A trial that is held back
+is registered in the open: its fingerprint is public from the first day, so anyone can check
+later that the plan published is the plan that was registered. The day is set at
+registration.
+
+A rehearsal is for practice. It cannot be turned into a result afterwards.
+
+Holding a trial back until a date is for a school, a department or an app maker that needs
+to see its own result before the public does. It is not the same as a trial held for
+checking, which [APPROVAL.md](APPROVAL.md) describes and which happens to every trial.
+
+Only open trials are built. The other two need accounts first.
 
 The figures in [`src/protocol/price.mjs`](../src/protocol/price.mjs) are what the software
 uses, and a test checks this table against them.
 
 ## Not decided
 
-- **What else each paid plan includes,** beyond keeping work private.
+- **What else each paid plan includes,** beyond what is described above.
+- **How long a trial may be held back at most,** and whether the day can ever be moved.
+- **What the registry shows about who is holding a trial back.**
 - **Whether there is a small free allowance of AI help** for someone trying the builder for
   the first time.
 - **How credit and plans are paid for,** and in which currencies.

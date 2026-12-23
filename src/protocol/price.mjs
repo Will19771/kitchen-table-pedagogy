@@ -21,7 +21,23 @@ export const MODELS = [
 // opens. Whole US dollars a month.
 export const PLANS = [
   { id: 'personal', name: 'Personal', usd_a_month: 9, each: 'person', purpose: 'For one person who wants to keep courses and rehearsal trials private.' },
-  { id: 'organisation', name: 'Organisation or app maker', usd_a_month: 20, each: 'seat', purpose: 'For a team that wants a private space to share.' },
+  { id: 'organisation', name: 'Organisation or app maker', usd_a_month: 20, each: 'seat', purpose: 'For a team that wants a private space to share, or to hold a trial back until a date.' },
+];
+
+// The three kinds of trial. Only an open trial is built: the other two belong to the paid
+// plans and need accounts first. A trial held back is still registered in the open, because
+// its fingerprint and the day its result is due are public from the first day.
+export const TRIAL_KINDS = [
+  { id: 'open', name: 'Open', plans: [], built: true, who: 'Anyone. Free.', public: 'The plan as soon as the trial is listed, and the result when it closes.' },
+  {
+    id: 'held-back',
+    name: 'Held back until a date',
+    plans: ['organisation'],
+    built: false,
+    who: 'The organisation plan',
+    public: 'From the first day: that the trial exists, its fingerprint and the day its result is due. On that day: the plan and the result, whatever the result shows.',
+  },
+  { id: 'rehearsal', name: 'Rehearsal', plans: ['personal', 'organisation'], built: false, who: 'Either paid plan', public: 'Nothing. A rehearsal never earns a public result page.' },
 ];
 
 // A plan's price as it is written everywhere: "$9 a month", "$20 a month for each seat".

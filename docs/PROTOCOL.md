@@ -263,3 +263,5 @@ Evidence cards: `count-errors-per-opportunity-and-check-coder-agreement`.
 - A page that draws a lesson's family tree from its versions.
 - A second marker's check on a sample of externally marked work.
 - Accounts. For now a trial is controlled by its key and nothing else.
+- Rehearsals, and trials held back until a date. Both belong to the paid plans in
+  [PRICING.md](PRICING.md) and need accounts first. Every trial today is open.

@@ -224,9 +224,13 @@ test('the prices page shows the rule, both prices for AI help, and the two paid 
   assert.match(page.text, /<td>Organisation or app maker<\/td><td>\$20 a month for each seat<\/td>/);
   assert.match(page.text, /Neither is on sale yet/, 'the page does not suggest that a plan can be bought today');
   assert.match(page.text, /What else each plan includes is not decided/);
+  assert.match(page.text, /<td>Held back until a date<\/td><td>The organisation plan<\/td>/);
+  assert.match(page.text, /whatever the result shows/);
+  assert.match(page.text, /Only open trials are built/, 'the page does not suggest that a trial can be held back today');
   const { data } = await world.call('/v1/prices');
   assert.deepEqual(data.plans.map((plan) => [plan.id, plan.usd_a_month, plan.each, plan.on_sale]), [['personal', 9, 'person', false], ['organisation', 20, 'seat', false]]);
   assert.equal(data.status, 'proposed');
+  assert.deepEqual(data.trial_kinds.map((kind) => [kind.id, kind.built]), [['open', true], ['held-back', false], ['rehearsal', false]]);
   const sonnet = data.models.find((model) => model.id === 'sonnet');
   assert.deepEqual([sonnet.list.in, sonnet.list.out], [2, 10]);
   assert.ok(Math.abs(sonnet.ours.in - 3.8) < 1e-9 && Math.abs(sonnet.ours.out - 19) < 1e-9);
