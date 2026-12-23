@@ -1,0 +1,414 @@
+// The plug: the API an app, a marker or an AI assistant uses to run a trial.
+
+import { review } from '../protocol/approval.mjs';
+import { formFor, placeOf } from '../protocol/assign.mjs';
+import { hashOf, isCode, randomCode, readCode, sha256Hex, showCode } from '../protocol/canonical.mjs';
+import { checkPlan, freeze, kindsOf, mark } from '../protocol/plan.mjs';
+import { MARKUP_PERCENT, PLANS, PRICES_CHECKED_ON, TRIAL_KINDS, planPrice, priceList } from '../protocol/price.mjs';
+import { reportOf } from '../protocol/report.mjs';
+import { analyse, publicResult, publicRetest, retestOf } from '../protocol/result.mjs';
+import { LEARNER_CODE_LENGTH, readStatement, Refused } from '../protocol/statements.mjs';
+import { bearer, dayOf, json, Problem, readJson, readText, sameText } from './http.mjs';
+import * as store from './store.mjs';
+
+export const TRIAL_ID_LENGTH = 10;
+const KEY_PREFIX = 'ktp_';
+const MAX_PLAN_BYTES = 300_000;
+const MAX_STATEMENT_BYTES = 500_000;
+const MAX_STATEMENTS = 500;
+const MAX_OBSERVATIONS = 5000;
+const MAX_LEARNERS_PER_CALL = 200;
+const MAX_LEARNERS = 2000;
+const MAX_ANSWER_BYTES = 20_000;
+const LONGEST_SITTING_SECONDS = 6 * 60 * 60;
+
+// The limits a maker's app has to keep inside, in one place for the documents and the tests.
+export const LIMITS = { statements: MAX_STATEMENTS, observations: MAX_OBSERVATIONS, learners_per_call: MAX_LEARNERS_PER_CALL, learners: MAX_LEARNERS };
+const DAY_MS = 86_400_000;
+
+const isConstraint = (error) => /UNIQUE|constraint/i.test(String(error?.message));
+const daysBetween = (from, to) => Math.round((Date.parse(to) - Date.parse(from)) / DAY_MS);
+
+async function isAdmin(ctx) {
+  const key = ctx.env.KTP_ADMIN_KEY;
+  if (typeof key !== 'string' || key.length < 24) return false;
+  return sameText(await sha256Hex(ctx.request.headers.get('x-ktp-admin-key') ?? ''), await sha256Hex(key));
+}
+
+async function trialFor(ctx) {
+  const id = readCode(ctx.params.id);
+  const trial = isCode(id, TRIAL_ID_LENGTH) ? await store.trialOf(ctx.db, id) : null;
+  if (!trial) throw new Problem(404, 'There is no trial with that id.');
+  return trial;
+}
+
+export async function holdsKey(trial, key) {
+  return typeof key === 'string' && key.length > 0 && sameText(await sha256Hex(key), trial.key_hash);
+}
+
+async function ownedTrial(ctx) {
+  const trial = await trialFor(ctx);
+  if (!(await holdsKey(trial, bearer(ctx.request)))) {
+    throw new Problem(401, 'This needs the trial key, sent in the header "Authorization: Bearer <trial key>". The key was shown once, when the trial was registered.', {}, { 'www-authenticate': 'Bearer' });
+  }
+  return trial;
+}
+
+const links = (ctx, id) => ({
+  page: `${ctx.origin}/trials/${id}`,
+  result: `${ctx.origin}/v1/trials/${id}/result`,
+  learners: `${ctx.origin}/v1/trials/${id}/learners`,
+  statements: `${ctx.origin}/v1/trials/${id}/statements`,
+  close: `${ctx.origin}/v1/trials/${id}/close`,
+  report: `${ctx.origin}/trials/${id}/report`,
+});
+
+// POST /v1/trials: register a plan before the trial runs.
+export async function register(ctx) {
+  if (ctx.env.OPEN_REGISTRATION !== 'yes' && !(await isAdmin(ctx))) {
+    throw new Problem(403, 'Registration is not open to everyone yet. It opens when accounts are built.');
+  }
+  const { errors, warnings, plan, tests } = checkPlan(await readJson(ctx.request, MAX_PLAN_BYTES));
+  if (errors.length > 0) throw new Problem(422, 'The plan was not accepted. Nothing was registered.', { problems: errors });
+  if (plan.supersedes) {
+    plan.supersedes = readCode(plan.supersedes);
+    if (!isCode(plan.supersedes, TRIAL_ID_LENGTH) || !(await store.trialOf(ctx.db, plan.supersedes))) {
+      throw new Problem(422, 'The plan was not accepted. Nothing was registered.', { problems: ['"supersedes" names a trial that does not exist.'] });
+    }
+  }
+  const registeredOn = dayOf(ctx.now());
+  const frozen = await freeze(plan, tests, registeredOn);
+  const verdict = await review(plan, tests, { judge: ctx.judge ?? null });
+  const id = randomCode(TRIAL_ID_LENGTH);
+  const key = KEY_PREFIX + randomCode(32);
+  await store.insertTrial(ctx.db, {
+    id,
+    registered_on: registeredOn,
+    registration_hash: frozen.registration_hash,
+    plan: frozen.plan,
+    tests,
+    key_hash: await sha256Hex(key),
+    secret: randomCode(32),
+    listing: verdict.decision,
+    review: verdict,
+  });
+  return json(
+    {
+      trial_id: id,
+      registered_on: registeredOn,
+      registration_hash: frozen.registration_hash,
+      trial_key: key,
+      keep_the_key: 'The trial key is shown once and cannot be recovered. Keep it on a server or in a password manager. Never put it in a page or an app that learners download.',
+      listing: verdict.decision,
+      review: verdict,
+      warnings,
+      links: links(ctx, id),
+    },
+    201,
+  );
+}
+
+function publicTrial(ctx, trial) {
+  const base = { trial_id: trial.id, registered_on: trial.registered_on, registration_hash: trial.registration_hash, status: trial.status, listing: trial.listing };
+  if (trial.listing !== 'listed') return { ...base, note: 'This trial is registered and its plan is frozen. It is shown in public once it has been approved.' };
+  return { ...base, plan: trial.plan, closed_on: trial.closed_on, result_hash: trial.result_hash, retest_hash: trial.retest_hash, links: { page: `${ctx.origin}/trials/${trial.id}`, result: `${ctx.origin}/v1/trials/${trial.id}/result` } };
+}
+
+// GET /v1/trials/:id
+export async function trial(ctx) {
+  const found = await trialFor(ctx);
+  if (await holdsKey(found, bearer(ctx.request))) {
+    return json({ ...publicTrial(ctx, { ...found, listing: 'listed' }), listing: found.listing, review: found.review, links: links(ctx, found.id) });
+  }
+  return json(publicTrial(ctx, found));
+}
+
+function summary(row) {
+  const shown = row.result ? publicResult(row.result) : null;
+  return {
+    trial_id: row.id,
+    title: row.plan.title,
+    author: row.plan.author ?? null,
+    lesson: row.plan.lesson,
+    taxonomy: { id: row.plan.taxonomy.id, version: row.plan.taxonomy.version },
+    registered_on: row.registered_on,
+    registration_hash: row.registration_hash,
+    status: row.status,
+    closed_on: row.closed_on,
+    finished: shown ? shown.people.finished : null,
+    claim: shown && shown.enough ? shown.claim.verdict : null,
+  };
+}
+
+// GET /v1/registry: every listed trial, open or closed, whatever its result.
+export async function registry(ctx) {
+  const rows = await store.listed(ctx.db);
+  return json({ count: rows.length, trials: rows.map(summary) });
+}
+
+export const registryRows = async (db) => (await store.listed(db)).map(summary);
+
+function presentLearner(ctx, found, learner) {
+  const out = { code: learner.code, shown_as: showCode(learner.code) };
+  if (found.plan.design.forms === 'crossed') out.first_form = learner.first_form;
+  if (learner.arm) out.version = learner.arm === 'twist' ? found.plan.lesson.version : found.plan.lesson.parent;
+  if (found.tests) {
+    out.tests = { 1: `${ctx.origin}/t/${found.id}/${learner.code}/1`, 2: `${ctx.origin}/t/${found.id}/${learner.code}/2` };
+    if (found.plan.design.retest_after_days) out.tests[3] = `${ctx.origin}/t/${found.id}/${learner.code}/3`;
+  }
+  return out;
+}
+
+// POST /v1/trials/:id/learners: ask for code numbers. We never learn whose they are.
+export async function enrol(ctx) {
+  const found = await ownedTrial(ctx);
+  if (found.status !== 'open') throw new Problem(409, 'This trial is closed, so nobody can join it.');
+  const body = await readJson(ctx.request, 1000, {});
+  const count = body?.count ?? 1;
+  if (!Number.isInteger(count) || count < 1 || count > MAX_LEARNERS_PER_CALL) {
+    throw new Problem(422, `"count" must be a whole number from 1 to ${MAX_LEARNERS_PER_CALL}.`);
+  }
+  for (let attempt = 0; attempt < 3; attempt += 1) {
+    const already = await store.countLearners(ctx.db, found.id);
+    if (already + count > MAX_LEARNERS) throw new Problem(409, `A trial can hold at most ${MAX_LEARNERS} learners.`);
+    const learners = [];
+    for (let i = 0; i < count; i += 1) {
+      const position = already + i;
+      learners.push({ code: randomCode(LEARNER_CODE_LENGTH), position, ...(await placeOf(found.plan, found.secret, position)) });
+    }
+    try {
+      await store.insertLearners(ctx.db, found.id, learners);
+    } catch (error) {
+      if (isConstraint(error)) continue;
+      throw error;
+    }
+    return json(
+      {
+        learners: learners.map((learner) => presentLearner(ctx, found, learner)),
+        note: 'Hand out one code to each learner and keep your own list of who has which. That list stays with you. We never see it.',
+      },
+      201,
+    );
+  }
+  throw new Problem(503, 'Too many learners were joining at the same moment. Try again.');
+}
+
+// POST /v1/trials/:id/statements: records in the shape of xAPI statements. All or none.
+export async function statements(ctx) {
+  const found = await ownedTrial(ctx);
+  if (found.status === 'closed') throw new Problem(409, 'This trial is closed. It takes no more records.');
+  const body = await readJson(ctx.request, MAX_STATEMENT_BYTES);
+  const list = Array.isArray(body) ? body : [body];
+  if (list.length < 1 || list.length > MAX_STATEMENTS) throw new Problem(422, `Send between 1 and ${MAX_STATEMENTS} statements at a time.`);
+
+  const kinds = kindsOf(found.plan);
+  const today = dayOf(ctx.now());
+  const known = await store.learnerCodes(ctx.db, found.id);
+  const finished = await store.finishedTests(ctx.db, found.id);
+  const gap = found.plan.design.retest_after_days;
+  const problems = [];
+  const records = [];
+
+  list.forEach((statement, at) => {
+    const refuse = (problem) => problems.push({ statement: at + 1, problem });
+    let record;
+    try {
+      record = readStatement(statement, { trialId: found.id, kinds, today });
+    } catch (error) {
+      if (!(error instanceof Refused)) throw error;
+      return refuse(error.message);
+    }
+    if (!known.has(record.learner)) return refuse('That learner code was not given out by this trial.');
+    if (record.kind === 'use') {
+      if (found.status !== 'open') return refuse('The first part of this trial is closed. Only the later test is still accepted.');
+      return records.push(record);
+    }
+    if (found.plan.marking.method === 'self') return refuse('The tests of this trial are marked on the test page. Test results cannot be sent in.');
+    const name = `${record.learner}:${record.test}`;
+    if (finished.has(name)) return refuse(`Test ${record.test} is already recorded for this learner. A record is never replaced.`);
+    if (record.test < 3 && found.status !== 'open') return refuse('The first part of this trial is closed. Only the later test is still accepted.');
+    if (record.test > 1 && !finished.has(`${record.learner}:1`)) return refuse('Test 1 has to be recorded for this learner first.');
+    if (record.test === 3) {
+      if (!gap) return refuse('This trial did not plan a later test.');
+      const last = finished.get(`${record.learner}:2`) ?? finished.get(`${record.learner}:1`);
+      if (daysBetween(last, record.day) < gap) return refuse(`The later test comes at least ${gap} days after the last test.`);
+    }
+    finished.set(name, record.day);
+    return records.push(record);
+  });
+
+  if (problems.length > 0) throw new Problem(422, 'Nothing was stored, because at least one statement was refused.', { problems });
+  if (records.reduce((sum, record) => sum + (record.observations?.length ?? 0), 0) > MAX_OBSERVATIONS) {
+    throw new Problem(413, `Nothing was stored. One request can carry at most ${MAX_OBSERVATIONS.toLocaleString('en-GB')} code counts. Send fewer statements at a time.`);
+  }
+  try {
+    await store.insertRecords(ctx.db, found.id, records);
+  } catch (error) {
+    if (isConstraint(error)) throw new Problem(409, 'Nothing was stored: one of these records arrived twice at the same moment. Send them again.');
+    throw error;
+  }
+  return json({ stored: records.length });
+}
+
+// POST /v1/trials/:id/close: work out the result and fix it for good.
+export async function close(ctx) {
+  const found = await ownedTrial(ctx);
+  if (found.status === 'closed') throw new Problem(409, 'This trial is already closed. A published result is never changed.');
+  if (found.status === 'main-closed') {
+    const body = await readJson(ctx.request, 1000, {});
+    if (body?.part !== 'later-test') {
+      throw new Problem(409, 'The first part of this trial is already closed and its result is fixed. To close the later test as well, send { "part": "later-test" }.');
+    }
+  }
+  const closedOn = dayOf(ctx.now());
+  const facts = { trialId: found.id, registrationHash: found.registration_hash, closedOn };
+  for (let attempt = 0; attempt < 3; attempt += 1) {
+    const records = await store.recordsOf(ctx.db, found.id);
+    if (found.status === 'open') {
+      const { result } = analyse(found.plan, records, facts);
+      const shown = publicResult(result);
+      const resultHash = await hashOf(shown);
+      const next = found.plan.design.retest_after_days ? 'main-closed' : 'closed';
+      const done = await store.closeMain(ctx.db, found.id, { result, resultHash, closedOn, next, observations: records.observations.length, uses: records.uses.length });
+      if (done) {
+        await store.dropUnfinished(ctx.db, found.id, next === 'closed' ? 3 : 2);
+        return json({
+          trial_id: found.id,
+          status: next,
+          result_hash: resultHash,
+          result: shown,
+          note: next === 'closed' ? 'The trial is closed and its result is fixed.' : 'The first part is closed and its result is fixed. The later test is still open. When it is done, close again with { "part": "later-test" }.',
+        });
+      }
+    } else {
+      const retest = retestOf(found.plan, records, facts);
+      const shown = publicRetest(retest);
+      const retestHash = await hashOf(shown);
+      if (await store.closeRetest(ctx.db, found.id, { retest, retestHash, closedOn, observations: records.observations.length })) {
+        await store.dropUnfinished(ctx.db, found.id, 3);
+        return json({ trial_id: found.id, status: 'closed', retest_hash: retestHash, retest: shown, note: 'The trial is closed and its result is fixed.' });
+      }
+    }
+  }
+  throw new Problem(409, 'Records were still arriving, so the trial was not closed. Try again in a moment.');
+}
+
+export function shownResult(found) {
+  if (!found.result) {
+    return { trial_id: found.id, status: found.status, note: 'The result appears when the trial is closed. Until then nobody can see it, the maker included.' };
+  }
+  return {
+    trial_id: found.id,
+    status: found.status,
+    closed_on: found.closed_on,
+    result_hash: found.result_hash,
+    result: publicResult(found.result),
+    retest_hash: found.retest_hash,
+    retest: found.retest ? publicRetest(found.retest) : null,
+  };
+}
+
+// GET /v1/trials/:id/result
+export async function result(ctx) {
+  const found = await trialFor(ctx);
+  if (found.listing !== 'listed' && !(await holdsKey(found, bearer(ctx.request)))) throw new Problem(404, 'This trial is not listed in public yet.');
+  return json(shownResult(found));
+}
+
+export async function buildReport(db, found) {
+  if (!found.result) throw new Problem(409, 'The report is written when the trial is closed. Until then nobody can see how it is going, so that nobody is tempted to stop at a lucky moment.');
+  const records = await store.recordsOf(db, found.id);
+  const analysis = analyse(found.plan, records, { trialId: found.id, registrationHash: found.registration_hash, closedOn: found.closed_on });
+  const others = (await store.siblings(db, found)).map(publicResult);
+  return reportOf(found.plan, analysis, { retest: found.retest, others });
+}
+
+// GET /v1/trials/:id/report: the educator's private report.
+export async function report(ctx) {
+  return json(await buildReport(ctx.db, await ownedTrial(ctx)));
+}
+
+// GET /v1/prices
+export async function prices() {
+  return json({
+    status: 'proposed',
+    note: 'Nothing is charged yet. Teaching, learning and publishing in the open are free. AI help bought through us costs what the model\'s maker charges, plus the markup. Your own AI assistant, connected through the plug, costs nothing from us. Two paid plans, for work kept private, go on sale when the service opens.',
+    markup_percent: MARKUP_PERCENT,
+    unit: 'US dollars per million tokens',
+    list_prices_checked_on: PRICES_CHECKED_ON,
+    models: priceList(),
+    plans: PLANS.map((plan) => ({ id: plan.id, name: plan.name, usd_a_month: plan.usd_a_month, each: plan.each, price: planPrice(plan), purpose: plan.purpose, on_sale: false })),
+    trial_kinds: TRIAL_KINDS.map((kind) => ({ id: kind.id, name: kind.name, plans: kind.plans, who: kind.who, public: kind.public, built: kind.built })),
+  });
+}
+
+// The two admin addresses answer "not found" to anyone without the admin key.
+export async function adminHeld(ctx) {
+  if (!(await isAdmin(ctx))) throw new Problem(404, 'Not found.');
+  const rows = await store.held(ctx.db);
+  return json({ count: rows.length, held: rows.map((row) => ({ trial_id: row.id, registered_on: row.registered_on, plan: row.plan, tests: row.tests, review: row.review })) });
+}
+
+export async function adminDecide(ctx) {
+  if (!(await isAdmin(ctx))) throw new Problem(404, 'Not found.');
+  const found = await trialFor(ctx);
+  const body = await readJson(ctx.request, 4000);
+  if (body?.decision !== 'listed' && body?.decision !== 'refused') throw new Problem(422, '"decision" must be "listed" or "refused".');
+  if (body.note !== undefined && (typeof body.note !== 'string' || body.note.length > 1000)) throw new Problem(422, '"note" must be text of at most 1,000 characters.');
+  const decided = { ...found.review, decided: { by: 'person', on: dayOf(ctx.now()), decision: body.decision, note: body.note ?? null } };
+  if (!(await store.setListing(ctx.db, found.id, body.decision, decided))) throw new Problem(409, 'This trial has already been decided.');
+  return json({ trial_id: found.id, listing: body.decision });
+}
+
+// The test page.
+
+// Work out what a learner should see at a test address. Nothing here says whether the trial
+// or the learner code was the part that was wrong.
+export async function sitting(ctx) {
+  const trialId = readCode(ctx.params.trial);
+  const code = readCode(ctx.params.learner);
+  const test = Number(ctx.params.test);
+  const found = isCode(trialId, TRIAL_ID_LENGTH) && isCode(code, LEARNER_CODE_LENGTH) && [1, 2, 3].includes(test) ? await store.trialOf(ctx.db, trialId) : null;
+  const gap = found?.plan.design.retest_after_days;
+  if (!found || !found.tests || (test === 3 && !gap)) return { state: 'unknown' };
+  const learner = await store.learnerOf(ctx.db, found.id, code);
+  if (!learner) return { state: 'unknown' };
+  const base = { trial: found, learner, test };
+  if (found.status === 'closed' || (test < 3 && found.status !== 'open')) return { ...base, state: 'closed' };
+  const sittings = await store.sittingsOf(ctx.db, found.id, code);
+  if (sittings.get(test)?.done) return { ...base, state: 'already' };
+  if (test > 1 && !sittings.get(1)?.done) return { ...base, state: 'test-1-first' };
+  if (test === 3) {
+    const last = sittings.get(2)?.done ? sittings.get(2).day : sittings.get(1).day;
+    const wait = gap - daysBetween(last, dayOf(ctx.now()));
+    if (wait > 0) return { ...base, state: 'too-soon', wait };
+  }
+  const form = formFor(learner.first_form, test, Boolean(found.tests.C));
+  return { ...base, state: 'ready', form, items: found.tests[form].items, started_at: sittings.get(test)?.started_at ?? null };
+}
+
+// GET /t/:trial/:learner/:test
+export async function openTest(ctx) {
+  const at = await sitting(ctx);
+  if (at.state === 'ready') await store.startSitting(ctx.db, at.trial.id, at.learner.code, at.test, at.form, ctx.now());
+  return at;
+}
+
+// POST /t/:trial/:learner/:test: mark the answers, keep the codes, and let the answers go.
+export async function submitTest(ctx) {
+  const at = await sitting(ctx);
+  if (at.state !== 'ready') return at;
+  const sent = new URLSearchParams(await readText(ctx.request, MAX_ANSWER_BYTES));
+  const answers = {};
+  for (const item of at.items) {
+    const value = sent.get(item.id);
+    if (value !== null && /^\d$/.test(value)) answers[item.id] = Number(value);
+  }
+  const marked = mark({ items: at.items }, answers, kindsOf(at.trial.plan));
+  const now = ctx.now();
+  const taken = at.started_at ? Math.round((now - at.started_at) / 1000) : null;
+  const seconds = taken !== null && taken >= 0 && taken <= LONGEST_SITTING_SECONDS ? taken : null;
+  await store.startSitting(ctx.db, at.trial.id, at.learner.code, at.test, at.form, null);
+  const stored = await store.finishSitting(ctx.db, at.trial.id, at.learner.code, at.test, marked.observations, dayOf(now), seconds);
+  return stored ? { ...at, state: 'finished', right: marked.right, total: marked.items } : { ...at, state: 'already' };
+}

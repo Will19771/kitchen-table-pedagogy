@@ -1,0 +1,251 @@
+{
+  "strand": "test-teach-test-and-diagnostic-teaching",
+  "title": "Test, teach, test and diagnostic teaching",
+  "author": "Kitchen Table Pedagogy",
+  "licence": "CC-BY-4.0",
+  "own_work": "The cards are the project's own writing. The quotations are the words of the sources named beside them and stay the property of their authors or publishers.",
+  "how_made": "Drafted by an AI research assistant from the sources listed, then checked by a second pass that opened each source again. Not yet read in full by a person. See README.md in this folder.",
+  "checked_on": "2026-12-23",
+  "cards": [
+    {
+      "id": "test-teach-test-lesson-shape",
+      "title": "Test-teach-test: the first attempt sets the lesson",
+      "claim": "Test-teach-test is an established lesson shape in English language teaching in which learners attempt a task unaided, the teacher then teaches what the attempt showed to be missing, and a second similar task follows; it is a professional framework, and neither the original search nor this check found a controlled trial of the shape itself.",
+      "plain_english": "Instead of explaining a rule and then practising it, you let the learner have a go first. What they get wrong tells you what to teach, and a second go shows whether the teaching landed. Teachers value it because it avoids teaching what people already know, but nobody seems to have tested the whole shape head to head against the usual order.",
+      "mechanisms": [
+        "diagnosis-first",
+        "baseline-measurement",
+        "feedback",
+        "desirable-difficulty"
+      ],
+      "origin_discipline": "English language teaching methodology",
+      "applies_to": [
+        "English language teaching at intermediate level and above",
+        "mixed-level classes",
+        "problem solving before instruction in other school and university subjects (related research)"
+      ],
+      "effect_note": "There is no effect size for the lesson shape itself. The nearest numbers come from neighbouring research. A meta-analysis of 'problem solving followed by instruction' against 'instruction followed by problem solving' covered 53 studies and 166 comparisons and found Hedges' g of 0.36 (95 per cent confidence interval 0.20 to 0.51) in favour of attempting first; the authors' own estimate after allowing for publication bias was larger, at 0.87 (both read in the abstract of Sinha and Kapur 2021). Pointing the other way, a classroom experiment on the English passive with 150 Chinese school learners found the largest gains on a grammar judgement test when explicit teaching came before the task and feedback was given during it (abstract of Li, Ellis and Zhu 2016), and two randomised experiments with Year 5 pupils learning a science topic (64 and 71 pupils) found that explicit teaching followed by problem solving beat the reverse order (abstract of Ashman, Kalyuga and Sweller).",
+      "evidence_strength": "theoretical",
+      "boundary_conditions": "The British Council glossary says the shape is particularly useful at intermediate level and above, where learners have met the language before but still have problems with it, and in mixed-level classes. In the problem-solving-first meta-analysis the advantage reversed for younger learners (second to fifth grade) and for general skills, where teaching first did better. True beginners may have nothing to attempt with, and a first test that is far too hard can discourage.",
+      "criticisms": "The label is a teacher-training convention, not a tested treatment. Its ancestor, the 'deep-end strategy' (learners communicate with what they have, the teacher presents what proved necessary, then drills if needed), was argued for on principle by Johnson and Brumfit around 1979 to 1982, and no trials of it were found. Helen Johnson (1992) warned that for fluent but inaccurate learners a communicate-first phase can reinforce fossilised errors (mistakes that have become fixed habits) unless the lesson is redesigned to counteract this (abstract read in this check). The best direct counter-evidence on order comes from cognitive load researchers: in two randomised experiments explicit instruction first was better, and the authors conclude that teaching should come first when the material has many interacting parts (Ashman, Kalyuga and Sweller). Because there is also good evidence for explicit teaching before practice (see the task-based card), which order is better should be treated as an open question that the platform can help to answer.",
+      "use_in_test_teach_test": "This is the platform's core loop, so state it honestly as a design choice, not a proven method. Test 1 must be an unaided attempt at the real task. The Teach step should be chosen from what Test 1 showed, and the recipe should record which stumbles triggered which teaching. Test 2 must be a similar but not identical task. Offer authors a switch for 'teach first, then test' so that the two orders can be compared in kitchen-table experiments. For beginners and young children, default to a short taught warm-up before Test 1.",
+      "kitchen_table_experiment": "Pick six small points of similar difficulty (for example six grammar points or six kinds of fraction question). For three, chosen by coin toss, have the learner attempt first and then teach only what went wrong. For the other three, teach first and then practise. Keep total time per point the same. A week later give a short fresh quiz on all six and compare the two sets of three. Before: note the first-attempt score for each point. After: the one-week quiz score.",
+      "cross_pollination": "Hypothesis: in AI familiarisation courses, asking adults to try a real prompting task unaided before any instruction will show which skills need teaching and will cut teaching time without lowering scores a week later, compared with a fixed tutorial given to everyone.",
+      "sources": [
+        {
+          "authors": "British Council",
+          "year": 2026,
+          "title": "Test, teach, test (TeachingEnglish glossary entry)",
+          "venue": "British Council TeachingEnglish website (undated page; it carries a 2026 copyright notice and an archived copy from June 2025 is listed by the Internet Archive)",
+          "url": "https://www.teachingenglish.org.uk/professional-development/teachers/knowing-subject/t-w/test-teach-test",
+          "kind": "report",
+          "how_checked": "Page read twice in this check through a page-reading tool; the definition, the phrasal-verb example and the note on levels and mixed-level classes were read. The tool returned the quoted sentence in quotation marks and confirmed it appears on the page. Direct download failed and the archived copy could not be opened, so the wording rests on that tool alone.",
+          "quote": "Then, based on the problems seen, the teacher plans and presents the target language.",
+          "quote_url": "https://www.teachingenglish.org.uk/professional-development/teachers/knowing-subject/t-w/test-teach-test"
+        },
+        {
+          "authors": "Sinha, T.; Kapur, M.",
+          "year": 2021,
+          "title": "When Problem Solving Followed by Instruction Works: Evidence for Productive Failure",
+          "venue": "Review of Educational Research, 91(5), 761-798",
+          "url": "https://doi.org/10.3102/00346543211019105",
+          "doi": "10.3102/00346543211019105",
+          "kind": "meta-analysis",
+          "how_checked": "OpenAlex record fetched by DOI in this check; title, authors, year, venue and pages matched; abstract read and the quote found word for word.",
+          "quote": "Contrasting trends were, however, observed for younger age learners (second to fifth graders) and for the learning of domain-general skills, for which effect sizes favored I-PS.",
+          "quote_url": "https://api.openalex.org/works/doi:10.3102/00346543211019105"
+        },
+        {
+          "authors": "Li, S.; Ellis, R.; Zhu, Y.",
+          "year": 2016,
+          "title": "Task-Based Versus Task-Supported Language Instruction: An Experimental Study",
+          "venue": "Annual Review of Applied Linguistics, 36, 205-229",
+          "url": "https://doi.org/10.1017/S0267190515000069",
+          "doi": "10.1017/S0267190515000069",
+          "kind": "randomised-trial",
+          "how_checked": "OpenAlex record fetched by DOI in this check; metadata matched and abstract read (150 learners randomly assigned to five groups; a single 2-hour treatment session)."
+        },
+        {
+          "authors": "Ashman, G.; Kalyuga, S.; Sweller, J.",
+          "year": 2019,
+          "title": "Problem-solving or Explicit Instruction: Which Should Go First When Element Interactivity Is High?",
+          "venue": "Educational Psychology Review, 32(1), 229-247 (online 2019, issue dated 2020)",
+          "url": "https://doi.org/10.1007/s10648-019-09500-5",
+          "doi": "10.1007/s10648-019-09500-5",
+          "kind": "randomised-trial",
+          "how_checked": "Added by the checker. Metadata confirmed in OpenAlex by title search; abstract read on the publisher's article page downloaded in this check and the quote found word for word.",
+          "quote": "Specifically, for learning where element interactivity is high, explicit instruction should precede problem-solving.",
+          "quote_url": "https://link.springer.com/article/10.1007/s10648-019-09500-5"
+        },
+        {
+          "authors": "Johnson, K.",
+          "year": 1982,
+          "title": "Communicative Syllabus Design and Methodology",
+          "venue": "Pergamon Press (book)",
+          "url": "https://openlibrary.org/works/OL3753272W",
+          "kind": "book",
+          "how_checked": "Existence, author, year (1982) and publisher (Pergamon Press, Oxford) confirmed in the Open Library catalogue record downloaded in this check. The book itself was not read: the three stages of the deep-end strategy were read in a university language centre's conference slide set (downloaded in this check) that cites pages 192 and 198 of the book. A companion 1980 article by Johnson in MEXTESOL Journal 4(2) appears in a university repository listing found by web search, but its page could not be opened."
+        },
+        {
+          "authors": "Johnson, H.",
+          "year": 1992,
+          "title": "Defossilizing",
+          "venue": "ELT Journal, 46(2), 180-189",
+          "url": "https://doi.org/10.1093/elt/46.2.180",
+          "doi": "10.1093/elt/46.2.180",
+          "kind": "theory",
+          "how_checked": "Added by the checker. OpenAlex record fetched by DOI in this check; metadata matched and abstract read. That the article is aimed at the deep-end strategy in particular comes from the conference slide set, not from the abstract.",
+          "quote": "methodological modifications are proposed for attempting to ensure that the communicative phase of a lesson counteracts rather than reinforces fossilization",
+          "quote_url": "https://api.openalex.org/works/doi:10.1093/elt/46.2.180"
+        }
+      ]
+    },
+    {
+      "id": "diagnostic-questions-wrong-answers-carry-information",
+      "title": "Write wrong answers that reveal the misconception",
+      "claim": "Multiple-choice questions whose wrong options are built from known misconceptions show which wrong idea a learner holds, and science teachers who could predict their pupils' most popular wrong answer had larger class gains; but a large trial of a homework platform built on such questions produced no attainment result, so their value as an intervention is not yet shown.",
+      "plain_english": "A good diagnostic question has wrong answers that each point to a particular misunderstanding, so a wrong tick tells you what to fix, not just that something is wrong. Teachers who know which wrong answer their class will choose teach that topic better. Whether giving pupils lots of these questions raises results is still unknown, because the one big trial could not measure it.",
+      "mechanisms": [
+        "diagnosis-first",
+        "error-correction",
+        "feedback",
+        "progression-mapping"
+      ],
+      "origin_discipline": "science education research",
+      "applies_to": [
+        "school science (astronomy, physics, chemistry, biology)",
+        "secondary mathematics homework",
+        "teacher knowledge of common errors"
+      ],
+      "effect_note": "Sadler and colleagues studied 9,556 pupils of 181 middle school physical science teachers: on items with a very popular wrong answer, classes gained more when the teacher could identify that wrong answer, much more than when the teacher only knew the right one (abstract; an observational link, not an experiment). Sadler's earlier study gave misconception-based astronomy items twice to 1,250 pupils and found that teaching can at first make a wrong idea more popular before it declines (abstract). The Education Endowment Foundation trial of a diagnostic-question maths homework platform randomised 158 secondary schools with 28,930 pupils (evaluation report; the project page lists 175 schools in its project details and says 134 took part in the evaluation). Because of Covid-19 the main outcome was not collected, pupils were set on average 25 quizzes in Year 10 against about 80 expected, and pupils in four of seven focus groups reported guessing (project page and report read in this check).",
+      "evidence_strength": "emerging",
+      "boundary_conditions": "Writing good wrong options needs research or experience about how learners actually go wrong; invented distractors do not diagnose. A single item cannot separate a misconception from a guess or a slip, so several items per idea are needed. Evidence is mainly from science and maths, where misconceptions are well catalogued. Multiple-choice suits ideas and rules better than extended performance such as writing or speaking.",
+      "criticisms": "The teacher-knowledge finding is a correlation and could reflect generally better teachers. The only large randomised test of diagnostic questions as a classroom intervention yielded no impact estimate and showed low use and guessing; its evaluators also found that pupils eligible for free school meals were less likely to start or complete a quiz. Sadler's finding that a wrong idea can become more popular during teaching warns against reading every wrong answer as failure.",
+      "use_in_test_teach_test": "In the taxonomy, every stumble should have at least two diagnostic items whose wrong options map to named stumbles, so that Test 1 returns a list of likely wrong ideas, not only a score. Store which wrong option was chosen, not just right or wrong. Ask course authors to predict the most common wrong answer before publishing and show them the real distribution afterwards; that prediction gap is itself a measure of author expertise. Treat one wrong answer as a hint and two matching wrong answers as evidence. In app trials, check whether the app records chosen distractors and whether its distractors are tied to documented errors.",
+      "kitchen_table_experiment": "Write five questions on one topic. For each, write three wrong answers, each based on a real mistake you have seen, and note which mistake each stands for. Before giving the quiz, write down which wrong answer you expect to be most popular for each question. Give it to the group, tally the choices, and count how many of your five predictions were right. Then teach to the most-chosen wrong idea and give five new questions built the same way; compare how often that wrong idea is chosen before and after.",
+      "cross_pollination": "Hypothesis: in AI familiarisation, quiz items whose wrong options encode common false beliefs (for example that a chatbot looks facts up in a database, or that it remembers earlier users) will sort learners into belief groups that respond to different short explanations, and matching the explanation to the belief will beat a single generic explanation.",
+      "sources": [
+        {
+          "authors": "Sadler, P. M.; Sonnert, G.; Coyle, H. P.; Cook-Smith, N.; Miller, J. L.",
+          "year": 2013,
+          "title": "The Influence of Teachers' Knowledge on Student Learning in Middle School Physical Science Classrooms",
+          "venue": "American Educational Research Journal, 50(5), 1020-1049",
+          "url": "https://doi.org/10.3102/0002831213477680",
+          "doi": "10.3102/0002831213477680",
+          "kind": "observational",
+          "how_checked": "OpenAlex record fetched by DOI in this check; metadata matched; abstract read and the quote found word for word.",
+          "quote": "For items that had a very popular wrong answer, the teachers who could identify this misconception had larger classroom gains, much larger than if the teachers knew only the correct answer.",
+          "quote_url": "https://api.openalex.org/works/doi:10.3102/0002831213477680"
+        },
+        {
+          "authors": "Sadler, P. M.",
+          "year": 1998,
+          "title": "Psychometric models of student conceptions in science: Reconciling qualitative studies and distractor-driven assessment instruments",
+          "venue": "Journal of Research in Science Teaching, 35(3), 265-296",
+          "url": "https://doi.org/10.1002/(SICI)1098-2736(199803)35:3<265::AID-TEA3>3.0.CO;2-P",
+          "doi": "10.1002/(SICI)1098-2736(199803)35:3<265::AID-TEA3>3.0.CO;2-P",
+          "kind": "observational",
+          "how_checked": "OpenAlex record fetched by DOI in this check; metadata matched; abstract read and the quote found word for word.",
+          "quote": "instruction appears to strengthen support for alternative conceptions before this preference eventually declines",
+          "quote_url": "https://api.openalex.org/works/doi:10.1002/(SICI)1098-2736(199803)35:3%3C265::AID-TEA3%3E3.0.CO;2-P"
+        },
+        {
+          "authors": "Treagust, D. F.",
+          "year": 1988,
+          "title": "Development and use of diagnostic tests to evaluate students' misconceptions in science",
+          "venue": "International Journal of Science Education, 10(2), 159-169",
+          "url": "https://doi.org/10.1080/0950069880100204",
+          "doi": "10.1080/0950069880100204",
+          "kind": "theory",
+          "how_checked": "OpenAlex record fetched by DOI in this check; metadata matched; abstract read and the quote found word for word.",
+          "quote": "Analysis of the results of the tests given to class groups illustrate the ease of identification of misconceptions which can be subsequently addressed by the teacher.",
+          "quote_url": "https://api.openalex.org/works/doi:10.1080/0950069880100204"
+        },
+        {
+          "authors": "Boyle, A.; Seymour, K.; Limmer, H.; Morris, S.; Kiss, Z.; Smith, A.",
+          "year": 2021,
+          "title": "Eedi: Evaluation Report (trial of a diagnostic-question maths homework platform)",
+          "venue": "Education Endowment Foundation (independent evaluation by AlphaPlus Consultancy and Manchester Metropolitan University; project completed March 2021, report file dated December 2021)",
+          "url": "https://educationendowmentfoundation.org.uk/projects-and-evaluation/projects/diagnostic-questions",
+          "kind": "randomised-trial",
+          "how_checked": "Official project page downloaded in this check; project description, school numbers and evaluation conclusions read and the quote found word for word. The evaluation report PDF linked from the page was downloaded and its title page (authors), key conclusions and trial design section read: 158 schools were randomised, not 175 as the original card said. The page's own title is the platform's name, which the original card had replaced with a description.",
+          "quote": "Due to Covid-19, the primary outcome for this evaluation was not collected and so no measure of impact on maths attainment is reported.",
+          "quote_url": "https://educationendowmentfoundation.org.uk/projects-and-evaluation/projects/diagnostic-questions"
+        }
+      ]
+    },
+    {
+      "id": "pretest-sensitisation-and-retest-gains",
+      "title": "Taking the first test changes the second score",
+      "claim": "Having taken a test raises later scores by itself: across randomised studies a pretest lifted post-test results by about a fifth of a standard deviation on average and more for cognitive outcomes, and retest gains on cognitive ability tests are well established, so a before-and-after gain cannot be credited to the teaching without a comparison.",
+      "plain_english": "If you test someone, teach them, and test them again, some of the improvement comes simply from having seen the first test. People remember questions, get used to the format and are alerted to what matters. This is useful for learning but a trap for anyone trying to prove that a lesson or an app worked.",
+      "mechanisms": [
+        "baseline-measurement",
+        "randomisation",
+        "retrieval",
+        "independent-evaluation"
+      ],
+      "origin_discipline": "research methods and psychometrics",
+      "applies_to": [
+        "before-and-after studies in education and psychology",
+        "cognitive ability testing and selection",
+        "evaluations of courses and apps"
+      ],
+      "effect_note": "Willson and Putnam pooled 32 studies; over 134 outcomes from randomised studies the pretested groups scored 0.22 standard deviations higher on average, 0.43 for cognitive outcomes, and 81 per cent of cognitive effects were positive; effects were small when the gap was under a day or over a month (abstract). Hausknecht and colleagues pooled 50 studies, 107 samples and 134,436 people and found a practice effect of 0.26, larger with coaching and when the identical form was reused (abstract). Scharfen, Peters and Holling pooled 122 studies and 153,185 people and found significant retest gains that stopped growing after the third sitting, moderated by form equivalence, interval and age (abstract; no single figure read). The existence of the effect is solid; its size in any one home experiment is not predictable.",
+      "evidence_strength": "strong",
+      "boundary_conditions": "The two older meta-analyses disagree on one point: Willson and Putnam found that using the same or a different form for the second test did not significantly change the effect, while Hausknecht found larger gains with identical forms. Most retest data come from reasoning and ability tests, not from taught school content. The pretest effect was not confined to knowledge tests: in the 1982 synthesis attitude outcomes rose by 0.29 and personality outcomes by 0.48, while other outcome types showed about zero. The 1982 synthesis is old and rests on 32 studies.",
+      "criticisms": "Kim and Willson (2010) show how to use the 1982 estimates to check published before-and-after studies when no untested comparison group exists, and report cases where doing so supports and cases where it overturns the original conclusion; this is a patch, not a substitute for a comparison group. From a teaching point of view the 'threat' is also a benefit, since being tested helps learning, which is covered by the testing strand.",
+      "use_in_test_teach_test": "This card governs how the platform reports results. Test 2 and the delayed retest must use parallel forms, never the Test 1 items, and forms should be allocated at random so that half the learners get form A first and half form B. Never present Test 2 minus Test 1 as 'the effect of the lesson': present it as 'change', and estimate the effect only where there is a comparison, such as a second skill tested at the same times but taught later, a waiting group, or items held back untaught. In app trials, require a comparison group that sits both tests without using the app. Tell authors plainly that Test 1 is part of the treatment.",
+      "kitchen_table_experiment": "Pick two skills of similar difficulty, X and Y, and write two parallel short tests for each. Test both skills on day one. Teach only X for two weeks. Test both again with the other forms. The change in Y shows how much improvement comes from retesting and time alone; the extra change in X beyond that is your best estimate of what the teaching added. Then teach Y and test both a third time. Toss a coin to decide which skill is taught first.",
+      "cross_pollination": "Hypothesis: in fitness testing, a second attempt at a skill-heavy test (such as a timed agility course) will improve without any training in between, so a training programme judged by one before-and-after pair will look better than it is unless a second, untrained test is tracked alongside.",
+      "sources": [
+        {
+          "authors": "Willson, V. L.; Putnam, R. R.",
+          "year": 1982,
+          "title": "A Meta-Analysis of Pretest Sensitization Effects in Experimental Design",
+          "venue": "American Educational Research Journal, 19(2), 249-258",
+          "url": "https://doi.org/10.3102/00028312019002249",
+          "doi": "10.3102/00028312019002249",
+          "kind": "meta-analysis",
+          "how_checked": "OpenAlex record fetched by DOI in this check; metadata matched; abstract read and the quote found word for word.",
+          "quote": "For all outcomes the average effect size was +.22, indicating the general elevating effect of pretest on posttest.",
+          "quote_url": "https://api.openalex.org/works/doi:10.3102/00028312019002249"
+        },
+        {
+          "authors": "Hausknecht, J. P.; Halpert, J. A.; Di Paolo, N. T.; Moriarty Gerrard, M. O.",
+          "year": 2007,
+          "title": "Retesting in selection: A meta-analysis of coaching and practice effects for tests of cognitive ability",
+          "venue": "Journal of Applied Psychology, 92(2), 373-385",
+          "url": "https://doi.org/10.1037/0021-9010.92.2.373",
+          "doi": "10.1037/0021-9010.92.2.373",
+          "kind": "meta-analysis",
+          "how_checked": "OpenAlex record fetched by DOI in this check; metadata matched; abstract read and the quote found word for word.",
+          "quote": "Moderator analyses indicated that effects were larger when practice was accompanied by test coaching and when identical forms were used.",
+          "quote_url": "https://api.openalex.org/works/doi:10.1037/0021-9010.92.2.373"
+        },
+        {
+          "authors": "Scharfen, J.; Peters, J. M.; Holling, H.",
+          "year": 2018,
+          "title": "Retest effects in cognitive ability tests: A meta-analysis",
+          "venue": "Intelligence, 67, 44-66",
+          "url": "https://doi.org/10.1016/j.intell.2018.01.003",
+          "doi": "10.1016/j.intell.2018.01.003",
+          "kind": "meta-analysis",
+          "how_checked": "Metadata confirmed in OpenAlex by DOI; abstract read on the RePEc IDEAS record downloaded in this check and the quote found word for word (OpenAlex and Europe PMC hold no abstract).",
+          "quote": "A comprehensive longitudinal multilevel meta-analysis revealed significant retest effects and no further score gains after the third test administration.",
+          "quote_url": "https://ideas.repec.org/a/eee/intell/v67y2018icp44-66.html"
+        },
+        {
+          "authors": "Kim, E. S.; Willson, V. L.",
+          "year": 2010,
+          "title": "Evaluating Pretest Effects in Pre-Post Studies",
+          "venue": "Educational and Psychological Measurement, 70(5), 744-759",
+          "url": "https://doi.org/10.1177/0013164410366687",
+          "doi": "10.1177/0013164410366687",
+          "kind": "theory",
+          "how_checked": "OpenAlex record fetched by DOI in this check; metadata matched and abstract read."
+        }
+      ]
+    }
+  ]
+}

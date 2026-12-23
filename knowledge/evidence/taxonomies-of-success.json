@@ -1,0 +1,74 @@
+{
+  "strand": "taxonomies-of-success",
+  "title": "Mapping the steps and the stumbles",
+  "author": "Kitchen Table Pedagogy",
+  "licence": "CC-BY-4.0",
+  "own_work": "The cards are the project's own writing. The quotations are the words of the sources named beside them and stay the property of their authors or publishers.",
+  "how_made": "Drafted by an AI research assistant from the sources listed, then checked by a second pass that opened each source again. Not yet read in full by a person. See README.md in this folder.",
+  "checked_on": "2026-12-23",
+  "cards": [
+    {
+      "id": "wrong-ideas-are-raw-material-then-address-them",
+      "title": "Treat wrong ideas as raw material, then address them",
+      "claim": "Learners' misconceptions are usually systematic and often sensible in other contexts, so teaching should refine and reorganise them rather than simply replace them, and short texts that name a common wrong idea and explain why it fails produce small to moderately better learning than texts that do not.",
+      "plain_english": "When a learner gets something wrong in the same way every time, there is usually an idea behind it that works somewhere else (for example 'multiplying makes things bigger' is true for whole numbers). Good teaching finds that idea, shows where it holds and where it breaks, and builds from it. Saying the wrong idea out loud and explaining why it is wrong helps more than only presenting the right answer.",
+      "mechanisms": [
+        "diagnosis-first",
+        "error-correction",
+        "self-explanation",
+        "feedback"
+      ],
+      "origin_discipline": "learning sciences; science and mathematics education",
+      "applies_to": [
+        "school science and mathematics",
+        "public understanding of science and health",
+        "any subject with well-known wrong ideas"
+      ],
+      "effect_note": "Schroeder and Kucera (2022, abstract and full text read): a random-effects meta-analysis of 44 independent comparisons from 33 studies (n = 3,869) found that refutation text, which states a misconception and then refutes it, had a positive moderate effect compared with other learning conditions (g = 0.41, 95% CI 0.30 to 0.51), with considerable variation between studies (I-squared about 61%). A standard correction for possibly missing studies (trim and fill) lowered the estimate to 0.28 (95% CI 0.16 to 0.39). The effect did not differ by when the test was given: 0.39 for 17 comparisons tested the same day, 0.38 for 11 tested within a week, 0.43 for 13 tested between eight days and a month later, and 0.56 (95% CI 0.05 to 1.07) for the 2 tested after more than a month. Unpublished dissertations showed a much smaller effect (0.11, not significant, 6 comparisons) than journal articles (0.45, 36 comparisons). Smith, diSessa and Roschelle offer a theoretical analysis with case studies, not an effect size.",
+      "evidence_strength": "moderate",
+      "boundary_conditions": "The meta-analysis covers one-off readings of short passages (the longest was 1,542 words), mostly on science and mathematics topics, in between-subjects experiments. The benefit held for tests up to a month later, but evidence beyond a month rests on two comparisons, and nothing shows that it carries over to practical tasks or to long texts such as textbooks. Refutation needs an accurate list of the wrong ideas learners really hold, which differs by age and background. Smith and colleagues warn that treating every wrong answer as a deep-seated false belief exaggerates the gap between beginners and experts.",
+      "criticisms": "There is a genuine tension. Smith, diSessa and Roschelle argue against the view that misconceptions must be confronted and replaced, because it conflicts with the idea that new knowledge is built from prior knowledge. The refutation-text evidence supports confronting them directly. The two can be reconciled by naming the idea, showing where it works and marking its limits, but no study testing that combined approach against plain refutation was found in this check. The size of the refutation effect is also less secure than the headline figure: it falls to 0.28 after correction for missing studies and is close to zero in dissertations. A critical review by Zengilowski and colleagues (2021, abstract read) adds that many studies use a single topic, that the test itself may cause some of the change, and that durability beyond an immediate test is often not examined; Schroeder and Kucera report that review as finding lasting benefits mainly for scientific rather than political or social topics.",
+      "use_in_test_teach_test": "In the taxonomy: every stumble record holds the wrong idea in the learner's own words, where it probably comes from, a context in which it works, the context in which it fails, and one diagnostic question whose wrong answers reveal it. In Test 1: include those diagnostic questions so that the stumble is identified before teaching. In Teach: recipes for that stumble include a short refutation-style explanation. In Test 2 and the delayed retest: re-ask a parallel diagnostic question to see whether the same wrong idea has come back, which is the test the existing product already applies to recurring mistakes.",
+      "kitchen_table_experiment": "Pick one well-known wrong idea, such as 'heavier things fall faster' or 'multiplying always makes a number bigger'. Write two half-page explanations of the right idea: one that simply explains it, and one that first states the wrong idea, says many people believe it, and shows why it fails. Before: ask five questions that reveal the idea. Give each learner one version, chosen by coin toss. After: ask five parallel questions straight away and again a week later, and compare the two versions.",
+      "cross_pollination": "Hypothesis: in AI familiarisation, a short text that names the belief 'a chatbot looks facts up in a database' and explains why that is wrong will lead more learners to check a chatbot's factual claims one week later than a text that only describes how such systems work.",
+      "sources": [
+        {
+          "authors": "Smith, J. P.; diSessa, A. A.; Roschelle, J.",
+          "year": 1994,
+          "title": "Misconceptions Reconceived: A Constructivist Analysis of Knowledge in Transition",
+          "venue": "Journal of the Learning Sciences, 3(2), 115-163",
+          "url": "https://doi.org/10.1207/s15327809jls0302_1",
+          "doi": "10.1207/s15327809jls0302_1",
+          "kind": "theory",
+          "how_checked": "Rechecked in this check. Metadata and abstract read through the OpenAlex API; OpenAlex and Crossref both date the issue April 1994, though the article is often cited as 1993. The quotation is in the abstract. Full text not read.",
+          "quote": "it emphasizes knowledge refinement and reorganization, rather than replacement, as primary metaphors for learning",
+          "quote_url": "https://api.openalex.org/works/doi:10.1207/s15327809jls0302_1"
+        },
+        {
+          "authors": "Schroeder, N. L.; Kucera, A. C.",
+          "year": 2022,
+          "title": "Refutation Text Facilitates Learning: a Meta-Analysis of Between-Subjects Experiments",
+          "venue": "Educational Psychology Review, 34(2), 957-987",
+          "url": "https://doi.org/10.1007/s10648-021-09656-z",
+          "doi": "10.1007/s10648-021-09656-z",
+          "kind": "meta-analysis",
+          "how_checked": "Rechecked in this check. Metadata confirmed through OpenAlex and Europe PMC; the abstract was read on the publisher's article page and the full text on PubMed Central (PMC8784251), where the results, the moderator table, the publication-bias section and the limitations were read. All figures quoted in the card were found there.",
+          "quote": "Analysis of 44 independent comparisons (n = 3,869) showed that refutation text is associated with a positive, moderate effect (g = 0.41, p < .001) compared to other learning conditions.",
+          "quote_url": "https://link.springer.com/article/10.1007/s10648-021-09656-z"
+        },
+        {
+          "authors": "Zengilowski, A.; Schuetze, B. A.; Nash, B. L.; Schallert, D. L.",
+          "year": 2021,
+          "title": "A critical review of the refutation text literature: Methodological confounds, theoretical problems, and possible solutions",
+          "venue": "Educational Psychologist, 56(3), 175-195",
+          "url": "https://doi.org/10.1080/00461520.2020.1861948",
+          "doi": "10.1080/00461520.2020.1861948",
+          "kind": "review",
+          "how_checked": "Added by the checker. Metadata and abstract read through the OpenAlex API; full text not read. Its finding about scientific versus political or social topics is given as reported in the full text of Schroeder and Kucera (2022).",
+          "quote": "the ability of a refutation text to change a learner’s mind on a topic needs to be qualified and modulated",
+          "quote_url": "https://api.openalex.org/works/doi:10.1080/00461520.2020.1861948"
+        }
+      ]
+    }
+  ]
+}

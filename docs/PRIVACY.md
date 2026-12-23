@@ -1,0 +1,121 @@
+# What we keep
+
+**This document describes what the software does. It is not a privacy notice.** A privacy
+notice, checked by a privacy lawyer, comes before the service opens to the public.
+
+## The rule
+
+A learner's work is marked, turned into codes and let go. What is kept is a code number and
+counts of codes. No names, no answers, and never the list that links a code number to a
+person.
+
+The design aims to hold so little that there is little to lose, little to misuse and little
+to ask anyone's permission for. It does not make the law go away: a code number that a
+teacher can link to a child is still information about that child in the teacher's hands,
+and may be in ours. That is why a lawyer checks before launch.
+
+## Every column that concerns a learner
+
+These are all the tables in [`migrations/0001_init.sql`](../migrations/0001_init.sql) that
+hold anything about a learner. There is no other place.
+
+### `learners`
+
+| Column | What it holds |
+|---|---|
+| `trial_id` | The trial. |
+| `code` | The learner's code number: 8 characters, made at random by the service. |
+| `position` | The order of joining, which decides the form and the version. |
+| `first_form` | Which form the learner takes first, A or B. |
+| `arm` | When two versions are compared: which version the learner gets. |
+
+### `sittings`
+
+| Column | What it holds |
+|---|---|
+| `trial_id`, `learner`, `test` | Which learner took which test: 1, 2 or 3. |
+| `form` | Which form. |
+| `source` | Whether the test was taken on the page or sent in as a statement. |
+| `started_at` | The moment the test was opened, kept only while it is open. It is erased when the test is handed in. A test opened and never handed in is erased when the trial closes. |
+| `done` | Whether the test was handed in. |
+| `day` | The day. Not the time of day. |
+| `seconds` | How long the test took. |
+
+### `observations`
+
+| Column | What it holds |
+|---|---|
+| `trial_id`, `learner`, `test`, `code` | Which learner, which test, which code from the author's own list. |
+| `opportunities` | How many chances the test gave for that code. |
+| `count` | How many times the code showed. |
+
+### `use_records`
+
+| Column | What it holds |
+|---|---|
+| `trial_id`, `learner` | Which learner. |
+| `statement_id` | The id the app gave the record, if any, so that a repeat counts once. |
+| `clock` | Which clock measured the time: the phone, the app, or the learner's estimate. |
+| `seconds` | How long. |
+| `day` | The day. |
+
+## What is never kept
+
+- **Names, email addresses or any contact detail.** There is no column for one.
+- **Answers.** A test taken on the page is marked in memory, turned into counts, and the
+  answers are let go. They are never written to the database.
+- **The list that says whose code is whose.** It stays with the teacher or the app that
+  handed the codes out.
+- **Recordings, photographs or written work.**
+- **The time of day of a finished test.**
+- **Anything about the learner's device or connection.** The software reads no cookies and
+  sets none.
+
+## What is refused at the door
+
+A record sent by an app is checked field by field. One that carries a learner's answer, a
+name, an email address or any field outside the short list in [PLUG.md](PLUG.md) is refused
+whole. Nothing from a refused record is stored.
+
+## In public
+
+A result is counts for a whole table. It never shows one learner. With fewer than 5
+finishers no breakdown is published at all, and two versions are compared in public only
+when each side has at least 5 finishers.
+
+## The educator's private report
+
+The author of a trial can read a fuller report with the trial key. It shows counts at any
+size of table, because the author already knows their own learners, and it never shows a
+code number beside a result.
+
+## About the author
+
+A plan carries what its author chose to put in it: a title, an optional name that is shown
+in public (a pen name is fine), the lesson and the test questions. The trial key is shown
+once and only its fingerprint is kept.
+
+## Not settled
+
+- **The smallest group.** Five is a starting value. When every learner in a small group has
+  the same outcome, the count says something about each of them, so the right number may be
+  higher. That is a question for a data protection adviser.
+- **A table of one.** A parent teaching one child sees that child's result in their private
+  report. It is never published on its own.
+- **Children.** A trial with learners under 13 is always held for a person to look at. What
+  else the law asks for, such as a parent's agreement, is a question for a lawyer, and the
+  answer differs between countries.
+- **A sample of work for checking marking.** Planned and not built: a small sample kept only
+  with consent, so that a second marker can check the first. It would be the one exception
+  to "no work is kept", which is why it waits for consent wording and legal advice.
+- **How long records are kept,** and how a learner's records are removed on request. Because
+  we do not know who a code number belongs to, a removal request has to come through the
+  teacher or the app that holds the list.
+
+## The host's own logs
+
+The service is written for Cloudflare Workers. A test address contains the trial's id and
+the learner's code number, so request logs would hold them. The configuration in this
+repository switches the service's own request logging off, and anyone running a copy should
+leave it off. Whether the host keeps any record of its own, and for how long, has to be
+checked with the host before launch.

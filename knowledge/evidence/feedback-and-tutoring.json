@@ -1,0 +1,87 @@
+{
+  "strand": "feedback-and-tutoring",
+  "title": "Feedback, tutoring and motivation",
+  "author": "Kitchen Table Pedagogy",
+  "licence": "CC-BY-4.0",
+  "own_work": "The cards are the project's own writing. The quotations are the words of the sources named beside them and stay the property of their authors or publishers.",
+  "how_made": "Drafted by an AI research assistant from the sources listed, then checked by a second pass that opened each source again. Not yet read in full by a person. See README.md in this folder.",
+  "checked_on": "2026-12-23",
+  "cards": [
+    {
+      "id": "explained-feedback-beats-right-or-wrong",
+      "title": "Explained feedback beats a bare tick or cross",
+      "claim": "In computer-based learning, feedback that explains produced clearly larger learning gains than showing the correct answer, and feedback that only says right or wrong produced almost none.",
+      "plain_english": "A tick or a cross on its own teaches very little. Showing the right answer helps more. Adding a short reason why helps most, especially for tasks that need understanding and not just memory. If the later test simply repeats the same questions, the explanation may add nothing beyond the right answer.",
+      "mechanisms": [
+        "feedback",
+        "error-correction",
+        "self-explanation"
+      ],
+      "origin_discipline": "educational measurement and educational technology",
+      "applies_to": [
+        "computer-based quizzes and exercises",
+        "mathematics",
+        "science",
+        "social sciences",
+        "languages"
+      ],
+      "effect_note": "From 70 effect sizes in 40 studies: explained (elaborated) feedback 0.49, correct-answer feedback 0.32, right-or-wrong only 0.05. Individual effects ranged from -0.78 to 2.29, so even explained feedback sometimes did harm in single studies. Read in the abstract of Van der Kleij and colleagues. A later network meta-analysis (163 effect sizes from 77 experiments) reached the same ranking: explained feedback most likely the best, right-or-wrong feedback the weakest. Its abstract gives no single figures.",
+      "evidence_strength": "moderate",
+      "boundary_conditions": "Tested on feedback given item by item on screen. Effects were larger in mathematics than in social sciences, science and languages, and smaller in primary and secondary school. The advantage of explanation was clearest for higher-order outcomes (using knowledge on something new). In two laboratory experiments, explanation and correct-answer feedback did equally well when the final test repeated the same questions; explanation only won on new questions that needed inference. Whether learners actually read long explanations could not be checked from the abstracts.",
+      "criticisms": "Two meta-analyses agree on the ranking, but the spread of results is very wide. 'Elaborated feedback' covers many different things (hints, explanations, worked examples), so the label alone does not tell an author what to write. Butler and colleagues note that earlier experiments which added detail beyond the correct answer often found no extra benefit, because they retested with the same questions. No failed replication of the overall ranking was found in this check.",
+      "use_in_test_teach_test": "In Test 1 and in practice inside Teach, the platform's default item feedback should be the correct answer plus a one-sentence reason, never a bare tick or cross. Test 2 and the delayed retest should give no feedback until the attempt is complete, so that they measure and do not teach, and they should use new or reworded questions, since that is where explanation shows its value. In app trials, record which of the three feedback levels the app uses, since this predicts how much it is likely to teach. Shute's guidelines (specific, supportive, non-judgemental, timely) are a checklist for authors.",
+      "kitchen_table_experiment": "Write 20 quiz questions on one topic. Toss a coin to split them into two sets. On set A the learner sees only right or wrong. On set B the learner sees the answer and one sentence of explanation. A week later, ask reworded versions of all 20 with no feedback. Compare the scores on the two sets.",
+      "cross_pollination": "Hypothesis for AI familiarisation: when a learner writes a poor prompt, showing a better prompt with one sentence on why it works will improve their next prompts more than a quality score on its own.",
+      "sources": [
+        {
+          "authors": "Van der Kleij, F. M., Feskens, R. C. W. and Eggen, T. J. H. M.",
+          "year": 2015,
+          "title": "Effects of Feedback in a Computer-Based Learning Environment on Students' Learning Outcomes: A Meta-Analysis",
+          "venue": "Review of Educational Research, 85(4), 475-511",
+          "url": "https://doi.org/10.3102/0034654314564881",
+          "doi": "10.3102/0034654314564881",
+          "kind": "meta-analysis",
+          "how_checked": "Metadata and abstract re-confirmed through OpenAlex; the quote and all figures match the abstract. Full text not read.",
+          "quote": "The results show that elaborated feedback (EF; e.g., providing an explanation) produced larger effect sizes (0.49) than feedback regarding the correctness of the answer (KR; 0.05) or providing the correct answer (KCR; 0.32).",
+          "quote_url": "https://api.openalex.org/works/doi:10.3102/0034654314564881"
+        },
+        {
+          "authors": "Mertens, U., Finn, B. and Lindner, M. A.",
+          "year": 2022,
+          "title": "Effects of computer-based feedback on lower- and higher-order learning outcomes: A network meta-analysis",
+          "venue": "Journal of Educational Psychology, 114(8), 1743-1772",
+          "url": "https://doi.org/10.1037/edu0000764",
+          "doi": "10.1037/edu0000764",
+          "kind": "meta-analysis",
+          "how_checked": "Added by the checker. Metadata and abstract confirmed through OpenAlex (open-access article). Full text not read.",
+          "quote": "KR was found to be less effective than the other feedback types on improving lower-order and higher-order learning outcomes.",
+          "quote_url": "https://api.openalex.org/works/doi:10.1037/edu0000764"
+        },
+        {
+          "authors": "Butler, A. C., Godbole, N. and Marsh, E. J.",
+          "year": 2013,
+          "title": "Explanation feedback is better than correct answer feedback for promoting transfer of learning",
+          "venue": "Journal of Educational Psychology, 105(2), 290-298",
+          "url": "https://doi.org/10.1037/a0031026",
+          "doi": "10.1037/a0031026",
+          "kind": "randomised-trial",
+          "how_checked": "Added by the checker. Metadata and abstract confirmed through OpenAlex. Two laboratory experiments; full text not read.",
+          "quote": "correct answer feedback and explanation feedback led to equivalent performance on the repeated questions, but explanation feedback produced superior performance on the new inference questions.",
+          "quote_url": "https://api.openalex.org/works/doi:10.1037/a0031026"
+        },
+        {
+          "authors": "Shute, V. J.",
+          "year": 2008,
+          "title": "Focus on Formative Feedback",
+          "venue": "Review of Educational Research, 78(1), 153-189",
+          "url": "https://doi.org/10.3102/0034654307313795",
+          "doi": "10.3102/0034654307313795",
+          "kind": "review",
+          "how_checked": "Metadata and abstract re-confirmed through OpenAlex; the quote matches the abstract. Full text not read.",
+          "quote": "According to researchers, formative feedback should be nonevaluative, supportive, timely, and specific.",
+          "quote_url": "https://api.openalex.org/works/doi:10.3102/0034654307313795"
+        }
+      ]
+    }
+  ]
+}

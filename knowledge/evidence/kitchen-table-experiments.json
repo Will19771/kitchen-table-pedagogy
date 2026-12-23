@@ -1,0 +1,364 @@
+{
+  "strand": "kitchen-table-experiments",
+  "title": "Small experiments anyone can run",
+  "author": "Kitchen Table Pedagogy",
+  "licence": "CC-BY-4.0",
+  "own_work": "The cards are the project's own writing. The quotations are the words of the sources named beside them and stay the property of their authors or publishers.",
+  "how_made": "Drafted by an AI research assistant from the sources listed, then checked by a second pass that opened each source again. Not yet read in full by a person. See README.md in this folder.",
+  "checked_on": "2026-12-23",
+  "cards": [
+    {
+      "id": "before-after-gain-rival-explanations",
+      "title": "A before-and-after gain has rival explanations",
+      "claim": "A rise between one pre-test and one post-test in a single group can be produced by regression to the mean, natural growth, outside events, practice on the test, changes in how it is marked, or the effects of being studied and of novelty, so on its own it does not show that the teaching worked.",
+      "plain_english": "People chosen because they scored badly tend to score better next time whatever you do, children improve with time anyway, and sitting a test once makes the second go easier. Being watched, or trying something new and shiny, can also lift effort for a while. A comparison group, several baseline measurements and a delayed retest are how you tell these apart from real learning.",
+      "mechanisms": [
+        "baseline-measurement",
+        "randomisation",
+        "independent-evaluation"
+      ],
+      "origin_discipline": "research methodology in psychology and education; epidemiology",
+      "applies_to": [
+        "education evaluation",
+        "language teaching research",
+        "health interventions",
+        "programme evaluation"
+      ],
+      "effect_note": "Marsden and Torgerson (2012, abstract) re-analysed language-learning data and found learners with higher baseline scores consistently made smaller gains than those with lower scores, the signature of regression to the mean. In their review of 490 articles, 13 per cent were evaluation studies and about a quarter of those used a single group before and after, without mentioning regression to the mean. Barnett and colleagues (2005, abstract) show the effect grows with measurement error and when people are selected on a baseline score. A systematic review of 19 studies found most reported some effect of being studied but could not establish its size (McCambridge and colleagues 2014, abstract).",
+      "evidence_strength": "moderate",
+      "boundary_conditions": "Regression to the mean is strongest when learners are selected for extreme scores and when tests are noisy; it is small when a stable skill is measured reliably several times. The threats do not make before-and-after data useless: they are a fair first signal and the baseline for a better design. Novelty effects can fade and partly return: in one 14-week quasi-experiment on a gamified programming course (756 students) the effect on students' use of the system began to fall after four weeks and partly recovered between weeks six and ten (Rodrigues and colleagues 2022, abstract). That study measured activity in the system, not learning, so it supports running trials for longer than a month but does not show how large a novelty effect on test scores would be.",
+      "criticisms": "The Hawthorne effect is weaker than its reputation. Levitt and List (2011, abstract) recovered the original illumination data and report that existing descriptions of supposedly remarkable patterns in them were 'entirely fictional', finding only subtler signs of a possible effect. McCambridge and colleagues conclude that little can be securely known about when participation effects operate or how large they are, and call for new concepts.",
+      "use_in_test_teach_test": "Test 1: take two or three baseline probes, not one, and never enrol learners on the strength of a single low score without re-testing. Test 2: use a parallel form, blind or automated marking, and compare taught stumbles with untaught stumbles or a waiting group. Delayed retest: this is the guard against novelty and short-lived effort. App trials: run beyond the first month. Show every single-group gain with a label listing the rival explanations not yet ruled out.",
+      "kitchen_table_experiment": "Give a class or a family the same style of 20-item quiz twice, a week apart, with no teaching in between. Before: scores on quiz 1. After: scores on quiz 2. Plot each person's gain against their first score. If the lowest scorers 'improve' and the highest 'get worse' with no teaching at all, you have seen regression to the mean and practice effects for yourself, and you know how big a gain your next real experiment has to beat.",
+      "cross_pollination": "Hypothesis: people who start a new sleep routine after an unusually bad week will improve whatever the routine is, so requiring two baseline weeks before any sleep experiment will shrink the apparent effect of most sleep tips.",
+      "sources": [
+        {
+          "authors": "Marsden, E., Torgerson, C. J.",
+          "year": 2012,
+          "title": "Single group, pre- and post-test research designs: Some methodological concerns",
+          "venue": "Oxford Review of Education, 38(5), 583-616",
+          "url": "https://doi.org/10.1080/03054985.2012.731208",
+          "doi": "10.1080/03054985.2012.731208",
+          "kind": "review",
+          "how_checked": "OpenAlex record and abstract read in the checker's run. Full text not read.",
+          "quote": "a quarter used a single group, pre-post test design, and researchers using these designs did not mention possible RTM effects in their explanations",
+          "quote_url": "https://api.openalex.org/works/doi:10.1080/03054985.2012.731208"
+        },
+        {
+          "authors": "Barnett, A. G., van der Pols, J. C., Dobson, A. J.",
+          "year": 2005,
+          "title": "Regression to the mean: what it is and how to deal with it",
+          "venue": "International Journal of Epidemiology, 34(1), 215-220",
+          "url": "https://doi.org/10.1093/ije/dyh299",
+          "doi": "10.1093/ije/dyh299",
+          "kind": "review",
+          "how_checked": "OpenAlex record and abstract read in the checker's run (published online 2004, in print 2005). Full text not read.",
+          "quote": "Regression to the mean (RTM) is a statistical phenomenon that can make natural variation in repeated data look like real change.",
+          "quote_url": "https://api.openalex.org/works/doi:10.1093/ije/dyh299"
+        },
+        {
+          "authors": "McCambridge, J., Witton, J., Elbourne, D. R.",
+          "year": 2014,
+          "title": "Systematic review of the Hawthorne effect: New concepts are needed to study research participation effects",
+          "venue": "Journal of Clinical Epidemiology, 67(3), 267-277",
+          "url": "https://doi.org/10.1016/j.jclinepi.2013.08.015",
+          "doi": "10.1016/j.jclinepi.2013.08.015",
+          "kind": "systematic-review",
+          "how_checked": "OpenAlex record and abstract read in the checker's run (published online 2013, issue dated 2014). Full text not read.",
+          "quote": "Consequences of research participation for behaviors being investigated do exist, although little can be securely known about the conditions under which they operate, their mechanisms of effects, or their magnitudes.",
+          "quote_url": "https://api.openalex.org/works/doi:10.1016/j.jclinepi.2013.08.015"
+        },
+        {
+          "authors": "Levitt, S. D., List, J. A.",
+          "year": 2011,
+          "title": "Was There Really a Hawthorne Effect at the Hawthorne Plant? An Analysis of the Original Illumination Experiments",
+          "venue": "American Economic Journal: Applied Economics, 3(1), 224-238",
+          "url": "https://doi.org/10.1257/app.3.1.224",
+          "doi": "10.1257/app.3.1.224",
+          "kind": "observational",
+          "how_checked": "Added by the checker: the card cited this paper without listing it. OpenAlex record and abstract read in this check; the abstract of the working-paper version on the NBER site (w15016) was also read. Full text not read.",
+          "quote": "Existing descriptions of supposedly remarkable data patterns prove to be entirely fictional.",
+          "quote_url": "https://api.openalex.org/works/doi:10.1257/app.3.1.224"
+        },
+        {
+          "authors": "Rodrigues, L., Pereira, F. D., Toda, A. M., Palomino, P. T., Pessoa, M., Carvalho, L. S. G., Fernandes, D., Oliveira, E., Cristea, A. I., Isotani, S.",
+          "year": 2022,
+          "title": "Gamification suffers from the novelty effect but benefits from the familiarization effect: Findings from a longitudinal study",
+          "venue": "International Journal of Educational Technology in Higher Education, 19, article 13",
+          "url": "https://doi.org/10.1186/s41239-021-00314-6",
+          "doi": "10.1186/s41239-021-00314-6",
+          "kind": "quasi-experiment",
+          "how_checked": "Added by the checker: the card cited this study without listing it. OpenAlex record and abstract read in this check, and the open article page fetched from the publisher. The outcomes were attempts, usage time and system access, not test scores.",
+          "quote": "the gamification’s effect started to decrease after four weeks, decrease that lasted between two to six weeks.",
+          "quote_url": "https://api.openalex.org/works/doi:10.1186/s41239-021-00314-6"
+        },
+        {
+          "authors": "Kratochwill, T. R., Hitchcock, J., Horner, R. H., Levin, J. R., Odom, S. L., Rindskopf, D. M., Shadish, W. R.",
+          "year": 2010,
+          "title": "Single-case designs technical documentation, Version 1.0 (Pilot)",
+          "venue": "What Works Clearinghouse, Institute of Education Sciences",
+          "url": "https://ies.ed.gov/ncee/wwc/Docs/ReferenceResources/wwc_scd.pdf",
+          "kind": "standard",
+          "how_checked": "Added by the checker as a readable statement of the classic threats (history, maturation, regression toward the mean, testing, instrumentation), which the card had taken from a Wikipedia article. PDF downloaded from ies.ed.gov and the section on threats to internal validity read as text in this check.",
+          "quote": "Testing: Exposure to a test can affect scores on subsequent exposures to that test, an occurrence that can be confused with an intervention effect.",
+          "quote_url": "https://ies.ed.gov/ncee/wwc/Docs/ReferenceResources/wwc_scd.pdf"
+        },
+        {
+          "authors": "Campbell, D. T., Stanley, J. C.",
+          "year": 1963,
+          "title": "Experimental and quasi-experimental designs for research",
+          "venue": "Rand McNally (book; later printings by Houghton Mifflin)",
+          "url": "https://openalex.org/W2094419105",
+          "kind": "book",
+          "how_checked": "Existence, authors and year confirmed through the OpenAlex book record and Open Library in the checker's run (Open Library lists Rand McNally printings from 1963 and a later Houghton Mifflin one; the card had named only Houghton Mifflin). The book was not read; it is listed as the historical origin of the list of threats, which was read in the What Works Clearinghouse document above."
+        }
+      ]
+    },
+    {
+      "id": "teacher-led-diy-evaluation-comparison-group",
+      "title": "Teacher-led trials need a comparison group",
+      "claim": "The Education Endowment Foundation's DIY Evaluation Guide sets out eight steps a teacher can follow to test an approach in one class or school and names the comparison group, formed by random allocation where the teacher controls who gets the approach and by matching where not, as the most important step.",
+      "plain_english": "Children get better at things as time passes, so the real question is whether they improved faster than they would have anyway. The guide shows teachers how to answer that: decide the question and the test first, split pupils fairly (a coin toss within matched pairs is best), test before and after, and have someone who does not know who was in which group do the marking.",
+      "mechanisms": [
+        "randomisation",
+        "baseline-measurement",
+        "blinding",
+        "independent-evaluation"
+      ],
+      "origin_discipline": "education research (evaluation methodology)",
+      "applies_to": [
+        "school classrooms",
+        "small-group tuition",
+        "marking and feedback policies",
+        "mentoring"
+      ],
+      "effect_note": "A guide, not an effect; its text was read in full in this check. The steps are: frame the question, decide the measure, decide the comparison group, pre-test, deliver, post-test, analyse and interpret, report. It converts effect sizes to months of progress (for example 0.19 to 0.26 is labelled three months, 'moderate'). The copy read has no section on how uncertain an effect size from one class is. For scale, Lortie-Forgues and Inglis (2019, abstract) found that 141 large funded trials with over 1.2 million pupils had a mean effect of 0.06 standard deviations with a mean confidence-interval width of 0.30. Teacher-led trials are feasible: one supervised programme reported 34 findings from trials designed by teachers, with an overall positive effect over one to six weeks (r = 0.15, about d = 0.30, 2,157 pupils; Churches and colleagues 2020, abstract).",
+      "evidence_strength": "theoretical",
+      "boundary_conditions": "Random allocation needs the teacher to control who gets the approach and enough pupils for chance to even out; with one class of 30 split in two, chance differences are large. Matched groups can differ in ways nobody measured. A teacher-made test fits the lesson closely and inflates the apparent effect. The guide says un-blinded judgement-based marking is biased, often substantially. It also says DIY evaluation complements large trials and is no substitute for them. The teacher-led trials summarised by Churches and colleagues ran for one to six weeks only, and the authors themselves call for extensive replication.",
+      "criticisms": "A single-class effect size turned into 'months of progress' looks more exact than it is. Simpson (2017) argues that standardised effect sizes from different designs and tests can legitimately be compared or combined only in the most restricted circumstances, and the Lortie-Forgues and Inglis result shows that even well-run large trials are often inconclusive. The 0.30 average from teacher-led trials is about five times the 0.06 average of the large funded trials, which fits the wider pattern that small, short studies give bigger numbers than large ones and is not evidence that the classroom versions work better. No evaluation of whether using the guide improves teachers' decisions was found in this check.",
+      "use_in_test_teach_test": "Use the eight steps as the skeleton of the platform's experiment builder for classes. Default to the guide's waiting-list design: half the class, drawn at random, gets the recipe now and half after Test 2, so everyone is taught. Require a named outcome measure and comparison group before Test 1 opens. Mark Test 2 blind (names hidden, scripts mixed). Show an honest range in place of a months-of-progress figure, and pool identical experiments across classes so small noisy results add up.",
+      "kitchen_table_experiment": "Two ways of giving feedback on writing: comment only, or a mark plus a comment. Pair pupils by their Test 1 score, toss a coin within each pair, run it for four weeks, then ask a colleague to mark Test 2 with names hidden. Before: Test 1 scores for both groups. After: the average Test 2 score in each group and the difference, written up under the guide's report headings (question, context, design, intervention, measure, result, conclusion).",
+      "cross_pollination": "Hypothesis: a sports club can use the same waiting-list draw (half the squad gets a new warm-up now, half in six weeks) to evaluate a drill fairly without denying anyone the training.",
+      "sources": [
+        {
+          "authors": "Coe, R., Kime, S., Nevill, C., Coleman, R.",
+          "year": 2013,
+          "title": "The DIY Evaluation Guide",
+          "venue": "Education Endowment Foundation, London",
+          "url": "https://en.testingtreatments.org/wp-content/uploads/2017/11/EEF_DIY_Evaluation_Guide_2013.pdf",
+          "kind": "report",
+          "how_checked": "Checker's run: the 21-page PDF (title page dated January 2013, with the four authors) was downloaded from the Testing Treatments mirror and read as text, including the table of eight steps, the comparison-group section, the box on blinding, the effect-size table and the reporting table. A web search confirmed the citation. The Foundation's own copy was not found.",
+          "quote": "Children will almost always progress as time passes, but you want to find out whether a new way of teaching means that they progress faster than usual.",
+          "quote_url": "https://en.testingtreatments.org/wp-content/uploads/2017/11/EEF_DIY_Evaluation_Guide_2013.pdf"
+        },
+        {
+          "authors": "Lortie-Forgues, H., Inglis, M.",
+          "year": 2019,
+          "title": "Rigorous Large-Scale Educational RCTs Are Often Uninformative: Should We Be Concerned?",
+          "venue": "Educational Researcher, 48(3), 158-166",
+          "url": "https://doi.org/10.3102/0013189X19832850",
+          "doi": "10.3102/0013189X19832850",
+          "kind": "review",
+          "how_checked": "OpenAlex record and abstract read in the checker's run. Full text not read.",
+          "quote": "The mean effect size was 0.06 standard deviations.",
+          "quote_url": "https://api.openalex.org/works/doi:10.3102/0013189X19832850"
+        },
+        {
+          "authors": "Simpson, A.",
+          "year": 2017,
+          "title": "The misdirection of public policy: comparing and combining standardised effect sizes",
+          "venue": "Journal of Education Policy, 32(4), 450-466",
+          "url": "https://doi.org/10.1080/02680939.2017.1280183",
+          "doi": "10.1080/02680939.2017.1280183",
+          "kind": "theory",
+          "how_checked": "OpenAlex record and abstract read in the checker's run. Full text not read.",
+          "quote": "standardised effect size is open to researcher manipulations which violate the assumptions required for legitimately comparing and combining studies in all but the most restricted circumstances.",
+          "quote_url": "https://api.openalex.org/works/doi:10.1080/02680939.2017.1280183"
+        },
+        {
+          "authors": "Churches, R., Dommett, E. J., Devonshire, I. M., Hall, R., Higgins, S., Korin, A.",
+          "year": 2020,
+          "title": "Translating Laboratory Evidence into Classroom Practice with Teacher-Led Randomized Controlled Trials: A Perspective and Meta-Analysis",
+          "venue": "Mind, Brain, and Education, 14(3), 292-302",
+          "url": "https://doi.org/10.1111/mbe.12243",
+          "doi": "10.1111/mbe.12243",
+          "kind": "meta-analysis",
+          "how_checked": "Added by the checker as the nearest thing found to evidence on trials run by teachers. OpenAlex record and abstract read in this check. Full text not read, so the outcome measures used by the teachers were not checked.",
+          "quote": "Overall, positive effects were found over short periods (1–6 weeks; r = 0.15, p < .0001 [d = 0.30], N = 2,157).",
+          "quote_url": "https://api.openalex.org/works/doi:10.1111/mbe.12243"
+        }
+      ]
+    },
+    {
+      "id": "preregister-before-seeing-results",
+      "title": "Write the plan down before the data",
+      "claim": "Recording the question, the outcome measure and the analysis before seeing results separates genuine predictions from after-the-fact explanations. Research published as Registered Reports, or as large trials in the period when advance registration applied, shows far fewer positive results, but a matched comparison of ordinary preregistered and non-preregistered psychology studies found no such difference.",
+      "plain_english": "Once you have seen the results it is very easy to convince yourself you expected them, or to pick the measure that happened to come out well. Writing the plan down first, somewhere dated that you cannot quietly change, removes that temptation. Where journals review and accept the plan before any data exist, the share of 'it worked' findings is much lower. A plan that is merely posted somewhere and then loosely followed seems to change much less.",
+      "mechanisms": [
+        "preregistration",
+        "checklist",
+        "social-accountability"
+      ],
+      "origin_discipline": "metascience (psychology and clinical trials)",
+      "applies_to": [
+        "psychology",
+        "clinical trials",
+        "education trials"
+      ],
+      "effect_note": "Scheel and colleagues (2021, abstract): 96 per cent of first hypotheses were supported in 152 standard psychology articles against 44 per cent in 71 Registered Reports, a format in which the plan is peer reviewed and accepted before data are collected. Kaplan and Irvin (2015, abstract): 17 of 30 large heart-disease trials (57 per cent) published before 2000 showed a benefit on the primary outcome against 2 of 25 (8 per cent) published after 2000, and registration in advance on ClinicalTrials.gov was strongly associated with the trend. Both are comparisons between formats or periods, not experiments, so other causes are possible. Against this, van den Akker and colleagues (2023, abstract) compared 193 preregistered psychology studies with 193 related studies that were not preregistered and did not find a lower proportion of positive results, smaller effects or fewer statistical errors; the preregistered studies did more often include a power analysis and had larger samples.",
+      "evidence_strength": "contested",
+      "boundary_conditions": "Preregistration does not make a weak design strong, and a vague plan constrains nothing. The clearest differences come from formats with outside enforcement (a journal that accepts the plan first, a registry that trials must use), not from a self-posted plan. It suits confirmatory tests; exploration remains valuable (Nosek and colleagues say generating after-the-fact explanations is vital for discovery) but should be labelled as exploration. The evidence comes from psychology and medicine; no study of preregistration by teachers or home experimenters was found in this check.",
+      "criticisms": "The best direct comparison found in this check (van den Akker and colleagues 2023) saw no drop in positive results for ordinary preregistered studies and no robust evidence that preregistration prevents p-hacking (trying analyses until one comes out well) or passing off after-the-fact hypotheses as predictions. Claesen and colleagues (2021, abstract) checked 27 preregistered studies in one leading psychology journal: only two had no deviations from the plan and nine disclosed none of their deviations, so a preregistration badge is not proof the plan was followed. Szollosi and colleagues (2020) argue that preregistration does little to improve theories or scientific reasoning, while leaving aside its role in transparency. The fall in positive results in Registered Reports and in later heart-disease trials could partly reflect other differences between the sets of studies being compared.",
+      "use_in_test_teach_test": "Experiment design: no kitchen-table experiment or app trial can open Test 1 until a short locked form is saved in the repository, stating the recipe, the one declared twist, the Test 2 measure, the comparison, the number of learners and what result would count as 'no effect'. The commit timestamp is the registration. Because the evidence favours enforced plans over self-posted ones, the platform should hold the analysis to the form automatically: the results page shows plan and outcome side by side with any deviations declared, and gives null results the same prominence as wins. App makers register before their trial starts.",
+      "kitchen_table_experiment": "Before trying a new revision method for a month, write on a dated card: what you will measure (score on a 30-item test), when (the last Friday), compared with what (last month's score with the old method), and what difference would convince you (five marks or more). Seal it or post it in the family chat. Before: last month's score. After: this month's score, judged only against the card.",
+      "cross_pollination": "Hypothesis: amateur athletes who write down the improvement they expect before trying new kit or a supplement will reach fewer 'it worked' conclusions than those who judge afterwards.",
+      "sources": [
+        {
+          "authors": "Nosek, B. A., Ebersole, C. R., DeHaven, A. C., Mellor, D. T.",
+          "year": 2018,
+          "title": "The preregistration revolution",
+          "venue": "Proceedings of the National Academy of Sciences, 115(11), 2600-2606",
+          "url": "https://doi.org/10.1073/pnas.1708274114",
+          "doi": "10.1073/pnas.1708274114",
+          "kind": "review",
+          "how_checked": "OpenAlex record confirmed; open full text fetched from PubMed Central (PMC5856500) and read in the checker's run.",
+          "quote": "Mistaking generation of postdictions with testing of predictions reduces the credibility of research findings.",
+          "quote_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5856500/"
+        },
+        {
+          "authors": "Scheel, A. M., Schijen, M. R. M. J., Lakens, D.",
+          "year": 2021,
+          "title": "An Excess of Positive Results: Comparing the Standard Psychology Literature With Registered Reports",
+          "venue": "Advances in Methods and Practices in Psychological Science, 4(2)",
+          "url": "https://doi.org/10.1177/25152459211007467",
+          "doi": "10.1177/25152459211007467",
+          "kind": "observational",
+          "how_checked": "OpenAlex record and abstract read in the checker's run. Full text not read.",
+          "quote": "we found 96% positive results in standard reports but only 44% positive results in RRs.",
+          "quote_url": "https://api.openalex.org/works/doi:10.1177/25152459211007467"
+        },
+        {
+          "authors": "Kaplan, R. M., Irvin, V. L.",
+          "year": 2015,
+          "title": "Likelihood of Null Effects of Large NHLBI Clinical Trials Has Increased over Time",
+          "venue": "PLoS ONE, 10(8), e0132382",
+          "url": "https://doi.org/10.1371/journal.pone.0132382",
+          "doi": "10.1371/journal.pone.0132382",
+          "kind": "observational",
+          "how_checked": "OpenAlex record and abstract read in the checker's run, and the open article page fetched from the publisher.",
+          "quote": "17 of 30 studies (57%) published prior to 2000 showed a significant benefit of intervention on the primary outcome in comparison to only 2 among the 25 (8%) trials published after 2000",
+          "quote_url": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0132382"
+        },
+        {
+          "authors": "van den Akker, O. R., van Assen, M. A. L. M., Bakker, M., Elsherif, M. M., Wong, T. K., Wicherts, J. M.",
+          "year": 2023,
+          "title": "Preregistration in practice: A comparison of preregistered and non-preregistered studies in psychology",
+          "venue": "Behavior Research Methods, 56(6), 5424-5433",
+          "url": "https://doi.org/10.3758/s13428-023-02277-0",
+          "doi": "10.3758/s13428-023-02277-0",
+          "kind": "observational",
+          "how_checked": "Added by the checker as counter-evidence the card missed. OpenAlex record and abstract read in this check (published online 2023; the issue is dated 2024), and the introduction and conclusion read on the publisher's open page.",
+          "quote": "we did not find that preregistered studies had a lower proportion of positive results (Hypothesis 1), smaller effect sizes (Hypothesis 2), or fewer statistical errors (Hypothesis 3) than non-preregistered studies.",
+          "quote_url": "https://link.springer.com/article/10.3758/s13428-023-02277-0"
+        },
+        {
+          "authors": "Claesen, A., Gomes, S., Tuerlinckx, F., Vanpaemel, W.",
+          "year": 2021,
+          "title": "Comparing dream to reality: an assessment of adherence of the first generation of preregistered studies",
+          "venue": "Royal Society Open Science, 8(10), 211037",
+          "url": "https://doi.org/10.1098/rsos.211037",
+          "doi": "10.1098/rsos.211037",
+          "kind": "observational",
+          "how_checked": "OpenAlex record and abstract read in the checker's run. Full text not read (the publisher refused automated access).",
+          "quote": "Two out of 27 preregistered studies contained no deviations from the preregistration plan.",
+          "quote_url": "https://api.openalex.org/works/doi:10.1098/rsos.211037"
+        },
+        {
+          "authors": "Szollosi, A., Kellen, D., Navarro, D. J., Shiffrin, R., van Rooij, I., Van Zandt, T., Donkin, C.",
+          "year": 2020,
+          "title": "Is Preregistration Worthwhile?",
+          "venue": "Trends in Cognitive Sciences, 24(2), 94-95",
+          "url": "https://doi.org/10.1016/j.tics.2019.11.009",
+          "doi": "10.1016/j.tics.2019.11.009",
+          "kind": "theory",
+          "how_checked": "Added by the checker: the card cited this commentary without listing it. OpenAlex and Europe PMC records confirmed (published online December 2019, issue dated February 2020; neither holds an abstract). The authors' preprint of the same paper was downloaded from PsyArXiv and read in this check; the published wording may differ slightly.",
+          "quote": "Our critique is focused on the use of preregistration as an attempt to improve scientific reasoning and theory development.",
+          "quote_url": "https://osf.io/preprints/psyarxiv/x36pz_v1/download"
+        }
+      ]
+    },
+    {
+      "id": "replication-rare-recipe-plus-one-twist",
+      "title": "Replication is rare, so build it in",
+      "claim": "Only a tiny share of published education and second-language research consists of replications (0.13 per cent of articles in the top 100 education journals, and about one in 400 articles in second-language journals), and replications support the original less often when no original author is involved.",
+      "plain_english": "Most findings about teaching have been tested once, usually by the people who thought of the idea. When someone unconnected tries again, the result holds up less often. A method that has worked in one classroom is a promising lead, and it only becomes dependable when others repeat it and get the same thing.",
+      "mechanisms": [
+        "replication",
+        "independent-evaluation"
+      ],
+      "origin_discipline": "metascience in education and second language research",
+      "applies_to": [
+        "education research",
+        "second language research",
+        "special education research"
+      ],
+      "effect_note": "Makel and Plucker (2014, abstract): across the full publication history of the top 100 education journals, 0.13 per cent of articles were replications; most succeeded, but significantly less often when original and replicating authors did not overlap. Marsden and colleagues (2018, abstract): 67 self-labelled second-language replications across 26 journals, about one per 400 articles, a mean of 6.64 years after the original, and no exact replications; shared authorship and availability of the original materials both made a supportive result more likely. Two later counts agree: a mapping review of 2011 to 2020 found rates in education still very low but gradually rising (Perry and colleagues 2022, abstract), and a review of 44 special education journals from 2015 to 2022 found 78 replications, 0.54 per cent of publications, again more often successful when an original author took part (Cook and colleagues 2024, abstract).",
+      "evidence_strength": "moderate",
+      "boundary_conditions": "The counts depend on studies calling themselves replications, so unlabelled ones are missed. Success was judged by the replicating authors. A replication that changes many things cannot say why results differ; Marsden and colleagues found the changes made were numerous and wide ranging. These are counts of publications, not evidence about classroom practice.",
+      "criticisms": "The low count partly reflects labelling habits and journal incentives and does not show that findings are wrong. The higher success rate when authors overlap can be read two ways: original authors know how to run the method properly, or they share the same blind spots. Perry and colleagues note that many of the few replications attempted produce null results and that deciding what counts as a replication is itself difficult. No contrary count was found in this check.",
+      "use_in_test_teach_test": "This is the evidence behind the kitchen-table rule of 'a known recipe plus one declared twist': running a recipe unchanged is a direct replication, and a single twist keeps any difference interpretable. Each recipe page should count independent replications (different person, different site) separately from the author's own runs, and a recipe's rating should not rise above 'emerging' until someone unconnected to the author has reproduced the Test 1 to Test 2 gain. Publish full materials with every recipe.",
+      "kitchen_table_experiment": "Choose a recipe on the platform that someone else wrote and run it exactly as written, with no twist, with your own learners. Before: Test 1 as specified. After: Test 2 and the delayed retest as specified. Post your gain next to the author's. A second family or class then repeats it with one declared twist.",
+      "cross_pollination": "Hypothesis: in sports coaching and sleep advice, routines that a second, unconnected coach or household has reproduced will hold up at a delayed retest more often than routines tested only by their inventor.",
+      "sources": [
+        {
+          "authors": "Makel, M. C., Plucker, J. A.",
+          "year": 2014,
+          "title": "Facts Are More Important Than Novelty: Replication in the Education Sciences",
+          "venue": "Educational Researcher, 43(6), 304-316",
+          "url": "https://doi.org/10.3102/0013189X14545513",
+          "doi": "10.3102/0013189X14545513",
+          "kind": "systematic-review",
+          "how_checked": "OpenAlex record and abstract read in the checker's run. Full text not read.",
+          "quote": "only 0.13% of education articles were replications.",
+          "quote_url": "https://api.openalex.org/works/doi:10.3102/0013189X14545513"
+        },
+        {
+          "authors": "Marsden, E., Morgan-Short, K., Thompson, S., Abugaber, D.",
+          "year": 2018,
+          "title": "Replication in Second Language Research: Narrative and Systematic Reviews and Recommendations for the Field",
+          "venue": "Language Learning, 68(2), 321-391",
+          "url": "https://doi.org/10.1111/lang.12286",
+          "doi": "10.1111/lang.12286",
+          "kind": "systematic-review",
+          "how_checked": "OpenAlex record and abstract read in the checker's run. Full text not read.",
+          "quote": "We estimated a mean rate of 1 published replication study for every 400 articles",
+          "quote_url": "https://api.openalex.org/works/doi:10.1111/lang.12286"
+        },
+        {
+          "authors": "Perry, T., Morris, R., Lea, R.",
+          "year": 2022,
+          "title": "A decade of replication study in education? A mapping review (2011-2020)",
+          "venue": "Educational Research and Evaluation, 27(1-2), 12-34",
+          "url": "https://doi.org/10.1080/13803611.2021.2022315",
+          "doi": "10.1080/13803611.2021.2022315",
+          "kind": "systematic-review",
+          "how_checked": "Added by the checker as a later repeat of Makel and Plucker's count. OpenAlex record and abstract read in this check. Full text not read, so no rate is quoted.",
+          "quote": "Our results are consistent with those of Makel and Plucker, revealing very low but gradually increasing rates of replication study in education.",
+          "quote_url": "https://api.openalex.org/works/doi:10.1080/13803611.2021.2022315"
+        },
+        {
+          "authors": "Cook, B. G., Therrien, W. J., Waterfield, D. A., McClain, S. S., Fleming, J. I., Robinson, H. E., Watson, L., Boyle, J.",
+          "year": 2024,
+          "title": "Same as It Ever Was: An Updated Review of Replication Studies in Special Education Journals",
+          "venue": "Remedial and Special Education, 46(3), 236-248",
+          "url": "https://doi.org/10.1177/07419325241248766",
+          "doi": "10.1177/07419325241248766",
+          "kind": "systematic-review",
+          "how_checked": "Added by the checker as a further independent count. OpenAlex record and abstract read in this check (published online 2024; the volume number suggests a 2025 issue). Full text not read.",
+          "quote": "Replications with author overlap were significantly more likely to successfully reproduce the findings of the original study.",
+          "quote_url": "https://api.openalex.org/works/doi:10.1177/07419325241248766"
+        }
+      ]
+    }
+  ]
+}

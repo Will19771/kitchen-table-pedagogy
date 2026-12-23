@@ -1,0 +1,26 @@
+# Kitchen Table Pedagogy: the service that serves the pages, the plug and the test pages.
+#
+# Nothing in this file is secret, and nothing here has been deployed. The database id below
+# is a placeholder: no database has been created for this project. Whoever runs a copy makes
+# their own database and puts its id here.
+#
+# Two settings are given to the running service and never written in this file:
+#   KTP_ADMIN_KEY      a secret of at least 24 characters, for the addresses a person uses to
+#                      list or refuse a held trial. Without it those addresses do not exist.
+#   OPEN_REGISTRATION  set to "yes" to let anyone register a trial. Left out, registering
+#                      needs the admin key.
+
+name = "kitchen-table-pedagogy"
+main = "src/worker/index.mjs"
+compatibility_date = "2026-10-01"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "kitchen-table-pedagogy"
+database_id = "00000000-0000-0000-0000-000000000000"
+migrations_dir = "migrations"
+
+# A test address holds a learner's code number, so the service's own request logs stay off.
+# See docs/PRIVACY.md.
+[observability]
+enabled = false

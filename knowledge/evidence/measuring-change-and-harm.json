@@ -1,0 +1,334 @@
+{
+  "strand": "measuring-change-and-harm",
+  "title": "Measuring change honestly, and noticing harm",
+  "author": "Kitchen Table Pedagogy",
+  "licence": "CC-BY-4.0",
+  "own_work": "The cards are the project's own writing. The quotations are the words of the sources named beside them and stay the property of their authors or publishers.",
+  "how_made": "Drafted by an AI research assistant from the sources listed, then checked by a second pass that opened each source again. Not yet read in full by a person. See README.md in this folder.",
+  "checked_on": "2026-12-23",
+  "cards": [
+    {
+      "id": "regression-to-the-mean-expect-low-scorers-to-rise",
+      "title": "Low first scores rise without any teaching",
+      "claim": "When learners or mistakes are picked out because a first measurement was unusually bad, the next measurement will on average be better even if nothing was done, and the size of this drift can be estimated and designed against.",
+      "plain_english": "A very low score is partly bad luck on the day. Test the same people again and the luck evens out, so the group looks better whether or not anyone taught them. The same thing happens to a mistake chosen for a lesson because it was unusually frequent in one piece of work.",
+      "mechanisms": [
+        "baseline-measurement",
+        "randomisation",
+        "measurement-error"
+      ],
+      "origin_discipline": "statistics and epidemiology",
+      "applies_to": [
+        "clinical trials and screening",
+        "any before-and-after comparison on people selected by a first score",
+        "repeated measurements in observational studies"
+      ],
+      "effect_note": "A mathematical consequence of random error in scores, not an empirical effect that might fail to replicate. Barnett and colleagues state that the drift grows as measurement gets noisier (lower correlation between two sittings), as scores are more spread out, and as the selection cut-off gets more extreme. In their real trial data, a placebo subgroup of 23 people selected for a low starting value appeared to rise by 0.24 on a log scale, close to the 0.29 their formula predicted, while the whole placebo group of 44 showed no apparent change. Taking two baseline measurements gives the biggest reduction in drift; further baselines help less. These points were read in the full text in this check, and our own arithmetic with the standard formula reproduces the 0.29. The paper also has a worked cholesterol example with a specific predicted rise, but the authors published a correction to the article in 2015 which, according to search-result extracts, changes that calculation. The notice itself could not be opened in this check, so no figure from that example is given here.",
+      "evidence_strength": "theoretical",
+      "boundary_conditions": "There is no drift if learners are not selected on the first score and the group is not extreme. The formula assumes roughly bell-shaped scores and needs a trustworthy figure for how closely two sittings agree. Real change and drift can occur together, so the drift should be subtracted, not used to dismiss a gain. With a comparison group that was selected in the same way, both groups drift equally and the difference between them is safe.",
+      "criticisms": "None found against the phenomenon itself. Two cautions about correcting for it by formula. First, Barnett and colleagues themselves published a correction to their own tutorial ten years on; the notice thanks a reader for highlighting 'the errors', and search-result extracts indicate it concerns the formula-based worked example, which shows how easy the arithmetic is to get wrong. Second, Fontanari and Santos (2026) show that two commonly used correction methods for the link between starting level and later change are either biased or too imprecise in small to moderate data sets, and argue that nothing can be concluded without knowing the measurement's repeatability. Design fixes (a second baseline, a comparison group selected the same way) are safer than after-the-fact corrections.",
+      "use_in_test_teach_test": "In Test 1: where a lesson is triggered by a low score or a frequent mistake, take a second baseline and select on the second measurement or on the average of the two. In an experiment design: compare taught mistakes with similar untaught mistakes selected by the same rule, or randomly allocate, so that both drift alike. In reporting: for any recipe that targets 'the weakest', plot each learner's change against their starting score (a downward slope with no teaching is the signature) and show the change in an untaught comparison group beside the observed gain, in preference to a formula-based estimate. In an app trial: reject claims based only on gains among users who started low.",
+      "kitchen_table_experiment": "Give a class or family group the same kind of quiz twice, a few days apart, with no teaching in between. Take the bottom third on the first quiz and the top third. Before looking, predict what will happen. Then compare each group's average on the two quizzes: expect the bottom group to rise and the top group to fall. That rise is what a useless lesson would have been credited with.",
+      "cross_pollination": "Hypothesis: in sleep, people start a new routine after their worst week, so a recipe trial that enrols people 'after a bad week' will show improvement from drift alone; requiring a two-week diary baseline before the start should shrink apparent benefits.",
+      "sources": [
+        {
+          "authors": "Barnett, A. G., van der Pols, J. C., & Dobson, A. J.",
+          "year": 2005,
+          "title": "Regression to the mean: what it is and how to deal with it",
+          "venue": "International Journal of Epidemiology, 34(1), 215-220",
+          "url": "https://doi.org/10.1093/ije/dyh299",
+          "doi": "10.1093/ije/dyh299",
+          "kind": "review",
+          "how_checked": "Checker re-fetched the OpenAlex record by DOI (listed there as 2004, the online date; print issue 2005) and downloaded and read a PDF copy of the published article in this check, including the design advice, Tables 1 and 2 and the trial example. The publisher's own page was blocked (HTTP 403). The worked cholesterol figure printed in the article was removed from the card because a 2015 correction notice exists (next source).",
+          "quote": "RTM is a ubiquitous phenomenon in repeated data and should always be considered as a possible cause of an observed change.",
+          "quote_url": "https://api.openalex.org/works/doi:10.1093/ije/dyh299"
+        },
+        {
+          "authors": "Barnett, A. G., van der Pols, J. C., & Dobson, A. J.",
+          "year": 2015,
+          "title": "Correction to: Regression to the mean: what it is and how to deal with it",
+          "venue": "International Journal of Epidemiology, 44(5), 1748",
+          "url": "https://doi.org/10.1093/ije/dyv161",
+          "doi": "10.1093/ije/dyv161",
+          "kind": "review",
+          "how_checked": "Added by the checker. Existence, authors, year, title and venue confirmed in this check through OpenAlex, Europe PMC (PMID 26270438) and the DOI's registered metadata. Only the opening lines held by OpenAlex were read; the publisher page was blocked (HTTP 403), so the corrected formula and figure were not read and are not given in the card.",
+          "quote": "It becomes a problem when researchers misinterpret the movements due to regression to the mean as a real change, and this is still happening.",
+          "quote_url": "https://api.openalex.org/works/doi:10.1093/ije/dyv161"
+        },
+        {
+          "authors": "Fontanari, J. F., & Santos, M.",
+          "year": 2026,
+          "title": "When Correcting for Regression to the Mean Is Worse Than No Correction at All",
+          "venue": "The American Naturalist, 208(3), 314-331 (first posted in 2025 as arXiv preprint 2509.04718)",
+          "url": "https://doi.org/10.1086/741601",
+          "doi": "10.1086/741601",
+          "kind": "theory",
+          "how_checked": "Added by the checker in place of the earlier 'preprint not read' note. The arXiv abstract page and the OpenAlex record for the journal version were read in this check: title, authors, journal reference and abstract match. Full text not read. Its examples are from biology, not education.",
+          "quote": "any conclusion regarding a differential treatment effect is statistically unfounded without a clear understanding of the experiment's repeatability",
+          "quote_url": "https://arxiv.org/abs/2509.04718"
+        }
+      ]
+    },
+    {
+      "id": "count-errors-per-opportunity-and-check-coder-agreement",
+      "title": "Count errors per chance, and check the coders",
+      "claim": "How accurate a learner's language looks depends on how errors are counted and on who does the counting: different counting rules applied to the same speech give substantially different accuracy figures, and trained annotators correcting the same essays differ widely in how many errors they mark and where.",
+      "plain_english": "'The mistake did not come back' means little if the new piece of work gave no chance to make it. Count how often the learner got a form right out of the times it was needed, not just how many errors appear. And check that two markers would code the same script the same way before trusting a change in the counts.",
+      "mechanisms": [
+        "error-correction",
+        "baseline-measurement",
+        "measurement-error",
+        "diagnosis-first"
+      ],
+      "origin_discipline": "second language acquisition and computational linguistics",
+      "applies_to": [
+        "spoken English of adult learners",
+        "essays by learners of English as a second language",
+        "grammatical error annotation for correction software"
+      ],
+      "effect_note": "Pica (18 adult learners) found that counting correct use in the places a form is required, versus a second method called target-like use (which, as usually defined, also counts the form being used where it does not belong; the abstract does not spell this out), gave substantially different accuracy percentages for the same speech on three verb forms, and two ways of counting plurals gave contradictory findings. Polio compared a holistic scale, error-free units and an error classification system on the same essays, and reports that published studies often describe their accuracy measures poorly and do not report reliability. Bryant and Ng had 10 annotators correct the same 50 essays: the number of edits per annotator ranged from 2,391 to 5,560 (their Table 3), the most active annotator making more than twice as many edits as the least active; no human scored above about 75 per cent when matched against the others on the field's standard measure; and scores were highest (just under 90 per cent, with the other nine annotators as the reference) for noun number and subject-verb agreement and clearly lower for word choice, word order and linking words. Figures read in the abstracts and, for Bryant and Ng, the full text.",
+      "evidence_strength": "moderate",
+      "boundary_conditions": "Counting opportunities works for forms with clear required contexts (articles, plural, past tense, agreement) and poorly for word choice, style or argument, where there is no countable 'chance to get it wrong'. Learners can also avoid a structure altogether, which a rate will not show. Pica's sample was 18 learners; Polio's abstract does not give a sample size. Bryant and Ng's essays were by university students in Singapore writing on two set topics. None of these sources tested the specific fixed code list used in any one marking product.",
+      "criticisms": "Bryant and Ng's own conclusion cuts against a simple 'markers are unreliable' reading: they argue that much apparent disagreement is several equally valid ways to correct the same sentence, so exact-match agreement statistics understate how much annotators really agree. That weakens claims about which correction is right, but it leaves the problem for a taxonomy intact, because different valid corrections can still land on different codes. Pica's study is more than forty years old and small; no later replication was looked for in this check.",
+      "use_in_test_teach_test": "In the taxonomy: for each mistake code, store two numbers per piece of work, errors and opportunities, and record 'no opportunity' as unknown, never as 'fixed'. In Test 2 and the delayed retest: design the task so that the targeted form is needed several times. In marking: have a second marker code a sample of scripts, publish agreement per code, and expect it to be lower for word-choice codes than for agreement or number codes. In an experiment design: fix the counting rule in advance, since switching rules after seeing the data can change the result.",
+      "kitchen_table_experiment": "Take two short pieces of writing by one learner, before and after a lesson on one form (for example the past tense). Two people separately mark every place the form was needed and whether it was right. Compare three things: the raw number of errors, the per-opportunity rate, and whether the two markers agree on both. See whether 'improved' survives all three.",
+      "cross_pollination": "Hypothesis: in maths, counting 'sign errors' per page is misleading unless you also count how many steps involved a negative number, so procedural bug rates should be reported per opportunity in the same way.",
+      "sources": [
+        {
+          "authors": "Pica, T.",
+          "year": 1983,
+          "title": "Methods of Morpheme Quantification: Their Effect on the Interpretation of Second Language Data",
+          "venue": "Studies in Second Language Acquisition, 6(1), 69-78",
+          "url": "https://doi.org/10.1017/S0272263100000309",
+          "doi": "10.1017/S0272263100000309",
+          "kind": "observational",
+          "how_checked": "Checker re-fetched the OpenAlex record by DOI in this check: title, author, year, venue, pages and abstract match, including the 18 adults and the two pairs of counting methods. Full text not read.",
+          "quote": "Results of this study demonstrate that data can be described in various ways depending on how morphemes are quantified.",
+          "quote_url": "https://api.openalex.org/works/doi:10.1017/S0272263100000309"
+        },
+        {
+          "authors": "Bryant, C., & Ng, H. T.",
+          "year": 2015,
+          "title": "How Far are We from Fully Automatic High Quality Grammatical Error Correction?",
+          "venue": "Proceedings of the 53rd Annual Meeting of the Association for Computational Linguistics (ACL 2015), 697-707",
+          "url": "https://aclanthology.org/P15-1068/",
+          "doi": "10.3115/v1/P15-1068",
+          "kind": "observational",
+          "how_checked": "Checker re-fetched the OpenAlex record by DOI and downloaded the open-access PDF from the ACL Anthology in this check. The abstract, Table 3 totals (5,560 for A1 and 2,391 for A7), the passage on category scores and the conclusion were read, and the quote was found word for word in the conclusion.",
+          "quote": "10 individual annotators can all correct the same sentence in 10 different ways, yet also all produce valid alternatives.",
+          "quote_url": "https://aclanthology.org/P15-1068.pdf"
+        },
+        {
+          "authors": "Polio, C. G.",
+          "year": 1997,
+          "title": "Measures of Linguistic Accuracy in Second Language Writing Research",
+          "venue": "Language Learning, 47(1), 101-143",
+          "url": "https://doi.org/10.1111/0023-8333.31997003",
+          "doi": "10.1111/0023-8333.31997003",
+          "kind": "observational",
+          "how_checked": "Checker re-fetched the OpenAlex record by DOI in this check: title, author, year, venue, pages and abstract match. Full text not read.",
+          "quote": "the descriptions of measures of linguistic accuracy in research on second language writing are often inadequate and their reliabilities often not reported",
+          "quote_url": "https://api.openalex.org/works/doi:10.1111/0023-8333.31997003"
+        }
+      ]
+    },
+    {
+      "id": "small-runs-that-find-effects-overstate-them",
+      "title": "Small runs that 'work' overstate the effect",
+      "claim": "In small, noisy studies a result that passes the usual test of statistical significance tends to exaggerate the true effect and can point in the wrong direction, and undisclosed freedom over when to stop and what to analyse makes false positives easy to produce.",
+      "plain_english": "With five or ten learners, only a big difference stands out from the noise, so the runs that 'find something' are the ones where luck added to the real effect. The same lesson will usually look weaker next time. Peeking at the results and stopping when they look good makes this worse, and judging a chart by eye is less dependable than it feels.",
+      "mechanisms": [
+        "baseline-measurement",
+        "randomisation",
+        "replication",
+        "preregistration"
+      ],
+      "origin_discipline": "statistics and research methods (psychology, neuroscience, single-case research)",
+      "applies_to": [
+        "psychology experiments",
+        "neuroscience studies",
+        "single-case behaviour charts",
+        "any small experiment analysed for significance"
+      ],
+      "effect_note": "Gelman and Carlin show that when a study's power (its chance of detecting the true effect) falls much below 50 per cent, significant estimates tend to be much larger than the true effect, and when power falls below about 10 per cent the chance that a significant estimate has the wrong sign becomes high. In one of their worked examples, which assumed a very small true effect, a significant result had a 46 per cent chance of being in the wrong direction and would on average be 77 times too large. Button and colleagues estimated median power in neuroscience studies at between about 8 and 31 per cent and list inflated effect sizes and poor reproducibility as consequences. Simmons and colleagues showed by simulation and two real experiments that flexible stopping, analysis and reporting sharply raise false-positive rates above the nominal 5 per cent. Ninci and colleagues pooled 19 articles and found that people judging single-case charts by eye agreed with each other 76 per cent of the time overall. Figures read in the abstracts, the publisher's key points for Button and, for Gelman and Carlin, the full text.",
+      "evidence_strength": "moderate",
+      "boundary_conditions": "The exaggeration applies to results selected for looking significant or impressive; an average over all runs, including the unimpressive ones, is not inflated in this way. A truly large effect can be seen in a small sample. Repeated measurements on each learner and a reliable test raise power without adding learners. Looking at results early is legitimate if the looks and the stopping rule are planned in advance. Gelman and Carlin's 46 per cent example is an extreme case chosen to make the point, not a typical one.",
+      "criticisms": "The size of the exaggeration depends on an assumed true effect, which is exactly what nobody knows; Gelman and Carlin call coming up with a plausible effect size the largest challenge in their method. Button's picture of uniformly low power was challenged by Nord and colleagues (2017), who re-analysed the same 730 studies and found that power varied widely between subfields, was lowest in candidate gene studies and in studies from meta-analyses that reported no effect, and that many studies had acceptable power; they conclude that low power is real but not universal.",
+      "use_in_test_teach_test": "In an experiment design: the experimenter records the number of learners and the stopping point before starting, and the record shows whether that plan was kept. In reporting: a single small run is labelled 'one small run' and never 'works'; the recipe's page shows the pooled result across all runs, including the ones that found nothing, since the pooled figure is the one to trust. Any small-run headline carries a standing note that the true effect is probably smaller. Chart-based verdicts use a rule set in advance or a randomisation test (see the existing card) and not eyeballing alone. In an app trial: treat a maker's small significant study as a reason to replicate, not as proof.",
+      "kitchen_table_experiment": "See noise make an 'effect'. Take quiz scores from 10 learners on two parallel quizzes with no teaching between, and work out each learner's change. Put the names in a hat, draw five and call them 'taught'. Note the difference between the 'taught' and 'untaught' average change. Repeat the draw 20 times. The largest gap you see came from luck alone; a real lesson has to beat that.",
+      "cross_pollination": "Hypothesis: in sport, a 'marginal gain' tried by one squad of eight for a fortnight is subject to the same exaggeration, so pooled records across many squads will show most such gains shrinking toward zero.",
+      "sources": [
+        {
+          "authors": "Gelman, A., & Carlin, J.",
+          "year": 2014,
+          "title": "Beyond Power Calculations: Assessing Type S (Sign) and Type M (Magnitude) Errors",
+          "venue": "Perspectives on Psychological Science, 9(6), 641-651",
+          "url": "https://doi.org/10.1177/1745691614551642",
+          "doi": "10.1177/1745691614551642",
+          "kind": "theory",
+          "how_checked": "Checker re-fetched the OpenAlex record by DOI and downloaded the author-hosted PDF of the published article in this check. The abstract, the Figure 2 caption (thresholds of 0.5 and 0.1 for power) and the first worked example (46 per cent wrong sign, 77 times too high) were read, and the quote was found word for word.",
+          "quote": "In noisy, small-sample settings, statistically significant results can often be misleading.",
+          "quote_url": "https://sites.stat.columbia.edu/gelman/research/published/retropower_final.pdf"
+        },
+        {
+          "authors": "Button, K. S., Ioannidis, J. P. A., Mokrysz, C., Nosek, B. A., Flint, J., Robinson, E. S. J., & Munafò, M. R.",
+          "year": 2013,
+          "title": "Power failure: why small sample size undermines the reliability of neuroscience",
+          "venue": "Nature Reviews Neuroscience, 14(5), 365-376",
+          "url": "https://doi.org/10.1038/nrn3475",
+          "doi": "10.1038/nrn3475",
+          "kind": "review",
+          "how_checked": "Checker re-fetched the OpenAlex and Europe PMC records (PMID 23571845) in this check and read the abstract; the publisher's article page was fetched and its 'Key Points' read for the median power estimate of about 8 to about 31 per cent. The page notes that an erratum was published in April 2013; its content was not checked.",
+          "quote": "low power also reduces the likelihood that a statistically significant result reflects a true effect",
+          "quote_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI:%2210.1038/nrn3475%22&format=json&resultType=core"
+        },
+        {
+          "authors": "Nord, C. L., Valton, V., Wood, J., & Roiser, J. P.",
+          "year": 2017,
+          "title": "Power-up: A Reanalysis of 'Power Failure' in Neuroscience Using Mixture Modeling",
+          "venue": "Journal of Neuroscience, 37(34), 8051-8061",
+          "url": "https://doi.org/10.1523/JNEUROSCI.3592-16.2017",
+          "doi": "10.1523/JNEUROSCI.3592-16.2017",
+          "kind": "observational",
+          "how_checked": "Added by the checker as the critique of Button that the original card said it had not retrieved. Found through an OpenAlex title search and the record fetched by DOI in this check: title, authors, year, venue, pages and abstract read. Full text not read.",
+          "quote": "low power is far from a universal problem",
+          "quote_url": "https://api.openalex.org/works/doi:10.1523/JNEUROSCI.3592-16.2017"
+        },
+        {
+          "authors": "Simmons, J. P., Nelson, L. D., & Simonsohn, U.",
+          "year": 2011,
+          "title": "False-Positive Psychology: Undisclosed Flexibility in Data Collection and Analysis Allows Presenting Anything as Significant",
+          "venue": "Psychological Science, 22(11), 1359-1366",
+          "url": "https://doi.org/10.1177/0956797611417632",
+          "doi": "10.1177/0956797611417632",
+          "kind": "theory",
+          "how_checked": "Checker re-fetched the OpenAlex record by DOI in this check: title, authors, year, venue, pages and abstract match. Full text not read, so no specific false-positive percentage is given.",
+          "quote": "flexibility in data collection, analysis, and reporting dramatically increases actual false-positive rates",
+          "quote_url": "https://api.openalex.org/works/doi:10.1177/0956797611417632"
+        },
+        {
+          "authors": "Ninci, J., Vannest, K. J., Willson, V., & Zhang, N.",
+          "year": 2015,
+          "title": "Interrater Agreement Between Visual Analysts of Single-Case Data: A Meta-Analysis",
+          "venue": "Behavior Modification, 39(4), 510-541",
+          "url": "https://doi.org/10.1177/0145445515581327",
+          "doi": "10.1177/0145445515581327",
+          "kind": "meta-analysis",
+          "how_checked": "Checker re-fetched the OpenAlex record by DOI in this check: title, authors, year, venue, pages and abstract match, including 19 articles with 32 effects. Full text not read.",
+          "quote": "Results yielded an overall weighted interrater agreement proportion of .76.",
+          "quote_url": "https://api.openalex.org/works/doi:10.1177/0145445515581327"
+        }
+      ]
+    },
+    {
+      "id": "report-a-range-in-plain-counts-and-allow-cannot-tell",
+      "title": "Report a range, in counts, and allow 'cannot tell'",
+      "claim": "Methodologists recommend giving results as an estimate with a range and as plain counts of people, and a result can be declared 'too small to matter' only by testing it against a smallest effect of interest set in advance; otherwise the honest verdict is 'cannot tell yet'. These formats help, but the evidence that readers then understand the result correctly is weaker than the recommendation suggests.",
+      "plain_english": "'It worked' and 'it did not work' are not the only possible answers. A good result card says how big the change probably was, how uncertain that is, and how many learners out of ten actually improved. If the range is wide enough to include both 'useless' and 'very good', the card should say so.",
+      "mechanisms": [
+        "baseline-measurement",
+        "preregistration",
+        "plain-language-reporting"
+      ],
+      "origin_discipline": "statistics, psychology and health risk communication",
+      "applies_to": [
+        "psychology research reporting",
+        "health statistics shown to doctors, patients and journalists",
+        "any comparison of two groups or two occasions"
+      ],
+      "effect_note": "Mostly recommendations and methods, not an effect with a size. Cumming argues for reporting effect sizes with confidence intervals (a range of plausible values) in place of pass or fail significance tests. Lakens and colleagues describe equivalence testing: set the smallest effect size of interest beforehand, then test whether the result is reliably smaller than it. Gigerenzer and colleagues review evidence that doctors, patients and journalists misread health statistics and recommend counts of people ('1 less woman out of 1,000') and absolute numbers over percentages and relative changes. McGraw and Wong offer the 'common language effect size': how often a score drawn from one group would beat a score drawn from the other. Two measured cautions were added in this check. Hoekstra and colleagues asked 120 researchers and 442 students to judge six false statements about what a confidence interval means; both groups endorsed more than three on average. And Weber and colleagues report that in McDowell and Jacobs' meta-analysis, putting a standard probability puzzle into counts of people raised correct answers from 4 per cent to 24 per cent, so about three quarters still got it wrong. No figures were read for how much these formats improve understanding among parents or teachers.",
+      "evidence_strength": "theoretical",
+      "boundary_conditions": "The evidence for plain counts comes from health risk communication and laboratory probability puzzles, not from parents and teachers reading learning results; that transfer is untested as far as this check found. The common language statistic, when calculated from averages and spreads, assumes roughly bell-shaped scores, and with a handful of learners it is itself very uncertain. A range is only as honest as the data behind it: selective stopping or selective reporting (see the companion card) makes it too narrow. With very few learners the range will usually be so wide that 'cannot tell yet' is the normal verdict.",
+      "criticisms": "Confidence intervals are themselves widely misread, including by researchers (Hoekstra and colleagues, above), so replacing one misunderstood number with another is not a complete fix; a range on a result card needs a plain sentence saying what it does and does not mean. Counts help, but the meta-analysis figures above show that most readers still go wrong on harder problems. Choosing the smallest effect of interest is a judgement, and an author can pick one that flatters the result unless it is fixed before the data are seen.",
+      "use_in_test_teach_test": "As the platform's default result format for Test 2, the delayed retest, experiments and app trials: (1) a count, such as '6 of 10 learners improved by more than the noise threshold, 3 showed no detectable change, 1 fell'; (2) the average change with its range, with a fixed plain-language gloss beside it; (3) one of four verdicts fixed by rule: 'helped', 'made too little difference to matter', 'made things worse', or 'cannot tell yet'. The second verdict is available only if the author stated the smallest change worth caring about before the run. In the experiment template: a required field for that smallest change. Avoid percentages of percentages and 'months of progress' on result cards. Test the card format on real parents and teachers before relying on it.",
+      "kitchen_table_experiment": "Test the format, not a lesson. Write one real result two ways: 'scores rose 15 per cent (significant)' and '6 of 10 learners improved by more than the test's noise; the average gain was 2 marks, and could plausibly be anywhere from 0 to 4'. Show each version to five different adults and ask 'how sure are you that this lesson helps, and would it help your child?'. Compare how many give an answer that matches the data.",
+      "cross_pollination": "Hypothesis: sleep recipes reported as '7 of 10 people fell asleep faster on most nights, 2 no change, 1 slower' will lead fewer readers to expect a guaranteed personal benefit than the same data reported as an average number of minutes saved.",
+      "sources": [
+        {
+          "authors": "Cumming, G.",
+          "year": 2014,
+          "title": "The New Statistics: Why and How",
+          "venue": "Psychological Science, 25(1), 7-29",
+          "url": "https://doi.org/10.1177/0956797613504966",
+          "doi": "10.1177/0956797613504966",
+          "kind": "review",
+          "how_checked": "Checker re-fetched the OpenAlex record by DOI in this check (online 2013, print 2014): title, author, venue, pages and abstract match. Full text not read.",
+          "quote": "we need to shift from reliance on NHST to estimation and other preferred techniques",
+          "quote_url": "https://api.openalex.org/works/doi:10.1177/0956797613504966"
+        },
+        {
+          "authors": "Lakens, D., Scheel, A. M., & Isager, P. M.",
+          "year": 2018,
+          "title": "Equivalence Testing for Psychological Research: A Tutorial",
+          "venue": "Advances in Methods and Practices in Psychological Science, 1(2), 259-269",
+          "url": "https://doi.org/10.1177/2515245918770963",
+          "doi": "10.1177/2515245918770963",
+          "kind": "review",
+          "how_checked": "Checker re-fetched the OpenAlex record by DOI in this check: title, authors, year, venue, pages and abstract match. Full text not read.",
+          "quote": "researchers can use the two one-sided tests (TOST) procedure to test for equivalence and reject the presence of a smallest effect size of interest (SESOI)",
+          "quote_url": "https://api.openalex.org/works/doi:10.1177/2515245918770963"
+        },
+        {
+          "authors": "Gigerenzer, G., Gaissmaier, W., Kurz-Milcke, E., Schwartz, L. M., & Woloshin, S.",
+          "year": 2007,
+          "title": "Helping Doctors and Patients Make Sense of Health Statistics",
+          "venue": "Psychological Science in the Public Interest, 8(2), 53-96",
+          "url": "https://doi.org/10.1111/j.1539-6053.2008.00033.x",
+          "doi": "10.1111/j.1539-6053.2008.00033.x",
+          "kind": "review",
+          "how_checked": "Checker re-fetched the OpenAlex record by DOI in this check: title, authors, year, volume, issue, pages and abstract match. OpenAlex mislabels the venue; the DOI resolves to the SAGE journals site and the volume and pages match Psychological Science in the Public Interest. Full text not read.",
+          "quote": "We recommend using frequency statements instead of single-event probabilities, absolute risks instead of relative risks, mortality rates instead of survival rates, and natural frequencies instead of conditional probabilities.",
+          "quote_url": "https://api.openalex.org/works/doi:10.1111/j.1539-6053.2008.00033.x"
+        },
+        {
+          "authors": "McGraw, K. O., & Wong, S. P.",
+          "year": 1992,
+          "title": "A common language effect size statistic",
+          "venue": "Psychological Bulletin, 111(2), 361-365",
+          "url": "https://doi.org/10.1037/0033-2909.111.2.361",
+          "doi": "10.1037/0033-2909.111.2.361",
+          "kind": "theory",
+          "how_checked": "Checker re-fetched the OpenAlex record by DOI in this check: title, authors, year, venue, pages and abstract match. Full text not read.",
+          "quote": "a statistic that expresses how often a score sampled from one distribution will be greater than a score sampled from another distribution",
+          "quote_url": "https://api.openalex.org/works/doi:10.1037/0033-2909.111.2.361"
+        },
+        {
+          "authors": "Hoekstra, R., Morey, R. D., Rouder, J. N., & Wagenmakers, E.-J.",
+          "year": 2014,
+          "title": "Robust misinterpretation of confidence intervals",
+          "venue": "Psychonomic Bulletin & Review, 21(5), 1157-1164",
+          "url": "https://doi.org/10.3758/s13423-013-0572-3",
+          "doi": "10.3758/s13423-013-0572-3",
+          "kind": "observational",
+          "how_checked": "Added by the checker as the critique the original card said it had not retrieved. OpenAlex record fetched by DOI (no abstract held there) and the Europe PMC record (PMID 24420726) read in this check: title, authors, year, venue, pages and abstract, including the 120 researchers and 442 students. Full text not read.",
+          "quote": "Our findings suggest that many researchers do not know the correct interpretation of a CI.",
+          "quote_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI:%2210.3758/s13423-013-0572-3%22&format=json&resultType=core"
+        },
+        {
+          "authors": "Weber, P., Binder, K., & Krauss, S.",
+          "year": 2018,
+          "title": "Why Can Only 24% Solve Bayesian Reasoning Problems in Natural Frequencies: Frequency Phobia in Spite of Probability Blindness",
+          "venue": "Frontiers in Psychology, 9, 1833",
+          "url": "https://doi.org/10.3389/fpsyg.2018.01833",
+          "doi": "10.3389/fpsyg.2018.01833",
+          "kind": "observational",
+          "how_checked": "Added by the checker. OpenAlex record fetched by DOI in this check: title, authors, year, venue and abstract read. The 4 and 24 per cent figures are this abstract's report of McDowell and Jacobs' meta-analysis (next source), not this study's own data. Full text not read.",
+          "quote": "on average three quarters of participants in their meta-analysis failed to obtain the correct solution for such a task in frequency format",
+          "quote_url": "https://api.openalex.org/works/doi:10.3389/fpsyg.2018.01833"
+        },
+        {
+          "authors": "McDowell, M., & Jacobs, P.",
+          "year": 2017,
+          "title": "Meta-analysis of the effect of natural frequencies on Bayesian reasoning",
+          "venue": "Psychological Bulletin, 143(12), 1273-1312",
+          "url": "https://doi.org/10.1037/bul0000126",
+          "doi": "10.1037/bul0000126",
+          "kind": "meta-analysis",
+          "how_checked": "Added by the checker. OpenAlex record fetched by DOI in this check: title, authors, year, venue, pages and abstract read (35 articles, 226 performance estimates). The abstract itself gives no success percentages; those were read in Weber and colleagues' abstract. Full text not read.",
+          "quote": "A systematic review of relevant literature yielded 35 articles representing 226 performance estimates.",
+          "quote_url": "https://api.openalex.org/works/doi:10.1037/bul0000126"
+        }
+      ]
+    }
+  ]
+}

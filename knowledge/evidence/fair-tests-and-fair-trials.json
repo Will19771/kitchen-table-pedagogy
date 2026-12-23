@@ -1,0 +1,340 @@
+{
+  "strand": "fair-tests-and-fair-trials",
+  "title": "Fair tests and fair trials",
+  "author": "Kitchen Table Pedagogy",
+  "licence": "CC-BY-4.0",
+  "own_work": "The cards are the project's own writing. The quotations are the words of the sources named beside them and stay the property of their authors or publishers.",
+  "how_made": "Drafted by an AI research assistant from the sources listed, then checked by a second pass that opened each source again. Not yet read in full by a person. See README.md in this folder.",
+  "checked_on": "2026-12-23",
+  "cards": [
+    {
+      "id": "counterbalance-test-forms-across-learners",
+      "title": "Swap test form order across learners",
+      "claim": "When two forms of a test cannot be shown to be equally hard, giving half the learners form A first and the other half form B first lets the difference in difficulty balance out across the group, and this design needs far fewer test takers than comparing separate groups.",
+      "plain_english": "If Test 2 is a little easier than Test 1, everyone seems to improve even if nobody learned anything. You rarely have enough learners to prove two tests are equally hard. The simple fix is to split the group: half take version A first and B second, the other half take B first and A second, so an easy or hard version affects both ends equally.",
+      "mechanisms": [
+        "counterbalancing",
+        "randomisation",
+        "baseline-measurement"
+      ],
+      "origin_discipline": "educational measurement (test equating)",
+      "applies_to": [
+        "large-scale testing programmes",
+        "equating studies for two forms of a test",
+        "constructed-response tests"
+      ],
+      "effect_note": "This is a design standard, not an effect. Livingston (2014), read in the ETS booklet: comparing two separate groups 'could require from 5 to 15 times as many test takers for the same degree of accuracy' as the counterbalanced design. A footnote there adds that this comparison depends on how closely scores on the two forms go together, rests on formulas from an older textbook, and may overstate the number needed when the two groups are formed by handing out the forms in alternating order. Livingston and Kim (2009), read in the abstract: a small-sample method for lining up scores on two forms (the circle-arc method) compared well with other methods in a resampling study, with no figure given.",
+      "evidence_strength": "theoretical",
+      "boundary_conditions": "Testing practice uses the design with the two forms taken close together and no teaching in between; using it across a Teach step is an adaptation. It makes the group average fair, not each person's gain: one learner's gain still depends on which form came second. It assumes order effects balance out, which Livingston warns can fail if the two half-groups differ substantially in ability (adding that modest differences usually do no harm). Livingston also notes the design can almost never be built into a live test sitting and usually needs a special study. Very small or odd-numbered groups, and drop-out before Test 2, unbalance the halves. A delayed retest needs a third form or a planned rotation.",
+      "criticisms": "Swapping form order deals with unequal forms, not with the effect of having been tested before. Greenwald (1976) points out that designs in which the same people are measured more than once are open to practice, sensitisation (the first test alerts people to what matters) and carry-over effects. In a test-teach-test loop every learner has sat a test before Test 2, so part of any gain may come from that and not from the teaching; only a comparison group that takes both tests without the teaching can separate the two. Counterbalancing also does not make forms parallel; it only stops an unequal pair from manufacturing or hiding a group gain. Statistical equating in small samples stays imprecise, and the circle-arc method was tested by resampling, not on class-sized groups.",
+      "use_in_test_teach_test": "In Test 1 and Test 2, as an experiment design rule. The platform should assign form order to each learner at random, record it, and report the group gain averaged over both orders. It should also show the gap between the A-first and B-first halves as a running check on whether the forms differ. An individual learner's gain should carry a note that it depends on the form until the forms have been shown comparable. For the delayed retest, use a third form or rotate forms so each appears equally often in each position. Where numbers allow, add a group that takes both tests with no teaching, to show how much gain comes from simply being tested twice.",
+      "kitchen_table_experiment": "Write two versions of a ten-question test on the same skill. With a class or club of about twenty, toss a coin for each person: heads takes A then B, tails takes B then A, on the same day with no teaching in between. Measure the average score on A and on B across everyone. The difference is your estimate of how unequal the forms are. Also compare first sittings with second sittings: that difference is the gain from practice alone. Then run the real loop with the same coin-toss rule and compare the gain before and after allowing for both differences.",
+      "cross_pollination": "Hypothesis: in sports coaching, where a skill is tested on two different drill circuits before and after a training block, swapping circuit order across athletes will remove some apparent gains that were really an easier second circuit.",
+      "sources": [
+        {
+          "authors": "Livingston, S. A.",
+          "year": 2014,
+          "title": "Equating Test Scores (Without IRT), Second Edition",
+          "venue": "Educational Testing Service",
+          "url": "https://www.ets.org/Media/Research/pdf/LIVINGSTON2ed.pdf",
+          "kind": "report",
+          "how_checked": "Rechecked independently: PDF downloaded from ets.org and converted to text; title page, author and 2014 copyright line confirmed; the sections on the counterbalanced and equivalent-groups designs and footnote 12 read in full; both quoted passages found word for word.",
+          "quote": "The main advantage of the counterbalanced design is the same as that of the single-group design: accurate results from a relatively small number of test takers.",
+          "quote_url": "https://www.ets.org/Media/Research/pdf/LIVINGSTON2ed.pdf"
+        },
+        {
+          "authors": "Livingston, S. A., & Kim, S.",
+          "year": 2009,
+          "title": "The Circle-Arc Method for Equating in Small Samples",
+          "venue": "Journal of Educational Measurement, 46(3), 330-343",
+          "url": "https://doi.org/10.1111/j.1745-3984.2009.00084.x",
+          "doi": "10.1111/j.1745-3984.2009.00084.x",
+          "kind": "theory",
+          "how_checked": "Rechecked independently: OpenAlex record fetched by DOI; title, authors, year, volume, issue, pages and abstract matched; quote found word for word.",
+          "quote": "This article suggests a method for estimating a test‐score equating relationship from small samples of test takers.",
+          "quote_url": "https://api.openalex.org/works/doi:10.1111/j.1745-3984.2009.00084.x"
+        },
+        {
+          "authors": "Greenwald, A. G.",
+          "year": 1976,
+          "title": "Within-subjects designs: To use or not to use?",
+          "venue": "Psychological Bulletin, 83(2), 314-320",
+          "url": "https://doi.org/10.1037/0033-2909.83.2.314",
+          "doi": "10.1037/0033-2909.83.2.314",
+          "kind": "theory",
+          "how_checked": "Added by the checker as a criticism: found by title search in OpenAlex, then the record fetched by DOI; title, author, year, volume, issue, pages and abstract read; quote found word for word in the abstract. The full article was not read.",
+          "quote": "Within-subjects designs, however, are often faulted for being subject to context effects of practice, sensitization, and carry-over that may limit interpretation of results.",
+          "quote_url": "https://api.openalex.org/works/doi:10.1037/0033-2909.83.2.314"
+        },
+        {
+          "authors": "Kolen, M. J., & Brennan, R. L.",
+          "year": 2014,
+          "title": "Test Equating, Scaling, and Linking: Methods and Practices (3rd ed.)",
+          "venue": "Springer",
+          "url": "https://doi.org/10.1007/978-1-4939-0317-7",
+          "doi": "10.1007/978-1-4939-0317-7",
+          "kind": "book",
+          "how_checked": "Rechecked independently: OpenAlex record for the DOI confirms title, both authors and 2014; the publisher's book page (link.springer.com) confirms edition number 3 and the 2014 copyright. The book text itself was not read, so no claim rests on it alone."
+        }
+      ]
+    },
+    {
+      "id": "register-every-run-before-it-starts",
+      "title": "Register every run first, count the silent ones",
+      "claim": "Fixing the pooling rules before any results are known, and registering each run before it starts, makes missing results visible and limits selective pooling. This matters because studies with null results are far less often written up. Registration alone does not make people report, or keep to their plan.",
+      "plain_english": "People report experiments that worked and stay quiet about the ones that did not, so the public record looks better than the truth. If every run is logged before it begins, the platform can count how many never reported back. A pooled answer is then honest about what is missing, even though logging a run cannot force anyone to finish it.",
+      "mechanisms": [
+        "preregistration",
+        "evidence-pooling",
+        "independent-evaluation",
+        "social-accountability"
+      ],
+      "origin_discipline": "medicine (research synthesis) and political science",
+      "applies_to": [
+        "prospective meta-analyses of health trials",
+        "survey experiments in the social sciences",
+        "continuously updated systematic reviews"
+      ],
+      "effect_note": "Franco, Malhotra and Simonovits (2014), read in the abstract: in a known set of 221 survey experiments, strong results were 40 percentage points more likely to be published than null results and 60 percentage points more likely to be written up at all; the authors located the loss at the stage where researchers do not write up null findings. DeVito, Bacon and Goldacre (2020), read in the Europe PMC abstract: of 4,209 registered clinical trials that United States law required to post results within a year, 40.9 per cent did so on time and 63.8 per cent had posted results at any time. Claesen and colleagues (2021), read in the abstract: of 27 preregistered psychology studies, two had no deviations from the registered plan and nine disclosed none of their deviations. Seidler and colleagues (2019) is a methods guide and reports no effect size.",
+      "evidence_strength": "moderate",
+      "boundary_conditions": "Registration records that a run began; it does not make anyone report. Runs that go silent still bias the pooled answer, so the count of silent runs has to be shown next to it. Read in the Seidler abstract: the method 'remains rare, novel, and often misunderstood', and the experience is mostly from health research. It requires the runs to share an outcome measure. The figures above come from professional researchers (survey experiments, clinical trials, psychology papers), not volunteers, so the size of the reporting gap among parents and teachers is unknown.",
+      "criticisms": "Registration is weaker in practice than on paper. Even where reporting was a legal duty, a large share of registered clinical trials had not posted results (DeVito and colleagues, 2020), and most early preregistered psychology studies departed from their plan, often without saying so (Claesen and colleagues, 2021). A platform should therefore expect many silent or altered runs and design for them. A practical objection is that any registration step adds friction and may reduce the number of runs.",
+      "use_in_test_teach_test": "In the experiment design. A run should not be able to open Test 1 until it is registered with the recipe, the one declared twist, the test forms, the planned number of learners and the date of the delayed retest. Each recipe page shows three counts: registered, reported, silent. A reported run shows its registered plan beside what was done, with any differences listed. The pooled result updates as runs report, in the manner of a living review, and carries a plain certainty label for the evidence as a whole, separate from the security rating of any single run, in the spirit of the GRADE system for rating quality of evidence. Rules for pooling are written before the first result arrives and changes to them are logged.",
+      "kitchen_table_experiment": "Ask ten families to try one recipe. Before anyone starts, each writes their plan on a shared sheet: who, which test, what date they will report. After four weeks count how many reported. Then contact the silent ones and ask what happened. Measure the average gain among those who reported unprompted and compare it with what the silent families say when asked.",
+      "cross_pollination": "Hypothesis: people running self-experiments on sleep routines would show smaller average benefits if every attempt were logged before it started, because abandoned attempts would be counted.",
+      "sources": [
+        {
+          "authors": "Seidler, A. L., Hunter, K. E., Cheyne, S., Ghersi, D., Berlin, J. A., & Askie, L.",
+          "year": 2019,
+          "title": "A guide to prospective meta-analysis",
+          "venue": "BMJ, 367, l5342",
+          "url": "https://doi.org/10.1136/bmj.l5342",
+          "doi": "10.1136/bmj.l5342",
+          "kind": "review",
+          "how_checked": "Rechecked independently: OpenAlex record fetched by DOI; title, six authors, year, volume, article number and abstract matched; both quoted phrases found word for word. Only the abstract was read.",
+          "quote": "In a prospective meta-analysis (PMA), study selection criteria, hypotheses, and analyses are specified before the results of the studies related to the PMA research question are known",
+          "quote_url": "https://api.openalex.org/works/doi:10.1136/bmj.l5342"
+        },
+        {
+          "authors": "Franco, A., Malhotra, N., & Simonovits, G.",
+          "year": 2014,
+          "title": "Publication bias in the social sciences: Unlocking the file drawer",
+          "venue": "Science, 345(6203), 1502-1505",
+          "url": "https://doi.org/10.1126/science.1255484",
+          "doi": "10.1126/science.1255484",
+          "kind": "observational",
+          "how_checked": "Rechecked independently: OpenAlex record fetched by DOI; title, three authors, year, volume, issue, pages and abstract matched; the 221, 40 and 60 figures and the quote found in the abstract.",
+          "quote": "Strong results are 40 percentage points more likely to be published than are null results and 60 percentage points more likely to be written up.",
+          "quote_url": "https://api.openalex.org/works/doi:10.1126/science.1255484"
+        },
+        {
+          "authors": "DeVito, N. J., Bacon, S., & Goldacre, B.",
+          "year": 2020,
+          "title": "Compliance with legal requirement to report clinical trial results on ClinicalTrials.gov: a cohort study",
+          "venue": "The Lancet, 395(10221), 361-369",
+          "url": "https://doi.org/10.1016/S0140-6736(19)33220-9",
+          "doi": "10.1016/S0140-6736(19)33220-9",
+          "kind": "observational",
+          "how_checked": "Added by the checker as counter-evidence: found by title search in OpenAlex (title, authors, year, volume, issue, pages confirmed; no abstract there); abstract read through the Europe PMC API (PMID 31958402), where the figures and the quote were found.",
+          "quote": "4209 trials were due to report results; 1722 (40·9%; 95% CI 39·4-42·2) did so within the 1-year deadline.",
+          "quote_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI:%2210.1016/S0140-6736(19)33220-9%22&format=json&resultType=core"
+        },
+        {
+          "authors": "Claesen, A., Gomes, S., Tuerlinckx, F., & Vanpaemel, W.",
+          "year": 2021,
+          "title": "Comparing dream to reality: an assessment of adherence of the first generation of preregistered studies",
+          "venue": "Royal Society Open Science, 8(10), 211037",
+          "url": "https://doi.org/10.1098/rsos.211037",
+          "doi": "10.1098/rsos.211037",
+          "kind": "observational",
+          "how_checked": "Added by the checker as counter-evidence: found by title search in OpenAlex, then the record fetched by DOI; title, four authors, year, volume, issue, article number and abstract read; figures and quote taken from the abstract.",
+          "quote": "Two out of 27 preregistered studies contained no deviations from the preregistration plan.",
+          "quote_url": "https://api.openalex.org/works/doi:10.1098/rsos.211037"
+        },
+        {
+          "authors": "Elliott, J. H., Turner, T., Clavisi, O., Thomas, J., Higgins, J. P. T., Mavergames, C., & Gruen, R. L.",
+          "year": 2014,
+          "title": "Living Systematic Reviews: An Emerging Opportunity to Narrow the Evidence-Practice Gap",
+          "venue": "PLoS Medicine, 11(2), e1001603",
+          "url": "https://doi.org/10.1371/journal.pmed.1001603",
+          "doi": "10.1371/journal.pmed.1001603",
+          "kind": "theory",
+          "how_checked": "Rechecked independently: OpenAlex record fetched by DOI; title, seven authors, year, volume, issue, article number and abstract matched; quote found word for word.",
+          "quote": "Living systematic reviews are high quality, up-to-date online summaries of health research, updated as new research becomes available",
+          "quote_url": "https://api.openalex.org/works/doi:10.1371/journal.pmed.1001603"
+        },
+        {
+          "authors": "Guyatt, G. H., Oxman, A. D., Vist, G. E., Kunz, R., Falck-Ytter, Y., Alonso-Coello, P., & Schunemann, H. J., for the GRADE Working Group",
+          "year": 2008,
+          "title": "GRADE: an emerging consensus on rating quality of evidence and strength of recommendations",
+          "venue": "BMJ, 336(7650), 924-926",
+          "url": "https://doi.org/10.1136/bmj.39489.470347.AD",
+          "doi": "10.1136/bmj.39489.470347.AD",
+          "kind": "standard",
+          "how_checked": "Rechecked independently: OpenAlex record fetched by DOI; title, seven named authors, year, volume, issue, pages and the article summary matched; quote found word for word. The PubMed Central record (PMC2335261) adds the GRADE Working Group as a group author but serves only the summary, so the body of the article was not read and the card does not describe the GRADE criteria.",
+          "quote": "Guidelines are inconsistent in how they rate the quality of evidence and the strength of recommendations.",
+          "quote_url": "https://api.openalex.org/works/doi:10.1136/bmj.39489.470347.AD"
+        }
+      ]
+    },
+    {
+      "id": "dropout-bias-report-attrition-by-group",
+      "title": "Drop-out biases results; report it by group",
+      "claim": "Losing participants between the first test and the last can bias a comparison even when the remaining scores look good, and a published education evidence standard judges the risk from two numbers together: overall drop-out and the difference in drop-out between the groups being compared.",
+      "plain_english": "The people who finish a course are not the same as the people who started it: they are usually keener, or were doing better. If you only look at finishers, a recipe can look as if it works when it has just lost the people it did not suit. In free online learning most starters never finish, so this is the normal case, not a rare one.",
+      "mechanisms": [
+        "attrition",
+        "baseline-measurement",
+        "randomisation"
+      ],
+      "origin_discipline": "education evaluation standards and digital health research",
+      "applies_to": [
+        "randomised trials in schools",
+        "internet-based health programmes",
+        "massive open online courses"
+      ],
+      "effect_note": "What Works Clearinghouse Handbook version 5.0, read in the PDF: high attrition is defined as potential bias of 0.05 standard deviations or more; in its Table C.1, with no overall drop-out the 'cautious' limit allows a gap of 5.7 percentage points between groups (10.0 under the 'optimistic' limit), and with 30 per cent overall drop-out the limits fall to 4.1 and 8.2; once overall drop-out reaches 58 per cent, no study counts as low attrition under the cautious limit. The handbook says the cautious limit should typically be used for programmes delivered outside regular school hours and for elective courses. Jordan (2014), read in the abstract: the average open online course enrolled about 43,000 people and 6.5 per cent completed. Kizilcec and colleagues (2020), read in the abstract: across 247 courses and a quarter of a million students, short exercises meant to help learners manage their own study raised engagement in the first few weeks but not completion.",
+      "evidence_strength": "moderate",
+      "boundary_conditions": "The Clearinghouse limits were built for randomised trials in schools and rest on assumptions about how drop-out relates to results, which is why there are two sets. They cannot be applied mechanically to a run with six learners. The completion figure comes from the earliest wave of free university courses (the paper was published in January 2014) and from figures that had reached the public domain. A before-and-after run with no comparison group has only overall drop-out to report, and its finishers-only gain will usually flatter the recipe.",
+      "criticisms": "Eysenbach (2005) argues that heavy drop-out is a natural feature of self-help tools on the internet and should be measured and published as a result in its own right, not treated as a failed study. The same paper notes the opposite distortion: counting everyone who started understates the benefit for those who keep using a tool. Both numbers are needed. Measured against the Clearinghouse table, almost any free online course would count as high attrition, so the standard is better used to label risk than to exclude runs. Nudges to keep learners going were far weaker at scale than in earlier small studies (Kizilcec and colleagues report average effects about a tenth of the size), although one kind did raise completion for learners in developing countries in some courses, so drop-out cannot be designed away cheaply.",
+      "use_in_test_teach_test": "In the experiment design and at the delayed retest. Every run reports how many learners started and how many completed each step, for each group separately. Gains are shown two ways: for everyone who took Test 1, with missing results shown as missing, and for finishers only. The platform compares the Test 1 scores of those who left with those who stayed. Pooled results flag runs whose drop-out is beyond the published limits. Each recipe page shows a drop-out curve across the steps. Keep the delayed retest short so fewer people skip it.",
+      "kitchen_table_experiment": "Run the full loop with a class or club of about twenty and keep a register of who completes each step. Before: record everyone's Test 1 score. After: work out the average gain for those who finished, then compare the Test 1 scores of the learners who skipped the delayed retest with those who took it. If the leavers started lower, the finishers-only gain is flattering the recipe.",
+      "cross_pollination": "Hypothesis: home exercise or sleep-routine trials run by volunteers will show the same pattern, with most starters gone before the final measurement and leavers differing from stayers at the start.",
+      "sources": [
+        {
+          "authors": "What Works Clearinghouse (Institute of Education Sciences, US Department of Education)",
+          "year": 2022,
+          "title": "What Works Clearinghouse Procedures and Standards Handbook, Version 5.0",
+          "venue": "US Department of Education, WWC 2022008REV (August 2022, revised December 2022)",
+          "url": "https://ies.ed.gov/ncee/wwc/Docs/referenceresources/Final_WWC-HandbookVer5_0-0-508.pdf",
+          "kind": "standard",
+          "how_checked": "Rechecked independently: PDF downloaded from ies.ed.gov and converted to text; title page, report number and dates confirmed; the attrition passage (printed pages 39 to 40) and Table C.1 with its note (printed pages 150 to 151) read; all figures and the quote found there.",
+          "quote": "Differential attrition is the absolute value of the percentage point difference between attrition rates for the intervention group and the comparison group",
+          "quote_url": "https://ies.ed.gov/ncee/wwc/Docs/referenceresources/Final_WWC-HandbookVer5_0-0-508.pdf"
+        },
+        {
+          "authors": "Eysenbach, G.",
+          "year": 2005,
+          "title": "The Law of Attrition",
+          "venue": "Journal of Medical Internet Research, 7(1), e11",
+          "url": "https://doi.org/10.2196/jmir.7.1.e11",
+          "doi": "10.2196/jmir.7.1.e11",
+          "kind": "theory",
+          "how_checked": "Rechecked independently: OpenAlex record fetched by DOI; title, author, year, volume, issue, article number and abstract matched; quote found word for word.",
+          "quote": "in any eHealth trial a substantial proportion of users drop out before completion or stop using the application",
+          "quote_url": "https://api.openalex.org/works/doi:10.2196/jmir.7.1.e11"
+        },
+        {
+          "authors": "Jordan, K.",
+          "year": 2014,
+          "title": "Initial trends in enrolment and completion of massive open online courses",
+          "venue": "The International Review of Research in Open and Distributed Learning, 15(1), 133-160",
+          "url": "https://doi.org/10.19173/irrodl.v15i1.1651",
+          "doi": "10.19173/irrodl.v15i1.1651",
+          "kind": "observational",
+          "how_checked": "Rechecked independently: OpenAlex record fetched by DOI; title, author, year, volume, issue, pages and abstract matched; quote found word for word.",
+          "quote": "The average MOOC course is found to enroll around 43,000 students, 6.5% of whom complete the course.",
+          "quote_url": "https://api.openalex.org/works/doi:10.19173/irrodl.v15i1.1651"
+        },
+        {
+          "authors": "Kizilcec, R. F., Reich, J., Yeomans, M., Dann, C., Brunskill, E., Lopez, G., Turkay, S., Williams, J. J., & Tingley, D.",
+          "year": 2020,
+          "title": "Scaling up behavioral science interventions in online education",
+          "venue": "Proceedings of the National Academy of Sciences, 117(26), 14900-14905",
+          "url": "https://doi.org/10.1073/pnas.1921417117",
+          "doi": "10.1073/pnas.1921417117",
+          "kind": "randomised-trial",
+          "how_checked": "Rechecked independently: OpenAlex record fetched by DOI; title, year, volume, issue, pages and abstract matched, and the full record lists all nine authors as given here; figures and quote found in the abstract.",
+          "quote": "Scaling behavioral science interventions across various online learning contexts can reduce their average effectiveness by an order-of-magnitude.",
+          "quote_url": "https://api.openalex.org/works/doi:10.1073/pnas.1921417117"
+        }
+      ]
+    },
+    {
+      "id": "low-effort-on-tests-that-do-not-count",
+      "title": "Low effort on no-stakes tests distorts scores",
+      "claim": "Learners who do not try on a test that does not count tend to score below what they can do, and very fast answers are a usable sign of this, but the best-known estimate of how much incentives raise test scores was retracted in 2025, newer experiments find the effect small, and simply deleting low-effort attempts can bias results the other way.",
+      "plain_english": "If a test does not matter to the learner, some will click through without thinking, and their score says little about what they know. That can make Test 2 look worse or better than Test 1 for reasons that have nothing to do with learning. The effect is real but probably smaller than was once claimed, so measure effort instead of assuming it, and be careful about throwing results away.",
+      "mechanisms": [
+        "test-effort",
+        "baseline-measurement",
+        "motivation-autonomy"
+      ],
+      "origin_discipline": "educational measurement and intelligence research",
+      "applies_to": [
+        "low-stakes university assessment testing",
+        "computer-based tests with timed responses",
+        "intelligence tests with adult volunteers"
+      ],
+      "effect_note": "Wise and DeMars (2005), read in the abstract: a synthesis finding low motivation 'associated with a substantial decrease in test performance', with no figure in the abstract. Retraction notice for Duckworth and colleagues, read in full: once a retracted study was removed the pooled incentive effect fell from 0.64 to 0.47 standard deviations, and after adjusting for publication bias to 0.16, with a 95 per cent interval from minus 0.02 to 0.34, which includes zero. Bates and Gignac (2022), read in the abstract: six studies, 4,208 adults; self-reported effort correlated about 0.28 with scores; in three randomised experiments with 1,201 people, money incentives had no statistically significant effect, jointly 0.166 standard deviations. Rios and colleagues (2017), read in the abstract, in a study where the true group average was known: careless answers pulled a group's average down by around 0.20 standard deviations once they passed a certain share (6.25 per cent on easy tests, 12.5 per cent on harder ones), but removing all results from low-effort test takers pushed the average up by as much as 0.42 standard deviations when low effort went with low ability.",
+      "evidence_strength": "contested",
+      "boundary_conditions": "The evidence is mostly from university students and adult volunteers, and the experiments are on intelligence tests, not on tests of something just taught. Children were not covered by the sources read here. Flagging fast answers needs a computer-timed test and a sensible threshold for each question. The figures from Rios and colleagues describe group averages, not individual learners, and appear to come from simulated data (the abstract speaks of a known true average but does not describe the method). Raising the stakes to buy effort conflicts with keeping practice tests low-stakes (see the card keep-practice-tests-low-stakes).",
+      "criticisms": "The original two-part paper by Duckworth and colleagues (2011) was retracted by three of its authors in 2025 because its meta-analysis had included a study that was itself later retracted, and showed strong signs of publication bias once that study was removed. Bates and Gignac argue that the link between effort and score partly runs the other way: more able people find the test easier and report trying harder. Rios and colleagues show the remedy has its own risk: if weaker learners are the ones who stop trying, dropping their results makes the group look better than it is.",
+      "use_in_test_teach_test": "In Test 1, Test 2 and the delayed retest. Record the time taken on each question and flag answers given faster than the question could be read. Report results with and without flagged attempts, side by side, and never show the filtered figure alone, because filtering can inflate the average. Ask one question after each test: how hard did you try, from 1 to 5. Keep the conditions of Test 1 and Test 2 the same (setting, time of day, what the learner is told it counts for), because a difference in effort between them can fake or hide a gain. Do not attach a reward to one test and not the other.",
+      "kitchen_table_experiment": "Make two matching short quizzes and swap their order across learners. On one day say 'this is just a warm-up, it does not matter'. On another day say 'go for your personal best, we will put it on your chart'. Each time record the score, the minutes taken and a 1 to 5 effort rating. Compare the two days: if scores and time both rise with the second instruction, effort is moving your results.",
+      "cross_pollination": "Hypothesis: in sports fitness testing, a baseline test taken half-heartedly at the start of a season makes later gains look bigger than they are, and a brief effort rating plus a time check would expose it.",
+      "sources": [
+        {
+          "authors": "Wise, S. L., & DeMars, C. E.",
+          "year": 2005,
+          "title": "Low Examinee Effort in Low-Stakes Assessment: Problems and Potential Solutions",
+          "venue": "Educational Assessment, 10(1), 1-17",
+          "url": "https://doi.org/10.1207/s15326977ea1001_1",
+          "doi": "10.1207/s15326977ea1001_1",
+          "kind": "review",
+          "how_checked": "Rechecked independently: OpenAlex record fetched by DOI; title, authors, year, volume, issue, pages and abstract matched; quote found word for word. The abstract gives no figure.",
+          "quote": "low student motivation is associated with a substantial decrease in test performance",
+          "quote_url": "https://api.openalex.org/works/doi:10.1207/s15326977ea1001_1"
+        },
+        {
+          "authors": "Wise, S. L., & Kong, X.",
+          "year": 2005,
+          "title": "Response Time Effort: A New Measure of Examinee Motivation in Computer-Based Tests",
+          "venue": "Applied Measurement in Education, 18(2), 163-183",
+          "url": "https://doi.org/10.1207/s15324818ame1802_2",
+          "doi": "10.1207/s15324818ame1802_2",
+          "kind": "observational",
+          "how_checked": "Rechecked independently: OpenAlex record fetched by DOI; title, authors, year, volume, issue, pages and abstract matched; quote found word for word.",
+          "quote": "unmotivated examinees will answer too quickly (i.e., before they have time to read and fully consider the item)",
+          "quote_url": "https://api.openalex.org/works/doi:10.1207/s15324818ame1802_2"
+        },
+        {
+          "authors": "Duckworth, A. L., Quinn, P. D., & Lynam, D. R.",
+          "year": 2025,
+          "title": "Retraction for Duckworth et al., Role of test motivation in intelligence testing",
+          "venue": "Proceedings of the National Academy of Sciences, 122(18), e2508040122",
+          "url": "https://doi.org/10.1073/pnas.2508040122",
+          "doi": "10.1073/pnas.2508040122",
+          "kind": "report",
+          "how_checked": "Rechecked independently: OpenAlex lists the notice (2025, volume 122, issue 18) and marks the 2011 article (DOI 10.1073/pnas.1018601108) as retracted; the full notice was read through the Europe PMC API (PMC12067236). It is signed by three of the five original authors (one has died and one could not be reached), so the author list here was corrected to those three. All figures and the quote found in the notice.",
+          "quote": "there is now strong evidence of publication bias for all four tests",
+          "quote_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC12067236/fullTextXML"
+        },
+        {
+          "authors": "Bates, T. C., & Gignac, G. E.",
+          "year": 2022,
+          "title": "Effort impacts IQ test scores in a minor way: A multi-study investigation with healthy adult volunteers",
+          "venue": "Intelligence, 92, 101652",
+          "url": "https://doi.org/10.1016/j.intell.2022.101652",
+          "doi": "10.1016/j.intell.2022.101652",
+          "kind": "randomised-trial",
+          "how_checked": "Rechecked independently: OpenAlex record fetched by DOI; title, authors, year, volume, article number and abstract matched; figures and quote found in the abstract.",
+          "quote": "incentive effects were statistically non-significant in each study, showed no dose dependency, and jointly indicated an effect one quarter the size previously estimated (d = 0.166)",
+          "quote_url": "https://api.openalex.org/works/doi:10.1016/j.intell.2022.101652"
+        },
+        {
+          "authors": "Rios, J. A., Guo, H., Mao, L., & Liu, O. L.",
+          "year": 2017,
+          "title": "Evaluating the Impact of Careless Responding on Aggregated-Scores: To Filter Unmotivated Examinees or Not?",
+          "venue": "International Journal of Testing, 17(1), 74-104",
+          "url": "https://doi.org/10.1080/15305058.2016.1231193",
+          "doi": "10.1080/15305058.2016.1231193",
+          "kind": "theory",
+          "how_checked": "Added by the checker as a criticism of filtering: found by title search in OpenAlex, then the record fetched by DOI; title, four authors, volume, issue, pages and abstract read; Crossref gives print publication in January 2017 (online October 2016). Figures and quote taken from the abstract, which does not state the method; the full text was not read.",
+          "quote": "listwise deleting data from unmotivated examinees artificially inflated the true mean by as much as .42 SDs when ability was related to careless responding",
+          "quote_url": "https://api.openalex.org/works/doi:10.1080/15305058.2016.1231193"
+        }
+      ]
+    }
+  ]
+}

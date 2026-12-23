@@ -1,0 +1,558 @@
+{
+  "strand": "practice-design",
+  "title": "Designing practice",
+  "author": "Kitchen Table Pedagogy",
+  "licence": "CC-BY-4.0",
+  "own_work": "The cards are the project's own writing. The quotations are the words of the sources named beside them and stay the property of their authors or publishers.",
+  "how_made": "Drafted by an AI research assistant from the sources listed, then checked by a second pass that opened each source again. Not yet read in full by a person. See README.md in this folder.",
+  "checked_on": "2026-12-23",
+  "cards": [
+    {
+      "id": "spaced-practice-gap-matched-to-retention-goal",
+      "title": "Space practice out; match the gap to the goal",
+      "claim": "Spreading study of the same material over separate sessions gives better long-term retention than packing it into one session, and the gap that works best gets longer the longer the material has to be remembered.",
+      "plain_english": "Three short sessions on different days beat one long session of the same total length, as long as you are judged later rather than straight away. If you need to remember something for a week, come back to it after a day or two; if you need it for a year, come back after a few weeks. Most of the evidence comes from adults learning facts and words, so treat the exact gaps as a starting point.",
+      "mechanisms": [
+        "spacing",
+        "desirable-difficulty"
+      ],
+      "origin_discipline": "cognitive psychology",
+      "applies_to": [
+        "verbal recall of facts",
+        "second language vocabulary and grammar",
+        "workplace and skills training",
+        "mathematics practice"
+      ],
+      "effect_note": "Well replicated for remembering facts. The Cepeda 2006 abstract reports 839 assessments from 317 experiments in 184 articles (it gives no single pooled figure). The Cepeda 2008 abstract reports more than 1,350 people and an optimal gap of about 20 to 40 percent of a one-week test delay, falling to about 5 to 10 percent of a one-year delay. For second languages, the Kim and Webb 2022 abstract reports a medium-to-large benefit from 98 effect sizes in 48 experiments (3,411 learners). A training meta-analysis (Donovan and Radosevich 1999 abstract) reports an overall effect size of 0.46 from 63 studies and 112 effect sizes, with larger effects in the less rigorous studies. For a mathematics procedure, in a two-experiment study of 216 university students, spreading ten practice problems across two sessions made no difference on a test one week later but a very large difference four weeks later (Rohrer and Taylor 2006 abstract).",
+      "evidence_strength": "strong",
+      "boundary_conditions": "The benefit shows on delayed tests, not immediate ones: in second language studies shorter gaps did as well as longer gaps on immediate tests and only fell behind on delayed tests. The optimal-gap percentages come from one large study in which people learned a set of facts, so they are a starting point, not a formula for complex skills. Donovan and Radosevich found the size of the effect depends on the type of task. Gaps that grow each time did no better than equal gaps in the language meta-analysis. In real primary school classrooms the picture is less clear: with 66 children learning English vocabulary, a one-day gap and an eight-day gap showed no significant difference four weeks later (Rogers and Cheung 2021).",
+      "criticisms": "Effects were larger in studies with weaker methods (Donovan and Radosevich 1999), and most of the classic evidence is on recalling words and facts rather than on complex performance such as writing an essay. The exact best gap for a given skill is not known. Classroom studies with children do not always reproduce the laboratory pattern: Rogers and Cheung found no advantage for the longer gap, report that their own earlier study found a slight advantage for the shorter one, and conclude that findings from adults in laboratories might not carry over to children in real classes.",
+      "use_in_test_teach_test": "Scheduling rule for the Teach stage and the delayed retest. Ask the author how long the skill must last, then propose review gaps from the Cepeda proportions: for a retest one week out, a review after about one to three days; for a year, a review after roughly three to five weeks (this is arithmetic from the published percentages, not a figure stated in the paper). Always hold the delayed retest, because an immediate Test 2 can make cramming look as good as spacing. In experiments, the declared twist can be the gap length, with total practice time held equal. With children in class, treat the gap length as something to test, not a settled rule.",
+      "kitchen_table_experiment": "Pick 20 new words or facts and split them into two sets by coin flip. Baseline: test all 20 first. Set A: study three times in one evening. Set B: study once on each of three evenings two days apart, same total minutes. Test each set two weeks after its last study session and count how many are correct. Record the scores at the end of the last study session as well, to see whether the cramming set looked better at the time.",
+      "cross_pollination": "Untested prediction. AI familiarisation: three 15-minute prompt-writing sessions spread over a week will produce better prompts one month later than a single 45-minute workshop with the same exercises.",
+      "sources": [
+        {
+          "authors": "Cepeda, N. J., Pashler, H., Vul, E., Wixted, J. T., & Rohrer, D.",
+          "year": 2006,
+          "title": "Distributed practice in verbal recall tasks: A review and quantitative synthesis",
+          "venue": "Psychological Bulletin, 132(3), 354-380",
+          "url": "https://doi.org/10.1037/0033-2909.132.3.354",
+          "doi": "10.1037/0033-2909.132.3.354",
+          "kind": "meta-analysis",
+          "how_checked": "Rechecked independently: OpenAlex record fetched by DOI; title, authors, year, journal, volume and pages match; abstract read there and the quote found word for word.",
+          "quote": "the ISI producing maximal retention increased as retention interval increased",
+          "quote_url": "https://api.openalex.org/works/doi:10.1037/0033-2909.132.3.354"
+        },
+        {
+          "authors": "Cepeda, N. J., Vul, E., Rohrer, D., Wixted, J. T., & Pashler, H.",
+          "year": 2008,
+          "title": "Spacing Effects in Learning: A Temporal Ridgeline of Optimal Retention",
+          "venue": "Psychological Science, 19(11), 1095-1102",
+          "url": "https://doi.org/10.1111/j.1467-9280.2008.02209.x",
+          "doi": "10.1111/j.1467-9280.2008.02209.x",
+          "kind": "randomised-trial",
+          "how_checked": "Rechecked independently: OpenAlex record fetched by DOI; title, authors, year, journal, volume and pages match; abstract read there and the quote found word for word. Large experiment; the abstract does not describe how people were allocated to gaps, and the full text could not be opened in this check.",
+          "quote": "The optimal gap increased as test delay increased.",
+          "quote_url": "https://api.openalex.org/works/doi:10.1111/j.1467-9280.2008.02209.x"
+        },
+        {
+          "authors": "Kim, S. K., & Webb, S.",
+          "year": 2022,
+          "title": "The Effects of Spaced Practice on Second Language Learning: A Meta-Analysis",
+          "venue": "Language Learning, 72(1), 269-319",
+          "url": "https://doi.org/10.1111/lang.12479",
+          "doi": "10.1111/lang.12479",
+          "kind": "meta-analysis",
+          "how_checked": "Rechecked independently: OpenAlex record fetched by DOI; title, authors, year, journal, volume and pages match; abstract read there and the quote found word for word.",
+          "quote": "shorter spacing was as effective as longer spacing in immediate posttests but was less effective in delayed posttests than longer spacing",
+          "quote_url": "https://api.openalex.org/works/doi:10.1111/lang.12479"
+        },
+        {
+          "authors": "Donovan, J. J., & Radosevich, D. J.",
+          "year": 1999,
+          "title": "A meta-analytic review of the distribution of practice effect: Now you see it, now you don't",
+          "venue": "Journal of Applied Psychology, 84(5), 795-805",
+          "url": "https://doi.org/10.1037/0021-9010.84.5.795",
+          "doi": "10.1037/0021-9010.84.5.795",
+          "kind": "meta-analysis",
+          "how_checked": "Rechecked independently: OpenAlex record fetched by DOI; title, authors, year, journal, volume and pages match; abstract read there (63 studies, 112 effect sizes, 0.46) and the quote found word for word.",
+          "quote": "significantly higher effect sizes were found in studies with low methodological rigor as compared with those studies higher in rigor",
+          "quote_url": "https://api.openalex.org/works/doi:10.1037/0021-9010.84.5.795"
+        },
+        {
+          "authors": "Rohrer, D., & Taylor, K.",
+          "year": 2006,
+          "title": "The effects of overlearning and distributed practise on the retention of mathematics knowledge",
+          "venue": "Applied Cognitive Psychology, 20(9), 1209-1224",
+          "url": "https://doi.org/10.1002/acp.1266",
+          "doi": "10.1002/acp.1266",
+          "kind": "randomised-trial",
+          "how_checked": "Added by the checker. OpenAlex record fetched by DOI (title, authors, year, journal, volume and pages; abstract read there). Random assignment to conditions confirmed in the authors' manuscript hosted by the US education research archive (files.eric.ed.gov/fulltext/ED505642.pdf), read in this check.",
+          "quote": "long-term retention was boosted by distributed practise and unaffected by overlearning",
+          "quote_url": "https://api.openalex.org/works/doi:10.1002/acp.1266"
+        },
+        {
+          "authors": "Rogers, J., & Cheung, A.",
+          "year": 2021,
+          "title": "Does it matter when you review? Input spacing, ecological validity, and the learning of L2 vocabulary",
+          "venue": "Studies in Second Language Acquisition, 43(5), 1138-1156 (first published online July 2020)",
+          "url": "https://doi.org/10.1017/S0272263120000236",
+          "doi": "10.1017/S0272263120000236",
+          "kind": "quasi-experiment",
+          "how_checked": "Added by the checker. Found by OpenAlex title search and re-fetched by DOI (title, authors, journal, volume and pages; abstract read there). Crossref record gives online publication in July 2020 and print in December 2021. Classroom study with spacing varied within each child.",
+          "quote": "these results provide evidence that the results from previous research examining input spacing with adult populations in laboratory contexts might not generalize to authentic child learning contexts",
+          "quote_url": "https://api.openalex.org/works/doi:10.1017/s0272263120000236"
+        }
+      ]
+    },
+    {
+      "id": "interleaving-helps-tell-similar-things-apart",
+      "title": "Mix similar problem types rather than blocking them",
+      "claim": "Mixing practice items from several similar categories (interleaving) instead of finishing one type before starting the next improves later test scores in many studies where learners must work out which strategy or category applies, but the benefit depends on the material, is reversed for learning words, and in one year-long classroom trial did not last to the end-of-year assessment.",
+      "plain_english": "A worksheet with twelve questions on the same rule lets you answer without ever deciding which rule to use. Shuffling different kinds of question together feels harder and produces more mistakes during practice, but people often do better later. The usual explanation is that they have practised choosing, although part of the gain may simply come from each kind of question being spread out over time. It works best when the things being mixed are easy to confuse.",
+      "mechanisms": [
+        "interleaving",
+        "desirable-difficulty"
+      ],
+      "origin_discipline": "cognitive psychology",
+      "applies_to": [
+        "school mathematics",
+        "category learning with visual materials such as paintings",
+        "second language grammar"
+      ],
+      "effect_note": "Moderate on average, with wide variation by material. The Brunmair and Richter 2019 abstract reports an overall effect of g = 0.42 (g and d are standardised effect sizes) from 59 studies and 238 effect sizes: g = 0.67 for paintings, g = 0.34 for mathematical tasks, unclear results for expository texts, and g = -0.39 for words, meaning blocking was better. In a preregistered cluster randomised trial in 54 seventh-grade maths classes, the interleaved group scored 61 percent against 38 percent on an unannounced test a month later (d = 0.83, Rohrer and colleagues 2020 abstract). An earlier classroom experiment by the same group with 126 pupils reported d = 0.42 on a test one day after the final review and 0.79 after 30 days (Rohrer, Dedrick and Stershic 2015 abstract). Against this, a year-long field experiment in Nigerian primary schools found that interleaved maths practice raised short-term test scores by 0.28 standard deviations but had no effect on cumulative end-of-year assessments, with gains concentrated among lower-achieving pupils (Kremer and colleagues, working paper; figures from the abstract on the publisher's page as revised in February 2026).",
+      "evidence_strength": "moderate",
+      "boundary_conditions": "Helps most when categories are similar to each other and items inside a category differ. Do not interleave unrelated vocabulary lists: the meta-analysis found blocking better for words. In the classroom maths trials the interleaved assignments also spread practice over time, so part of the gain may be a spacing effect. A laboratory study designed to separate the two found that ordinary interleaving beat blocking but did no better than mixing the target problems with unrelated ones, which points to spacing as a large part of the benefit in maths (Foster and colleagues 2019); the 2007 laboratory study tested spacing and mixing in separate experiments and found each helped. In second language grammar, learners with lower pretest scores gained more from interleaving than those with higher scores. For Spanish verb tenses, interleaving gave no advantage when all training was in a single session and helped only when practice ran across two weekly sessions (Pan and colleagues 2019). Practice scores go down under interleaving, which can discourage learners and teachers.",
+      "criticisms": "The large classroom effects come from one research group and one subject (mathematics), and the trial authors themselves note that important caveats remain. An independent year-long randomised field experiment in Nigerian primary schools (62 classrooms, according to the first version of the paper) found a short-term gain but no lasting average gain, and its authors conclude that such strategies may not produce durable improvements at scale; it is a working paper that has not been through journal peer review, and its abstract has been revised since first release. The negative effect for words is a direct warning for vocabulary teaching. The mechanism is also disputed: spacing, not practice at telling problem types apart, may explain much of the benefit in maths.",
+      "use_in_test_teach_test": "In Teach: once two or more confusable points have each been introduced, practice sets should mix them so the learner first has to identify which one is in play. In the taxonomy: let authors mark pairs of stumbles that learners confuse with each other; those pairs are the candidates for interleaving. Test 2 and the delayed retest should be mixed, because real use is mixed. In experiments: blocked against interleaved order with identical items is a clean single twist, judged on the delayed retest and with the spacing of each item type held equal where possible. Report results by baseline band, because both the language study and the Nigerian trial found the gains concentrated among lower scorers.",
+      "kitchen_table_experiment": "Choose three things that get confused, for example three verb tenses or area, perimeter and volume. Baseline: 12 mixed questions. Make two matched practice packs of 24 questions on different but comparable topics. Pack 1 is done in blocks (all of type A, then B, then C); pack 2 is shuffled so no two neighbours are the same type. One week later give a mixed test for each pack. Measure the score, and also count how many errors were choosing the wrong method as opposed to slips in carrying it out.",
+      "cross_pollination": "Untested prediction. AI familiarisation: mixing practice cases that call for a search engine, a calculator or a language model will improve choosing the right tool for a new task more than practising each tool in its own block.",
+      "sources": [
+        {
+          "authors": "Brunmair, M., & Richter, T.",
+          "year": 2019,
+          "title": "Similarity matters: A meta-analysis of interleaved learning and its moderators",
+          "venue": "Psychological Bulletin, 145(11), 1029-1052",
+          "url": "https://doi.org/10.1037/bul0000209",
+          "doi": "10.1037/bul0000209",
+          "kind": "meta-analysis",
+          "how_checked": "Rechecked independently: OpenAlex record fetched by DOI; title, authors, year, journal, volume and pages match; abstract read there (all effect sizes confirmed) and the quote found word for word.",
+          "quote": "The interleaved learning, however, should be used with caution in certain conditions, especially for expository texts and words.",
+          "quote_url": "https://api.openalex.org/works/doi:10.1037/bul0000209"
+        },
+        {
+          "authors": "Rohrer, D., Dedrick, R. F., Hartwig, M. K., & Cheung, C.-N.",
+          "year": 2020,
+          "title": "A randomized controlled trial of interleaved mathematics practice",
+          "venue": "Journal of Educational Psychology, 112(1), 40-52",
+          "url": "https://doi.org/10.1037/edu0000367",
+          "doi": "10.1037/edu0000367",
+          "kind": "randomised-trial",
+          "how_checked": "Rechecked independently: OpenAlex record fetched by DOI; title, authors, year, journal, volume and pages match; abstract read there and the quote found word for word.",
+          "quote": "One month later, students took an unannounced test, and the interleaved group outscored the blocked group, 61% versus 38%, d = 0.83.",
+          "quote_url": "https://api.openalex.org/works/doi:10.1037/edu0000367"
+        },
+        {
+          "authors": "Rohrer, D., Dedrick, R. F., & Stershic, S.",
+          "year": 2015,
+          "title": "Interleaved practice improves mathematics learning",
+          "venue": "Journal of Educational Psychology, 107(3), 900-908",
+          "url": "https://doi.org/10.1037/edu0000001",
+          "doi": "10.1037/edu0000001",
+          "kind": "quasi-experiment",
+          "how_checked": "Added by the checker because the card quotes its numbers. OpenAlex record fetched by DOI; title, authors, year, journal, volume and pages match; abstract read there. Classroom experiment; the abstract does not describe how conditions were allocated.",
+          "quote": "Compared with blocked practice, interleaved practice produced higher scores on both the immediate and delayed tests (Cohen’s ds 0.42 and 0.79, respectively).",
+          "quote_url": "https://api.openalex.org/works/doi:10.1037/edu0000001"
+        },
+        {
+          "authors": "Rohrer, D., & Taylor, K.",
+          "year": 2007,
+          "title": "The shuffling of mathematics problems improves learning",
+          "venue": "Instructional Science, 35(6), 481-498",
+          "url": "https://doi.org/10.1007/s11251-007-9015-8",
+          "doi": "10.1007/s11251-007-9015-8",
+          "kind": "randomised-trial",
+          "how_checked": "Rechecked independently: OpenAlex record by DOI (title, authors, year, journal, volume and pages) plus the abstract read on the publisher page, where the quote was found word for word. Two laboratory experiments; the abstract does not describe the allocation method.",
+          "quote": "When tested 1 week later, performance was vastly superior after mixed practice.",
+          "quote_url": "https://link.springer.com/article/10.1007/s11251-007-9015-8"
+        },
+        {
+          "authors": "Nakata, T., & Suzuki, Y.",
+          "year": 2019,
+          "title": "Mixing Grammar Exercises Facilitates Long-Term Retention: Effects of Blocking, Interleaving, and Increasing Practice",
+          "venue": "The Modern Language Journal, 103(3), 629-647",
+          "url": "https://doi.org/10.1111/modl.12581",
+          "doi": "10.1111/modl.12581",
+          "kind": "quasi-experiment",
+          "how_checked": "Rechecked independently: OpenAlex record fetched by DOI; title, authors, year, journal, volume and pages match; abstract read there (115 learners, three conditions; allocation method not stated) and the quote found word for word.",
+          "quote": "Although interleaving led to the highest number of incorrect responses during training, it was more effective than blocking in the 1‐week delayed posttest.",
+          "quote_url": "https://api.openalex.org/works/doi:10.1111/modl.12581"
+        },
+        {
+          "authors": "Kremer, M., Gray-Lobe, G., de Laat, J., & van der Haar, L.",
+          "year": 2023,
+          "title": "A Year of Desirable Difficulties: The Impact of Interleaving Math Practice in Nigeria",
+          "venue": "NBER Working Paper 31853, National Bureau of Economic Research (issued November 2023, revised February 2026; not journal peer reviewed)",
+          "url": "https://www.nber.org/papers/w31853",
+          "doi": "10.3386/w31853",
+          "kind": "randomised-trial",
+          "how_checked": "Added by the checker. Found by OpenAlex search and confirmed on the publisher's page (title, four authors, working paper number, issue and revision dates). The page's current abstract was read there; an earlier version of the abstract held by OpenAlex describes 62 classrooms and a short-term gain of 0.29 standard deviations.",
+          "quote": "interleaved math practice raised short-term test performance by 0.28 standard deviations but had no effect on cumulative end-of-year assessments",
+          "quote_url": "https://www.nber.org/papers/w31853"
+        },
+        {
+          "authors": "Foster, N. L., Mueller, M. L., Was, C., Rawson, K. A., & Dunlosky, J.",
+          "year": 2019,
+          "title": "Why does interleaving improve math learning? The contributions of discriminative contrast and distributed practice",
+          "venue": "Memory & Cognition, 47(6), 1088-1101",
+          "url": "https://doi.org/10.3758/s13421-019-00918-4",
+          "doi": "10.3758/s13421-019-00918-4",
+          "kind": "randomised-trial",
+          "how_checked": "Added by the checker. Found by OpenAlex title search and re-fetched by DOI (title, authors, year, journal, volume and pages); abstract read on the publisher page. Two laboratory experiments; the abstract does not describe the allocation method.",
+          "quote": "Standard interleaving enhanced performance compared to blocked practice but did not produce enhanced performance compared to remote interleaving.",
+          "quote_url": "https://link.springer.com/article/10.3758/s13421-019-00918-4"
+        },
+        {
+          "authors": "Pan, S. C., Tajran, J., Lovelett, J., Osuna, J., & Rickard, T. C.",
+          "year": 2019,
+          "title": "Does interleaved practice enhance foreign language learning? The effects of training schedule on Spanish verb conjugation skills",
+          "venue": "Journal of Educational Psychology, 111(7), 1172-1188",
+          "url": "https://doi.org/10.1037/edu0000336",
+          "doi": "10.1037/edu0000336",
+          "kind": "randomised-trial",
+          "how_checked": "Added by the checker. Found by OpenAlex search and re-fetched by DOI (title, authors, year, journal, volume and pages); abstract read there. Four experiments with adult learners; the abstract does not describe the allocation method.",
+          "quote": "although interleaving did not confer an advantage over blocking under 2 different single-session training schedules, it improved learning when used to practice conjugating verbs across multiple training sessions",
+          "quote_url": "https://api.openalex.org/works/doi:10.1037/edu0000336"
+        }
+      ]
+    },
+    {
+      "id": "practice-scores-mislead-test-after-a-delay",
+      "title": "Scores during practice are a poor guide to learning",
+      "claim": "Performance during or straight after practice is an unreliable sign of lasting learning: some conditions that slow practice down (spacing, mixing, varying) improve delayed retention and transfer, learners tend to rate the easier-feeling condition as better, and not every added difficulty helps.",
+      "plain_english": "How well a lesson seems to be going tells you little about what will still be there next month. Methods that feel smooth can leave little behind, and methods that feel like a struggle can leave more. But harder is not automatically better: a difficulty only helps if it makes the learner do useful mental work that they are able to do.",
+      "mechanisms": [
+        "desirable-difficulty",
+        "baseline-measurement"
+      ],
+      "origin_discipline": "cognitive psychology and motor learning",
+      "applies_to": [
+        "verbal learning",
+        "motor skills",
+        "category learning",
+        "self-directed study"
+      ],
+      "effect_note": "The learning-versus-performance distinction rests on a large body of experiments summarised in an integrative review (Soderstrom and Bjork 2015), not on one pooled number. In one well-known experiment, people learned painters' styles better when paintings by different artists were mixed, yet still rated the blocked presentation as more effective even after their own test performance had shown the opposite (Kornell and Bjork 2008 abstract). The limit is shown by a meta-analysis of hard-to-read fonts: across 25 articles and 3,135 participants there was no effect on recall (d = -0.01, where d is a standardised effect size) or transfer (d = 0.03), although study time went up (d = 0.52) and learners' own predictions of how much they had learned went down (d = -0.43) (Xie and colleagues 2018 abstract).",
+      "evidence_strength": "moderate",
+      "boundary_conditions": "A difficulty is only desirable if the learner has the background knowledge to respond to it successfully; otherwise it is just an obstacle (Bjork and Bjork 2011). Merely making material harder to perceive does not improve learning. The specific difficulties with good evidence are spacing, interleaving, variation and self-testing, each with its own limits (see their cards).",
+      "criticisms": "The framework can be circular: a difficulty is called desirable if it turned out to help, so it is hard to prove wrong and gives little advance guidance on how much difficulty is right. The failure of the disfluency effect to replicate shows that the idea was stretched too far in popular accounts. The expected pattern also does not always appear in real classrooms: in a year-long field experiment in Nigerian primary schools, interleaved maths practice raised short-term test scores but had no effect on end-of-year assessments, which is not what the framework predicts (Kremer and colleagues, working paper, not journal peer reviewed).",
+      "use_in_test_teach_test": "This is the reason the loop has a delayed retest. Test 2, taken straight after Teach, measures performance; the delayed retest measures learning and should be the headline result for every recipe, experiment and app trial. The platform should show both numbers side by side and never rank an intervention on Test 2 alone. In app trials, accuracy, streaks and completion inside the app count as performance, not as evidence of learning. Ask learners to predict their delayed score, so the gap between feeling and result becomes visible and teachable.",
+      "kitchen_table_experiment": "Use any two practice methods of equal length on two comparable sets of material (for example blocked against shuffled questions). Straight after each, ask the learner to rate from 0 to 10 how well they think they will do in a week and which method worked better. Test immediately and again one week later. Compare three things: immediate score, delayed score and the learner's prediction. The question is whether the method that felt better and scored better on the day is still ahead a week later.",
+      "cross_pollination": "Untested prediction. Sports coaching: choosing drills by accuracy at the end of the session will select different, and worse, drills than choosing them by accuracy in the first five minutes of the next session a week later.",
+      "sources": [
+        {
+          "authors": "Soderstrom, N. C., & Bjork, R. A.",
+          "year": 2015,
+          "title": "Learning Versus Performance: An Integrative Review",
+          "venue": "Perspectives on Psychological Science, 10(2), 176-199",
+          "url": "https://doi.org/10.1177/1745691615569000",
+          "doi": "10.1177/1745691615569000",
+          "kind": "review",
+          "how_checked": "Rechecked independently: OpenAlex record fetched by DOI; title, authors, year, journal, volume and pages match; abstract read there and the quote found word for word.",
+          "quote": "what we can observe and measure is performance, which is often an unreliable index of whether the relatively long-term changes that constitute learning have taken place",
+          "quote_url": "https://api.openalex.org/works/doi:10.1177/1745691615569000"
+        },
+        {
+          "authors": "Bjork, E. L., & Bjork, R. A.",
+          "year": 2011,
+          "title": "Making things hard on yourself, but in a good way: Creating desirable difficulties to enhance learning",
+          "venue": "Chapter 5 in M. A. Gernsbacher and others (Eds.), Psychology and the Real World: Essays Illustrating Fundamental Contributions to Society (pp. 56-64). Worth Publishers",
+          "url": "https://bjorklab.psych.ucla.edu/wp-content/uploads/sites/13/2016/04/EBjork_RBjork_2011.pdf",
+          "kind": "book",
+          "how_checked": "Rechecked independently: the chapter PDF was downloaded from the authors' laboratory site and read (printed page numbers 56 to 64); the quote was found word for word, allowing for a line-break hyphen. OpenAlex lists the chapter under these authors with the year 2011. The Open Library catalogue lists the book under Worth Publishers with a 2009 date, so the usual citation year of 2011 may be the copyright year.",
+          "quote": "If, however, the learner does not have the background knowledge or skills to respond to them successfully, they become undesirable difficulties.",
+          "quote_url": "https://bjorklab.psych.ucla.edu/wp-content/uploads/sites/13/2016/04/EBjork_RBjork_2011.pdf"
+        },
+        {
+          "authors": "Kornell, N., & Bjork, R. A.",
+          "year": 2008,
+          "title": "Learning Concepts and Categories: Is Spacing the “Enemy of Induction”?",
+          "venue": "Psychological Science, 19(6), 585-592",
+          "url": "https://doi.org/10.1111/j.1467-9280.2008.02127.x",
+          "doi": "10.1111/j.1467-9280.2008.02127.x",
+          "kind": "randomised-trial",
+          "how_checked": "Rechecked independently: OpenAlex record fetched by DOI; title, authors, year, journal, volume and pages match; abstract read there and the quote found word for word. Laboratory experiments; the abstract does not describe the allocation method.",
+          "quote": "Participants rated massing as more effective than spacing, even after their own test performance had demonstrated the opposite.",
+          "quote_url": "https://api.openalex.org/works/doi:10.1111/j.1467-9280.2008.02127.x"
+        },
+        {
+          "authors": "Xie, H., Zhou, Z., & Liu, Q.",
+          "year": 2018,
+          "title": "Null Effects of Perceptual Disfluency on Learning Outcomes in a Text-Based Educational Context: a Meta-analysis",
+          "venue": "Educational Psychology Review, 30(3), 745-771",
+          "url": "https://doi.org/10.1007/s10648-018-9442-x",
+          "doi": "10.1007/s10648-018-9442-x",
+          "kind": "meta-analysis",
+          "how_checked": "Rechecked independently: OpenAlex record by DOI (title, authors, year, journal, volume and pages) plus the abstract read on the publisher page, where all four effect sizes and the quote were found.",
+          "quote": "there is not enough evidence to show that it either stimulates analytic processing or increases extraneous cognitive load",
+          "quote_url": "https://link.springer.com/article/10.1007/s10648-018-9442-x"
+        },
+        {
+          "authors": "Kremer, M., Gray-Lobe, G., de Laat, J., & van der Haar, L.",
+          "year": 2023,
+          "title": "A Year of Desirable Difficulties: The Impact of Interleaving Math Practice in Nigeria",
+          "venue": "NBER Working Paper 31853, National Bureau of Economic Research (issued November 2023, revised February 2026; not journal peer reviewed)",
+          "url": "https://www.nber.org/papers/w31853",
+          "doi": "10.3386/w31853",
+          "kind": "randomised-trial",
+          "how_checked": "Added by the checker. Found by OpenAlex search and confirmed on the publisher's page (title, four authors, working paper number, issue and revision dates); the page's current abstract was read there.",
+          "quote": "strategies that make learning more effortful can boost short-term mastery but may not produce durable improvements",
+          "quote_url": "https://www.nber.org/papers/w31853"
+        }
+      ]
+    },
+    {
+      "id": "worked-examples-first-for-novices",
+      "title": "Novices learn more from worked examples than unguided problem-solving",
+      "claim": "For learners new to a procedure, studying step-by-step worked solutions leads to better later problem-solving than solving the same problems unaided, although a rival meta-analysis finds that a well-designed attempt at a problem before instruction can beat instruction first, especially for older learners.",
+      "plain_english": "When something is brand new, working it out from scratch uses up the mental room you need for understanding it. Seeing a fully worked answer, then trying a very similar one, is usually quicker and sticks better. There is a live argument about whether a short struggle with a problem before being shown the method helps or harms; the answer seems to depend on age, on how complicated the material is and on how well the struggle is designed.",
+      "mechanisms": [
+        "worked-example",
+        "load-management"
+      ],
+      "origin_discipline": "educational psychology (cognitive load theory)",
+      "applies_to": [
+        "school and university mathematics",
+        "algebra",
+        "procedural problem-solving"
+      ],
+      "effect_note": "Medium. A meta-analysis of worked examples in mathematics reports g = 0.48 (a standardised effect size) from 55 studies and 181 effect sizes (Barbieri and colleagues 2023 abstract); correct examples on their own did better than incorrect examples, and adding self-explanation prompts reduced the benefit. On the other side, a meta-analysis of 53 studies (166 comparisons) reports g = 0.36 (95 percent confidence interval 0.20 to 0.51) in favour of problem-solving before instruction over instruction before problem-solving, but with the reverse pattern for second to fifth graders and for domain-general skills (Sinha and Kapur 2021 abstract). Two randomised experiments with Year 5 pupils (64 and 71 children) found the opposite of the problem-first prediction: explicit instruction first was better, and more clearly so when the material had more interacting parts (Ashman, Kalyuga and Sweller 2020 abstract).",
+      "evidence_strength": "moderate",
+      "boundary_conditions": "The pooled evidence read in this check is for mathematics. In the original algebra studies the benefit was specific to problems with the same structure as the examples, so worked examples alone do not guarantee transfer. The advantage shrinks or reverses as learners gain knowledge (see the expertise reversal card). The two meta-analyses answer slightly different questions: one compares examples with practice problems, the other compares the order of exploration and instruction.",
+      "criticisms": "Sinha and Kapur (2021) is the strongest challenge: it argues that instruction-first is not the best opening for conceptual learning in older students. Its abstract also says that whether a study was a true experiment or a quasi-experiment made a difference to the size of the advantage, so the result is sensitive to study design. Researchers in the cognitive load tradition answer with randomised experiments in which instruction first did better, and argue that the right order depends on how many interacting elements the material has (Ashman, Kalyuga and Sweller 2020); those experiments used primary pupils, roughly the age group for which Sinha and Kapur also found instruction first to be better. Cognitive load itself is hard to measure directly, which makes the underlying theory difficult to test.",
+      "use_in_test_teach_test": "In Teach: when Test 1 shows the learner cannot yet do the thing, the default lesson is a worked model with each step visible, followed at once by a near-identical item for the learner, then gradual removal of steps. For a marked piece of writing, that means an annotated correction of the learner's own recurring mistake before asking them to self-correct. Note that Test 1 is itself an attempt before instruction, so the loop already partly resembles the problem-first sequence; the platform can treat 'model first' against 'attempt first' as a standard experiment and report results by age and baseline.",
+      "kitchen_table_experiment": "Make two matched sets of eight problems on a new procedure. Set A: study a worked example, then solve a similar problem, four times over. Set B: solve all eight unaided, checking an answer key only at the end. Record minutes spent. Give a six-question test on each set the next day and again a week later. Measure score and time, and include two questions that look different from the practice ones to see whether the skill transfers.",
+      "cross_pollination": "Untested prediction. AI familiarisation: beginners who first study annotated worked prompts (the prompt, the output and why it worked) will write better prompts for a new task a week later than beginners who spend the same time experimenting freely.",
+      "sources": [
+        {
+          "authors": "Sweller, J., & Cooper, G. A.",
+          "year": 1985,
+          "title": "The Use of Worked Examples as a Substitute for Problem Solving in Learning Algebra",
+          "venue": "Cognition and Instruction, 2(1), 59-89",
+          "url": "https://doi.org/10.1207/s1532690xci0201_3",
+          "doi": "10.1207/s1532690xci0201_3",
+          "kind": "randomised-trial",
+          "how_checked": "Rechecked independently: OpenAlex record fetched by DOI; title, authors, year, journal, volume and pages match; abstract read there and the quote found word for word. Series of five experiments; the abstract does not describe the allocation method.",
+          "quote": "It was found that not only did worked examples, as expected, require considerably less time to process than conventional problems, but that subsequent problems similar to the initial ones also were solved more rapidly.",
+          "quote_url": "https://api.openalex.org/works/doi:10.1207/s1532690xci0201_3"
+        },
+        {
+          "authors": "Barbieri, C. A., Miller-Cotto, D., Clerjuste, S. N., & Chawla, K.",
+          "year": 2023,
+          "title": "A Meta-analysis of the Worked Examples Effect on Mathematics Performance",
+          "venue": "Educational Psychology Review, 35(1), article 11",
+          "url": "https://doi.org/10.1007/s10648-023-09745-1",
+          "doi": "10.1007/s10648-023-09745-1",
+          "kind": "meta-analysis",
+          "how_checked": "Rechecked independently: OpenAlex record by DOI (title, authors, year, journal, volume) plus the abstract read on the publisher page (43 articles, 55 studies, 181 effect sizes, g = 0.48), where the quote was found word for word.",
+          "quote": "Correct examples are particularly beneficial for learning overall, and pairing examples with self-explanation prompts may not be a fruitful design modification.",
+          "quote_url": "https://link.springer.com/article/10.1007/s10648-023-09745-1"
+        },
+        {
+          "authors": "Sinha, T., & Kapur, M.",
+          "year": 2021,
+          "title": "When Problem Solving Followed by Instruction Works: Evidence for Productive Failure",
+          "venue": "Review of Educational Research, 91(5), 761-798",
+          "url": "https://doi.org/10.3102/00346543211019105",
+          "doi": "10.3102/00346543211019105",
+          "kind": "meta-analysis",
+          "how_checked": "Rechecked independently: OpenAlex record fetched by DOI; title, authors, year, journal, volume and pages match; abstract read there and the quote found word for word.",
+          "quote": "Contrasting trends were, however, observed for younger age learners (second to fifth graders) and for the learning of domain-general skills, for which effect sizes favored I-PS.",
+          "quote_url": "https://api.openalex.org/works/doi:10.3102/00346543211019105"
+        },
+        {
+          "authors": "Ashman, G., Kalyuga, S., & Sweller, J.",
+          "year": 2020,
+          "title": "Problem-solving or Explicit Instruction: Which Should Go First When Element Interactivity Is High?",
+          "venue": "Educational Psychology Review, 32(1), 229-247 (first published online August 2019)",
+          "url": "https://doi.org/10.1007/s10648-019-09500-5",
+          "doi": "10.1007/s10648-019-09500-5",
+          "kind": "randomised-trial",
+          "how_checked": "Added by the checker. Found by OpenAlex title search and re-fetched by DOI (title, authors, journal, volume and pages); abstract read on the publisher page, which describes two fully randomised controlled experiments.",
+          "quote": "for learning where element interactivity is high, explicit instruction should precede problem-solving",
+          "quote_url": "https://link.springer.com/article/10.1007/s10648-019-09500-5"
+        },
+        {
+          "authors": "Sweller, J.",
+          "year": 1988,
+          "title": "Cognitive Load During Problem Solving: Effects on Learning",
+          "venue": "Cognitive Science, 12(2), 257-285",
+          "url": "https://doi.org/10.1207/s15516709cog1202_4",
+          "doi": "10.1207/s15516709cog1202_4",
+          "kind": "theory",
+          "how_checked": "Rechecked independently: OpenAlex record fetched by DOI; title, author, year, journal, volume and pages match; abstract read there."
+        }
+      ]
+    },
+    {
+      "id": "expertise-reversal-fade-guidance",
+      "title": "Guidance that helps novices can hold back experts",
+      "claim": "Instructional support that improves learning for people with little prior knowledge loses its benefit, and can reduce learning, for people who already know a good deal, so the amount of guidance should follow measured prior knowledge and be withdrawn as skill grows.",
+      "plain_english": "Step-by-step help is valuable when you are new and gets in the way once you know what you are doing. The same lesson can be the best choice for one learner and a poor one for another, simply because of what each already knows. So find out first, then decide how much help to give.",
+      "mechanisms": [
+        "load-management",
+        "scaffolding-fading",
+        "diagnosis-first",
+        "worked-example"
+      ],
+      "origin_discipline": "educational psychology (cognitive load theory)",
+      "applies_to": [
+        "mathematics and science instruction",
+        "technical training",
+        "multimedia learning",
+        "complex motor skills (parallel finding)"
+      ],
+      "effect_note": "Medium in both directions. A 2025 meta-analysis of 60 experimental studies (176 effect sizes, 5,924 participants) reports that low-knowledge learners did better with high assistance (d = 0.505, a standardised effect size) and high-knowledge learners did better with low assistance (d = -0.428), and that the effect is not symmetrical: giving help to novices matters more than withholding it from experts (Tetzlaff and colleagues 2025 abstract).",
+      "evidence_strength": "moderate",
+      "boundary_conditions": "The same meta-analysis says the evidence is less clear for younger students and for the humanities and language learning, which is exactly where this repository starts. Results depend on how prior knowledge was measured. A review of motor learning reaches a matching conclusion for physical skills: simple tasks benefit from added challenge, very demanding tasks from reduced load (Wulf and Shea 2002).",
+      "criticisms": "Findings of the form 'method A for one kind of learner, method B for another' (aptitude-treatment interactions) are harder to establish than simple comparisons: a 2025 methods paper, which shares an author with the meta-analysis, says research of this kind faces statistical problems, such as underpowered samples and floor and ceiling effects, that may explain its sparse findings and unclear replicability. The meta-analysis itself found that the result depends on how prior knowledge was assessed. The weak evidence in language learning means the platform should treat this as a hypothesis to test there, not a settled rule.",
+      "use_in_test_teach_test": "Test 1 is the routing device. A low score sends the learner to a fully worked model; a middling score to partly completed examples or hints; a high score straight to mixed practice. In the taxonomy, 'how much help was needed' can be recorded alongside each milestone. In experiments and app trials, always report results by baseline band as well as overall, because an average can hide a method that helps beginners and holds back the advanced, and because the novice side of the effect is the larger one.",
+      "kitchen_table_experiment": "Take one learner and two topics, one unfamiliar and one they are already fairly good at (confirm with a short baseline quiz on each). For each topic prepare a guided sheet with every step shown and a bare sheet with problems only. Use the guided sheet for half of each topic and the bare sheet for the other half, decided by coin flip. Test the next day. Measure score and time. The prediction is that the guided sheet helps on the unfamiliar topic and makes no difference, or slows things down, on the familiar one.",
+      "cross_pollination": "Untested prediction. Sports coaching: detailed step-by-step technical cueing will speed up beginners in a racquet sport but will slow improvement in club-level players compared with setting them a tactical problem to solve.",
+      "sources": [
+        {
+          "authors": "Tetzlaff, L., Simonsmeier, B. A., Peters, T., & Brod, G.",
+          "year": 2025,
+          "title": "A cornerstone of adaptivity – A meta-analysis of the expertise reversal effect",
+          "venue": "Learning and Instruction, 98, 102142",
+          "url": "https://doi.org/10.1016/j.learninstruc.2025.102142",
+          "doi": "10.1016/j.learninstruc.2025.102142",
+          "kind": "meta-analysis",
+          "how_checked": "Rechecked independently: OpenAlex record fetched by DOI; title, authors, year, journal, volume and article number match; abstract read there (all figures confirmed) and the quote found word for word.",
+          "quote": "the expertise reversal effect is not symmetrical: providing novices with assistance has a stronger effect than withholding assistance from experts",
+          "quote_url": "https://api.openalex.org/works/doi:10.1016/j.learninstruc.2025.102142"
+        },
+        {
+          "authors": "Kalyuga, S., Ayres, P., Chandler, P., & Sweller, J.",
+          "year": 2003,
+          "title": "The Expertise Reversal Effect",
+          "venue": "Educational Psychologist, 38(1), 23-31",
+          "url": "https://doi.org/10.1207/S15326985EP3801_4",
+          "doi": "10.1207/S15326985EP3801_4",
+          "kind": "review",
+          "how_checked": "Rechecked independently: OpenAlex record fetched by DOI; title, authors, year, journal, volume and pages match; abstract read there and the quote found word for word.",
+          "quote": "Instructional techniques that are highly effective with inexperienced learners can lose their effectiveness and even have negative consequences when used with more experienced learners.",
+          "quote_url": "https://api.openalex.org/works/doi:10.1207/S15326985EP3801_4"
+        },
+        {
+          "authors": "Wulf, G., & Shea, C. H.",
+          "year": 2002,
+          "title": "Principles derived from the study of simple skills do not generalize to complex skill learning",
+          "venue": "Psychonomic Bulletin & Review, 9(2), 185-211",
+          "url": "https://doi.org/10.3758/BF03196276",
+          "doi": "10.3758/BF03196276",
+          "kind": "review",
+          "how_checked": "Rechecked independently: OpenAlex record by DOI (title, authors, year, journal, volume and pages) plus the abstract read on the publisher page, where the quote was found word for word.",
+          "quote": "practice conditions that result in extremely high load should benefit from conditions that reduce the load to more manageable levels",
+          "quote_url": "https://link.springer.com/article/10.3758/BF03196276"
+        },
+        {
+          "authors": "Edelsbrunner, P. A., Tetzlaff, L., Bach, K. M., Dumas, D., Hofer, S. I., Köhler, C., Kozlova, Z., Moeller, J., Reinhold, F., Roberts, G. J., Sengewald, M.-A., & Bichler, S.",
+          "year": 2025,
+          "title": "Beyond linear regression: Statistically modeling aptitude-treatment interactions and the differential effectiveness of educational interventions",
+          "venue": "Learning and Individual Differences, 124, 102812",
+          "url": "https://doi.org/10.1016/j.lindif.2025.102812",
+          "doi": "10.1016/j.lindif.2025.102812",
+          "kind": "theory",
+          "how_checked": "Added by the checker to support the caution about replication. Found by OpenAlex search and re-fetched by DOI (title, twelve authors, year, journal, volume and article number); abstract read there. A statistical methods paper, not a test of the effect.",
+          "quote": "Research on aptitude-treatment interactions and the differential effectiveness of educational interventions faces statistical challenges that may contribute to sparse findings and unclear replicability.",
+          "quote_url": "https://api.openalex.org/works/doi:10.1016/j.lindif.2025.102812"
+        }
+      ]
+    },
+    {
+      "id": "overlearning-fades-successive-relearning-lasts",
+      "title": "Relearn on later days instead of over-drilling today",
+      "claim": "Carrying on drilling in the same session after an item is already correct gives a retention advantage that shrinks sharply within weeks, whereas bringing items back to correct recall in several later, spaced sessions (successive relearning) gives durable retention for relatively little extra practice.",
+      "plain_english": "Once you can do it right, doing it ten more times tonight mostly buys you a good score next week and not much after. It is a better use of the same effort to stop, come back on another day, and get it right again, several times over. The first session matters less and less the more return visits you make.",
+      "mechanisms": [
+        "mastery-gating",
+        "spacing",
+        "retrieval"
+      ],
+      "origin_discipline": "cognitive psychology",
+      "applies_to": [
+        "facts and definitions",
+        "key concepts in university courses",
+        "training of cognitive and physical tasks"
+      ],
+      "effect_note": "An early meta-analysis found overlearning improves retention with a moderate overall effect that depends on how much overlearning, the type of task and the length of the retention period (Driskell and colleagues 1992 abstract, no figure given there). In two experiments with 218 students, overlearners recalled far more at one week but the gap fell dramatically over the following weeks, up to nine (Rohrer and colleagues 2005 abstract). For a mathematics procedure, students randomly assigned to solve nine practice problems instead of three in one session scored no better one or four weeks later (Rohrer and Taylor 2006). Across three experiments with 533 students, the benefit of a stricter first-session standard faded as relearning sessions were added, and the authors recommend three correct recalls in the first session followed by three relearning sessions at wide intervals (Rawson and Dunlosky 2011 abstract). A university classroom study found relearning beat restudying on end-of-term recall with exposure time held equal (Higham and colleagues 2022 abstract).",
+      "evidence_strength": "moderate",
+      "boundary_conditions": "The relearning evidence read in this check is mostly from university students learning definitions and concepts by recalling them, so its fit to complex performance such as speaking or essay writing is untested here. The overlearning experiments used facts, word definitions and one mathematics procedure. Overlearning may still be the right choice when a skill must work first time with no chance to refresh it, such as an emergency procedure; that is a reasonable inference, not something tested in these sources. Relearning needs the learner to come back, which is the hard part in practice.",
+      "criticisms": "The 'three plus three' schedule is a recommendation from one set of experiments on one kind of material, not a general law. Its authors note that few studies had examined either the first-session standard or relearning, and none the two together, so the evidence base for this particular schedule is thin. The older meta-analysis is more favourable to overlearning than the later experiments, and says the result depends on the type of task and the length of the delay.",
+      "use_in_test_teach_test": "In Teach and practice: set a mastery gate inside each session (an item is dropped once it has been right a set number of times) and stop there. Then bring every item back in later sessions until it is right once more each time. The delayed retest can double as a relearning session if it ends with feedback. In the taxonomy and the progress record: a stumble counts as cleared only after it has stayed away across several spaced attempts, not after one clean attempt. Record the number of tries needed to reach the gate in each session; a falling count is a simple, honest measure of progress.",
+      "kitchen_table_experiment": "Split 20 definitions or facts into two sets by coin flip and take a baseline test. Set A: in one sitting, keep going until every item has been recalled correctly six times. Set B: recall each item correctly three times today, then come back on days 3, 6 and 9 and practise until each is right once. Count the total number of attempts for each set, because that is the cost. Test each set four weeks after its last practice. Measure items correct and compare against attempts spent.",
+      "cross_pollination": "Untested prediction. First aid training: short refreshers repeated to a set standard at spaced intervals will keep resuscitation skills more accurate at six months than a single longer course that includes extra drilling on the day.",
+      "sources": [
+        {
+          "authors": "Rawson, K. A., & Dunlosky, J.",
+          "year": 2011,
+          "title": "Optimizing schedules of retrieval practice for durable and efficient learning: How much is enough?",
+          "venue": "Journal of Experimental Psychology: General, 140(3), 283-302",
+          "url": "https://doi.org/10.1037/a0023956",
+          "doi": "10.1037/a0023956",
+          "kind": "randomised-trial",
+          "how_checked": "Rechecked independently: OpenAlex record fetched by DOI; title, authors, year, journal, volume and pages match; abstract read there and the quote found word for word. Three experiments; the abstract does not describe the allocation method.",
+          "quote": "our prescriptive conclusion for students is to practice recalling concepts to an initial criterion of 3 correct recalls and then to relearn them 3 times at widely spaced intervals",
+          "quote_url": "https://api.openalex.org/works/doi:10.1037/a0023956"
+        },
+        {
+          "authors": "Rohrer, D., Taylor, K., Pashler, H., Wixted, J. T., & Cepeda, N. J.",
+          "year": 2005,
+          "title": "The effect of overlearning on long-term retention",
+          "venue": "Applied Cognitive Psychology, 19(3), 361-374",
+          "url": "https://doi.org/10.1002/acp.1083",
+          "doi": "10.1002/acp.1083",
+          "kind": "randomised-trial",
+          "how_checked": "Rechecked independently: OpenAlex record fetched by DOI; title, authors, journal, volume and pages match; abstract read there and the quote found word for word. OpenAlex dates the paper December 2004 (online), and the issue is the 2005 volume. Two experiments; allocation method not described in the abstract.",
+          "quote": "These data suggest that overlearning (and its concomitant demand for additional study time) is an inefficient strategy for learning material for meaningfully long periods of time.",
+          "quote_url": "https://api.openalex.org/works/doi:10.1002/acp.1083"
+        },
+        {
+          "authors": "Rohrer, D., & Taylor, K.",
+          "year": 2006,
+          "title": "The effects of overlearning and distributed practise on the retention of mathematics knowledge",
+          "venue": "Applied Cognitive Psychology, 20(9), 1209-1224",
+          "url": "https://doi.org/10.1002/acp.1266",
+          "doi": "10.1002/acp.1266",
+          "kind": "randomised-trial",
+          "how_checked": "Added by the checker. OpenAlex record fetched by DOI (title, authors, year, journal, volume and pages; abstract read there). Random assignment to conditions confirmed in the authors' manuscript hosted by the US education research archive (files.eric.ed.gov/fulltext/ED505642.pdf), read in this check.",
+          "quote": "this extra effort had no effect on test scores 1 or 4 weeks later",
+          "quote_url": "https://api.openalex.org/works/doi:10.1002/acp.1266"
+        },
+        {
+          "authors": "Driskell, J. E., Willis, R. P., & Copper, C.",
+          "year": 1992,
+          "title": "Effect of overlearning on retention",
+          "venue": "Journal of Applied Psychology, 77(5), 615-622",
+          "url": "https://doi.org/10.1037/0021-9010.77.5.615",
+          "doi": "10.1037/0021-9010.77.5.615",
+          "kind": "meta-analysis",
+          "how_checked": "Rechecked independently: OpenAlex record fetched by DOI; title, authors, year, journal, volume and pages match; abstract read there and the quote found word for word.",
+          "quote": "overlearning produces a significant effect on retention of moderate overall magnitude",
+          "quote_url": "https://api.openalex.org/works/doi:10.1037/0021-9010.77.5.615"
+        },
+        {
+          "authors": "Higham, P. A., Zengel, B., Bartlett, L. K., & Hadwin, J. A.",
+          "year": 2022,
+          "title": "The benefits of successive relearning on multiple learning outcomes",
+          "venue": "Journal of Educational Psychology, 114(5), 928-944",
+          "url": "https://doi.org/10.1037/edu0000693",
+          "doi": "10.1037/edu0000693",
+          "kind": "quasi-experiment",
+          "how_checked": "Rechecked independently: OpenAlex record fetched by DOI; title, authors, year, journal, volume and pages match; abstract read there. Classroom study in which students alternated weekly between relearning and restudying, with exposure time controlled."
+        }
+      ]
+    }
+  ]
+}
