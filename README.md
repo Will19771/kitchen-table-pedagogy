@@ -23,7 +23,9 @@ What is here:
 - **The first pages:** a registry of trials, a page for each result, the test page, a
   private report for the educator with up to three suggestions for what to try next, and
   the evidence cards.
-- **140 evidence cards** about teaching and learning, each with its sources.
+- **27 evidence cards** about teaching and learning, each with its sources. They are the
+  cards the software leans on. Another 113 are drafted and wait for a person to read them:
+  [issue 7](https://github.com/Will19771/kitchen-table-pedagogy/issues/7).
   [knowledge/evidence](knowledge/evidence/README.md)
 - **The approval checklist** a trial must pass before it is listed in public.
   [docs/APPROVAL.md](docs/APPROVAL.md)

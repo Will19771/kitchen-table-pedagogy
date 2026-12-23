@@ -8,10 +8,12 @@ This folder will hold what the project knows about teaching and learning:
 - **Lessons:** complete lessons in the test, teach, test pattern (a first test, the teaching, then a second test on fresh material), ready to run.
 - **Results:** what happened when a recipe or a lesson was tried, with nothing that identifies a person.
 
-So far it holds the evidence cards: 140 of them, in [`evidence`](evidence/README.md). They
-are a first draft. They were drafted by an AI research assistant and checked by a second
-pass that opened each source again, and a person has not yet read every card. The other
-kinds of item are still to come.
+So far it holds the evidence cards: 27 of them, in [`evidence`](evidence/README.md). They
+are the cards the software leans on, and they are a first draft. They were drafted by an AI
+research assistant and checked by a second pass that opened each source again, and a person
+has not yet read every card. Another 113 drafted cards are held back until a person has
+read them: [issue 7](https://github.com/Will19771/kitchen-table-pedagogy/issues/7) lists
+them. The other kinds of item are still to come.
 
 ## Licence
 

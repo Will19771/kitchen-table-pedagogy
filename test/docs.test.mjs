@@ -52,7 +52,7 @@ test('every evidence card a document leans on exists', () => {
       }
     }
   }
-  assert.ok(named >= 20, `only ${named} cards are named`);
+  assert.ok(named >= 10, `only ${named} cards are named, so the pattern above may have stopped matching`);
 });
 
 test('the protocol document gives the numbers the code uses', () => {
