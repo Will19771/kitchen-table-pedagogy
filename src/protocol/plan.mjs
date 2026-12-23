@@ -4,9 +4,14 @@
 // The check is strict on purpose. A plan may hold only the parts named here, so there is no
 // loose field where a learner's name or work could travel.
 
-import { hashOf, slug } from './canonical.mjs';
+import { hashOf, isCode, readCode, slug } from './canonical.mjs';
 
 export const PROTOCOL = 'ktp-trial/0.1';
+// A trial's id has this many letters and digits.
+export const TRIAL_ID_LENGTH = 10;
+// The licences under which a listed lesson may be copied and changed by someone else, with
+// credit to its author. One for now: the one the builder offers.
+export const COPYING_LICENCES = ['CC-BY-4.0'];
 export const AGE_BANDS = ['under-13', '13-17', 'adult', 'mixed'];
 export const SETTINGS = ['home', 'school', 'university', 'work', 'community', 'online'];
 export const DEVICES = ['phone', 'computer', 'mixed'];
@@ -53,7 +58,7 @@ export function checkPlan(input) {
   if (input.supersedes !== undefined) need(isText(input.supersedes, 4, 40), '"supersedes" must be the id of an earlier trial.');
 
   // The lesson and its place in the family tree.
-  const lesson = part('lesson', ['id', 'version', 'parent', 'twist', 'licence', 'url']);
+  const lesson = part('lesson', ['id', 'version', 'parent', 'twist', 'made_from', 'licence', 'url']);
   need(slug(lesson.id), '"lesson.id" must be lower-case words joined by dashes, such as "fractions-as-division".');
   need(isText(lesson.version, 1, 40), '"lesson.version" is missing.');
   if (lesson.parent !== undefined) {
@@ -61,6 +66,15 @@ export function checkPlan(input) {
     need(isText(lesson.twist, 10, 400), 'A version with a parent needs "lesson.twist": one sentence saying what changed and what you expect, 10 to 400 characters.');
   } else if (lesson.twist !== undefined) {
     need(isText(lesson.twist, 10, 400), '"lesson.twist" must be 10 to 400 characters.');
+  }
+  // The listed trial this lesson was started from, if it was started from one. Naming it is
+  // how the first author is credited. The shape is checked here. Whether that trial is listed
+  // and may be copied is checked against the registry: see madeFromProblems below.
+  let madeFrom;
+  if (lesson.made_from !== undefined) {
+    madeFrom = typeof lesson.made_from === 'string' && lesson.made_from.length <= 40 ? readCode(lesson.made_from) : '';
+    need(isCode(madeFrom, TRIAL_ID_LENGTH), `"lesson.made_from" must be the id of the listed trial this lesson was started from: ${TRIAL_ID_LENGTH} letters and digits.`);
+    if (lesson.parent === undefined) need(lesson.twist === undefined, 'A plan with "lesson.made_from" and no "lesson.parent" is a lesson run again as it was, so "lesson.twist" must be left out.');
   }
   if (lesson.licence !== undefined) need(isText(lesson.licence, 2, 40), '"lesson.licence" must name a licence, such as "CC-BY-4.0".');
   if (lesson.url !== undefined) need(isText(lesson.url, 9, 300) && /^https:\/\//.test(lesson.url), '"lesson.url" must start with https://.');
@@ -218,6 +232,7 @@ export function checkPlan(input) {
       version: lesson.version,
       ...(lesson.parent ? { parent: lesson.parent } : {}),
       ...(lesson.twist ? { twist: tidy(lesson.twist) } : {}),
+      ...(madeFrom ? { made_from: madeFrom } : {}),
       ...(lesson.licence ? { licence: lesson.licence } : {}),
       ...(lesson.url ? { url: lesson.url } : {}),
     },
@@ -237,6 +252,50 @@ export function checkPlan(input) {
     ...(debrief ? { debrief } : {}),
   };
   return { errors, warnings, plan, tests };
+}
+
+const sameCodes = (one, other) => {
+  if (one.length !== other.length) return false;
+  const byId = new Map(other.map((code) => [code.id, code]));
+  return one.every((code) => {
+    const twin = byId.get(code.id);
+    return twin !== undefined && twin.kind === code.kind && twin.label === code.label && (twin.description ?? '') === (code.description ?? '');
+  });
+};
+
+// A lesson run again as it was: its plan names the trial it was started from and no parent.
+export const isRerun = (plan) => plan.lesson.made_from !== undefined && plan.lesson.parent === undefined;
+
+// A plan that names the trial it was started from is checked against that trial. `source` is
+// the plan of the listed trial with that id, or null if there is none. The trial has to be
+// listed, its author has to have said that the lesson may be copied, and the two plans have
+// to be about the same lesson: either the same version run again as it was, or a new version
+// that names the old one as its parent. Returns what to put right, in plain words.
+export function madeFromProblems(plan, source) {
+  if (!source) return ['"lesson.made_from" must name a trial that is listed in public.'];
+  // Every run of a lesson names the trial that first set it out, so that the credit goes to
+  // the person who made the lesson and every run of it can be found from one page.
+  if (isRerun(source)) {
+    return [`The trial named in "lesson.made_from" was itself a lesson run again as it was. Name the trial it was started from instead: "${source.lesson.made_from}".`];
+  }
+  const problems = [];
+  const { lesson, taxonomy } = plan;
+  if (!COPYING_LICENCES.includes(source.lesson.licence)) {
+    problems.push('The author of the trial named in "lesson.made_from" has not said that the lesson may be copied, so a plan cannot be made from it.');
+  }
+  if (lesson.id !== source.lesson.id) problems.push(`"lesson.id" must be "${source.lesson.id}", the lesson of the trial named in "lesson.made_from".`);
+  if (lesson.parent === undefined) {
+    if (lesson.version !== source.lesson.version) {
+      problems.push(`A lesson run again as it was keeps its version, so "lesson.version" must be "${source.lesson.version}". A changed version needs "lesson.parent" and "lesson.twist" as well.`);
+    }
+  } else {
+    if (lesson.parent !== source.lesson.version) problems.push(`"lesson.parent" must be "${source.lesson.version}", the version of the trial named in "lesson.made_from".`);
+    if (lesson.version === source.lesson.version) problems.push('A changed version needs a "lesson.version" of its own, different from the one it was made from.');
+  }
+  if (taxonomy.id === source.taxonomy.id && taxonomy.version === source.taxonomy.version && !sameCodes(taxonomy.codes, source.taxonomy.codes)) {
+    problems.push('The taxonomy has the id and version of the one it was made from, so it must list the same codes, with the same labels, kinds and descriptions. A changed list needs a "taxonomy.version" of its own.');
+  }
+  return problems;
 }
 
 function checkPrompts(input, kinds, need, known) {
@@ -333,6 +392,23 @@ export function summarise(tests) {
 
 // Freeze a checked plan. The hash covers the plan, the hash of the sealed tests and the day
 // of registration. Change any of them afterwards and the hash no longer matches.
+// Whether two frozen plans measure with the same questions or the same prompts: 'same',
+// 'different', or 'unknown' when the tests of either are marked outside this site, so that
+// their questions are not held here to be compared.
+export function sameMeasure(plan, other) {
+  if (plan.marking.method !== other.marking.method) return 'different';
+  if (plan.marking.method === 'debrief') {
+    const asked = (given) =>
+      given.debrief.prompts
+        .map((prompt) => `${prompt.prompt}\n${[...prompt.codes].sort().join(' ')}`)
+        .sort()
+        .join('\n\n');
+    return asked(plan) === asked(other) ? 'same' : 'different';
+  }
+  if (!plan.tests_hash || !other.tests_hash) return 'unknown';
+  return plan.tests_hash === other.tests_hash ? 'same' : 'different';
+}
+
 export async function freeze(plan, tests, registeredOn) {
   const frozen = { ...plan, tests_summary: tests ? summarise(tests) : null, tests_hash: tests ? await hashOf(tests) : null };
   return { plan: frozen, registration_hash: await hashOf({ plan: frozen, registered_on: registeredOn }) };

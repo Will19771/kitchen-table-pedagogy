@@ -100,6 +100,13 @@ export const home = () =>
 const STATUS_WORDS = { open: 'Running', 'main-closed': 'Result published, later test still open', closed: 'Closed' };
 const statusWords = (status, marking) => (status === 'main-closed' && marking === 'debrief' ? 'Result published, later debrief still open' : STATUS_WORDS[status]);
 
+// The page of a trial shows at most this many of the trials started from it.
+export const LATER_SHOWN = 100;
+
+// Where a trial stands, in one sentence. `row` is a line of the list of trials.
+export const standingWords = (row) =>
+  row.claim ? CLAIM_WORDS[row.claim] : row.status === 'open' ? 'Its trial is still running, so there is no result yet.' : 'Its result is published, with too few finishers to show.';
+
 // The label on every trial whose result rests on debriefs. A debrief is never called a test.
 const TOLD = 'Told, not tested';
 const capital = (text) => text[0].toUpperCase() + text.slice(1);
@@ -192,7 +199,11 @@ ${claimed.map(
   )}`;
 }
 
-export function trialPage(found, shown) {
+// `family` is what the list of trials says about this trial's relations: `source`, the trial
+// its lesson was started from; `later`, the listed trials started from it, oldest first, with
+// `more` when there are more of them than are given here; and `start`, the id of the trial
+// the builder would start from, or null if it cannot.
+export function trialPage(found, shown, family = null) {
   if (found.listing !== 'listed') {
     return layout({
       title: `Trial ${showCode(found.id)}`,
@@ -223,7 +234,13 @@ export function trialPage(found, shown) {
 <h2>The lesson</h2>
 <dl class="facts">
 <dt>Lesson</dt><dd>${plan.lesson.url ? html`<a href="${plan.lesson.url}" rel="noopener nofollow">${plan.lesson.id}</a>` : plan.lesson.id}, version ${plan.lesson.version}</dd>
-${plan.lesson.parent ? html`<dt>Made from</dt><dd>version ${plan.lesson.parent}</dd>` : ''}
+${plan.lesson.made_from
+  ? html`<dt>Started from</dt><dd>${plan.lesson.parent ? `Version ${plan.lesson.parent}, with one change.` : 'Run again as it was.'} ${family?.source
+      ? html`<a href="/trials/${family.source.trial_id}">${family.source.title}</a>${family.source.author ? ` by ${family.source.author}` : ''}`
+      : `Trial ${showCode(plan.lesson.made_from)}`}</dd>`
+  : plan.lesson.parent
+    ? html`<dt>Made from</dt><dd>version ${plan.lesson.parent}</dd>`
+    : ''}
 ${plan.lesson.twist ? html`<dt>The one change</dt><dd>${plan.lesson.twist}</dd>` : ''}
 <dt>The table</dt><dd>${plan.table.age_band}, ${plan.table.setting}, taught in ${languageName(plan.table.language_of_teaching)}, on a ${plan.table.device === 'mixed' ? 'mix of devices' : plan.table.device}</dd>
 ${told
@@ -237,8 +254,20 @@ ${plan.tests_summary ? html`<dt>Questions</dt><dd>${Object.entries(plan.tests_su
 <ol>${plan.debrief.prompts.map((prompt) => html`<li>${prompt.prompt} <span class="small">(${prompt.codes.map((id) => labels.get(id)).join('; ')})</span></li>`)}</ol>`
   : ''}
 
+${family?.start ? html`<p><a class="button" href="/build?from=${family.start}">Start from this lesson</a></p>
+<p class="small">Run it as it was at your own table, or change one thing and say why. Your plan will name this lesson's trial as the one it was started from.</p>` : ''}
+
 ${shown.result ? resultBlock(shown.result) : html`<h2>The result</h2><div class="card"><p>${shown.note}</p></div>`}
 ${retestBlock(shown.retest, names)}
+${family && family.later.length > 0
+  ? html`
+<h2>Trials started from this one</h2>
+<p>Listed trials whose plans name this trial as the one their lesson was started from. Trials are run without accounts, so this page cannot tell whether a later trial was run by someone else or by the same person.</p>
+<ul>${family.later.map(
+      (row) => html`<li><a href="/trials/${row.trial_id}">${row.title}</a>${row.author ? ` by ${row.author}` : ''}: ${row.lesson.parent ? `version ${row.lesson.version}, with one change` : 'run again as it was'}. ${standingWords(row)}</li>`,
+    )}</ul>
+${family.more ? html`<p class="small">These are the first ${family.later.length} of them. There are more.</p>` : ''}`
+  : ''}
 
 <h2>Check it yourself</h2>
 <dl class="facts">
@@ -362,6 +391,17 @@ ${report.comparison
 <p>${report.comparison.note} Trials counted: ${report.comparison.trials}.</p>
 <div class="scroll"><table><thead><tr><th>Code</th><th>Here: better, same, worse</th><th>Elsewhere: better, same, worse</th></tr></thead>
 <tbody>${report.comparison.codes.map((row) => html`<tr><td>${row.label}</td><td>${row.here.improved}, ${row.here.same}, ${row.here.worse}</td><td>${row.elsewhere.improved}, ${row.elsewhere.same}, ${row.elsewhere.worse}</td></tr>`)}</tbody></table></div>`
+  : ''}
+
+${report.started_from
+  ? html`<h2>Beside the trial you started from</h2>
+<p>${report.started_from.note} <a href="/trials/${report.started_from.trial_id}">See that trial</a>.</p>
+${report.started_from.codes
+  ? html`<div class="scroll"><table><thead><tr><th>Code</th><th>Here: better, same, worse</th><th>There: better, same, worse</th></tr></thead>
+<tbody>${report.started_from.codes.map(
+      (row) => html`<tr><td>${row.label}</td><td>${row.here.improved}, ${row.here.same}, ${row.here.worse}</td><td>${row.there ? `${row.there.improved}, ${row.there.same}, ${row.there.worse}` : 'Not counted there'}</td></tr>`,
+    )}</tbody></table></div>`
+  : ''}`
   : ''}
 
 <h2>Keep in mind</h2>

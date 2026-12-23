@@ -8,11 +8,12 @@ import vm from 'node:vm';
 import { DEBRIEF_EXAMPLE, EXAMPLE } from '../src/builder/example.mjs';
 import { stepOf, tidyDraft, turn } from '../src/builder/script.mjs';
 import { CHECKLIST } from '../src/protocol/approval.mjs';
+import { showCode } from '../src/protocol/canonical.mjs';
 import { checkPlan } from '../src/protocol/plan.mjs';
 import { BUILD_SCRIPT } from '../src/worker/build-script.mjs';
 import worker from '../src/worker/index.mjs';
 import { CARDS } from '../src/worker/knowledge.mjs';
-import { examplePlan, makeWorld } from '../tools/world.mjs';
+import { debriefPlan, examplePlan, makeWorld } from '../tools/world.mjs';
 
 const BUILDER_RULE = "default-src 'none'; style-src 'self'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'; script-src 'self'; connect-src 'self'";
 const ATTACK = '<img src=x onerror=alert(1)>"\'&';
@@ -101,6 +102,7 @@ test('the builder page may run its own script and talk to its own site, and noth
   for (const part of ['lesson', 'aims', 'first-test', 'second-test', 'teaching', 'check']) assert.ok(text.includes(`data-part="${part}"`), part);
   assert.ok(!text.includes('data-part="prompts"'), 'the prompts of a debrief are shown once a debrief is chosen');
   assert.match(text, /If what you teach cannot be tested on a screen, the script asks for a debrief in place of the tests\./);
+  assert.match(text, /You can also begin with a lesson someone else has already tried: open the builder and choose "Start from a tried lesson"\. Run it as it was, or change one thing and say why\./);
   assert.match(text, /<button type="button" id="bubble" class="bubble" aria-expanded="false" aria-controls="chat" hidden>/, 'the bubble is shown only once the script runs');
 
   for (const path of ['/', '/plug', '/trials']) {
@@ -117,8 +119,8 @@ test('the builder page may run its own script and talk to its own site, and noth
   assert.equal(BUILD_SCRIPT.match(/innerHTML/g).length, 1, 'markup reaches the page in one place only');
   assert.match(BUILD_SCRIPT, /preview\.innerHTML = out\.preview;/);
   assert.doesNotMatch(BUILD_SCRIPT, /\beval\(|new Function|document\.write|insertAdjacentHTML|outerHTML|document\.cookie|sessionStorage/);
-  assert.deepEqual([...new Set([...BUILD_SCRIPT.matchAll(/fetch\('([^']+)'/g)].map((found) => found[1]))].toSorted(), ['/build/example', '/build/example/debrief', '/build/turn'], 'the script talks to three addresses, all on this site');
-  assert.equal(BUILD_SCRIPT.match(/fetch\(/g).length, 3, 'and every one of them is written out in full');
+  assert.deepEqual([...new Set([...BUILD_SCRIPT.matchAll(/fetch\('([^']+)'/g)].map((found) => found[1]))].toSorted(), ['/build/example', '/build/example/debrief', '/build/tried', '/build/turn'], 'the script talks to four addresses, all on this site');
+  assert.equal(BUILD_SCRIPT.match(/fetch\(/g).length, 4, 'and every one of them is written out in full');
 });
 
 test('one answer in, the next question and the plan so far out, and nothing kept or logged', async () => {
@@ -369,7 +371,7 @@ test('the plug checks a plan without registering it', async () => {
 
 // --- A stand-in for the browser -------------------------------------------------------------
 
-const IDS = ['preview', 'bubble', 'chat', 'progress', 'close', 'scroll', 'log', 'answer', 'undo', 'example', 'example-debrief', 'again'];
+const IDS = ['preview', 'bubble', 'chat', 'progress', 'close', 'scroll', 'log', 'answer', 'undo', 'tried', 'example', 'example-debrief', 'again'];
 const matches = (node, selector) =>
   selector
     .split(',')
@@ -378,8 +380,8 @@ const matches = (node, selector) =>
 
 // A page made of plain objects: enough of a browser for the builder's script to run in. It
 // does not read markup. It records which elements were given markup, and by whom.
-function makePage({ wide = true, kept, respond, fetchMissing = false } = {}) {
-  const page = { markupSetOn: [], focused: null, calls: [], blobs: [], store: new Map(), listeners: {} };
+function makePage({ wide = true, kept, respond, fetchMissing = false, search } = {}) {
+  const page = { markupSetOn: [], focused: null, calls: [], blobs: [], replaced: [], store: new Map(), listeners: {} };
   class Node {
     constructor(tag) {
       Object.assign(this, { tag, attributes: {}, children: [], listeners: {}, own: '', value: '', checked: false, disabled: false, hidden: false, scrollTop: 0, scrollHeight: 0, markup: '', classes: new Set() });
@@ -448,6 +450,7 @@ function makePage({ wide = true, kept, respond, fetchMissing = false } = {}) {
   put(scroll, 'div', 'log');
   put(scroll, 'form', 'answer');
   put(chat, 'button', 'undo', true);
+  put(chat, 'button', 'tried', true);
   put(chat, 'button', 'example', true);
   put(chat, 'button', 'example-debrief', true);
   put(chat, 'button', 'again', true);
@@ -475,6 +478,11 @@ function makePage({ wide = true, kept, respond, fetchMissing = false } = {}) {
     },
     setTimeout: (run) => setTimeout(run, 0),
   };
+  // The part of the address after the question mark, for a page opened to start from a lesson.
+  if (search !== undefined) {
+    window.location = { search, pathname: '/build' };
+    window.history = { replaceState: (state, title, address) => page.replaced.push(address) };
+  }
   if (!fetchMissing) {
     window.fetch = (path, init = {}) => {
       page.calls.push({ path, method: init.method ?? 'GET', body: init.body ? JSON.parse(init.body) : null });
@@ -527,8 +535,8 @@ test('the stand-in page has the parts the real page has', async () => {
   for (const id of IDS) assert.match(text, new RegExp(`\\sid="${id}"`), `the real page has no element with the id "${id}"`);
   assert.match(text, /<section id="chat" class="chat" role="dialog" aria-labelledby="chat-title" hidden>/);
   assert.match(text, /<div id="log" class="log" role="log" aria-live="polite"><\/div>/);
-  for (const id of ['undo', 'example', 'example-debrief', 'again']) assert.match(text, new RegExp(`id="${id}" class="quiet mini" hidden>`));
-  assert.match(text, /hidden>Play the recipe example<\/button>\n<button type="button" id="example-debrief" class="quiet mini" hidden>Play the knitting example<\/button>/);
+  for (const id of ['undo', 'tried', 'example', 'example-debrief', 'again']) assert.match(text, new RegExp(`id="${id}" class="quiet mini" hidden>`));
+  assert.match(text, /hidden>Start from a tried lesson<\/button>\n<button type="button" id="example" class="quiet mini" hidden>Play the recipe example<\/button>\n<button type="button" id="example-debrief" class="quiet mini" hidden>Play the knitting example<\/button>/);
 });
 
 test('in the browser: the page opens with the first question, and markup reaches it in one place only', async () => {
@@ -858,4 +866,388 @@ test('in the browser: when a request fails the page says so and the draft is saf
   const old = await open({ fetchMissing: true });
   assert.equal(old.get('bubble').hidden, true, 'a browser that cannot send answers is left with the plain page');
   assert.deepEqual(old.said(), []);
+});
+
+// --- Starting from a lesson that has been tried ---------------------------------------------
+
+const KNITTING_TITLE = 'Casting on: a first twenty minutes with the needles';
+const KNITTING_LABEL = `${KNITTING_TITLE}, by A made-up example`;
+const TWIST = 'I changed the order of the two steps because I expect the explanation to land better after the cups.';
+const NOT_THERE = 'No listed lesson has that id, so the builder cannot start from it.';
+const NONE_YET = ['No listed lesson can be started from yet.', 'When a lesson is listed and its author has said that it may be copied, it appears here.'];
+const WHICH = ['Which lesson do you want to start from?', 'Each of these is listed in public, and its author has said that it may be copied and changed, with credit.'];
+const CARRIED = 'Carried over from the lesson you started from, and kept as it was, so that the two results can be set side by side.';
+
+// The two made-up lessons, registered and listed here as if they had been tried.
+async function triedWorld() {
+  const world = makeWorld();
+  const recipe = await world.register(examplePlan());
+  const knitting = await world.register(debriefPlan());
+  await world.list(recipe);
+  await world.list(knitting);
+  return { world, recipe, knitting };
+}
+const turnOf = (world, body) => world.call('/build/turn', { method: 'POST', body });
+const startFrom = (world, id, more = {}) => turnOf(world, { draft: null, step: null, start: id, ...more });
+
+// Start from a listed lesson and give a list of answers, through the service.
+async function playTried(world, id, answers) {
+  let out = (await startFrom(world, id)).data;
+  for (const say of answers) out = (await turnOf(world, { draft: out.draft, step: out.step, say })).data;
+  return out;
+}
+
+// A made-up lesson that is listed, and that the builder cannot start from.
+async function listedWith(world, change) {
+  const plan = examplePlan();
+  plan.table.age_band = 'adult';
+  change(plan);
+  const trial = await world.register(plan);
+  await world.list(trial);
+  return trial;
+}
+const notToBeCopied = (plan) => {
+  plan.lesson = { id: 'a-lesson-that-may-not-be-copied', version: '1' };
+};
+const markedElsewhere = (plan) => {
+  plan.lesson = { id: 'a-lesson-marked-elsewhere', version: '1', licence: 'CC-BY-4.0' };
+  plan.marking = { method: 'external', second_marker_share: 0.2 };
+  delete plan.tests;
+};
+
+test('the list of lessons to start from holds what is listed and may be copied, and nothing else', async () => {
+  const world = makeWorld();
+  const empty = await world.call('/build/tried');
+  assert.equal(empty.status, 200);
+  assert.equal(empty.headers.get('cache-control'), 'no-store');
+  assert.deepEqual(empty.data, { count: 0, lessons: [], not_offered: 0, more: false, say: NONE_YET, note: 'Read from the list of trials. Nothing was stored.' });
+
+  // Registered, and not yet listed: not offered.
+  const recipe = await world.register(examplePlan());
+  const knitting = await world.register(debriefPlan());
+  assert.deepEqual((await world.call('/build/tried')).data.lessons, []);
+
+  await world.list(recipe);
+  await world.list(knitting);
+  const both = await world.call('/build/tried');
+  const lessonOf = (data, trial) => data.lessons.find((lesson) => lesson.trial_id === trial.trial_id);
+  assert.deepEqual([both.data.count, both.data.not_offered, both.data.say], [2, 0, WHICH]);
+  assert.deepEqual(lessonOf(both.data, recipe), {
+    trial_id: recipe.trial_id,
+    title: 'Halving and doubling a recipe',
+    author: 'A made-up example',
+    lesson: { id: 'halving-and-doubling-a-recipe', version: '2' },
+    way: 'tests',
+    language: 'en',
+    registered_on: '2026-12-23',
+    run_again: 0,
+    label: 'Halving and doubling a recipe, by A made-up example',
+    about: 'Two short tests. Version 2. Its trial is still running, so there is no result yet.',
+  });
+  assert.deepEqual([lessonOf(both.data, knitting).way, lessonOf(both.data, knitting).label, lessonOf(both.data, knitting).about], ['debrief', KNITTING_LABEL, 'A debrief in place of the tests. Version 1. Its trial is still running, so there is no result yet.']);
+  for (const item of [...examplePlan().tests.A.items, ...examplePlan().tests.B.items]) assert.ok(!both.text.includes(item.prompt), 'a sealed test question is in the list');
+
+  // Listed lessons the builder cannot start from are counted, and not shown.
+  await listedWith(world, notToBeCopied);
+  await listedWith(world, markedElsewhere);
+  // A lesson run again as it was is counted on the lesson it came from.
+  const again = debriefPlan();
+  again.lesson.made_from = knitting.trial_id;
+  again.author = 'A made-up second teacher';
+  const rerun = await world.register(again);
+  await world.list(rerun);
+  const all = (await world.call('/build/tried')).data;
+  assert.deepEqual([all.count, all.not_offered], [2, 2]);
+  assert.deepEqual(all.say, [...WHICH, '2 more listed lessons are not offered here: the author has not said that it may be copied, or it does not fit in the builder.']);
+  assert.ok(!all.lessons.some((lesson) => lesson.trial_id === rerun.trial_id), 'a lesson run again as it was is not a line of its own');
+  assert.equal(lessonOf(all, knitting).run_again, 1);
+  assert.match(lessonOf(all, knitting).about, /no result yet\. Run again as it was in 1 other trial\.$/);
+  assert.equal(lessonOf(all, recipe).run_again, 0);
+
+  // Reading the list keeps nothing and writes nothing to a log.
+  const before = await rowsKept(world);
+  const written = await listening(async () => {
+    await world.call('/build/tried');
+  });
+  assert.deepEqual(written, []);
+  assert.equal(await rowsKept(world), before);
+  assert.equal((await world.call('/build/tried', { method: 'POST', body: {} })).status, 405);
+});
+
+test('a draft is started from a listed lesson by the id of its trial, and from nothing else', async () => {
+  const { world, recipe, knitting } = await triedWorld();
+  const id = knitting.trial_id;
+  const started = await startFrom(world, id);
+  const out = started.data;
+  assert.deepEqual([started.status, out.ok, out.step, out.done, out.note], [200, true, 'age', false, 'Not stored.']);
+  assert.deepEqual(out.progress, { done: 5, of: 12 });
+  assert.equal(out.reply[0], `You are starting from "${KNITTING_TITLE}", by A made-up example.`);
+  assert.deepEqual([out.draft.from.trial, out.draft.from.lesson, out.draft.title, out.draft.way], [id, { id: 'casting-on-in-twenty-minutes', version: '1' }, KNITTING_TITLE, 'debrief']);
+  assert.equal(out.draft.prompts.length, 6);
+  // The id can be given the way a trial page shows it: in groups, and in small letters.
+  assert.equal((await startFrom(world, showCode(id).toLowerCase())).data.draft.from.trial, id);
+
+  // The page says where the lesson came from, and offers no way to change what was carried over.
+  const page = out.preview;
+  assert.ok(
+    page.includes(
+      `<dt>Started from</dt><dd><a href="/trials/${id}" target="_blank" rel="noopener">${KNITTING_TITLE}</a> by A made-up example <span class="small">Trial ${showCode(id)}, version 1. Opens in a new tab.</span></dd>`,
+    ),
+  );
+  for (const locked of ['way', 'skills', 'mistakes', 'statement', 'claim', 'prompts', 'teaching', 'parent']) assert.ok(!page.includes(`data-step="${locked}"`), `the page offers to change "${locked}"`);
+  assert.ok(!page.includes('data-remove-prompt'), 'a prompt that was carried over cannot be removed');
+  assert.match(page, /data-step="topic" aria-label="Change the title"/);
+  const aged = (await turnOf(world, { draft: out.draft, step: out.step, say: 'Adults' })).data;
+  assert.match(aged.preview, /data-step="age" aria-label="Change who is at the table"/, 'what belongs to the new table can be changed');
+  assert.equal(page.split(CARRIED).length - 1, 2, 'said on the lists and on the prompts');
+  assert.match(page, /<li>Says the stitches must be loose enough to slide <span class="tag claim">in your claim<\/span><\/li>/);
+  assert.match(page, /The learner says that tighter is better, or describes tugging each stitch hard against the needle\./, 'what a mistake means is carried over with it');
+
+  // A tested lesson: its questions are not here to be shown, and the page says so.
+  const tested = (await startFrom(world, recipe.trial_id)).data;
+  assert.equal(tested.draft.from.trial, recipe.trial_id);
+  assert.deepEqual([tested.draft.forms.A.length, tested.draft.forms.B.length], [0, 0]);
+  assert.match(tested.preview, /The questions of the lesson you started from are sealed and were not copied\. These are yours to write, on the same things\./);
+  assert.match(tested.preview, /Doubles the bottom number when doubling, or halves it when halving, so the amount goes the wrong way\./, 'what a mistake means is carried over with it');
+  for (const item of [...examplePlan().tests.A.items, ...examplePlan().tests.B.items]) assert.ok(!started.text.includes(item.prompt) && !JSON.stringify(tested).includes(item.prompt), 'a sealed test question reached the builder');
+
+  // Not listed, not there, or not the id of a trial at all: one answer, which gives nothing away.
+  const held = await world.register(debriefPlan());
+  for (const stray of [held.trial_id, 'ABCDEFGH12', 'x', '', 'a'.repeat(200), '../../v1/registry', '<img src=x>']) {
+    const refused = await startFrom(world, stray);
+    assert.deepEqual([refused.status, refused.data], [404, { error: NOT_THERE }], stray.slice(0, 20));
+    assert.match(refused.headers.get('content-type'), /json/);
+  }
+  // Listed, and not to be started from in the builder.
+  const closed = await startFrom(world, (await listedWith(world, notToBeCopied)).trial_id);
+  assert.deepEqual([closed.status, closed.data], [422, { error: 'The author of that lesson has not said that it may be copied, so the builder cannot start from it.' }]);
+  const outside = await startFrom(world, (await listedWith(world, markedElsewhere)).trial_id);
+  assert.deepEqual([outside.status, outside.data], [422, { error: 'That lesson is marked outside this site, so the builder cannot start from it. Its plan is public, so a plan that names it can still be written by hand.' }]);
+
+  // A lesson that was run again as it was leads back to the trial that first set it out.
+  const again = debriefPlan();
+  again.lesson.made_from = id;
+  const rerun = await world.register(again);
+  await world.list(rerun);
+  assert.equal((await startFrom(world, rerun.trial_id)).data.draft.from.trial, id);
+
+  // Only the id of a trial starts a draft. Anything else in "start" is not a request to start.
+  for (const start of [true, 1, null, {}, [id]]) {
+    const plain = await turnOf(world, { draft: null, step: null, start });
+    assert.deepEqual([plain.status, plain.data.step, plain.data.draft.from], [200, 'topic', null]);
+  }
+  // A lesson handed over by the browser is never used: the lesson is read from the list of trials.
+  const forged = { trial: id, plan: { ...debriefPlan(), title: 'Not the listed lesson' } };
+  const ignored = await turnOf(world, { draft: null, step: null, source: forged });
+  assert.deepEqual([ignored.data.step, ignored.data.draft.from], ['topic', null]);
+  assert.equal((await startFrom(world, id, { source: forged })).data.draft.from.title, KNITTING_TITLE);
+
+  // Whatever a browser puts in the place of what was carried over, the next turn puts it back.
+  const altered = structuredClone(out.draft);
+  altered.statement = 'A claim typed into the browser.';
+  altered.prompts = [];
+  altered.skills = [{ label: 'Something else altogether' }];
+  altered.claimed = [];
+  altered.from.title = 'Not its title';
+  altered.from.lesson = { id: 'another-lesson', version: '9' };
+  assert.deepEqual((await turnOf(world, { draft: altered, step: null })).data.draft, out.draft);
+
+  // A draft that names a trial which is not listed goes on without what it says it carried.
+  const lost = structuredClone(out.draft);
+  lost.from.trial = held.trial_id;
+  const without = (await turnOf(world, { draft: lost, step: null })).data;
+  assert.deepEqual([without.draft.from, without.draft.skills, without.draft.prompts, without.draft.title, without.step], [null, null, [], KNITTING_TITLE, 'age']);
+  assert.match(without.reply.join(' '), /could not be read from the list of trials\..*Your answers about your own table are kept\./);
+  assert.ok(!without.preview.includes('Started from'));
+
+  // Starting from a lesson reads the list of trials. It keeps nothing and logs nothing.
+  const before = await rowsKept(world);
+  const written = await listening(async () => {
+    await startFrom(world, id);
+    await startFrom(world, 'ABCDEFGH12');
+    await turnOf(world, { draft: out.draft, step: 'age', say: 'Adults' });
+  });
+  assert.deepEqual(written, []);
+  assert.equal(await rowsKept(world), before);
+});
+
+test('a plan started from a tried lesson passes the check, registers, and names the trial it came from', async () => {
+  const { world, recipe, knitting } = await triedWorld();
+  const table = ['At home', '6', 'A phone', 'English'];
+  const rest = ['After 7 days', 'Yes, with credit to me (CC BY 4.0)', 'A made-up second teacher'];
+
+  // Run again as it was: only the table and the author's own choices are asked about.
+  const same = await playTried(world, knitting.trial_id, ['Adults', ...table, 'Run it as it was', ...rest]);
+  assert.deepEqual([same.done, same.step, same.progress], [true, 'done', { done: 12, of: 12 }]);
+  assert.deepEqual(same.plan.lesson, { id: 'casting-on-in-twenty-minutes', version: '1', made_from: knitting.trial_id, licence: 'CC-BY-4.0' });
+  assert.deepEqual(same.plan.debrief, checkPlan(debriefPlan()).plan.debrief, 'the same prompts, word for word');
+  assert.match(same.preview, /<p class="passes">The plan passes the same check that registration uses\.<\/p>/);
+  assert.match(same.preview, /<dt>Version<\/dt><dd>Run again as it was <button type="button" class="link" data-step="version" aria-label="Change whether to run it as it was">Change<\/button><\/dd>/);
+  assert.ok(!same.preview.includes('data-step="teaching"'), 'run as it was, the teaching stays as it was');
+  assert.match(same.preview, /The steps of the lesson you started from, as its plan names them\. A plan names each step and its minutes and no more, so ask its author if you need to know more\./);
+  assert.ok(!same.preview.includes('<dt>The one change</dt>'));
+  assert.equal(same.ask.say.at(-1), 'Nothing has been registered: registration is not open to everyone yet. You can download the plan, or change your own answers on the page.');
+
+  // The plug's dry run looks the named trial up in the list of trials, as registration does.
+  const checked = (await world.call('/v1/plans/check', { method: 'POST', body: same.plan })).data;
+  assert.deepEqual([checked.ok, checked.problems, checked.not_checked.length], [true, [], 2]);
+  const stray = (await world.call('/v1/plans/check', { method: 'POST', body: { ...same.plan, lesson: { ...same.plan.lesson, made_from: 'ABCDEFGH12' } } })).data;
+  assert.deepEqual([stray.ok, stray.problems, stray.note], [false, ['"lesson.made_from" must name a trial that is listed in public.'], 'Nothing was registered or stored.']);
+  const other = (await world.call('/v1/plans/check', { method: 'POST', body: { ...same.plan, lesson: { ...same.plan.lesson, made_from: recipe.trial_id } } })).data;
+  assert.deepEqual([other.ok, other.problems[0]], [false, '"lesson.id" must be "halving-and-doubling-a-recipe", the lesson of the trial named in "lesson.made_from".']);
+
+  const registered = await world.call('/v1/trials', { method: 'POST', body: same.plan });
+  assert.equal(registered.status, 201);
+  assert.equal(await world.db.prepare('SELECT made_from FROM trials WHERE id = ?').bind(registered.data.trial_id).first('made_from'), knitting.trial_id);
+
+  // With one change: the author's own two tests, the next version, and the earlier one named.
+  const changed = await playTried(world, recipe.trial_id, ['Children under 13', ...table, 'Change one thing', TWIST, ...EXAMPLE.slice(14, 24), 'explanation, 5\nworked example, 15', ...rest]);
+  assert.equal(changed.done, true);
+  assert.deepEqual(changed.plan.lesson, { id: 'halving-and-doubling-a-recipe', version: '3', parent: '2', twist: TWIST, made_from: recipe.trial_id, licence: 'CC-BY-4.0' });
+  assert.deepEqual(changed.plan.taxonomy, checkPlan(examplePlan()).plan.taxonomy);
+  assert.deepEqual(changed.plan.claim, checkPlan(examplePlan()).plan.claim);
+  assert.match(changed.preview, /<dt>Version<\/dt><dd>One thing changed <button/);
+  assert.match(changed.preview, /<dt>Earlier version<\/dt><dd>2<\/dd>/, 'the earlier version is the one started from, and is not asked for');
+  assert.match(changed.preview, /<dt>The one change<\/dt><dd>I changed the order of the two steps because I expect the explanation to land better after the cups\. <button type="button" class="link" data-step="twist"/);
+  assert.match(changed.preview, /data-step="teaching" aria-label="Change the teaching"/, 'with one thing changed, the teaching is the author\'s own');
+  assert.ok(changed.preview.includes('data-remove-form="A"'), 'the questions are the author\'s own, and can be removed');
+  const second = await world.call('/v1/trials', { method: 'POST', body: changed.plan });
+  assert.equal(second.status, 201);
+  assert.equal(await world.db.prepare('SELECT made_from FROM trials WHERE id = ?').bind(second.data.trial_id).first('made_from'), recipe.trial_id);
+
+  // Nothing was written by the builder itself: two trials more than before, both registered by hand above.
+  assert.equal(await world.db.prepare('SELECT COUNT(*) AS n FROM trials').first('n'), 4);
+});
+
+test('in the browser: a lesson is picked from the list of tried lessons, and the draft starts from it', async () => {
+  const { world, knitting } = await triedWorld();
+  const id = knitting.trial_id;
+  const page = await open({ wide: true, world });
+  const tried = page.get('tried');
+  assert.deepEqual([tried.hidden, page.get('undo').hidden, page.get('again').hidden], [false, true, true], 'offered before anything has been answered');
+
+  page.fire(tried, 'click');
+  await until(() => page.calls.length === 2 && page.idle(), 'the list of lessons');
+  assert.deepEqual(page.calls[1], { path: '/build/tried', method: 'GET', body: null });
+  assert.deepEqual(page.said().at(-1), ['script', ...WHICH]);
+  const offered = () => page.get('answer').querySelectorAll('button').filter((node) => node.getAttribute('data-start') !== null);
+  assert.equal(offered().length, 2);
+  const pick = offered().find((node) => node.getAttribute('data-start') === id);
+  assert.equal(pick.textContent, KNITTING_LABEL);
+  const link = page.get('answer').querySelectorAll('a').find((node) => node.getAttribute('href') === `/trials/${id}`);
+  assert.deepEqual([link.textContent, link.getAttribute('target'), link.getAttribute('rel')], ['See its trial', '_blank', 'noopener']);
+  assert.equal(page.focused, offered()[0], 'the keyboard is on the first lesson');
+
+  // Back to the question that was open.
+  const back = page.get('tried-back');
+  assert.equal(back.textContent, 'Back to the question');
+  page.fire(page.get('chat'), 'click', { target: back });
+  assert.equal(page.get('field').tag, 'input');
+  assert.equal(page.focused, page.get('field'));
+  assert.equal(page.get('answer').querySelectorAll('.tried').length, 0);
+  assert.equal(page.calls.length, 2, 'going back sends nothing');
+
+  page.fire(tried, 'click');
+  await until(() => page.calls.length === 3 && page.idle(), 'the list of lessons, again');
+  page.fire(page.get('chat'), 'click', { target: offered().find((node) => node.getAttribute('data-start') === id) });
+  await page.turns(2, 'the start from a tried lesson');
+  const sent = page.calls.at(-1);
+  assert.deepEqual([sent.path, sent.method, sent.body.start, sent.body.step, sent.body.draft.title], ['/build/turn', 'POST', id, null, null]);
+  assert.deepEqual(page.said().at(-3), ['you', `Start from: ${KNITTING_LABEL}`]);
+  assert.equal(page.said().at(-2)[1], `You are starting from "${KNITTING_TITLE}", by A made-up example.`);
+  assert.equal(page.said().at(-1)[1], `Who is at your table for "${KNITTING_TITLE}"?`);
+  assert.equal(page.kept().draft.from.trial, id);
+  assert.equal(page.get('progress').textContent, '5 of 12 parts done');
+  assert.deepEqual([tried.hidden, page.get('undo').hidden, page.get('again').hidden, page.get('example').hidden, page.get('example-debrief').hidden], [true, false, false, true, true]);
+  assert.match(page.get('preview').innerHTML, /<dt>Started from<\/dt>/);
+  assert.deepEqual([...new Set(page.markupSetOn)], ['preview'], 'the list of lessons is put on the page as text');
+
+  // The next answer goes with the id of the trial, and never with the lesson itself.
+  const chip = page.get('answer').querySelectorAll('.chip').find((node) => node.getAttribute('data-say') === 'adult');
+  page.fire(page.get('chat'), 'click', { target: chip });
+  await page.turns(3, 'the answer about age');
+  assert.equal(page.calls.at(-1).body.draft.from.trial, id);
+  assert.ok(!('source' in page.calls.at(-1).body) && !('start' in page.calls.at(-1).body));
+  assert.deepEqual([page.kept().draft.age_band, page.kept().draft.prompts.length], ['adult', 6]);
+
+  // Undo, twice: back to where the lesson was picked, with nothing started.
+  page.fire(page.get('undo'), 'click');
+  await page.turns(4, 'undo');
+  assert.deepEqual([page.kept().draft.age_band, page.kept().draft.from.trial], [null, id]);
+  page.fire(page.get('undo'), 'click');
+  await page.turns(5, 'undo, again');
+  assert.deepEqual([page.kept().draft.from, page.kept().draft.title, tried.hidden], [null, null, false]);
+});
+
+test('in the browser: an empty list says so, and a list that cannot be read leaves the question in place', async () => {
+  const page = await open({ wide: true });
+  page.fire(page.get('tried'), 'click');
+  await until(() => page.calls.length === 2 && page.idle(), 'the empty list');
+  assert.deepEqual(page.said().at(-1), ['script', ...NONE_YET]);
+  assert.equal(page.get('answer').querySelectorAll('.tried').length, 0);
+  page.fire(page.get('chat'), 'click', { target: page.get('tried-back') });
+  assert.equal(page.get('field').tag, 'input');
+
+  const world = makeWorld();
+  const real = (path, init) => worker.fetch(new Request(`https://ktp.example${path}`, init), world.env);
+  const instead = (answer) => (path, init) => (path === '/build/tried' ? answer() : real(path, init));
+
+  const failing = await open({ wide: true, world, respond: instead(() => Promise.reject(new Error('offline'))) });
+  failing.fire(failing.get('tried'), 'click');
+  await until(() => failing.calls.length === 2 && failing.idle(), 'the list that could not be loaded');
+  assert.deepEqual(failing.said().at(-1), ['script', 'The list of lessons could not be loaded. Try again in a moment.']);
+  assert.equal(failing.get('field').tag, 'input', 'the question is still there');
+  assert.equal(failing.get('tried').disabled, false);
+
+  // A list that is not what the page expects: nothing from it is offered.
+  const odd = { say: 'not lines', lessons: [null, 5, { trial_id: '<b>x</b>', label: 'x', about: 'y' }, { trial_id: 'short', label: 'x', about: 'y' }, { label: 'no id' }] };
+  const spoiled = await open({ wide: true, world, respond: instead(() => Promise.resolve(new Response(JSON.stringify(odd)))) });
+  spoiled.fire(spoiled.get('tried'), 'click');
+  await until(() => spoiled.calls.length === 2 && spoiled.idle(), 'the spoiled list');
+  assert.deepEqual(spoiled.said().at(-1), ['script', 'The list of lessons could not be read.']);
+  assert.equal(spoiled.get('answer').querySelectorAll('button').filter((node) => node.getAttribute('data-start') !== null).length, 0);
+  assert.deepEqual([...new Set(spoiled.markupSetOn)], ['preview']);
+
+  // While an example plays, and once a draft is under way, the list is not offered.
+  const busy = await open({ wide: true });
+  busy.get('field').value = 'Fractions';
+  busy.fire(busy.get('answer'), 'submit');
+  await busy.turns(2, 'the answer about the topic');
+  assert.equal(busy.get('tried').hidden, true);
+});
+
+test('in the browser: an address can name the lesson to start from', async () => {
+  const { world, knitting } = await triedWorld();
+  const id = knitting.trial_id;
+  const page = await open({ wide: false, world, search: `?from=${id}` });
+  assert.deepEqual(page.calls, [{ path: '/build/turn', method: 'POST', body: { draft: null, step: null, start: id } }]);
+  assert.deepEqual(page.replaced, ['/build'], 'the address is tidied, so that loading the page again does not start again');
+  assert.equal(page.get('chat').hidden, false, 'the panel opens, on a small screen too');
+  assert.deepEqual(page.said().slice(0, 2).map((box) => box.slice(0, 2)), [['you', 'Start from a tried lesson'], ['script', `You are starting from "${KNITTING_TITLE}", by A made-up example.`]]);
+  assert.equal(page.kept().draft.from.trial, id);
+  assert.equal(page.get('tried').hidden, true);
+
+  // An id that is not listed: the page says so, and asks its first question.
+  const stray = await open({ wide: true, world, search: '?from=ABCDEFGH12' });
+  await stray.turns(2, 'the first question, after a start that was refused');
+  assert.equal(stray.calls[0].body.start, 'ABCDEFGH12');
+  assert.deepEqual(stray.calls[1].body, { draft: null, step: null });
+  assert.deepEqual(stray.said(), [['you', 'Start from a tried lesson'], ['script', NOT_THERE], ['script', 'What do you want to teach? A few words will do.']]);
+  assert.equal(stray.kept().draft.from, null);
+
+  // A draft kept from an earlier visit is set aside, and Undo brings it back.
+  const earlier = await open({ wide: true, world, kept: { draft: drafts().finished, history: [] }, search: `?x=1&from=${id}&y=2` });
+  assert.equal(earlier.kept().draft.from.trial, id);
+  assert.equal(earlier.kept().history.at(-1).title, 'Halving and doubling a recipe');
+  assert.equal(earlier.said()[1].at(-1), 'The draft you had before is set aside. Undo brings it back.');
+  earlier.fire(earlier.get('undo'), 'click');
+  await earlier.turns(2, 'undo');
+  assert.deepEqual([earlier.kept().draft.title, earlier.kept().draft.from], ['Halving and doubling a recipe', null]);
+
+  // An address that names nothing usable starts nothing.
+  for (const search of ['', '?', '?from=', '?from=<script>', '?other=1', '?fromage=ABCDEFGH12', `?from=${'A'.repeat(41)}`]) {
+    const plain = await open({ wide: true, world, search });
+    assert.deepEqual(plain.calls[0].body, { draft: null, step: null }, search);
+    assert.deepEqual(plain.replaced, [], search);
+  }
 });

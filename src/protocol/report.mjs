@@ -43,7 +43,9 @@ const AFTER = {
   },
 };
 
-export function reportOf(plan, analysis, { retest = null, others = [] } = {}) {
+// `startedFrom` is about the trial this lesson was started from, if there was one (see
+// besideSource). `startable` says that the page of this trial offers "Start from this lesson".
+export function reportOf(plan, analysis, { retest = null, others = [], startedFrom = null, startable = false } = {}) {
   const { result, workings } = analysis;
   // A trial built on debriefs is never described as tested.
   const told = plan.marking.method === 'debrief';
@@ -211,11 +213,12 @@ export function reportOf(plan, analysis, { retest = null, others = [] } = {}) {
       'repeat-it',
       'It held. Now let someone else repeat it',
       'Most findings about teaching have been tested once, by the person who thought of the idea. They hold up less often when someone else tries.',
-      'Publish the lesson so that another table can run it as it is. A result becomes dependable when someone unconnected gets the same thing.',
+      `Publish the lesson so that another table can run it as it is. ${startable ? 'The page of this trial has a button, "Start from this lesson", which sets the same lesson up for another table. ' : ''}A result becomes dependable when someone unconnected gets the same thing.`,
       ['replication-rare-recipe-plus-one-twist'],
     );
   }
 
+  const beside = besideSource(result, startedFrom, told);
   suggestions.sort((a, b) => a.rank - b.rank);
   const top = suggestions.slice(0, MAX_SUGGESTIONS).map((suggestion, at) => ({ ...suggestion, rank: at + 1 }));
 
@@ -240,7 +243,8 @@ export function reportOf(plan, analysis, { retest = null, others = [] } = {}) {
       split: codeSentence(code, result.claim.codes_claimed, null, names),
     })),
     use: useTable(plan, result, workings),
-    comparison: othersTable(result, others),
+    comparison: othersTable(result, others, beside?.codes ? beside.trial_id : null),
+    started_from: beside,
     suggestions: top,
     reminder: top.length > 1 ? 'Pick one. Change one thing per trial, so that the next result can tell you whether it helped.' : 'Change one thing per trial, so that the next result can tell you whether it helped.',
     cautions: result.cautions,
@@ -276,9 +280,13 @@ function useTable(plan, result, workings) {
 
 // How other closed trials of the same lesson and taxonomy came out, code by code. A plain
 // count across trials. It is not yet a pooled estimate with its uncertainty.
-function othersTable(result, others) {
+//
+// `shownApart` is the id of the trial this lesson was started from, when the report sets that
+// trial beside this one in a table of its own. If it is the only other trial, this table
+// would say the same thing twice, so it is left out.
+function othersTable(result, others, shownApart = null) {
   const usable = others.filter((other) => other.enough && other.trial_id !== result.trial_id);
-  if (usable.length === 0) return null;
+  if (usable.length === 0 || (usable.length === 1 && usable[0].trial_id === shownApart)) return null;
   const codes = result.codes
     .filter((code) => code.primary)
     .map((code) => {
@@ -293,6 +301,37 @@ function othersTable(result, others) {
       return { code: code.code, label: code.label, here: { improved: code.improved, same: code.same, worse: code.worse }, elsewhere: sum };
     });
   return { trials: usable.length, codes, note: 'Other closed trials of this lesson with the same taxonomy, each with enough finishers to be shown. A plain count, so read it as a rough guide.' };
+}
+
+// The trial this lesson was started from, set beside this one for each claimed code.
+// `startedFrom` is { trial_id, result, measure }: the id of that trial, its public result (or
+// null if it has none yet) and whether the two trials asked the same questions or prompts
+// ('same', 'different' or 'unknown'). Null when the lesson was not started from another.
+// When that trial has nothing to show, the report says so and gives no table.
+const MEASURE_WORDS = {
+  same: { told: 'The same prompts were asked in both.', tested: 'The same test questions were used in both.' },
+  different: { told: 'The two trials did not ask the same prompts, so compare the counts only roughly.', tested: 'The two trials used different test questions, so compare the counts only roughly.' },
+};
+const UNKNOWN_MEASURE = 'Whether the two trials asked the same questions is not known here, so compare the counts only roughly.';
+
+function besideSource(result, startedFrom, told) {
+  if (!startedFrom) return null;
+  const source = startedFrom.result;
+  if (!source || !source.enough) {
+    return { trial_id: startedFrom.trial_id, codes: null, note: 'The trial this lesson was started from has no published result with enough finishers to show, so there is nothing to set beside yours yet.' };
+  }
+  const counts = (code) => ({ improved: code.improved, same: code.same, worse: code.worse });
+  const codes = result.codes
+    .filter((code) => code.primary)
+    .map((code) => {
+      const match = source.codes.find((candidate) => candidate.code === code.code);
+      return { code: code.code, label: code.label, here: counts(code), there: match ? counts(match) : null };
+    });
+  return {
+    trial_id: startedFrom.trial_id,
+    codes,
+    note: `The same codes, counted in two trials. ${MEASURE_WORDS[startedFrom.measure]?.[told ? 'told' : 'tested'] ?? UNKNOWN_MEASURE} Two tables differ in more than the lesson, so read a difference as a pointer and not as a finding.`,
+  };
 }
 
 // Every evidence card this module can cite. The tests check that each one exists.

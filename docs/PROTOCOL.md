@@ -40,7 +40,7 @@ Nothing is measured until the author has said, in writing, what they expect to c
 | Part of the plan | What it holds | Limits |
 |---|---|---|
 | `title`, `author` | A title, and a name shown in public. A pen name is fine. | Title 3 to 140 characters. |
-| `lesson` | The lesson's id and version. If it was made from an earlier version: the parent, and the one change that separates them. | The change is one sentence of 10 to 400 characters. |
+| `lesson` | The lesson's id and version. If it was made from an earlier version: the parent, and the one change that separates them. If it was started from a listed trial: the id of that trial, in `made_from`. | The change is one sentence of 10 to 400 characters. |
 | `taxonomy` | The author's own codes. Each code is one thing a learner gets right (kind `success`, more is better) or one kind of mistake (kind `error`, fewer is better). | 1 to 60 codes. |
 | `claim` | One sentence saying what is expected to change, and the codes expected to move. | 1 to 5 claimed codes. |
 | `table` | Facts about the group: age band, setting, language of teaching, device and planned size. Never facts about a person. | Planned size 1 to 2,000. |
@@ -66,6 +66,39 @@ Evidence cards: `register-every-run-before-it-starts`, `preregister-before-seein
 A version made from an earlier one records its parent and the single change between them, in
 the form "I changed X because I expect Y." One change per trial is what lets the next result
 say whether the change helped.
+
+Evidence cards: `replication-rare-recipe-plus-one-twist`.
+
+### Starting from a listed trial
+
+A plan can name the trial its lesson was started from, in `lesson.made_from`. The naming is
+the credit to the author of the first lesson, and it is what lets every run of a lesson be
+found from one page. When such a plan is registered, the trial it names is looked up, and
+the plan is refused unless all of these hold:
+
+- The trial is listed in public.
+- Its author has said that the lesson may be copied and changed with credit. The one
+  licence that says so here is `CC-BY-4.0`.
+- The plan is about the same lesson: it has the same `lesson.id`.
+- It is one of two things. Either the lesson run again as it was, which keeps the version
+  and has no parent and no change. Or a changed version, which has a version of its own,
+  names the version of that trial as its parent, and states its one change.
+- If its taxonomy has the same id and version, it lists the same codes, with the same
+  labels, kinds and descriptions. A changed list needs a version of its own.
+- The trial it names was not itself a lesson run again as it was. A plan names the trial
+  that first set the lesson out, so the family stays a tree with that trial at its root.
+
+Running a lesson again as it was, at another table, is the closest thing here to repeating
+a finding. Two limits apply, and the pages state both. The questions of a tested lesson are
+sealed, so a second author usually writes their own and the two results rest on different
+questions. A debrief has no such gap, because its prompts are public. And trials are run
+without accounts, so nobody can tell whether a second run was done by someone else or by
+the same person.
+
+The page of a trial links to the trial its lesson was started from and lists the listed
+trials started from it. The educator's report sets the two results side by side for each
+claimed code, using only what the first trial's page already shows in public, and says
+whether the two trials asked the same questions.
 
 Evidence cards: `replication-rare-recipe-plus-one-twist`.
 
@@ -332,7 +365,12 @@ Evidence cards: `count-errors-per-opportunity-and-check-coder-agreement`,
 ## Not built yet
 
 - Pooling the results of several trials of the same lesson into one estimate.
-- A page that draws a lesson's family tree from its versions.
+- A page that draws a lesson's whole family tree. A trial's page lists up to 100 of the
+  trials started from it, one step down, says so when there are more, and goes no further.
+- Using a trial's sealed questions again at another table, so that a lesson can be repeated
+  on the very same questions without anyone being shown them.
+- Counting repeats by other people apart from repeats by the same person. That needs
+  accounts.
 - A second marker's check on a sample of externally marked work.
 - A second person's check on a sample of coded debriefs, with a figure for how often the
   two agree, and a key for the person who codes that is separate from the trial key.

@@ -3,6 +3,7 @@
 
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
+import { checkPlan } from '../src/protocol/plan.mjs';
 import { MARKUP_PERCENT } from '../src/protocol/price.mjs';
 import { ROUTE_PATTERNS } from '../src/worker/index.mjs';
 import { CARD_COUNT, CARDS } from '../src/worker/knowledge.mjs';
@@ -180,6 +181,12 @@ test('the example plan fits the published schema for a plan', async () => {
   };
   check(examplePlan(), schemas.Plan, 'plan');
   check(debriefPlan(), schemas.Plan, 'debrief plan');
+  // A plan that names the trial its lesson was started from fits too.
+  const started = examplePlan();
+  started.lesson = { id: started.lesson.id, version: started.lesson.version, made_from: 'ABCDEFGH12', licence: 'CC-BY-4.0' };
+  assert.deepEqual(checkPlan(started).errors, []);
+  check(started, schemas.Plan, 'plan started from a listed trial');
+  assert.deepEqual(Object.keys(schemas.Plan.properties.lesson.properties).toSorted(), ['id', 'licence', 'made_from', 'parent', 'twist', 'url', 'version']);
   assert.deepEqual(schemas.Plan.properties.marking.properties.method.enum, ['self', 'external', 'debrief']);
 });
 
@@ -196,6 +203,9 @@ test('the guide for AI assistants names every address it can use, and the rule a
   assert.match(guide.text, /- marking: \{ method: "self" \| "external" \| "debrief", second_marker_share\? \}/);
   assert.match(guide.text, /- debrief: \{ prompts: \[\{ id, prompt, codes: \[code ids\] \}\] \}, only when marking is "debrief"/);
   assert.match(guide.text, /Call them debriefs when you report them, never tests/);
+  assert.match(guide.text, /- lesson: \{ id, version, parent\?, twist\?, made_from\?, licence\?, url\? \}/);
+  assert.match(guide.text, /put that trial's id in "lesson\.made_from"/);
+  assert.match(guide.text, /Never copy its test questions: they are sealed, so write your own on the same codes\./);
   assert.match(guide.text, /\{ "part": "later-test" \}/, 'the guide says how to close the later test');
   const plug = await world.call('/plug');
   assert.match(plug.text, /later-test/);
