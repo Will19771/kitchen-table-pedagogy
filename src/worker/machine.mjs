@@ -30,6 +30,9 @@ You are probably an AI assistant helping someone design a lesson, test an app or
 3. Help them write two test forms, A and B, with different questions. Each claimed code needs the same number of chances on both forms, and at least 2. For a wrong answer that shows a particular mistake, tag it in "wrong_codes".
 4. If the lesson was made from an earlier version, record the parent and the one change, written as "I changed X because I expect Y." Change one thing per trial.
 5. Read the evidence cards before suggesting how to teach. Say which card you are leaning on, and say when a card is labelled contested.
+6. Check the plan before anyone registers it: POST ${origin}/v1/plans/check with the plan as JSON. It needs no key, and it registers and stores nothing. The answer has "ok", and "problems" that say in plain words what to put right.
+
+A person who would rather answer questions than write JSON can use ${origin}/build. It asks one question at a time and gives a plan to download. It is a script, not an AI.
 
 ## The plan
 
@@ -104,6 +107,14 @@ export const openapi = (origin) => ({
   },
   servers: [{ url: origin }],
   paths: {
+    '/v1/plans/check': {
+      post: {
+        operationId: 'checkPlan',
+        summary: 'Check a plan without registering it. Nothing is registered or stored.',
+        requestBody: jsonBody(ref('Plan')),
+        responses: { 200: answers('Whether registration would accept the plan. "problems" says what to put right.', ref('PlanCheck')), 400: problem('The body is not JSON.'), 413: problem('The body is too large.') },
+      },
+    },
     '/v1/trials': {
       post: {
         operationId: 'registerTrial',
@@ -177,6 +188,30 @@ export const openapi = (origin) => ({
     securitySchemes: { trialKey: { type: 'http', scheme: 'bearer', description: 'The trial key, shown once when the trial is registered.' } },
     schemas: {
       Problem: { type: 'object', required: ['error'], properties: { error: { type: 'string' }, problems: { type: 'array' } } },
+      PlanCheck: {
+        type: 'object',
+        required: ['ok', 'problems', 'warnings', 'note'],
+        additionalProperties: false,
+        properties: {
+          ok: { type: 'boolean' },
+          problems: { type: 'array', items: { type: 'string' } },
+          warnings: { type: 'array', items: { type: 'string' } },
+          review: {
+            type: 'object',
+            description: 'Only when ok is true: the lines of the approval checklist that a rule can check.',
+            required: ['checklist', 'checks'],
+            properties: {
+              checklist: { type: 'string' },
+              checks: {
+                type: 'array',
+                items: { type: 'object', required: ['id', 'title', 'by', 'outcome', 'reasons'], properties: { id: { type: 'string' }, title: { type: 'string' }, by: { const: 'rule' }, outcome: { enum: ['pass', 'doubt'] }, reasons: { type: 'array', items: { type: 'string' } } } },
+              },
+            },
+          },
+          not_checked: { type: 'array', items: { type: 'string' } },
+          note: { type: 'string' },
+        },
+      },
       Code: {
         type: 'object',
         required: ['id', 'label', 'kind'],

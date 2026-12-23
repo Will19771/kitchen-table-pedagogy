@@ -28,6 +28,7 @@ is not running in public yet.
 
 | Method and address | Key | What it does |
 |---|---|---|
+| `POST /v1/plans/check` | None | Checks a plan and registers nothing. Says in plain words what to put right. |
 | `POST /v1/trials` | See "Registration" | Registers a plan. Answers with the trial id, the fingerprint and the trial key. |
 | `GET /v1/trials/{id}` | None | A listed trial's frozen plan and fingerprint. |
 | `POST /v1/trials/{id}/learners` | Trial key | Gives out code numbers, each with the addresses of its tests. |
@@ -49,6 +50,23 @@ carries `problems`, a list saying what is wrong with each part.
 Registration is closed in this early build. `POST /v1/trials` needs the service's own admin
 key unless whoever runs the service has opened registration. Opening it to everyone waits
 for the approval check and for accounts.
+
+### Checking a plan first
+
+`POST /v1/plans/check` takes the same JSON as registration and needs no key. It registers
+nothing and stores nothing. A plan that would be refused still gets the answer `200`, so
+read `ok`:
+
+- `ok`: whether registration would accept the plan.
+- `problems`: what to put right, in plain words, one line for each fault.
+- `warnings`: things worth knowing that do not stop registration.
+- `review`: only when `ok` is true. The lines of the [approval checklist](APPROVAL.md)
+  that a rule can check, each with the outcome `pass` or `doubt`. The lines that need
+  judgement are not run here.
+
+A body that is not JSON gets `400`, and one that is too large gets `413`.
+
+[The builder](BUILDER.md) runs the same check when its last question has been answered.
 
 ## The steps
 

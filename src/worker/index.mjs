@@ -1,6 +1,8 @@
 // The Worker: every address the site and the plug answer.
 
 import * as api from './api.mjs';
+import { buildPage, checkHandler, exampleHandler, turnHandler } from './build.mjs';
+import { BUILD_SCRIPT } from './build-script.mjs';
 import { approvalPage, plugPage, pricesPage, privacyPage, protocolPage } from './guides.mjs';
 import { html } from './html.mjs';
 import { json, Problem, readText, text } from './http.mjs';
@@ -59,6 +61,9 @@ function evidenceOne(ctx) {
 // Every address, in the order it is tried. `:name` matches one part of the path.
 const ROUTES = [
   ['GET', '/', () => staticPage(pages.home())],
+  ['GET', '/build', () => staticPage(buildPage())],
+  ['GET', '/build/example', exampleHandler],
+  ['POST', '/build/turn', turnHandler],
   ['GET', '/trials', async (ctx) => page(pages.registry(await api.registryRows(ctx.db)))],
   ['GET', '/trials/:id', trialPage],
   ['GET', '/trials/:id/report', reportForm],
@@ -74,6 +79,7 @@ const ROUTES = [
   ['GET', '/approval', () => staticPage(approvalPage())],
   ['GET', '/assets/site.css', () => text(STYLE, 'text/css', 'public, max-age=3600')],
   ['GET', '/assets/test.js', () => text(TEST_SCRIPT, 'text/javascript', 'public, max-age=3600')],
+  ['GET', '/assets/build.js', () => text(BUILD_SCRIPT, 'text/javascript', 'public, max-age=300')],
   ['GET', '/llms.txt', (ctx) => text(llmsTxt(ctx.origin))],
   ['GET', '/robots.txt', () => text('User-agent: *\nDisallow: /t/\nDisallow: /v1/admin/\n')],
   ['GET', '/v1/openapi.json', (ctx) => json(openapi(ctx.origin), 200, { 'cache-control': 'public, max-age=300' })],
@@ -81,6 +87,7 @@ const ROUTES = [
   ['GET', '/v1/prices', api.prices],
   ['GET', '/v1/evidence', evidenceList],
   ['GET', '/v1/evidence/:id', evidenceOne],
+  ['POST', '/v1/plans/check', checkHandler],
   ['POST', '/v1/trials', api.register],
   ['GET', '/v1/trials/:id', api.trial],
   ['POST', '/v1/trials/:id/learners', api.enrol],
@@ -115,10 +122,13 @@ function match(route, parts) {
 // shown inside another site or app, because that is its job: it carries no rule about who may
 // frame it, so that it also works inside phone apps whose pages are not served over HTTPS. No
 // address is ever passed on as a referrer, since a test address contains a learner's code.
+// Two pages run a script of ours: the test page, and the builder, which also sends each answer
+// back to this site.
 function secure(response, path) {
   const headers = new Headers(response.headers);
   const framed = path.startsWith('/t/');
-  const extra = framed ? "; script-src 'self'" : "; frame-ancestors 'none'";
+  const builder = (path.length > 1 ? path.replace(/\/+$/, '') : path) === '/build';
+  const extra = framed ? "; script-src 'self'" : `; frame-ancestors 'none'${builder ? "; script-src 'self'; connect-src 'self'" : ''}`;
   headers.set('content-security-policy', `default-src 'none'; style-src 'self'; form-action 'self'; base-uri 'none'${extra}`);
   headers.set('x-content-type-options', 'nosniff');
   headers.set('referrer-policy', 'no-referrer');
@@ -132,7 +142,7 @@ async function answer(request, env) {
   const path = url.pathname.length > 1 ? url.pathname.replace(/\/+$/, '') : url.pathname;
   const parts = path.split('/');
   const method = request.method === 'HEAD' ? 'GET' : request.method;
-  const isApi = path.startsWith('/v1/');
+  const isApi = path.startsWith('/v1/') || path.startsWith('/build/');
   let known = false;
   try {
     for (const route of ROUTES) {

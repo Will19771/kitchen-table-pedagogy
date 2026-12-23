@@ -10,7 +10,7 @@ export const REPO = 'https://github.com/Will19771/kitchen-table-pedagogy';
 
 // A language's name in English, from its tag: "en" is English. A tag with no known name is
 // shown as it was written.
-function languageName(tag) {
+export function languageName(tag) {
   try {
     return new Intl.DisplayNames(['en-GB'], { type: 'language' }).of(tag) ?? tag;
   } catch {
@@ -27,7 +27,7 @@ function withCardLinks(text) {
 }
 const DESCRIPTION = 'Teach anything with test, teach, test, and find out what worked. Every trial is registered before it runs and every result is published.';
 
-export function layout({ title, body, framed = false, data = {}, description = DESCRIPTION }) {
+export function layout({ title, body, framed = false, data = {}, description = DESCRIPTION, script = null }) {
   const attributes = Object.entries(data).map(([name, value]) => html` data-${name}="${value}"`);
   return html`<!doctype html>
 <html lang="en-GB">
@@ -43,7 +43,7 @@ ${framed
   ? ''
   : html`<header class="site">
 <a class="name" href="/">Kitchen Table Pedagogy</a>
-<nav aria-label="Main"><a href="/trials">Trials</a><a href="/evidence">Evidence</a><a href="/protocol">Protocol</a><a href="/plug">The plug</a><a href="/prices">Prices</a></nav>
+<nav aria-label="Main"><a href="/build">Build</a><a href="/trials">Trials</a><a href="/evidence">Evidence</a><a href="/protocol">Protocol</a><a href="/plug">The plug</a><a href="/prices">Prices</a></nav>
 </header>`}
 <main>
 ${body}
@@ -53,7 +53,8 @@ ${framed
 <script src="/assets/test.js"></script>` : ''}`
   : html`<footer class="site">
 <p>Code under the Apache License 2.0. Knowledge under CC BY 4.0. <a href="${REPO}">Source on GitHub</a>. <a href="/privacy">What we keep</a>. <a href="/approval">How trials are approved</a>.</p>
-</footer>`}
+</footer>${script ? html`
+<script src="${script}" defer></script>` : ''}`}
 </body>
 </html>
 `.toString();
@@ -80,7 +81,7 @@ export const home = () =>
 <p><a href="/protocol">Read the protocol</a></p>
 
 <h2>Who it is for</h2>
-<div class="card"><h3>At your own table</h3><p>A teacher, a parent teaching at home, a student teaching other students. Take a lesson someone has already tried and run it as it is, or change one thing and say why: "I changed X because I expect Y." Your result joins theirs.</p></div>
+<div class="card"><h3>At your own table</h3><p>A teacher, a parent teaching at home, a student teaching other students. Take a lesson someone has already tried and run it as it is, or change one thing and say why: "I changed X because I expect Y." Your result joins theirs.</p><p><a href="/build">Build a lesson and its test</a></p></div>
 <div class="card"><h3>In your app</h3><p>Any app, on a phone or on the web, can plug in. Your learners take the test inside your app, on a page we serve. You never hold the questions, and nobody can pay for a better result.</p><p><a href="/plug">How the plug works</a></p></div>
 <div class="card"><h3>With your AI assistant</h3><p>The plug and the evidence cards are written so that an AI assistant can read them. Point yours at <a href="/llms.txt">/llms.txt</a> and ask it to design a trial with you.</p></div>
 
