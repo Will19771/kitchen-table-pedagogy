@@ -160,7 +160,8 @@ export const TEST_SCRIPT = `
 
 // The page of prompts in a debrief. This copies what the learner typed to their own clipboard,
 // so that they can paste it into a message to the person running the trial. It sends nothing
-// and stores nothing. The page's own rules forbid both: see `secure` in index.mjs.
+// and stores nothing, and a test reads it to hold it to that (test/debrief.test.mjs). The
+// rules sent with the page are a second line of defence: see `secure` in index.mjs.
 export const DEBRIEF_SCRIPT = `
 (function () {
   var button = document.getElementById('copy');

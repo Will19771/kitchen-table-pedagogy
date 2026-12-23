@@ -85,7 +85,10 @@ test('the documents describe a debrief with the numbers, addresses and words the
   const api = read('src/worker/api.mjs');
   assert.ok(api.includes('debrief_prompts: `${ctx.origin}/d/${id}`') && api.includes('debrief_coding: `${ctx.origin}/trials/${id}/debrief`'));
   const privacy = flat('docs/PRIVACY.md');
-  assert.ok(privacy.includes('**What a learner says or types in a debrief.** The page of prompts cannot send or save anything'));
+  assert.ok(privacy.includes('**What a learner says or types in a debrief.** The page of prompts sends nothing and saves nothing'));
+  assert.ok(privacy.includes('Those rules are a second line of defence and not a proof.'), 'the privacy document does not promise more than a browser can enforce');
+  assert.ok(privacy.includes('A learner who would sooner not rely on that can say their answers aloud.'));
+  assert.ok(read('src/worker/guides.mjs').includes('That rests on the code we serve, which is public, and not on anything a browser can prove.'), 'the privacy page says the same');
   assert.ok(privacy.includes('It never shows what was ticked.'));
   assert.match(privacy, /A debrief on its way to the person who codes it\.\*\* The service never receives a learner's words/);
   for (const path of ['README.md', 'docs/PROTOCOL.md', 'docs/PLUG.md']) assert.ok(read(path).includes('examples/knitting-cast-on/plan.json') || path === 'README.md', path);

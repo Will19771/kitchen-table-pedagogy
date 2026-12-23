@@ -64,9 +64,10 @@ hold anything about a learner. There is no other place.
 - **Names, email addresses or any contact detail.** There is no column for one.
 - **Answers.** A test taken on the page is marked in memory, turned into counts, and the
   answers are let go. They are never written to the database.
-- **What a learner says or types in a debrief.** The page of prompts cannot send or save
-  anything: what is typed stays on the learner's own device, and the learner passes it on
-  themselves. The person who codes it ticks boxes, and only the ticks are sent.
+- **What a learner says or types in a debrief.** The page of prompts sends nothing and
+  saves nothing: what is typed stays on the learner's own device, and the learner passes it
+  on themselves. The person who codes it ticks boxes, and only the ticks are sent. What
+  this rests on is set out below, under "The page of prompts in a debrief".
 - **The list that says whose code is whose.** It stays with the teacher or the app that
   handed the codes out.
 - **Recordings, photographs or written work.**
@@ -91,6 +92,25 @@ when each side has at least 5 finishers.
 The author of a trial can read a fuller report with the trial key. It shows counts at any
 size of table, because the author already knows their own learners, and it never shows a
 code number beside a result.
+
+## The page of prompts in a debrief
+
+The page on which a learner types their answers is built to send nothing.
+
+- It has no form, and its boxes have no name, so a browser has nothing to submit.
+- It runs one script, which is ours. The script copies the answers to the learner's own
+  clipboard, or shows them in one box to be copied by hand, and does nothing else. A test
+  reads the script and fails if it ever sends, stores, moves to another address or adds
+  anything to the page.
+- The page is sent with rules that the browser enforces. They refuse a form being posted,
+  a fetch, a beacon, a socket, a picture and a frame, and they refuse any script that is
+  not served from this site.
+
+Those rules are a second line of defence and not a proof. They do not stop a site from
+changing the script it serves, and a script that set out to could still pass text to this
+site inside the address of a stylesheet or a script, or by moving the browser to another
+address. So the promise rests on the code, which is public, and on the test. A learner who
+would sooner not rely on that can say their answers aloud.
 
 ## The coding sheet for a debrief
 

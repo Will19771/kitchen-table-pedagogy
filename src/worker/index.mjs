@@ -172,8 +172,11 @@ function match(route, parts) {
 // address is ever passed on as a referrer, since a test address contains a learner's code.
 // Three pages run a script of ours: the test page, the builder, which also sends each answer
 // back to this site, and the page of prompts in a debrief. That last page is the strictest
-// of all. Its script copies what the learner typed to their own clipboard, and the page may
-// send nothing anywhere: no form can be posted from it and no connection can be opened.
+// of all. Its script copies what the learner typed to their own clipboard. No form can be
+// posted from the page, and it may not fetch, open a socket, or load a picture or a frame.
+// These rules are a second line of defence and not a proof: they would not stop a script of
+// ours from passing text along inside the address of a stylesheet or a script, or by moving
+// to another address. So a test reads that script: see test/debrief.test.mjs.
 function secure(response, path) {
   const headers = new Headers(response.headers);
   const prompts = path.startsWith('/d/');

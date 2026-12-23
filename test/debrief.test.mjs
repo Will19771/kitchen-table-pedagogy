@@ -106,7 +106,7 @@ test('each prompt gives one chance for each code it names, and a tick is one sho
   }, 'a tick counts once, and only at a prompt that names the code');
 });
 
-test('the page of prompts shows every learner the same prompts, and can send nothing', async () => {
+test('the page of prompts shows every learner the same prompts, and sends nothing', async () => {
   const world = makeWorld();
   const plan = debriefPlan();
   const trial = await world.register(plan);
@@ -119,7 +119,7 @@ test('the page of prompts shows every learner the same prompts, and can send not
 
   const page = await world.call(`/d/${trial.trial_id}`);
   assert.equal(page.status, 200);
-  assert.equal(page.headers.get('content-security-policy'), "default-src 'none'; style-src 'self'; form-action 'none'; base-uri 'none'; script-src 'self'", 'the page may load our own script and send nothing anywhere');
+  assert.equal(page.headers.get('content-security-policy'), "default-src 'none'; style-src 'self'; form-action 'none'; base-uri 'none'; script-src 'self'", 'the page may run our own script, and may not post a form, fetch, or load a picture or a frame');
   assert.equal(page.headers.get('x-robots-tag'), 'noindex');
   assert.equal(page.headers.get('cache-control'), 'no-store');
   assert.match(page.headers.get('permissions-policy'), /microphone=\(\)/, 'the page itself never asks for the microphone');
@@ -138,7 +138,15 @@ test('the page of prompts shows every learner the same prompts, and can send not
   const script = await world.call('/assets/debrief.js');
   assert.match(script.headers.get('content-type'), /^text\/javascript/);
   assert.match(script.text, /navigator\.clipboard\.writeText\(text\)/);
-  assert.doesNotMatch(script.text, /fetch|XMLHttpRequest|sendBeacon|WebSocket|EventSource|postMessage|Storage|indexedDB|cookie|location|\.src\b|\.href\b|import/, 'the script copies to the clipboard and does nothing else');
+  // The rules sent with the page would not stop a script of ours from passing text along inside
+  // the address of a stylesheet or a script, or by moving to another address. So the script is
+  // read here: it may not send, store, move to another address, or add anything to the page.
+  const sends = /fetch|XMLHttpRequest|sendBeacon|WebSocket|EventSource|RTCPeer|postMessage|Worker|submit\(/;
+  const stores = /Storage|indexedDB|caches|cookie/;
+  const moves = /location|navigate|history|open\(|assign\(/;
+  const adds = /createElement|appendChild|append\(|prepend\(|insertAdjacent|insertBefore|replaceWith|cloneNode|innerHTML|outerHTML|document\.write|setAttribute|\.src\b|\.href\b|\.action\b|import|eval|Function\(|setTimeout|setInterval/;
+  for (const [what, forbidden] of Object.entries({ sends, stores, moves, adds })) assert.doesNotMatch(script.text, forbidden, `the script copies to the clipboard and does nothing else: it never ${what}`);
+  assert.equal(script.text.match(/navigator\.clipboard/g).length, 3, 'the clipboard is the only thing of the browser it touches');
 
   const withTests = await world.register(examplePlan());
   assert.equal((await world.call(`/d/${withTests.trial_id}`)).status, 404, 'a trial with tests has no page of prompts');

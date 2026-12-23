@@ -212,7 +212,7 @@ export const privacyPage = () =>
 <ul>
 <li><strong>Names, email addresses or any contact detail.</strong> There is nowhere to put one.</li>
 <li><strong>Answers.</strong> A test taken here is marked, turned into codes, and the answers are let go. They are never written down.</li>
-<li><strong>What a learner says or types in a debrief.</strong> The page of prompts sends nothing and saves nothing, and the person who codes it sends only ticks.</li>
+<li><strong>What a learner says or types in a debrief.</strong> The page of prompts sends nothing and saves nothing, and the person who codes it sends only ticks. That rests on the code we serve, which is public, and not on anything a browser can prove. A learner who would sooner not rely on it can say their answers aloud.</li>
 <li><strong>The list that says whose code is whose.</strong> It stays with the teacher or the app that handed the codes out.</li>
 <li><strong>Recordings, photographs or written work.</strong></li>
 <li><strong>The time of day of a finished test.</strong> Only the day.</li>
