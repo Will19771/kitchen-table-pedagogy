@@ -47,7 +47,7 @@ p, ul, ol, dl, table, blockquote { margin: 0 0 1rem; }
 .verdict.improved, .verdict.held, .verdict.twist-better { color: var(--good); }
 .verdict.worse, .verdict.went-the-wrong-way { color: var(--bad); }
 .verdict.cannot-tell, .verdict.not-shown, .verdict.partly-held, .verdict.parent-better { color: var(--unsure); }
-.tag { display: inline-block; border: 1px solid var(--line); border-radius: 999px; padding: 0.05rem 0.6rem; font-size: 0.82rem; color: var(--soft); margin: 0 0.25rem 0.25rem 0; }
+.tag { display: inline-block; border: 1px solid var(--line); border-radius: 0.9rem; padding: 0.05rem 0.6rem; font-size: 0.82rem; color: var(--soft); margin: 0 0.25rem 0.25rem 0; }
 table { border-collapse: collapse; width: 100%; font-size: 0.95rem; }
 th, td { text-align: left; padding: 0.45rem 0.6rem 0.45rem 0; border-bottom: 1px solid var(--line); vertical-align: top; }
 th { font-weight: 600; }
