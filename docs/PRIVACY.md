@@ -71,6 +71,8 @@ learner.
   saves nothing: what is typed stays on the learner's own device, and the learner passes it
   on themselves. The person who codes it ticks boxes, and only the ticks are sent. What
   this rests on is set out below, under "The page of prompts in a debrief".
+- **Anything from a short check at `/find`.** The answers are marked in memory and let go.
+  No answer, no code and no count that anyone took a check is written anywhere.
 - **The list that says whose code is whose.** It stays with the teacher or the app that
   handed the codes out.
 - **Recordings, photographs or written work.**

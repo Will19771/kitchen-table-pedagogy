@@ -1,7 +1,7 @@
 // The plug described for machines: a plain-text guide for an AI assistant and an OpenAPI
 // description for tools. Both are built from the same constants the code uses.
 
-import { AGE_BANDS, CLOCKS, DEVICES, MAX_CODES_PER_PROMPT, MAX_PRIMARY, MAX_PROMPTS, PROTOCOL, SETTINGS } from '../protocol/plan.mjs';
+import { AGE_BANDS, CLOCKS, DEVICES, FEWEST_TASTER, MAX_CODES_PER_PROMPT, MAX_PRIMARY, MAX_PROMPTS, MAX_TASTER, PROTOCOL, SETTINGS } from '../protocol/plan.mjs';
 import { MIN_GROUP } from '../protocol/result.mjs';
 import { LEARNER_CODE_LENGTH, VERB_COMPLETED, VERB_EXPERIENCED, X_CLOCK, X_FORM, X_OBSERVATIONS } from '../protocol/statements.mjs';
 import { CARD_COUNT } from './knowledge.mjs';
@@ -52,6 +52,7 @@ POST ${origin}/v1/trials with a JSON object. Unknown fields are refused.
 - dose: { description, min_minutes, clock: ${CLOCKS.join(' | ')} }, optional
 - teaching: [{ codes: [code ids], move: "worked-example", minutes? }], optional
 - tests: { A: { items }, B: { items }, C?: { items } }, only when marking is "self"
+- taster: { items }, optional. ${FEWEST_TASTER} to ${MAX_TASTER} public questions in the same shape as test items. Anyone may answer them at ${origin}/find to see whether the lesson is for them. They are no part of the measure, and none may repeat a test question
   - item: { id, prompt, options: [text], key: position of the right answer counting from 0, codes: [code ids], wrong_codes?: [null or an error code id, one per option] }
 - debrief: { prompts: [{ id, prompt, codes: [code ids] }] }, only when marking is "debrief", and then with no tests. 1 to ${MAX_PROMPTS} prompts, each naming 1 to ${MAX_CODES_PER_PROMPT} codes
 
@@ -313,6 +314,7 @@ export const openapi = (origin) => ({
             },
           },
           tests: { type: 'object', additionalProperties: false, properties: { A: ref('Form'), B: ref('Form'), C: ref('Form') } },
+          taster: { ...ref('Form'), description: 'Optional. A few public questions on the plan\'s codes, which anyone may answer at /find to see whether the lesson is for them. Not part of the measure. None may repeat a sealed test question.' },
           debrief: {
             type: 'object',
             required: ['prompts'],

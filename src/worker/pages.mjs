@@ -43,7 +43,7 @@ ${framed
   ? ''
   : html`<header class="site">
 <a class="name" href="/">Kitchen Table Pedagogy</a>
-<nav aria-label="Main"><a href="/build">Build</a><a href="/trials">Trials</a><a href="/evidence">Evidence</a><a href="/protocol">Protocol</a><a href="/plug">The plug</a><a href="/prices">Prices</a></nav>
+<nav aria-label="Main"><a href="/build">Build</a><a href="/find">Find</a><a href="/trials">Trials</a><a href="/evidence">Evidence</a><a href="/protocol">Protocol</a><a href="/plug">The plug</a><a href="/prices">Prices</a></nav>
 </header>`}
 <main>
 ${body}
@@ -573,3 +573,69 @@ ${source.quote ? html`<blockquote><p>"${source.quote}"</p><p class="small">Quota
 }
 
 export const notFound = () => layout({ title: 'Not found', body: html`<h1>There is nothing at this address</h1><p><a href="/">Go to the front page</a></p>` });
+
+// Finding a lesson by what a learner gets wrong: the checks there are, one check, and what
+// its answers showed. A check is a plan's public taster. Nothing a learner does here is kept.
+export const FIND_SHOWN = 100;
+
+const FIND_KEPT = 'Your answers are marked and thrown away. Nothing is kept: no answers, no codes, and no count that anyone took this check.';
+
+export function findIndex(rows, more = false) {
+  return layout({
+    title: 'Find a lesson',
+    body: html`<h1>Find a lesson by what you get wrong</h1>
+<p>Answer a few questions. You are then shown the lessons whose trials improved the things your answers showed. You need no code and no account.</p>
+<p class="small">${FIND_KEPT}</p>
+${rows.length === 0
+      ? html`<p>No listed lesson has a short check yet. <a href="/trials">The list of trials</a> shows every listed lesson.</p>`
+      : html`<ul class="plain">
+${rows.map((row) => html`<li><a href="/find/${row.id}">${row.plan.title}</a>${row.plan.author ? html` by ${row.plan.author}` : ''}: ${row.plan.taster.items.length} questions.</li>`)}
+</ul>`}
+${more ? html`<p class="small">These are the newest ${rows.length}. There are more.</p>` : ''}`,
+  });
+}
+
+export function findCheck(found) {
+  return layout({
+    title: `A short check: ${found.plan.title}`,
+    body: html`<p class="small"><a href="/find">Find a lesson</a> / ${found.plan.title}</p>
+<h1>A short check</h1>
+<p>These ${found.plan.taster.items.length} questions go with the lesson "${found.plan.title}". They are not a test and do not count towards anything, so an honest try is worth more than a lucky guess.</p>
+<p class="small">${FIND_KEPT}</p>
+<form class="test" method="post" action="/find/${found.id}">
+${found.plan.taster.items.map(
+      (item, number) => html`<fieldset><legend>${number + 1}. ${item.prompt}</legend>
+${item.options.map((option, value) => html`<label><input type="radio" name="${item.id}" value="${value}" required> <span>${option}</span></label>`)}
+</fieldset>`,
+    )}
+<p><button type="submit">See what it shows</button></p>
+</form>`,
+  });
+}
+
+export function findShown(found, shown, lessons, more = false) {
+  const labels = new Map(found.plan.taxonomy.codes.map((code) => [code.id, code.label]));
+  const named = (codes) => codes.map((code) => labels.get(code) ?? code).join('; ');
+  return layout({
+    title: `What the check showed: ${found.plan.title}`,
+    body: html`<p class="small"><a href="/find">Find a lesson</a> / <a href="/find/${found.id}">${found.plan.title}</a></p>
+<h1>What your answers showed</h1>
+<p>You got ${shown.right} of ${shown.items} right.</p>
+${shown.needs.length === 0
+      ? html`<p>These questions found nothing for a lesson to change. That is a few questions, so it does not show that there is nothing to learn here.</p>`
+      : html`<ul class="plain">
+${shown.needs.map((need) => html`<li><strong>${need.label}.</strong> ${need.kind === 'error' ? `You made this mistake in ${need.count} of the ${need.chances} questions that could show it.` : `You showed this in ${need.count} of the ${need.chances} questions that asked for it.`}</li>`)}
+</ul>
+<p class="small">A few questions are a pointer and not a diagnosis.</p>
+<h2>Lessons whose trials improved these</h2>
+${lessons.length === 0
+        ? html`<p>No listed lesson on this list of codes has a published result that improved any of these yet. <a href="/trials">The list of trials</a> shows every listed lesson.</p>`
+        : html`<ol>
+${lessons.map((lesson) => html`<li><a href="/trials/${lesson.trial_id}">${lesson.title}</a>${lesson.author ? html` by ${lesson.author}` : ''}, version ${lesson.version}. Improved ${lesson.improved.length} of your ${shown.needs.length}: ${named(lesson.improved)}.${lesson.worse.length > 0 ? ` Got worse: ${named(lesson.worse)}.` : ''} ${lesson.finished} learners finished its trial.</li>`)}
+</ol>
+<p class="small">In order of how many of your ${shown.needs.length} each one improved. Only codes a trial made a claim about are counted, and only results with enough learners to show. A trial says what happened at one table. It does not promise the same for you.</p>`}
+${more ? html`<p class="small">Only the newest ${FIND_SHOWN} results on this list of codes were looked at.</p>` : ''}`}
+<p><a href="/find/${found.id}">Answer again</a></p>
+<p class="small">${FIND_KEPT}</p>`,
+  });
+}

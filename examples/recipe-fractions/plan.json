@@ -177,5 +177,41 @@
         }
       ]
     }
+  },
+  "taster": {
+    "items": [
+      {
+        "id": "t1",
+        "prompt": "A soup needs 1/4 teaspoon of salt. You are making double. How much salt do you need?",
+        "options": ["2/8 teaspoon", "1/2 teaspoon", "1/8 teaspoon"],
+        "key": 1,
+        "codes": ["doubles-a-fraction", "treats-bottom-like-top", "changes-both-parts"],
+        "wrong_codes": ["changes-both-parts", null, "treats-bottom-like-top"]
+      },
+      {
+        "id": "t2",
+        "prompt": "A cake needs 1/3 cup of milk. You are making half. How much milk do you need?",
+        "options": ["1/6 cup", "2/3 cup", "2/6 cup"],
+        "key": 0,
+        "codes": ["halves-a-fraction", "treats-bottom-like-top", "changes-both-parts"],
+        "wrong_codes": [null, "treats-bottom-like-top", "changes-both-parts"]
+      },
+      {
+        "id": "t3",
+        "prompt": "A stew needs 3/8 cup of stock. You are making double. How much stock do you need?",
+        "options": ["3/16 cup", "6/16 cup", "3/4 cup"],
+        "key": 2,
+        "codes": ["doubles-a-fraction", "treats-bottom-like-top", "changes-both-parts"],
+        "wrong_codes": ["treats-bottom-like-top", "changes-both-parts", null]
+      },
+      {
+        "id": "t4",
+        "prompt": "A sauce needs 1/5 cup of cream. You are making half. How much cream do you need?",
+        "options": ["1/10 cup", "2/10 cup", "2/5 cup"],
+        "key": 0,
+        "codes": ["halves-a-fraction", "treats-bottom-like-top", "changes-both-parts"],
+        "wrong_codes": [null, "changes-both-parts", "treats-bottom-like-top"]
+      }
+    ]
   }
 }

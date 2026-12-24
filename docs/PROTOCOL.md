@@ -50,6 +50,7 @@ Nothing is measured until the author has said, in writing, what they expect to c
 | `teaching` | Optional. Which codes each part of the lesson teaches, by which move, for how long. | Up to 30 steps. |
 | `tests` | Two forms, A and B, with different questions. An optional form C for the later test. | Self-marked trials only. |
 | `debrief` | The prompts of a debrief, each with the codes an answer to it could show. | 1 to 20 prompts. Debrief trials only. |
+| `taster` | A few public questions on the plan's codes, for anyone to answer at `/find`. Not part of the measure. | Optional. 2 to 8 questions. None may repeat a test question. |
 
 A plan with a part the protocol does not know is refused, so that nothing unexamined rides
 along.
@@ -348,6 +349,28 @@ screen reader.
 Evidence cards: `count-errors-per-opportunity-and-check-coder-agreement`,
 `pretest-sensitisation-and-retest-gains`.
 
+## 12. Finding a lesson by what you get wrong
+
+A plan may carry a **taster**: 2 to 8 public questions on the plan's own codes, in the same
+shape as test questions. Anyone can answer them at `/find`, with no code number and no
+account.
+
+- **A taster is public, so it is no part of the measure.** The two tests stay sealed, and
+  a plan is refused if a taster question repeats one of them.
+- **The answers are marked and thrown away.** Nothing is kept: no answers, no codes, and no
+  count that anyone took the check.
+- **The page says what the answers showed:** a mistake made at least once, or a skill not
+  shown every time.
+- **It then lists lessons.** These are listed trials on the same list of codes, the same id
+  and version, whose published result says a code improved. Only codes a trial made a claim
+  about are counted, and only results with enough finishers to show. They are in order of
+  how many of the learner's own codes each improved.
+- **A trial that improved none of them is left out.** With no such trial the page says so,
+  and suggests nothing.
+
+Two limits are printed on the page. A few questions are a pointer and not a diagnosis. And
+a trial says what happened at one table: it does not promise the same for the next learner.
+
 ## What the protocol cannot do
 
 - A trial with no comparison shows that something changed between two tests. It cannot show
@@ -364,6 +387,8 @@ Evidence cards: `count-errors-per-opportunity-and-check-coder-agreement`,
 
 ## Not built yet
 
+- A taster made in the builder, or answered aloud for a debrief lesson.
+- Finding lessons across two lists of codes that mean the same thing.
 - Pooling the results of several trials of the same lesson into one estimate.
 - A page that draws a lesson's whole family tree. A trial's page lists up to 100 of the
   trials started from it, one step down, says so when there are more, and goes no further.
