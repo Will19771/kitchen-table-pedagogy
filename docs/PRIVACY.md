@@ -20,7 +20,9 @@ These are all the tables in [`migrations/0001_init.sql`](../migrations/0001_init
 hold anything about a learner. There is no other place. A second file,
 [`migrations/0002_made_from.sql`](../migrations/0002_made_from.sql), adds one column to the
 table of trials: the id of the trial a lesson was started from. It adds nothing about a
-learner.
+learner. A third file, [`migrations/0003_interest.sql`](../migrations/0003_interest.sql),
+adds the list of adults who asked for news. It holds nothing about a learner, and it is
+set out below under "An adult who asks for news".
 
 ### `learners`
 
@@ -64,7 +66,9 @@ learner.
 
 ## What is never kept
 
-- **Names, email addresses or any contact detail.** There is no column for one.
+- **A learner's name, email address or any contact detail.** There is no column for one.
+  The one contact detail the service holds is the address of an adult who asked for news,
+  set out below.
 - **Answers.** A test taken on the page is marked in memory, turned into counts, and the
   answers are let go. They are never written to the database.
 - **What a learner says or types in a debrief.** The page of prompts sends nothing and
@@ -131,6 +135,29 @@ A plan carries what its author chose to put in it: a title, an optional name tha
 in public (a pen name is fine), the lesson, and the test questions or the prompts of a
 debrief. The trial key is shown
 once and only its fingerprint is kept.
+
+## An adult who asks for news
+
+The page at `/join` tells home educating families what is coming. An adult can leave an
+email address there to be told when that part of the site opens. The form asks them to say
+that they are 18 or over, and it asks nothing about a child.
+
+### `interest`
+
+| Column | What it holds |
+|---|---|
+| `email` | The address, in lower case. An address is on the list once. |
+| `wants` | Which of three things the person said they would mostly like to do: use lessons, make lessons, or both. Empty if they left it out. |
+| `day` | The day the address was left. Not the time of day. |
+
+- The address is used only to send news of the opening. It is not passed on.
+- Anyone can take an address off the list at `/join/leave`. The answer is the same whether
+  or not the address was there, so the page cannot be used to find out who is on the list.
+- The list can be read only with the admin key.
+- An address is not checked by sending it a message, so a person could type an address that
+  is not theirs. The first message sent to the list has to say how to be taken off it.
+- How long an address is kept after the opening is not settled. It belongs in the privacy
+  notice that a lawyer checks before launch.
 
 ## A draft in the builder
 

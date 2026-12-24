@@ -45,6 +45,9 @@ What is here:
 - **What is kept about a learner,** which is a code number and counts.
   [docs/PRIVACY.md](docs/PRIVACY.md)
 - **Proposed prices.** [docs/PRICING.md](docs/PRICING.md)
+- **A page for families who teach at home,** which says what is coming and lets an adult
+  leave an email address to be told when it opens. [docs/PRIVACY.md](docs/PRIVACY.md) says
+  what is kept.
 
 What is not here yet: accounts, an AI behind the builder, the AI check that reads the
 approval checklist, payments, pages where people add to a topic together, and pooled

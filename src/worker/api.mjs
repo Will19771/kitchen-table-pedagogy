@@ -379,11 +379,18 @@ export async function prices() {
   });
 }
 
-// The two admin addresses answer "not found" to anyone without the admin key.
+// The admin addresses answer "not found" to anyone without the admin key.
 export async function adminHeld(ctx) {
   if (!(await isAdmin(ctx))) throw new Problem(404, 'Not found.');
   const rows = await store.held(ctx.db);
   return json({ count: rows.length, held: rows.map((row) => ({ trial_id: row.id, registered_on: row.registered_on, plan: row.plan, tests: row.tests, review: row.review })) });
+}
+
+// The people who asked to be told when the site opens to families.
+export async function adminInterest(ctx) {
+  if (!(await isAdmin(ctx))) throw new Problem(404, 'Not found.');
+  const rows = await store.interestList(ctx.db);
+  return json({ count: rows.length, people: rows });
 }
 
 export async function adminDecide(ctx) {

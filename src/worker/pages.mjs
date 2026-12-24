@@ -83,6 +83,7 @@ export const home = () =>
 <p><a href="/protocol">Read the protocol</a></p>
 
 <h2>Who it is for</h2>
+<div class="card"><h3>Families who teach at home</h3><p>An open research project that families take part in is coming: lessons tried at real kitchen tables, with every result published. Leave an email address and we will tell you when it opens.</p><p><a href="/join">For families who teach at home</a></p></div>
 <div class="card"><h3>At your own table</h3><p>A teacher, a parent teaching at home, a student teaching other students. Take a lesson someone has already tried and run it as it is, or change one thing and say why: "I changed X because I expect Y." Your result joins theirs.</p><p><a href="/build">Build a lesson and its test</a></p></div>
 <div class="card"><h3>In your app</h3><p>Any app, on a phone or on the web, can plug in. Your learners take the test inside your app, on a page we serve. You never hold the questions, and nobody can pay for a better result.</p><p><a href="/plug">How the plug works</a></p></div>
 <div class="card"><h3>With your AI assistant</h3><p>The plug and the evidence cards are written so that an AI assistant can read them. Point yours at <a href="/llms.txt">/llms.txt</a> and ask it to design a trial with you.</p></div>
@@ -639,3 +640,94 @@ ${more ? html`<p class="small">Only the newest ${FIND_SHOWN} results on this lis
 <p class="small">${FIND_KEPT}</p>`,
   });
 }
+
+// The page for home educating families, shown before the site opens to them, and the form on
+// which an adult leaves an email address to be told when it does.
+const WANTS = [
+  ['use', 'Use lessons that other families have tried'],
+  ['make', 'Make lessons and share them'],
+  ['both', 'Both'],
+];
+export const WANT_IDS = WANTS.map(([id]) => id);
+
+const joinForm = (problem, kept) => html`<form method="post" action="/join">
+${problem ? html`<p class="bad" role="alert">${problem}</p>` : ''}
+<p><label for="email">Your email address</label><br><input id="email" name="email" type="email" required maxlength="254" autocomplete="email" spellcheck="false" value="${kept.email ?? ''}"></p>
+<fieldset class="pick"><legend>What would you mostly like to do? You can leave this out.</legend>
+${WANTS.map(([id, words]) => html`<label><input type="radio" name="wants" value="${id}"${kept.wants === id ? html` checked` : ''}> <span>${words}</span></label>`)}
+</fieldset>
+<p class="pick"><label><input type="checkbox" name="adult" value="yes" required> <span>I am 18 or over.</span></label></p>
+<p class="aside"><label for="website">Leave this box empty</label> <input id="website" name="website" type="text" tabindex="-1" autocomplete="off"></p>
+<p><button type="submit">Tell me when it opens</button></p>
+</form>`;
+
+export const joinPage = (problem = null, kept = {}) =>
+  layout({
+    title: 'An open research project for families who teach at home',
+    description: 'An open research project that families who teach at home take part in: lessons tried at real kitchen tables, with every result published. Leave an email address to be told when it opens.',
+    body: html`
+<h1>An open research project for families who teach at home</h1>
+<p class="lead">Families at kitchen tables in many countries, finding out together what helps a child learn. Every lesson that is tried adds to an answer anyone can read.</p>
+<div class="card"><p><strong>Coming soon.</strong> This part of Kitchen Table Pedagogy is not open yet. Leave an email address and we will tell you when it is.</p></div>
+
+<h2>How a family takes part</h2>
+<ol class="steps">
+<li><strong>Pick a lesson another family has tried,</strong> or make your own.</li>
+<li><strong>A short test, the lesson, then a second test</strong> on fresh questions. You see what changed for your child, and only you see it.</li>
+<li><strong>Your table's result joins the others,</strong> as counts with no name. A lesson shows how many tables tried it and what changed, including the times nothing did.</li>
+<li><strong>Change one thing and say why.</strong> Your version keeps the name of the lesson it came from, so a good idea can be followed from table to table.</li>
+</ol>
+
+<h2>Why it is open</h2>
+<ul>
+<li><strong>Everything can be read, copied and built on:</strong> the lessons, the results, the evidence and the code. Nobody owns what families find out.</li>
+<li><strong>Every result is published,</strong> whatever it shows. That is what makes it research and not advertising.</li>
+<li><strong>Nobody can pay for a better result.</strong></li>
+</ul>
+
+<h2>What is kept about a child</h2>
+<ul>
+<li>Children have no accounts and nobody can message a child.</li>
+<li>We keep no child's name and no child's work. <a href="/privacy">What we keep, in full</a>.</li>
+</ul>
+
+<h2>Tell me when it opens</h2>
+${joinForm(problem, kept)}
+<p class="small">We keep your address and the day you left it, and use them only to tell you about the opening. We do not pass them on. <a href="/join/leave">Take my address off the list</a>.</p>
+`,
+  });
+
+export const joinThanks = () =>
+  layout({
+    title: 'Thank you',
+    body: html`
+<h1>Thank you</h1>
+<p class="lead">We will write to you when the site opens to families.</p>
+<p>Until then you can <a href="/">read how a trial works</a> or <a href="/evidence">read the evidence cards</a>.</p>
+<p class="small">Changed your mind? <a href="/join/leave">Take my address off the list</a>.</p>
+`,
+  });
+
+export const leavePage = (problem = null) =>
+  layout({
+    title: 'Take my address off the list',
+    body: html`
+<h1>Take my address off the list</h1>
+<p>Type the address you left. If it is on the list it is removed at once.</p>
+<form method="post" action="/join/leave">
+${problem ? html`<p class="bad" role="alert">${problem}</p>` : ''}
+<p><label for="email">Your email address</label><br><input id="email" name="email" type="email" required maxlength="254" autocomplete="email" spellcheck="false"></p>
+<p><button type="submit">Remove it</button></p>
+</form>
+`,
+  });
+
+export const leftPage = () =>
+  layout({
+    title: 'Done',
+    body: html`
+<h1>Done</h1>
+<p class="lead">If that address was on the list, it has been removed.</p>
+<p><a href="/">Back to the first page</a></p>
+`,
+  });
