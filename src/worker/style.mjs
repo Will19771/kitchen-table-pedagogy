@@ -37,6 +37,8 @@ h3 { font-size: 1.15rem; }
 p, ul, ol, dl, table, blockquote { margin: 0 0 1rem; }
 .lead { font-size: 1.2rem; }
 .small, small { font-size: 0.88rem; color: var(--soft); }
+p.bad { color: var(--bad); font-weight: 600; }
+.aside { position: absolute; left: -200rem; }
 .card { background: var(--blush); border: 1px solid var(--line); border-radius: 10px; padding: 1rem 1.15rem; margin: 0 0 1rem; }
 .card > :last-child { margin-bottom: 0; }
 .card h3 { margin-top: 0; }
@@ -73,7 +75,7 @@ button:hover, .button:hover { filter: brightness(0.93); }
 a.button:hover { color: var(--button-ink); }
 a.button.quiet:hover { color: var(--sky-ink); }
 button.quiet, .button.quiet { background: var(--sky); color: var(--sky-ink); }
-input[type="text"], input[type="password"], input[type="search"], textarea, select { font: inherit; width: 100%; padding: 0.65rem 0.75rem; border: 1px solid var(--line); border-radius: 8px; background: var(--card); color: var(--ink); }
+input[type="text"], input[type="email"], input[type="password"], input[type="search"], textarea, select { font: inherit; width: 100%; padding: 0.65rem 0.75rem; border: 1px solid var(--line); border-radius: 8px; background: var(--card); color: var(--ink); }
 .framed main { padding-top: 1rem; }
 [hidden] { display: none !important; }
 button.mini, .button.mini { padding: 0.3rem 0.7rem; font-size: 0.85rem; min-height: 2rem; }

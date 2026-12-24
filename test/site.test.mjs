@@ -9,7 +9,7 @@ import { ROUTE_PATTERNS } from '../src/worker/index.mjs';
 import { CARD_COUNT, CARDS } from '../src/worker/knowledge.mjs';
 import { debriefPlan, examplePlan, makeWorld } from '../tools/world.mjs';
 
-const PAGES = ['/', '/trials', '/evidence', '/protocol', '/plug', '/prices', '/privacy', '/approval'];
+const PAGES = ['/', '/join', '/join/leave', '/trials', '/evidence', '/protocol', '/plug', '/prices', '/privacy', '/approval'];
 const passAll = async ({ lines }) => Object.fromEntries(lines.map((line) => [line.id, { outcome: 'pass' }]));
 
 function adultPlan(change = () => {}) {

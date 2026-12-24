@@ -210,7 +210,7 @@ export const privacyPage = () =>
 </ul>
 <p>That is all. In particular we do not keep:</p>
 <ul>
-<li><strong>Names, email addresses or any contact detail.</strong> There is nowhere to put one.</li>
+<li><strong>A learner's name, email address or any contact detail.</strong> There is nowhere to put one.</li>
 <li><strong>Answers.</strong> A test taken here is marked, turned into codes, and the answers are let go. They are never written down.</li>
 <li><strong>What a learner says or types in a debrief.</strong> The page of prompts sends nothing and saves nothing, and the person who codes it sends only ticks. That rests on the code we serve, which is public, and not on anything a browser can prove. A learner who would sooner not rely on it can say their answers aloud.</li>
 <li><strong>The list that says whose code is whose.</strong> It stays with the teacher or the app that handed the codes out.</li>
@@ -220,6 +220,9 @@ export const privacyPage = () =>
 
 <h2>In public</h2>
 <p>A result is counts for a whole table. It never shows one learner. With fewer than ${MIN_GROUP} finishers no breakdown is published at all.</p>
+
+<h2>An adult who asks for news</h2>
+<p>An adult who wants to be told when the site opens to families can leave an email address on <a href="/join">the page for families</a>. We keep that address, the day it was left and, if they chose one, which of three things they would mostly like to do. It is used only to send news of the opening and is not passed on. Anyone can <a href="/join/leave">take an address off the list</a>. It is the one contact detail the service holds, and it is about that adult, never about a learner.</p>
 
 <h2>A draft in the builder</h2>
 <p>A draft made on <a href="/build">the builder page</a> is the author's own lesson. It holds nothing about a learner. It is kept in the author's browser. Each answer is sent here with the draft so that the script can reply, and it is used for that one reply: no table holds drafts, and the builder writes nothing to a log.</p>

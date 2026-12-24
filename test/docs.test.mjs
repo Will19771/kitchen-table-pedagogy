@@ -216,7 +216,7 @@ test('the documents describe starting from a tried lesson with the words, fields
   const added = read('migrations/0002_made_from.sql').split('\n').filter((line) => line.trim() !== '' && !line.startsWith('--'));
   assert.deepEqual(added, ['ALTER TABLE trials ADD COLUMN made_from TEXT;', 'CREATE INDEX trials_by_made_from ON trials (made_from);']);
   assert.ok(flat('docs/PRIVACY.md').includes('adds one column to the table of trials: the id of the trial a lesson was started from. It adds nothing about a learner.'));
-  assert.deepEqual(readdirSync(new URL('migrations/', ROOT)).toSorted(), ['0001_init.sql', '0002_made_from.sql'], 'a new migration needs a line in the privacy document and in this test');
+  assert.deepEqual(readdirSync(new URL('migrations/', ROOT)).toSorted(), ['0001_init.sql', '0002_made_from.sql', '0003_interest.sql'], 'a new migration needs a line in the privacy document and in this test');
 });
 
 test('the privacy document lists every column that concerns a learner', () => {

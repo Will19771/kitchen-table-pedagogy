@@ -278,3 +278,17 @@ export async function siblings(db, trial) {
     .all();
   return results.map((row) => parse(row.result));
 }
+
+// People who asked for news of the opening. An address already on the list is left as it is.
+export async function addInterest(db, email, wants, day) {
+  await db.prepare('INSERT OR IGNORE INTO interest (email, wants, day) VALUES (?, ?, ?)').bind(email, wants, day).run();
+}
+
+export async function dropInterest(db, email) {
+  await db.prepare('DELETE FROM interest WHERE email = ?').bind(email).run();
+}
+
+export async function interestList(db, limit = 10_000) {
+  const { results } = await db.prepare('SELECT email, wants, day FROM interest ORDER BY day, email LIMIT ?').bind(limit).all();
+  return results;
+}

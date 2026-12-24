@@ -6,7 +6,7 @@ import { BUILD_SCRIPT } from './build-script.mjs';
 import { approvalPage, plugPage, pricesPage, privacyPage, protocolPage } from './guides.mjs';
 import { lessonsFor, needsOf } from '../protocol/find.mjs';
 import { html } from './html.mjs';
-import { json, Problem, readText, text } from './http.mjs';
+import { dayOf, json, Problem, readText, text } from './http.mjs';
 import { CARD_COUNT, CARDS, CREDIT, STRENGTHS, catalogue } from './knowledge.mjs';
 import { llmsTxt, openapi } from './machine.mjs';
 import * as pages from './pages.mjs';
@@ -16,6 +16,7 @@ import { DEBRIEF_SCRIPT, STYLE, TEST_SCRIPT } from './style.mjs';
 const MAX_KEY_FORM_BYTES = 2000;
 const MAX_DEBRIEF_FORM_BYTES = 20_000;
 const MAX_FIND_FORM_BYTES = 4000;
+const MAX_JOIN_FORM_BYTES = 2000;
 
 const page = (markup, status = 200, cache = 'no-store') => new Response(markup, { status, headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': cache } });
 const staticPage = (markup) => page(markup, 200, 'public, max-age=300');
@@ -137,6 +138,34 @@ async function debriefSheet(ctx) {
   return page(pages.debriefSheet(found, key, await api.debriefSheet(ctx.db, found), outcome), status);
 }
 
+// The list of people who asked to be told when the site opens to families. An address is
+// lower-cased so that the same address counts once. A box that people cannot see is filled
+// in only by a program, and what such a program sends is thanked and not stored.
+function emailOf(sent) {
+  const email = (sent.get('email') ?? '').trim().toLowerCase();
+  return email.length <= 254 && /^[^\s@]+@[^\s@.]+(\.[^\s@.]+)+$/.test(email) ? email : null;
+}
+
+async function joinSent(ctx) {
+  const sent = new URLSearchParams(await readText(ctx.request, MAX_JOIN_FORM_BYTES));
+  if ((sent.get('website') ?? '') !== '') return page(pages.joinThanks());
+  const wants = pages.WANT_IDS.includes(sent.get('wants')) ? sent.get('wants') : null;
+  const email = emailOf(sent);
+  if (!email) return page(pages.joinPage('That does not look like an email address. Check it and try again.', { email: (sent.get('email') ?? '').slice(0, 254), wants }), 422);
+  if (sent.get('adult') !== 'yes') return page(pages.joinPage('Tick the box to say that you are 18 or over.', { email, wants }), 422);
+  await store.addInterest(ctx.db, email, wants, dayOf(ctx.now()));
+  return page(pages.joinThanks());
+}
+
+// The answer is the same whether or not the address was on the list, so the page cannot be
+// used to find out who is on it.
+async function leaveSent(ctx) {
+  const email = emailOf(new URLSearchParams(await readText(ctx.request, MAX_JOIN_FORM_BYTES)));
+  if (!email) return page(pages.leavePage('That does not look like an email address. Check it and try again.'), 422);
+  await store.dropInterest(ctx.db, email);
+  return page(pages.leftPage());
+}
+
 const testState = (at) => page(at.state === 'ready' ? pages.testPage(at) : pages.testState(at), at.state === 'unknown' ? 404 : 200);
 
 function evidenceList(ctx) {
@@ -161,6 +190,10 @@ const ROUTES = [
   ['GET', '/find', findIndex],
   ['GET', '/find/:id', findCheck],
   ['POST', '/find/:id', findShown],
+  ['GET', '/join', () => staticPage(pages.joinPage())],
+  ['POST', '/join', joinSent],
+  ['GET', '/join/leave', () => staticPage(pages.leavePage())],
+  ['POST', '/join/leave', leaveSent],
   ['GET', '/trials', async (ctx) => page(pages.registry(await api.registryRows(ctx.db)))],
   ['GET', '/trials/:id', trialPage],
   ['GET', '/trials/:id/report', reportForm],
@@ -198,6 +231,7 @@ const ROUTES = [
   ['GET', '/v1/trials/:id/report', api.report],
   ['GET', '/v1/admin/held', api.adminHeld],
   ['POST', '/v1/admin/trials/:id/listing', api.adminDecide],
+  ['GET', '/v1/admin/interest', api.adminInterest],
 ].map(([method, pattern, handler]) => ({ method, pattern, parts: pattern.split('/'), handler }));
 
 export const ROUTE_PATTERNS = ROUTES.map((route) => `${route.method} ${route.pattern}`);
